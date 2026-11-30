@@ -8,6 +8,15 @@ an exact, reproducible repository state.
 
 ---
 
+## Unreleased — architecture knowledge graph
+
+- Added a generated architecture knowledge graph over the 388-file corpus
+  (325 code files, 54 docs, 9 figures): 1,153 nodes, 2,444 edges, 86
+  communities. Outputs are `graphify-out/GRAPH_REPORT.md`,
+  `graphify-out/graph.html`, and `graphify-out/graph.json`. The audit is 92%
+  EXTRACTED / 8% INFERRED / 0% AMBIGUOUS, with no import cycles. No source or
+  measured result was changed. Regenerate with `graphify .`.
+
 ## Unreleased — 2-bit attention screen and A/B pilots
 
 - Added checkpoint-aware 2-bit attention screen on the 2-bit FFN base; dev-16

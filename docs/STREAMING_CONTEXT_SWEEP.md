@@ -1,7 +1,7 @@
 # Streaming context sweep — partial quality (P3)
 
-**Date:** 2026-12-01 · **Status:** screening complete (n=64); 256-utt
-confirmation for the winner is job 17393.
+**Date:** 2026-12-01 · **Status:** complete; `current_s=0.5` adopted as the
+default streaming profile (256-utt confirmation, job 17393).
 
 Two-pass finalize makes final WER equal offline in every arm, so this sweep
 optimises the **streamed partial** WER (the text the user sees while speaking).
@@ -29,3 +29,15 @@ Final WER is unaffected by any of these settings because two-pass finalize
 re-decodes the whole utterance.
 
 Artifacts: `results/stateful_sweep_{control,current050,left160,right064,right100}.json`.
+
+## 256-utterance confirmation (job 17393)
+
+| model | partial WER @1.0 s | partial WER @0.5 s | final WER | RTF (cached) |
+|---|---:|---:|---:|---:|
+| 2-bit FFN | 12.78% | **10.94%** | 2.46% | 0.069 |
+| Strategy A | 11.07% | **8.48%** | 2.73% | 0.068 |
+
+The improvement replicates (−1.84 / −2.59 pp), finals are unchanged, and the
+cached serving path stays far below real time. Adopted: default `current_s`
+0.5 s in the session, the API, and the browser control; right context stays
+0.32 s. Artifact: `results/stateful_gpu_256_current050.json`.

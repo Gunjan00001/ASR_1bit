@@ -46,7 +46,7 @@ class StatefulStreamingSession:
         *,
         sample_rate: int = SAMPLE_RATE,
         chunk_ms: int = 320,
-        current_s: float = 1.0,
+        current_s: float = 0.5,
         left_s: float = 0.8,
         right_s: float = 0.32,
         eou_silence_s: float = 0.8,

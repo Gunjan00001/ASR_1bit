@@ -1608,6 +1608,75 @@ state isolation/reset, stateful WebSocket protocol, and existing suite.
 
 ---
 
+## E44 — Persistent-state Conformer audit and prototypes (no training)
+
+**Question:** Can the internal Conformer encoder reuse attention/convolution state across chunks exactly, and would a persistent front end improve the streaming path?
+
+**What:** Audited the installed 24-layer, 1024-hidden, 16-head rotary Conformer. Implemented and tested an exact incremental feature encoder with per-layer convolution tails (`IncrementalFeatureEncoder`), a session that reuses those features (`PersistentFeatureStreamingSession`), and a separate causal KV-cache attention prototype. Absolute rotary positions were supplied to bounded windows. No checkpoint was changed and no training was launched.
+
+**Did it work?** Partially. The feature encoder is exact on identical normalized audio: 129/129 frames, 2.98e-6 max feature difference, 0.0 logit difference and 100% frame agreement when the same globally normalized features are fed to the encoder (`results/persistent_feature_encoder.json`). The full persistent-feature session was worse on four dev utterances: 7.14% final WER, 32.14% partial WER, 68.9% frame agreement, RTF 2.98, versus the default 3.57% final and 95.6% frame agreement (`results/persistent_features_eval_cpu.json`). The extra error was a duplicated character. The causal KV prototype matches a causal reference across chunk splits, but it is a different attention semantics and has no full-model WER.
+
+**Why not full encoder state?** Self-attention is bidirectional over the full sequence and the rotary window positions alone do not remove future dependence. The convolution module can be buffered only after its attention input exists. Exact reuse therefore requires a causal/chunkwise attention mask or retraining; online waveform normalization also differs from the offline whole-utterance normalization.
+
+**Decision:** Keep the bounded-context stateful path as the only measured default. Do not promote the feature-only session. No GPU streaming result: the scheduler showed four running GPU jobs (account limit). Exact stateful inference and real-time behavior remain unclaimed.
+
+**Tests:** `tests/test_incremental_features.py` and `tests/test_causal_attention.py`.
+
+---
+
+---
+
+## E45 — GPU streaming measurement (A100, 256 dev utterances)
+
+**Question:** Does the default bounded-context stateful path meet the latency and accuracy targets on the available A100?
+
+**What:** Submitted the saved `cluster/eval_stateful_gpu.pbs` job after the queue limit freed. It ran both selected v2 models with `device=cuda`, 320 ms chunks, 1.0 s current / 0.8 s left / 0.32 s right, 256 dev-clean utterances, and wrote `results/stateful_gpu_256.json`. A separate in-process CUDA WebSocket E2E used the real FastAPI endpoint (`results/stateful_websocket_gpu.json`).
+
+**Did it work?** It ran, but the performance target failed. FFN: final WER 6.19%, partial 12.90%, stable 14.73%, offline 2.46%, first partial 1.32 s, updates 1.31/1.35 s, finalization 1.47 s, RTF 1.39, frame agreement 91.1%. Strategy A: final 4.21%, partial 11.05%, stable 12.76%, offline 2.73%, first partial 1.45 s, updates 1.44/1.48 s, finalization 1.61 s, RTF 1.53, frame agreement 92.9%. Peak GPU allocation 1.894 GB; no dropped chunks. The CUDA WebSocket E2E returned the exact transcript on one utterance, 2 partials, first partial 1.76 s, RTF 1.64, peak 1.21 GB.
+
+**Why not real-time?** The bounded-context encoder still evaluates a 1.96× window per current segment; the model is FP32-expanded packed inference, and the GPU is shared. The four-utterance CPU final-WER match did not generalize: on 256 utterances the bounded path loses 2.5–3.7 pp WER versus offline.
+
+**What we did not do:** No training and no checkpoint changes; exact stateful attention remains unclaimed. We did complete a real Chrome AudioWorklet browser run against the CUDA server (`results/browser_gpu_e2e.json`): first partial 2.51 s, updates 1.25/1.28 s, finalization 1.29 s, RTF 1.30. Chrome's fake microphone loops the 2.6 s WAV, so the repeated transcript is not an accuracy result. The stateful finalizing label was corrected from "full-utterance refinement" to "Finalizing streaming session…".
+
+**Decision:** Keep the bounded path as the measured default, document the failed targets, and retain the exact feature encoder and causal KV prototypes as separate research artifacts.
+
+**Tests:** Existing 183-test suite remains green; new GPU result is a measurement, not a training run.
+
+---
+
+---
+
+## E46 — Streaming root-cause diagnostic and feature-frame alignment fix
+
+**Question:** Where do offline and streaming first diverge, and is normalization, feature extraction, attention, convolution, or the CTC decoder responsible?
+
+**What:** Added `scripts/streaming_diagnostic.py` with forward hooks on the feature extractor, feature projection, rotary positions, positional convolution, all 24 Conformer layers, attention, convolution, final encoder, and CTC head. It compares actual bounded streaming with offline, globally normalized windows, and globally extracted features on identical audio. Added `scripts/streaming_ablation.py` for one-variable context/chunk tests and `scripts/streaming_profile.py` for CUDA component timing. Ran a 32-utterance CUDA diagnostic and a corrected 256-utterance streaming benchmark.
+
+**Did it work?** The first numerical divergence is window-local waveform normalization: max 2.3904, mean 0.1209 on the detailed window. After controlling normalization, feature extraction and projection match offline (0.0007/0.0088 max), but layer-0 attention differs by 4.84 and convolution by 12.97. Final WER on 32 utterances: offline 2.87%, actual 5.74%, globally normalized 5.58%, exact global features 5.90%. The full corrected 256-utterance run is 6.17% FFN / 4.36% A; RTF 1.02/1.23; first partial 0.96/1.16 s.
+
+**Root cause:** bounded bidirectional attention context, not the decoder. Window normalization is the earliest divergence but not the main final-WER cause. Partial/stable WER is inflated by finalization and word holdback: last partial equals final in only 28.1% of the 32-utterance diagnostic.
+
+**Alignment defect:** `feat_frames(offset)` returns a frame count, not an index. The correct absolute index is `offset // 320`. The incorrect index was used for rotary positions and logit slicing. Fixing it changed persistent-feature four-utterance WER from 7.14% to 3.57% and the 32-utterance exact-feature control from 6.54% to 5.90%. It did not materially change the full-set gap (6.19%→6.17% FFN, 4.21%→4.36% A). The fix is justified by the direct feature-index test, not by a WER gain.
+
+**Tests:** `tests/test_streaming_diagnostic.py`, `tests/test_feature_frame_alignment.py`, extended stateful long/silence/variable-chunk tests. No checkpoint was changed; no training.
+
+**Artifacts:** `results/streaming_diagnostic_gpu_fixed.json`, `results/stateful_gpu_256_fixed.json`, `docs/STREAMING_ROOT_CAUSE_REPORT.md`.
+
+---
+
+## E47 — Corrected context ablation and performance profile
+
+**Question:** Does changing current/left/right context or chunk size improve the bounded path, and where is CUDA time spent?
+
+**What:** Ran `cluster/ablation_gpu_fixed_short.pbs` (FFN, 64 dev utterances, one variable at a time, paired bootstrap) and `cluster/profile_gpu_v2.pbs` (CUDA events and torch profiler for one real 1.32 s window). The cached-weight profile and 256-utterance run completed after the queue freed (`cluster/profile_gpu_cache.pbs`, `cluster/eval_stateful_cached.pbs`).
+
+**Did it work?** Partially. The corrected 256-utterance end-to-end numbers are in E46. The 64-utterance FFN ablation completed: baseline 5.76% final, current 1.5 s 4.85% (paired delta −1.00 pp, CI includes zero), right 0.64 s 4.85% (delta −1.05 pp, CI −1.95 to −0.15), left/right removal catastrophic (33.41%/17.88%). The CUDA component profile completed: encoder 0.947 s of a 0.952 s window; feature extraction/CTC/decode negligible. It found 79 host-to-device copies (81.7 ms) and 85.8 ms `aten::copy_` from per-forward packed expansion. An opt-in cached-weight path was implemented and tested bit-identical. The cached profile and full 256-utterance run completed: identical WER/CER, RTF **0.021/0.020**, first-partial compute **0.019/0.017 s**, peak GPU **3.22/3.26 GB**. The audio-timeline first partial is still ~1.02 s because of the 1.0 s current segment. The cache is opt-in, not the default. No unexecuted benchmark is treated as complete.
+
+**Tests:** Full suite and command checks; see final summary.
+
+
+---
+
 ## How to add a new log entry
 
 When you run a new experiment, append:
@@ -1626,3 +1695,5 @@ When you run a new experiment, append:
 
 Then update `RESULTS.md` (via `scripts/summarize_results.py`), `README.md` if the
 headline changes, and tag a new version. Never delete a negative result.
+
+---

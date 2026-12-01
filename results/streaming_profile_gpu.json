@@ -1,0 +1,82 @@
+{
+  "phase": "CUDA component profile for one streaming window",
+  "timestamp_utc": "2026-11-07T01:23:04.652472+00:00",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "device": "cuda",
+  "device_name": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "model": "ffn2bit",
+  "model_load": {
+    "model_id": "ffn2bit",
+    "cached": false,
+    "load_time_s": 6.204016147181392,
+    "device": "cuda",
+    "n_packed_layers": 79,
+    "bits": 2,
+    "scale_mode": "per_tensor_mean_abs",
+    "artifact_bytes": 1131269460,
+    "artifact": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors",
+    "manifest": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors.manifest.json",
+    "kind": "packed"
+  },
+  "utterance": "1988-24833-0026",
+  "audio_seconds": 2.595,
+  "window_seconds": 1.32,
+  "normalization_s": 0.0006028264760971069,
+  "h2d_s": 0.00016832351684570312,
+  "cpu_decode_s": 0.00011789612472057343,
+  "components": {
+    "feature_extractor": {
+      "n": 10,
+      "median_s": 0.0008714239895343781,
+      "mean_s": 0.0008766463994979857,
+      "p95_s": 0.0009371648102998733,
+      "min_s": 0.0007639039754867554,
+      "max_s": 0.0009390079975128174
+    },
+    "feature_projection": {
+      "n": 10,
+      "median_s": 7.782400026917458e-05,
+      "mean_s": 7.75168001651764e-05,
+      "p95_s": 8.463359884917736e-05,
+      "min_s": 7.065600156784058e-05,
+      "max_s": 8.601599931716918e-05
+    },
+    "encoder": {
+      "n": 10,
+      "median_s": 0.9735301208496093,
+      "mean_s": 0.972510107421875,
+      "p95_s": 0.9779148193359375,
+      "min_s": 0.9669335327148437,
+      "max_s": 0.9787944946289062
+    },
+    "ctc_head": {
+      "n": 10,
+      "median_s": 5.7344000786542894e-05,
+      "mean_s": 5.713919959962368e-05,
+      "p95_s": 6.405119933187962e-05,
+      "min_s": 4.915200173854828e-05,
+      "max_s": 6.45119994878769e-05
+    },
+    "full_model": {
+      "n": 10,
+      "median_s": 0.9852451782226563,
+      "mean_s": 0.9808784240722657,
+      "p95_s": 0.9919971282958985,
+      "min_s": 0.9692456665039062,
+      "max_s": 0.99456103515625
+    }
+  },
+  "peak_gpu_allocated_bytes": 1184156672,
+  "max_rss_bytes": 3283259392,
+  "top_cuda_ops": [
+    {
+      "error": "'FunctionEventAvg' object has no attribute 'self_cuda_time_total'"
+    }
+  ],
+  "notes": [
+    "Component timings use CUDA events; the encoder includes positional convolution and all 24 layers.",
+    "WebSocket serialization and browser rendering are outside this process measurement."
+  ]
+}

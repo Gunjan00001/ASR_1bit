@@ -1,0 +1,14 @@
+{
+  "timestamp_utc": "2026-11-04T09:49:01.113336+00:00",
+  "model": "ffn2bit",
+  "device": "cpu",
+  "utterance": "1988-24833-0026",
+  "chunk_ms": 320,
+  "feature_frames": 129,
+  "streamed_frames": 129,
+  "feature_max_abs_diff": 2.9802322387695312e-06,
+  "feature_mean_abs_diff": 1.2766267332153802e-07,
+  "logits_max_abs_diff": 0.0,
+  "logit_frame_agreement": 1.0,
+  "note": "The incremental feature encoder is exact for the same normalized input. Offline Wav2Vec2Processor normalizes over the whole utterance; a live session must approximate that normalization."
+}

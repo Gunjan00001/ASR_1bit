@@ -169,10 +169,13 @@ class FakeStatefulManager(FakeManager):
     def tokenizer(self):
         return self.Tok()
 
-    def feat_frames(self, samples):
-        return max(1, int(round(samples / 320)))
+    def feature_frame_index(self, samples):
+        return max(0, int(samples) // 320)
 
-    def logits_array(self, audio, model_id, sample_rate=16000):
+    def feat_frames(self, samples):
+        return max(0, int(round(samples / 320)))
+
+    def logits_array(self, audio, model_id, sample_rate=16000, position_offset=0):
         import numpy as np
         frames = max(1, len(audio) // 320)
         logits = np.full((frames, 5), -10.0, dtype=np.float32)

@@ -228,29 +228,57 @@ therefore uses a **stateful bounded-context approximation**:
   at stop. There is **no separate full-utterance refinement** in the default
   stateful path.
 
-The measured encoder recomputation ratio is **1.85×** current audio, rather than
+The corrected encoder recomputation ratio is **1.96×** current audio, rather than
 full-history recomputation. This is still not exact stateful attention: max
-absolute logit difference versus offline reaches 10.73/8.68, with frame argmax
-agreement 95.5%/96.1%. Exact equivalence is not claimed.
+absolute logit difference versus offline reaches 10.23/8.68, with frame argmax
+agreement 95.6%/96.1%. Exact equivalence is not claimed. The layer audit and
+persistent-state prototypes are in `docs/PERSISTENT_CONFORMER.md`: the feature
+encoder is exactly streamable (2.98e-6 max feature error; 100% logit agreement
+when given the same normalized audio). The earlier persistent-feature 7.14%
+was traced to a feature-frame off-by-one; after the fix it matches the default
+on four utterances (3.57%) and measures 5.90% vs 5.74% on a 32-utterance
+control. It is still not the default because feature state does not fix
+bounded attention.
 
-Four dev-clean CPU utterances (`results/stateful_eval_cpu.json`; GPU streaming
-blocked by the four-job limit):
+Four dev-clean CPU utterances
+(`results/stateful_eval_cpu_absolute_positions.json`; CPU fallback; GPU run is
+reported below):
 
 | Model | Final WER | Partial WER | Stable-prefix WER | Offline WER | First partial | Avg/p95 update | Finalization | RTF |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-bit FFN | 3.57% | 28.57% | 32.14% | 3.57% | 2.65 s | 2.27/2.73 s | 2.58 s | 2.81 |
-| Strategy A | 3.57% | 28.57% | 32.14% | 3.57% | 2.70 s | 2.23/2.45 s | 2.73 s | 2.76 |
+| 2-bit FFN | 3.57% | 28.57% | 32.14% | 3.57% | 2.51 s | 4.02/4.26 s | 4.60 s | 3.61 |
+| Strategy A | 3.57% | 28.57% | 32.14% | 3.57% | 3.48 s | 2.61/3.04 s | 2.88 s | 3.34 |
 
 Final word-level WER matches offline on this tiny sample, but partial/stable
 WER remains poor; the UI exposes both and does not relabel final as streaming.
-CPU is not real-time. The direct 2.595 s WebSocket stream produced exact final
+The opt-in serving weight cache keeps identical WER/CER and lowers the corrected
+256-utterance RTF to **0.021/0.020** with ~16–22 ms processing, at the cost of
+3.22/3.26 GB peak GPU and a still-~1.02 s audio-timeline first partial. It is not
+the default. CPU is not real-time. The direct 2.595 s WebSocket stream produced exact final
 text for both models; CPU first partial was 3.50/4.35 s and finalization
 2.76/3.37 s. The browser AudioWorklet/WebSocket path was exercised with Chrome's
 fake microphone; the fake source loops and is not an accuracy result.
 
-The GPU streaming benchmark was not executed because the account's four-job GPU
-limit was full. The offline A100 benchmark (RTF 0.137 FFN / 0.153 A) is not a
-streaming measurement and is not used to claim streaming real-time performance.
+The GPU streaming benchmark was later executed on an A100-SXM4-80GB with
+`device=cuda` over 256 dev-clean utterances
+(`results/stateful_gpu_256_fixed.json`). It is not real-time:
+
+| Model | Final WER | Partial WER | Stable WER | Offline WER | First partial | Avg/p95 update | Finalization | RTF | Peak GPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2-bit FFN | 6.17% | 12.78% | 14.40% | 2.46% | 0.96 s | 0.96/0.97 s | 1.08 s | 1.02 | 1.89 GB |
+| Strategy A | 4.36% | 11.07% | 12.65% | 2.73% | 1.16 s | 1.16/1.17 s | 1.30 s | 1.23 | 1.89 GB |
+
+First-partial values are batch compute-only; audio-timeline estimates are
+~1.96/2.16 s, and the browser measured 2.51 s for FFN. The four-utterance CPU final-WER match was not representative: on 256
+utterances the corrected bounded-context final WER is 3.7/1.6 pp above offline. Max logit
+differences are 19.03/17.82; frame agreement 91.1%/92.9%; no dropped chunks.
+A single-utterance CUDA WebSocket E2E also passed with exact final text, 2
+partials, first partial 1.76 s, RTF 1.64, and 1.21 GB peak
+(`results/stateful_websocket_gpu.json`). A real Chrome AudioWorklet browser run
+against the CUDA server also finalized (`results/browser_gpu_e2e.json`,
+`docs/frontend-streaming-gpu.png`): first partial 2.51 s, average/p95 update
+1.25/1.28 s, finalization 1.29 s, RTF 1.30. Because the fake microphone loops
+the 2.6 s WAV, the repeated transcript is not an accuracy result.
 
 The browser UI, model selection, sequence validation, incremental decoder,
 reference metrics endpoint, and actual model transcriptions were validated. The

@@ -1,0 +1,20 @@
+{
+  "phase": "browser AudioWorklet -> WebSocket -> CUDA A100, Chrome fake microphone",
+  "device": "cuda",
+  "browser": true,
+  "fake_microphone": true,
+  "accuracy_claim": false,
+  "note": "Chrome fake microphone loops the 2.6 s dev WAV; repeated transcript is not an accuracy result.",
+  "final_ui": {
+    "status": "Finalized. You can copy or download the transcript.",
+    "audio": "7.7 s captured",
+    "partial": "",
+    "final": "ive decided to enlist in the army ive decided to enlist in the army ive decided to enlist in the army",
+    "updates": "5",
+    "first": "2.51 s",
+    "rtf": "1.300",
+    "avg": "1.25 / 1.28 s",
+    "fin": "1.29 s"
+  },
+  "screenshot": "docs/frontend-streaming-gpu.png"
+}

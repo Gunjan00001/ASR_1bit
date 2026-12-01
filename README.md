@@ -44,10 +44,32 @@ bounded-context stateful session.
 **bounded-context stateful approximation**, not exact KV-cache streaming. Each
 non-overlapping current segment is encoded once with left/right context; the
 incremental CTC decoder persists across chunks. The encoder recomputation ratio
-is ~1.85×, not full-history recomputation. The final transcript is the
+is ~1.96×, not full-history recomputation. The final transcript is the
 incremental decoder output, not a separate offline pass. Packed weights still
-expand to FP32; no inference acceleration is claimed. CPU is functional but not
-real-time; use CUDA for a live demo.
+expand to FP32; no inference acceleration is claimed. An opt-in serving cache
+(`ONEBIT_CACHE_PACKED_WEIGHTS=1` / `--cache-weights`) expands each layer once to
+avoid repeated device↔host copies, at the cost of GPU memory. Cached RTF is
+0.021/0.020 with identical WER, but the default path remains RTF 1.02–1.23 and
+neither configuration makes the ~1.02 s audio-timeline first partial real-time.
+
+The layer-by-layer audit is in
+[`docs/PERSISTENT_CONFORMER.md`](docs/PERSISTENT_CONFORMER.md). The feature
+encoder is exactly streamable. The earlier persistent-feature 7.14% result was
+caused by a feature-frame off-by-one; after the fix it matches the default on
+four utterances (3.57%) and is 5.90% vs 5.74% on the 32-utterance control, so
+it is still not the default. Causal KV-cache attention is a separate retraining-dependent design,
+not an equivalent checkpoint. The 256-utterance CUDA streaming run measured
+6.17% final WER (FFN) / 4.36% (A), versus 2.46% / 2.73% offline, with RTF
+1.02 / 1.23. It is still not real-time on the default path. The batch
+first-partial **compute** values are 0.96/1.16 s; including the 1.0 s current
+segment gives ~1.96/2.16 s, and the browser measured 2.51 s for FFN. With the
+opt-in `ONEBIT_CACHE_PACKED_WEIGHTS=1` serving cache, the same 256-utterance run
+keeps identical WER/CER and measures RTF **0.021/0.020**, first-partial compute
+**0.019/0.017 s**, and peak GPU **3.22/3.26 GB**; audio-timeline first partial
+is still ~1.02 s. The cache is not enabled by default.
+A real Chrome AudioWorklet → WebSocket → CUDA run also finalized successfully
+(`docs/frontend-streaming-gpu.png`); the fake microphone repeats the 2.6 s WAV,
+so its transcript is not an accuracy result.
 
 See [`docs/STREAMING.md`](docs/STREAMING.md) for architecture, API, privacy,
 model resolution, and limitations.
@@ -100,6 +122,9 @@ results remain below and in [`RESULTS.md`](RESULTS.md).
 | [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) | final 12-section research report with selected models, benchmark, rejected experiments, and limitations | you want the publication-style account |
 | [`FINAL_MODEL_CARD.md`](FINAL_MODEL_CARD.md) | frozen selected models, hashes, policies, artifacts, and benchmark | you need the model/artifact handoff |
 | [`docs/STREAMING.md`](docs/STREAMING.md) | live streaming architecture, browser test flow, API, privacy, and limitations | you want to run or modify the live demo |
+| [`docs/PERSISTENT_CONFORMER.md`](docs/PERSISTENT_CONFORMER.md) | layer-by-layer state-reuse audit, persistent feature encoder, causal KV prototype, and status | you want to know what internal Conformer state can be reused |
+| [`docs/STREAMING_ROOT_CAUSE_REPORT.md`](docs/STREAMING_ROOT_CAUSE_REPORT.md) | measured offline/streaming divergence, controls, feature-index defect, partial metrics | you need the root-cause evidence |
+| [`docs/STREAMING_PERFORMANCE_REPORT.md`](docs/STREAMING_PERFORMANCE_REPORT.md) | CUDA/CPU latency, component-profile status, bottlenecks, reproduction | you need performance evidence |
 | [`deepdive.md`](deepdive.md) | a from-scratch, easy teaching guide to ASR, CTC, 1-bit math, QAT, KD, packing, benchmarks, streaming, and debugging | you are new to the project or to low-bit ML |
 | [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md) | what we did, why, did it work, why not, what we changed, and what worked | you want the reasoning behind every number |
 | [`RESULTS.md`](RESULTS.md) | generated measured tables (no hand-entered numbers) | you want the final numbers and artifact sizes |

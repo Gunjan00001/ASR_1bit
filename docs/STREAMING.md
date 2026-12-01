@@ -41,7 +41,7 @@ Browser microphone
 
 The model receives a bounded left/current/right window. It does not receive the
 full history, but it also does not have exact stateful attention. The measured
-encoder recomputation ratio is **1.85×** the current audio for the default
+corrected encoder recomputation ratio is **1.96×** the current audio for the default
 settings, versus repeated full-history recomputation.
 
 ### Included context
@@ -57,6 +57,15 @@ settings, versus repeated full-history recomputation.
 
 An **exact** KV-cache implementation would require a causal/chunkwise attention
 mask or a retrained streaming-compatible encoder. Neither is claimed here.
+The layer-by-layer audit and two prototypes are in
+[PERSISTENT_CONFORMER.md](PERSISTENT_CONFORMER.md); the measured root-cause and
+performance reports are in
+[STREAMING_ROOT_CAUSE_REPORT.md](STREAMING_ROOT_CAUSE_REPORT.md) and
+[STREAMING_PERFORMANCE_REPORT.md](STREAMING_PERFORMANCE_REPORT.md). The feature encoder is
+exactly streamable, but the status quo bounded encoder is not; the persistent
+feature-only session's earlier 7.14% result was a feature-frame off-by-one;
+after the fix it matches the four-utterance default and remains un-promoted
+because attention context is unchanged.
 
 ## Models
 
@@ -68,7 +77,10 @@ The backend uses the selected standalone v2 artifacts:
 - FP32 reference: external `facebook/wav2vec2-conformer-rope-large-960h-ft`.
 
 Packed weights are expanded to FP32 before `F.linear`; this is storage
-compression, not an inference accelerator.
+compression, not an inference accelerator. The serving manager has an opt-in
+`ONEBIT_CACHE_PACKED_WEIGHTS=1` cache that expands each layer once to avoid the
+per-forward device/host copies; it increases memory and measured RTF to
+0.021/0.020 on A100, but it is not the default.
 
 ## Launch
 
@@ -122,24 +134,41 @@ events are flushed by the incremental decoder.
 ## Measured stateful evaluation
 
 Four dev-clean utterances on CPU, 320 ms chunks, current 1.0 s / left 0.8 s /
-right 0.32 s (`results/stateful_eval_cpu.json`; the GPU job was blocked by the
-account's four-job limit):
+right 0.32 s (`results/stateful_eval_cpu_absolute_positions.json`):
 
 | Model | Final WER | Partial WER | Stable-prefix WER | Offline WER | First partial | Avg / p95 update | Finalization | RTF | Encoder ratio | Frame agreement |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2-bit FFN | 3.57% | 28.57% | 32.14% | 3.57% | 2.65 s | 2.27 / 2.73 s | 2.58 s | 2.81 | 1.85× | 95.5% |
-| Strategy A | 3.57% | 28.57% | 32.14% | 3.57% | 2.70 s | 2.23 / 2.45 s | 2.73 s | 2.76 | 1.85× | 96.1% |
+| 2-bit FFN | 3.57% | 28.57% | 32.14% | 3.57% | 2.51 s | 4.02 / 4.26 s | 4.60 s | 3.61 | 1.85× | 95.6% |
+| Strategy A | 3.57% | 28.57% | 32.14% | 3.57% | 3.48 s | 2.61 / 3.04 s | 2.88 s | 3.34 | 1.85× | 96.1% |
 
 - Final transcript WER equals the offline reference on this four-utterance
   sample; it is **not** a statistically powered result.
 - Partial/stable WER is still poor and is reported separately. The UI does not
   label the final text as a streaming partial.
-- Max absolute logit differences are large (up to 10.73/8.68) because the
+- Max absolute logit differences are large (up to 10.23/8.68) because the
   bounded-context encoder is not offline-equivalent; frame argmax agreement is
   95.5–96.1%. Exact stateful equivalence is not claimed.
-- CPU RTF is >1; this is not a real-time claim. The GPU streaming benchmark was
-  not executed because the account's four-job GPU limit was full. The offline
-  A100 benchmark RTF (0.137 FFN / 0.153 A) is not a streaming measurement.
+- CPU RTF is >1; this is not a real-time claim.
+
+### GPU measurement (256 dev-clean utterances)
+
+A CUDA A100 run completed with `device=cuda` on both selected models
+(`results/stateful_gpu_256_fixed.json`; 256 utterances, 320 ms chunks, same
+context):
+
+| Model | Final WER | Final CER | Partial WER | Stable-prefix WER | Offline WER | First partial | Avg / p95 update | Finalization | RTF | Frame agreement | Peak GPU |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2-bit FFN | 6.17% | 2.06% | 12.78% | 14.40% | 2.46% | 0.96 s | 0.96 / 0.97 s | 1.08 s | 1.02 | 90.9% | 1.89 GB |
+| Strategy A | 4.36% | 1.27% | 11.07% | 12.65% | 2.73% | 1.16 s | 1.16 / 1.17 s | 1.30 s | 1.23 | 92.7% | 1.89 GB |
+
+The GPU path is real CUDA inference, but it misses the latency targets: final
+WER is well above offline, RTF is **>1**, updates and finalization are
+**>500 ms**. The batch first-partial compute is 0.96/1.16 s, but audio-timeline
+latency is ~1.96/2.16 s and the browser measured 2.51 s for FFN. No real-time
+claim is made. The single-
+utterance CUDA WebSocket E2E (`results/stateful_websocket_gpu.json`) passed with
+exact final text, 2 partial updates, first partial 1.76 s, RTF 1.64, and peak
+1.21 GB; it validates the protocol, not browser microphone accuracy.
 
 The real WebSocket/AudioWorklet path was exercised with Chrome's fake microphone
 (not an accuracy result) and with a direct dev-utterance stream; the direct
@@ -159,8 +188,8 @@ not the default and is not described as stateful.
 - **No AudioWorklet:** use a current Chrome, Edge, or Firefox.
 - **Model not available:** fetch the LFS file or restore the local v2 artifact;
   the backend will not substitute another model.
-- **Very slow live updates:** CPU fallback; packed weights expand to FP32. Use a
-  CUDA device for a live demo.
+- **Very slow live updates:** CPU fallback; packed weights expand to FP32. CUDA
+  helps but measured RTF is still 1.02–1.23 on an A100, so it is not real-time.
 - **M4A file rejected:** no ffmpeg backend; convert to WAV/FLAC/OGG/MP3.
 - **Final text differs from provisional:** expected; the incremental decoder
   commits only delimited words and flushes the final word at stop.

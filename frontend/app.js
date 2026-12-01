@@ -2,6 +2,7 @@ const $ = (id) => document.getElementById(id);
 const state = {
   models: [],
   model: null,
+  mode: null,
   ws: null,
   recording: false,
   starting: false,
@@ -309,6 +310,7 @@ function handleEvent(message) {
     case "ready":
       state.socketReady = true;
       state.finalizing = false;
+      state.mode = message.config?.mode || null;
       state.model = message.model;
       updateModelInfo();
       els.modeNote.textContent = `Mode: ${message.note}`;
@@ -487,7 +489,12 @@ function stopRecording() {
   if (!state.recording && !state.ws && !state.starting) return;
   state.starting = false;
   state.finalizing = true;
-  setStatus("Finalizing · running full-utterance refinement…", "busy");
+  setStatus(
+    state.mode === "chunked-overlap"
+      ? "Finalizing · running full-utterance refinement…"
+      : "Finalizing streaming session…",
+    "busy",
+  );
   stopTimer();
   stopCapture();
   setRecordingUI(false);

@@ -24,6 +24,7 @@ from onebit_asr.data.dataset import load_dev_subset
 from onebit_asr.data.text import normalize_text
 from onebit_asr.serving.manager import ModelManager
 from onebit_asr.serving.metrics import compute_reference_metrics
+from onebit_asr.serving.persistent_features import PersistentFeatureStreamingSession
 from onebit_asr.serving.stateful_streaming import StatefulStreamingSession
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,9 +43,15 @@ def main() -> int:
     parser.add_argument("--left-s", type=float, default=0.8)
     parser.add_argument("--right-s", type=float, default=0.32)
     parser.add_argument("--chunk-ms", type=int, default=320)
+    parser.add_argument("--version", choices=["stateful", "persistent"], default="stateful")
+    parser.add_argument("--device", default="auto")
+    parser.add_argument("--cache-weights", action="store_true")
     parser.add_argument("--output", default="results/stateful_eval_cpu.json")
     args = parser.parse_args()
-    manager = ModelManager(device="auto")
+    manager = ModelManager(
+        device=args.device,
+        cache_packed_weights=args.cache_weights,
+    )
     samples = load_dev_subset(subset_size=args.n, seed=args.seed)
     result = {
         "phase": "stateful bounded-context streaming evaluation (dev-clean)",
@@ -60,6 +67,7 @@ def main() -> int:
             "current_s": args.current_s,
             "left_s": args.left_s,
             "right_s": args.right_s,
+            "streaming_version": args.version,
         },
         "models": {},
     }
@@ -67,7 +75,11 @@ def main() -> int:
         load = manager.load(model_id)
         rows = []
         for sample in samples:
-            session = StatefulStreamingSession(
+            session_cls = (
+                PersistentFeatureStreamingSession
+                if args.version == "persistent" else StatefulStreamingSession
+            )
+            session = session_cls(
                 manager, model_id, manager.tokenizer(),
                 chunk_ms=args.chunk_ms,
                 current_s=args.current_s,
@@ -111,6 +123,9 @@ def main() -> int:
                 "offline": offline_text,
                 "offline_metrics": metrics(sample["text"], offline_text),
                 "first_partial_latency_s": final["first_partial_latency_s"],
+                "first_partial_audio_s": final.get("first_partial_audio_s"),
+                "first_partial_processing_s": final.get("first_partial_processing_s"),
+                "first_partial_end_to_end_estimate_s": final.get("first_partial_end_to_end_estimate_s"),
                 "average_update_interval_s": final["average_update_interval_s"],
                 "p95_update_interval_s": final["p95_update_interval_s"],
                 "finalization_latency_s": final["finalization_latency_s"],
@@ -147,6 +162,9 @@ def main() -> int:
             "offline_wer": float(jiwer.wer(refs, offline)),
             "offline_cer": float(jiwer.cer(refs, offline)),
             "first_partial_latency_s": statistics.fmean(r["first_partial_latency_s"] for r in rows if r["first_partial_latency_s"] is not None),
+            "first_partial_audio_s": statistics.fmean(r["first_partial_audio_s"] for r in rows if r.get("first_partial_audio_s") is not None) if any(r.get("first_partial_audio_s") is not None for r in rows) else None,
+            "first_partial_processing_s": statistics.fmean(r["first_partial_processing_s"] for r in rows if r.get("first_partial_processing_s") is not None) if any(r.get("first_partial_processing_s") is not None for r in rows) else None,
+            "first_partial_end_to_end_estimate_s": statistics.fmean(r["first_partial_end_to_end_estimate_s"] for r in rows if r.get("first_partial_end_to_end_estimate_s") is not None) if any(r.get("first_partial_end_to_end_estimate_s") is not None for r in rows) else None,
             "average_update_interval_s": statistics.fmean(r["average_update_interval_s"] for r in rows if r["average_update_interval_s"] is not None) if any(r["average_update_interval_s"] is not None for r in rows) else None,
             "p95_update_interval_s": statistics.fmean(r["p95_update_interval_s"] for r in rows if r["p95_update_interval_s"] is not None) if any(r["p95_update_interval_s"] is not None for r in rows) else None,
             "finalization_latency_s": statistics.fmean(r["finalization_latency_s"] for r in rows),

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import json
 import threading
 import time
@@ -28,9 +29,15 @@ class ModelManager:
     """Load one model at a time; reuse it across requests; serialize inference."""
 
     def __init__(self, deploy_root: str | Path | None = None,
-                 device: str = "auto") -> None:
+                 device: str = "auto",
+                 cache_packed_weights: bool | None = None) -> None:
         import os
 
+        if cache_packed_weights is None:
+            cache_packed_weights = os.environ.get(
+                "ONEBIT_CACHE_PACKED_WEIGHTS", ""
+            ).strip().lower() in {"1", "true", "yes", "on"}
+        self.cache_packed_weights = bool(cache_packed_weights)
         self.deploy_root = Path(deploy_root or os.environ.get("ONEBIT_DEPLOY_DIR", DEFAULT_DEPLOY))
         self._lock = threading.RLock()
         self._model = None
@@ -178,7 +185,10 @@ class ModelManager:
                             "Download the Git LFS file or use the local v2 artifact."
                         )
                     processor = Wav2Vec2Processor.from_pretrained(model_dir)
-                    model, info = load_packed_model(model_dir, artifact_path, self.device)
+                    model, info = load_packed_model(
+                        model_dir, artifact_path, self.device,
+                        cache_weights=self.cache_packed_weights,
+                    )
                     info["kind"] = "packed"
                 model.to(self.device).eval()
                 self._model = model
@@ -211,8 +221,53 @@ class ModelManager:
                 raise ServingError("Load a model before requesting its tokenizer.")
             return self._processor.tokenizer
 
+    @property
+    def model(self):
+        """Loaded encoder/CTC model, or ``None`` (used by two-pass finalize)."""
+        with self._lock:
+            return self._model
+
+    @property
+    def processor(self):
+        """Loaded processor, or ``None`` (used by two-pass finalize)."""
+        with self._lock:
+            return self._processor
+
+    @contextlib.contextmanager
+    def _rotary_position_offset(self, offset: int):
+        """Temporarily shift rotary positions to absolute encoder frames."""
+        if not offset or self._model is None:
+            yield
+            return
+        encoder = getattr(self._model, "wav2vec2_conformer", None)
+        encoder = getattr(encoder, "encoder", None) if encoder is not None else None
+        embed = getattr(encoder, "embed_positions", None) if encoder is not None else None
+        if embed is None or not hasattr(embed, "inv_freq"):
+            yield
+            return
+        original = embed.forward
+
+        def shifted_forward(hidden_states):
+            sequence_length = hidden_states.shape[1]
+            time_stamps = torch.arange(
+                int(offset), int(offset) + int(sequence_length),
+                dtype=embed.inv_freq.dtype, device=hidden_states.device,
+            )
+            freqs = torch.einsum("i,j->ij", time_stamps, embed.inv_freq.to(hidden_states.device))
+            embeddings = torch.cat((freqs, freqs), dim=-1)
+            cos_embeddings = embeddings.cos()[:, None, None, :]
+            sin_embeddings = embeddings.sin()[:, None, None, :]
+            return torch.stack([cos_embeddings, sin_embeddings]).type_as(hidden_states)
+
+        embed.forward = shifted_forward
+        try:
+            yield
+        finally:
+            embed.forward = original
+
     def logits_array(self, audio, model_id: str,
-                     sample_rate: int = SAMPLE_RATE) -> dict:
+                     sample_rate: int = SAMPLE_RATE,
+                     position_offset: int = 0) -> dict:
         """Run the encoder and return frame logits without decoding.
 
         This is the primitive used by the stateful bounded-context session. It
@@ -231,7 +286,7 @@ class ModelManager:
                 torch.cuda.synchronize()
             t0 = time.perf_counter()
             try:
-                with torch.no_grad():
+                with torch.no_grad(), self._rotary_position_offset(position_offset):
                     logits = self._model(inputs.input_values.to(self.device)).logits
                 if self.device.type == "cuda":
                     torch.cuda.synchronize()
@@ -249,16 +304,78 @@ class ModelManager:
                 "device": str(self.device),
             }
 
+    def feature_encoder(self):
+        """Return the loaded model's raw feature encoder (eval mode)."""
+        with self._lock:
+            if self._model is None:
+                raise ServingError("Load a model before requesting its feature encoder.")
+            return self._model.wav2vec2_conformer.feature_extractor
+
+    def logits_from_features(self, features, model_id: str,
+                             position_offset: int = 0) -> dict:
+        """Run feature projection + encoder + CTC head on pre-extracted frames.
+
+        ``features`` is [frames, conv_dim] and must come from the same model's
+        feature encoder. This avoids re-running the convolutional front end.
+        """
+        with self._lock:
+            if self._loaded_id != model_id or self._model is None:
+                self.load(model_id)
+            tensor = torch.as_tensor(features, dtype=torch.float32, device=self.device)
+            if tensor.dim() == 2:
+                tensor = tensor.unsqueeze(0)
+            if tensor.dim() != 3 or tensor.shape[0] != 1:
+                raise ServingError(f"expected [1, frames, channels], got {tuple(tensor.shape)}")
+            base = self._model.wav2vec2_conformer
+            if self.device.type == "cuda":
+                torch.cuda.synchronize()
+            t0 = time.perf_counter()
+            try:
+                with torch.no_grad(), self._rotary_position_offset(position_offset):
+                    hidden, _ = base.feature_projection(tensor)
+                    encoded = base.encoder(hidden)
+                    logits = self._model.lm_head(self._model.dropout(encoded.last_hidden_state))
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize()
+            except torch.cuda.OutOfMemoryError as exc:
+                self.unload()
+                raise ServingError(
+                    "GPU memory exhausted during streaming inference. Try CPU."
+                ) from exc
+            elapsed = time.perf_counter() - t0
+            return {
+                "model_id": model_id,
+                "logits": logits[0].detach().float().cpu().numpy(),
+                "latency_s": elapsed,
+                "frames": int(logits.shape[1]),
+                "device": str(self.device),
+            }
+
+    def feature_frame_index(self, samples: int) -> int:
+        """Absolute feature-frame index at a raw-sample offset.
+
+        ``feat_frames`` returns frame *counts*; using it as an index is off by
+        one at the 320-sample Conformer stride. Feature frame j starts at
+        ``j * product(conv_stride)`` samples for this feature extractor.
+        """
+        with self._lock:
+            if self._model is None:
+                raise ServingError("Load a model before querying feature frames.")
+            product = 1
+            for stride in self._model.config.conv_stride:
+                product *= int(stride)
+            return max(0, int(samples) // product)
+
     def feat_frames(self, samples: int) -> int:
         """Number of encoder frames for a raw-sample count (current model)."""
         with self._lock:
             if self._model is None:
                 raise ServingError("Load a model before querying feature frames.")
-            return int(
+            return max(0, int(
                 self._model._get_feat_extract_output_lengths(
                     torch.tensor([int(samples)])
                 ).item()
-            )
+            ))
 
     def transcribe_array(self, audio, model_id: str,
                          sample_rate: int = SAMPLE_RATE) -> dict:

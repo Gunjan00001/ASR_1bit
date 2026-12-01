@@ -16,10 +16,13 @@ class FakeManager:
     def __init__(self):
         self.calls = 0
 
-    def feat_frames(self, samples):
-        return max(1, int(round(samples / 320)))
+    def feature_frame_index(self, samples):
+        return max(0, int(samples) // 320)
 
-    def logits_array(self, audio, model_id, sample_rate=16000):
+    def feat_frames(self, samples):
+        return max(0, int(round(samples / 320)))
+
+    def logits_array(self, audio, model_id, sample_rate=16000, position_offset=0):
         self.calls += 1
         frames = max(1, len(audio) // 320)
         logits = np.full((frames, 5), -10.0, dtype=np.float32)
@@ -67,3 +70,86 @@ def test_stateful_reset_and_independent_sessions():
     a.reset()
     assert a.decoder.snapshot()["text"] == ""
     assert a.expected_sequence == 0
+
+
+def test_stateful_silence_and_empty_payload():
+    from onebit_asr.serving.audio import AudioValidationError
+    session = StatefulStreamingSession(
+        FakeManager(), "fake", Tok(), current_s=0.2, left_s=0.2, right_s=0.0
+    )
+    with pytest.raises(AudioValidationError):
+        session.append_pcm(b"", sequence=0)
+    session = StatefulStreamingSession(
+        FakeManager(), "fake", Tok(), current_s=0.2, left_s=0.2, right_s=0.0
+    )
+    events = session.append_pcm(pcm(0.4), sequence=0)
+    assert isinstance(events, list)
+    final = session.finalize("")
+    assert final["type"] == "final"
+
+
+def test_stateful_variable_chunk_sizes_are_sequence_safe():
+    session = StatefulStreamingSession(
+        FakeManager(), "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0
+    )
+    sizes = [0.04, 0.2, 0.11, 0.33, 0.2]
+    for sequence, seconds in enumerate(sizes):
+        session.append_pcm(pcm(seconds), sequence=sequence)
+    final = session.finalize("")
+    assert final["sequence_errors"] == 0
+    assert final["chunks_received"] == len(sizes)
+
+
+def test_stateful_long_session_keeps_audio_buffer_bounded():
+    manager = FakeManager()
+    session = StatefulStreamingSession(
+        manager, "fake", Tok(), current_s=0.2, left_s=0.2, right_s=0.0
+    )
+    for sequence in range(40):
+        session.append_pcm(pcm(0.2), sequence=sequence)
+    assert len(session.audio) <= session.left_samples + session.current_samples + 3200
+    final = session.finalize("")
+    assert final["sequence_errors"] == 0
+    assert final["chunks_received"] == 40
+
+
+class FakeManagerWithModel(FakeManager):
+    def __init__(self):
+        super().__init__()
+        self.model = object()
+        self.processor = object()
+        self.device = "cpu"
+
+
+def test_finalize_uses_offline_refinement(monkeypatch):
+    import onebit_asr.serving.stateful_streaming as mod
+
+    monkeypatch.setattr(mod, "greedy_full_utterance", lambda *a, **k: "REFINED TEXT")
+    session = StatefulStreamingSession(
+        FakeManagerWithModel(), "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0
+    )
+    session.append_pcm(pcm(), sequence=0)
+    final = session.finalize("ref")
+    assert final["final_text"] == "refined text"
+    assert final["refined_text"] == "refined text"
+    assert final["streaming_text"] == "a"
+    assert final["final_text_source"] == "offline_refined"
+    assert final["metrics"]["wer"] is not None
+    assert final["streaming_metrics"]["wer"] is not None
+
+
+def test_refinement_failure_falls_back_to_incremental(monkeypatch):
+    import onebit_asr.serving.stateful_streaming as mod
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("offline decode failed")
+
+    monkeypatch.setattr(mod, "greedy_full_utterance", boom)
+    session = StatefulStreamingSession(
+        FakeManagerWithModel(), "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0
+    )
+    session.append_pcm(pcm(), sequence=0)
+    final = session.finalize("ref")
+    assert final["final_text"] == final["streaming_text"]
+    assert final["refined_text"] == ""
+    assert final["final_text_source"] == "incremental"

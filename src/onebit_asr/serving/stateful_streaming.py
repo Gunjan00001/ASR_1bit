@@ -21,6 +21,7 @@ from onebit_asr.serving.audio import (
 )
 from onebit_asr.serving.incremental_ctc import IncrementalCTCDecoder
 from onebit_asr.serving.metrics import compute_reference_metrics
+from onebit_asr.streaming import greedy_full_utterance
 
 
 class StreamingProtocolError(ValueError):
@@ -28,6 +29,15 @@ class StreamingProtocolError(ValueError):
 
 
 class StatefulStreamingSession:
+    mode_name = "stateful-bounded-context"
+    limitation = (
+        "Bounded-context stateful approximation: bidirectional Conformer "
+        "attention is evaluated over left/current/right windows; no exact "
+        "KV-cache equivalence is claimed. Streamed partials come from the "
+        "incremental decoder; the final transcript is refined by one offline "
+        "full-utterance decode (two-pass finalize)."
+    )
+
     def __init__(
         self,
         manager,
@@ -59,6 +69,7 @@ class StatefulStreamingSession:
         self.right_samples = int(round(self.right_s * SAMPLE_RATE))
         self.decoder = IncrementalCTCDecoder(tokenizer)
         self.audio = np.empty(0, dtype=np.float32)
+        self.full_audio_chunks: list[np.ndarray] = []
         self.buffer_start_sample = 0
         self.next_segment_start = 0
         self.chunks_received = 0
@@ -66,6 +77,8 @@ class StatefulStreamingSession:
         self.sequence_errors = 0
         self.first_audio_time: float | None = None
         self.first_partial_latency: float | None = None
+        self.first_partial_audio_s: float | None = None
+        self.first_partial_processing_s: float | None = None
         self.update_times: list[float] = []
         self.commit_events: list[dict] = []
         self.processing_s = 0.0
@@ -102,6 +115,8 @@ class StatefulStreamingSession:
         if self.first_audio_time is None:
             self.first_audio_time = time.perf_counter()
         self.audio = np.concatenate([self.audio, chunk])
+        self.full_audio_chunks.append(chunk)
+        self._on_audio_appended(chunk)
         self.chunks_received += 1
         rms = chunk_rms(chunk)
         if rms >= self.speech_rms:
@@ -124,6 +139,16 @@ class StatefulStreamingSession:
             })
         return events
 
+    def _on_audio_appended(self, chunk: np.ndarray) -> None:
+        pass
+
+    def _window_logits(self, window, window_start: int, window_end: int,
+                       frame_offset: int) -> dict:
+        return self.manager.logits_array(
+            window, self.model_id, sample_rate=SAMPLE_RATE,
+            position_offset=frame_offset,
+        )
+
     def _window_abs_end(self) -> int:
         return self.buffer_start_sample + len(self.audio)
 
@@ -137,14 +162,15 @@ class StatefulStreamingSession:
         ]
         if len(window) < 320:
             return None
-        result = self.manager.logits_array(window, self.model_id, sample_rate=SAMPLE_RATE)
+        frame_offset = self.manager.feature_frame_index(window_start)
+        result = self._window_logits(window, window_start, window_end, frame_offset)
         self.processing_s += result["latency_s"]
         self.encoder_calls += 1
         self.encoder_audio_s += len(window) / SAMPLE_RATE
         self.decoded_audio_s += (seg_end - seg_start) / SAMPLE_RATE
         offset = (0 if seg_start == window_start
-                  else self.manager.feat_frames(seg_start - window_start))
-        end = self.manager.feat_frames(seg_end - window_start)
+                  else self.manager.feature_frame_index(seg_start - window_start))
+        end = self.manager.feature_frame_index(seg_end - window_start)
         offset = max(0, min(offset, result["logits"].shape[0]))
         end = max(offset, min(end, result["logits"].shape[0]))
         current_logits = result["logits"][offset:end]
@@ -162,6 +188,8 @@ class StatefulStreamingSession:
         self.update_times.append(now)
         if self.first_partial_latency is None and state["text"].strip():
             self.first_partial_latency = now - (self.first_audio_time or now)
+            self.first_partial_audio_s = seg_end / SAMPLE_RATE
+            self.first_partial_processing_s = result["latency_s"]
         if state["new_committed"]:
             self.commit_events.append({
                 "word": state["new_committed"],
@@ -209,7 +237,7 @@ class StatefulStreamingSession:
                 "latency_s": decoded["latency_s"],
                 "rtf": (self.processing_s / decoded["seg_end_s"]) if decoded["seg_end_s"] else None,
                 "audio_duration_s": self.audio_duration_s,
-                "mode": "stateful-bounded-context",
+                "mode": self.mode_name,
                 "committed_words": state["committed_words"],
                 "provisional_chars": state["provisional_chars"],
                 "revisions": state["revisions"],
@@ -221,6 +249,27 @@ class StatefulStreamingSession:
                 self.audio = self.audio[drop:]
                 self.buffer_start_sample = keep_from
         return events
+
+    def _refined_offline_text(self) -> str | None:
+        """One offline full-utterance decode for the two-pass final transcript.
+
+        Returns ``None`` when no model is loaded (tests/lightweight callers) or
+        when the offline pass fails, so finalize always degrades to the
+        incremental text instead of raising.
+        """
+        model = getattr(self.manager, "model", None)
+        processor = getattr(self.manager, "processor", None)
+        if model is None or processor is None or not self.full_audio_chunks:
+            return None
+        audio = np.concatenate(self.full_audio_chunks)
+        try:
+            text = greedy_full_utterance(
+                model, processor, audio, sample_rate=SAMPLE_RATE,
+                device=getattr(self.manager, "device", None),
+            )
+        except Exception:  # noqa: BLE001 - refinement must never break finalize
+            return None
+        return normalize_text(text)
 
     def finalize(self, reference: str = "") -> dict:
         t0 = time.perf_counter()
@@ -245,7 +294,9 @@ class StatefulStreamingSession:
                 })
             self.next_segment_start = seg_end
         decoder_final = self.decoder.finalize()
-        final_text = normalize_text(decoder_final["text"])
+        streaming_text = normalize_text(decoder_final["text"])
+        refined_text = self._refined_offline_text()
+        final_text = refined_text if refined_text else streaming_text
         intervals = [b - a for a, b in zip(self.update_times, self.update_times[1:])]
         p95_update = float(np.percentile(intervals, 95)) if intervals else None
         stabilization = [e["wall_s"] for e in self.commit_events]
@@ -254,11 +305,12 @@ class StatefulStreamingSession:
             "type": "final",
             "text": final_text,
             "final_text": final_text,
-            "streaming_text": final_text,
-            "refined_text": final_text,
+            "streaming_text": streaming_text,
+            "refined_text": refined_text or "",
+            "final_text_source": "offline_refined" if refined_text else "incremental",
             "metrics": compute_reference_metrics(reference, final_text),
-            "streaming_metrics": compute_reference_metrics(reference, final_text),
-            "mode": "stateful-bounded-context",
+            "streaming_metrics": compute_reference_metrics(reference, streaming_text),
+            "mode": self.mode_name,
             "exact_offline_equivalence": False,
             "audio_duration_s": self.audio_duration_s,
             "chunks_received": self.chunks_received,
@@ -269,6 +321,13 @@ class StatefulStreamingSession:
             "chunk_ms": self.chunk_ms,
             "partial_updates": len(self.update_times),
             "first_partial_latency_s": self.first_partial_latency,
+            "first_partial_audio_s": self.first_partial_audio_s,
+            "first_partial_processing_s": self.first_partial_processing_s,
+            "first_partial_end_to_end_estimate_s": (
+                self.first_partial_audio_s + self.first_partial_processing_s
+                if self.first_partial_audio_s is not None
+                and self.first_partial_processing_s is not None else None
+            ),
             "average_update_interval_s": (
                 sum(intervals) / len(intervals) if intervals else None
             ),
@@ -291,12 +350,7 @@ class StatefulStreamingSession:
             "commit_events": self.commit_events,
             "dropped_chunks": 0,
             "events_before_final": events,
-            "limitation": (
-                "Bounded-context stateful approximation: bidirectional Conformer "
-                "attention is evaluated over left/current/right windows; no exact "
-                "KV-cache equivalence is claimed. The final transcript is the "
-                "incremental decoder output, not a full-utterance refinement."
-            ),
+            "limitation": self.limitation,
         }
 
     def reset(self) -> None:

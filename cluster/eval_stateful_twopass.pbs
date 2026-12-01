@@ -2,7 +2,7 @@
 #PBS -N eval_stateful_twopass
 #PBS -q gpu
 #PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
-#PBS -l walltime=02:00:00
+#PBS -l walltime=04:00:00
 #PBS -j oe
 
 set -uo pipefail
@@ -34,6 +34,7 @@ fi
   --models ffn2bit,strategy_a \
   --n 256 \
   --version stateful \
+  --cache-weights \
   --output "$OUT"
 echo "eval exit: $?"
 echo "=== finished at $(date -Is) ==="

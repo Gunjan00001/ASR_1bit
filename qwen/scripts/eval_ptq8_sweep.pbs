@@ -1,0 +1,39 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq8-sweep
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+# R1: streaming recipe micro-sweeps on the PTQ-8bit model (best R0 point).
+# One variable at a time against the measured control (320/5/32/3).
+set -u; unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"; cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src" TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python; LOG=artifacts/stage3/eval_ptq8_sweep.log
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+# tag|chunk|unfixed|max_new|lsp_margin
+CONFIGS=(
+ "chunk240|240|5|32|3"
+ "chunk480|480|5|32|3"
+ "unfixed3|320|3|32|3"
+ "unfixed8|320|8|32|3"
+ "maxnew16|320|5|16|3"
+ "maxnew64|320|5|64|3"
+ "lsp2|320|5|32|2"
+ "lsp5|320|5|32|5"
+)
+for row in "${CONFIGS[@]}"; do
+  IFS='|' read -r TAG CH U M L <<< "$row"
+  for CFG in clean other; do
+    echo "=== ptq8 sweep $TAG: $CFG ===" | tee -a "$LOG"
+    "$PY" scripts/eval_streaming.py --model Qwen/Qwen3-ASR-1.7B \
+      --ptq-plan artifacts/stage1/ptq_diag8_plan.json --ptq-target-bits 8.0 \
+      --ptq-granularity per_channel --chunk-ms "$CH" --n 50 --config "$CFG" \
+      --max-new-tokens "$M" --unfixed-token-num "$U" \
+      --lsp-margin-words "$L" --lsp-truncate-loops 1 \
+      --out "artifacts/stage1/streaming_ptq8_sweep_${TAG}_${CFG}.json" 2>&1 | tee -a "$LOG"
+    [ "${PIPESTATUS[0]}" -ne 0 ] && exit 3
+  done
+done
+echo "=== ptq8 sweep done $(date) ===" | tee -a "$LOG"

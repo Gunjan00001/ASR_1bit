@@ -1,0 +1,28 @@
+{
+  "experiment": "base3_loop_guard_dev",
+  "data_split": "test",
+  "n": 50,
+  "packed": null,
+  "gpu": "4",
+  "job_id": "14145.jiit-master",
+  "host": "jiit-gpu01",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "guard": "truncate_diverse_loop(window_words=20, ttr<0.5, compression<0.4)",
+  "protocol": {
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "lsp_diverse_loop": true,
+    "conditions": [
+      "quantized"
+    ]
+  },
+  "outputs": [
+    "guard_clean.json",
+    "guard_other.json"
+  ],
+  "note": "Dev-only guard validation; test confirmation is separate."
+}

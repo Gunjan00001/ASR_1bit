@@ -1,0 +1,71 @@
+{
+  "experiment": "base3_decode_guard_analysis",
+  "root": "artifacts/stage1/base3_decode_guards_heldout250_other_s2",
+  "config": "other",
+  "n": 250,
+  "seed": 2,
+  "chunk_ms": 320,
+  "baseline": {
+    "wer": 20.69506726457399,
+    "cer": 10.152881223049784,
+    "wer_raw": 20.35874439461883,
+    "lsp_truncations": 16,
+    "detector_loops": 3,
+    "rtf": 4.550518614092426,
+    "wall_sec": 7270.010104704648,
+    "chunk_latency": {
+      "chunks": 5113,
+      "first_sec": 1.3189755324274302,
+      "mean_sec": 1.4211893514765555,
+      "p50_sec": 1.181491443887353,
+      "p95_sec": 2.9104338362812996,
+      "max_sec": 8.591034658253193,
+      "total_sec": 7266.541154099628
+    }
+  },
+  "guards": {
+    "combined": {
+      "file": "artifacts/stage1/base3_decode_guards_heldout250_other_s2/combined_other_n250_s2_c320.json",
+      "wer": 20.493273542600896,
+      "cer": 9.85234548543055,
+      "wer_raw": 20.156950672645742,
+      "lsp_truncations": 16,
+      "detector_loops": 2,
+      "guard_events": 2,
+      "guard_cut_tokens": 36,
+      "guard_reasons": {
+        "max_tokens_without_eos_after_strong_eos_candidate": 2
+      },
+      "rtf": 3.436632078639886,
+      "wall_sec": 5490.789902597666,
+      "chunk_latency": {
+        "chunks": 5113,
+        "first_sec": 1.002266351133585,
+        "mean_sec": 1.073307314902579,
+        "p50_sec": 0.9329158142209053,
+        "p95_sec": 2.3899899888783693,
+        "max_sec": 4.610594559460878,
+        "total_sec": 5487.820301096886
+      },
+      "wer_delta_vs_base": -0.2017937219730932,
+      "paired": {
+        "delta": -0.20179372197309417,
+        "ci95_low": -0.6269046788676214,
+        "ci95_high": 0.0
+      },
+      "changed_utterances": 1,
+      "harmful_utterances": [],
+      "helpful_utterances": [
+        {
+          "index": 96,
+          "guard_wer": 31.70731707317073,
+          "base_wer": 53.65853658536585,
+          "delta": -21.95121951219512,
+          "base_loop": true,
+          "guard_loop": false
+        }
+      ]
+    }
+  },
+  "note": "Paired delta is guard - baseline. A negative WER delta is better. Harmful utterances require guard WER > base +0.5 on a non-looping baseline."
+}

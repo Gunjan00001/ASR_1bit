@@ -1,0 +1,83 @@
+{
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "layers": 196,
+  "elements": 1409286144,
+  "changed_elements": 58109522,
+  "changed_fraction": 0.041233302581877934,
+  "max_abs_forward_delta": 4.284083843231201e-08,
+  "worst_layers": [
+    {
+      "layer": "thinker.model.layers.27.mlp.up_proj",
+      "elements": 12582912,
+      "changed_elements": 1099882,
+      "fraction": 0.08741076787312825,
+      "max_abs_delta": 4.284083843231201e-08
+    },
+    {
+      "layer": "thinker.model.layers.27.self_attn.k_proj",
+      "elements": 2097152,
+      "changed_elements": 132888,
+      "fraction": 0.06336593627929688,
+      "max_abs_delta": 3.91155481338501e-08
+    },
+    {
+      "layer": "thinker.model.layers.1.mlp.down_proj",
+      "elements": 12582912,
+      "changed_elements": 1,
+      "fraction": 7.947285970052083e-08,
+      "max_abs_delta": 2.9802322387695312e-08
+    },
+    {
+      "layer": "thinker.model.layers.3.mlp.down_proj",
+      "elements": 12582912,
+      "changed_elements": 1,
+      "fraction": 7.947285970052083e-08,
+      "max_abs_delta": 2.9802322387695312e-08
+    },
+    {
+      "layer": "thinker.model.layers.8.self_attn.k_proj",
+      "elements": 2097152,
+      "changed_elements": 4,
+      "fraction": 1.9073486328125e-06,
+      "max_abs_delta": 2.9802322387695312e-08
+    },
+    {
+      "layer": "thinker.model.layers.4.mlp.down_proj",
+      "elements": 12582912,
+      "changed_elements": 647492,
+      "fraction": 0.05145804087320963,
+      "max_abs_delta": 2.7939677238464355e-08
+    },
+    {
+      "layer": "thinker.model.layers.14.mlp.down_proj",
+      "elements": 12582912,
+      "changed_elements": 828509,
+      "fraction": 0.06584397951761882,
+      "max_abs_delta": 2.7939677238464355e-08
+    },
+    {
+      "layer": "thinker.model.layers.16.mlp.down_proj",
+      "elements": 12582912,
+      "changed_elements": 821337,
+      "fraction": 0.06527400016784668,
+      "max_abs_delta": 2.7939677238464355e-08
+    },
+    {
+      "layer": "thinker.model.layers.19.mlp.up_proj",
+      "elements": 12582912,
+      "changed_elements": 1079656,
+      "fraction": 0.08580334981282552,
+      "max_abs_delta": 2.7939677238464355e-08
+    },
+    {
+      "layer": "thinker.model.layers.20.mlp.gate_proj",
+      "elements": 12582912,
+      "changed_elements": 893629,
+      "fraction": 0.07101925214131673,
+      "max_abs_delta": 2.7939677238464355e-08
+    }
+  ],
+  "wer": "NOT_RUN",
+  "note": "A packed model sets W=Q, producing exactly Q; the original alpha=1 forward produces W+(Q-W), which differs by float32 rounding. This is sufficient to change greedy streaming tokens."
+}

@@ -1,0 +1,121 @@
+{
+  "experiment": "base3_streaming_metrics",
+  "artifact": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "measurements": [
+    {
+      "split": "clean",
+      "chunk_ms": 160,
+      "wer": 16.94915254237288,
+      "cer": 8.713611329661685,
+      "rtf_decode": 5.58799938236897,
+      "wall_sec": 2027.1077488586307,
+      "loop_truncations": 0,
+      "revisions": 579,
+      "chunk_latency": {
+        "chunks": 2291,
+        "first_sec": 0.7746855188161135,
+        "mean_sec": 0.8841528788148797,
+        "p50_sec": 0.9103216324001551,
+        "p95_sec": 1.372489295899868,
+        "max_sec": 3.472231874242425,
+        "total_sec": 2025.5942453648895
+      }
+    },
+    {
+      "split": "clean",
+      "chunk_ms": 320,
+      "wer": 13.877118644067796,
+      "cer": 5.4091266719118805,
+      "rtf_decode": 2.7709024461958727,
+      "wall_sec": 1005.1524005141109,
+      "loop_truncations": 0,
+      "revisions": 335,
+      "chunk_latency": {
+        "chunks": 1160,
+        "first_sec": 0.7778838071972132,
+        "mean_sec": 0.8658832766404697,
+        "p50_sec": 0.8661535698920488,
+        "p95_sec": 1.4217805210500956,
+        "max_sec": 4.104125501587987,
+        "total_sec": 1004.4246009029448
+      }
+    },
+    {
+      "split": "clean",
+      "chunk_ms": 1000,
+      "wer": 17.372881355932204,
+      "cer": 10.483870967741936,
+      "rtf_decode": 1.4613639552416302,
+      "wall_sec": 529.9854176156223,
+      "loop_truncations": 0,
+      "revisions": 124,
+      "chunk_latency": {
+        "chunks": 387,
+        "first_sec": 1.2875405866652727,
+        "mean_sec": 1.3688111407513843,
+        "p50_sec": 1.3556924015283585,
+        "p95_sec": 2.165702022612095,
+        "max_sec": 4.808633029460907,
+        "total_sec": 529.7299114707857
+      }
+    },
+    {
+      "split": "other",
+      "chunk_ms": 160,
+      "wer": 73.75,
+      "cer": 59.589041095890416,
+      "rtf_decode": 6.301690273459943,
+      "wall_sec": 1990.8704088181257,
+      "loop_truncations": 58,
+      "revisions": 630,
+      "chunk_latency": {
+        "chunks": 1992,
+        "first_sec": 0.6439683083444834,
+        "mean_sec": 0.9984633987217797,
+        "p50_sec": 0.9059570953249931,
+        "p95_sec": 1.594488212838769,
+        "max_sec": 5.170775538310409,
+        "total_sec": 1988.9390902537853
+      }
+    },
+    {
+      "split": "other",
+      "chunk_ms": 320,
+      "wer": 19.318181818181817,
+      "cer": 7.909854175872735,
+      "rtf_decode": 2.7360787825131525,
+      "wall_sec": 864.2106540203094,
+      "loop_truncations": 4,
+      "revisions": 365,
+      "chunk_latency": {
+        "chunks": 1010,
+        "first_sec": 0.6578284353017807,
+        "mean_sec": 0.8550109052790864,
+        "p50_sec": 0.8532203827053308,
+        "p95_sec": 1.349671458825469,
+        "max_sec": 4.122037416324019,
+        "total_sec": 863.5610143318772
+      }
+    },
+    {
+      "split": "other",
+      "chunk_ms": 1000,
+      "wer": 19.545454545454547,
+      "cer": 8.882015024304021,
+      "rtf_decode": 1.2878121155803095,
+      "wall_sec": 406.6756779104471,
+      "loop_truncations": 0,
+      "revisions": 123,
+      "chunk_latency": {
+        "chunks": 341,
+        "first_sec": 0.8059709779918194,
+        "mean_sec": 1.191962403024047,
+        "p50_sec": 1.2056645546108484,
+        "p95_sec": 1.843916768208146,
+        "max_sec": 4.180352183058858,
+        "total_sec": 406.4591794312
+      }
+    }
+  ],
+  "note": "C path, official prefix algorithm, 50-utterance fixed subsets, LSP margin 3 + loop truncation."
+}

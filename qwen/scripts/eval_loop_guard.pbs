@@ -1,0 +1,89 @@
+#!/bin/bash
+#PBS -N asr1bit-loop-guard
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/loop_guard.out
+#
+# Online validation of the diversity-based noisy-loop emission guard.
+# Canonical packed C model, no weight/decoding changes.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PACKED="${PACKED:-artifacts/stage1/base3_b12_step1600_canonical.a3p}"
+N="${N:-100}"
+SPLIT="${SPLIT:-validation}"
+OUTDIR="${OUTDIR:-artifacts/stage1/base3_loop_guard_dev}"
+LOG="$OUTDIR/guard.log"
+mkdir -p "$OUTDIR"
+
+if [ "$SPLIT" = "test" ] && [ "${CONFIRM:-0}" != "1" ]; then
+  echo "guard selection must use validation; set CONFIRM=1 only for a fixed confirmation run" >&2
+  exit 2
+fi
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum "$PACKED"
+} | tee "$LOG"
+
+STATUS=0
+for CFG in clean other; do
+  echo "=== guard $CFG $SPLIT n=$N ===" | tee -a "$LOG"
+  "$PY" scripts/eval_streaming.py \
+    --model Qwen/Qwen3-ASR-1.7B \
+    --packed-checkpoint "$PACKED" \
+    --device cuda:0 \
+    --n "$N" \
+    --config "$CFG" \
+    --split "$SPLIT" \
+    --chunk-ms 320 \
+    --max-new-tokens 32 \
+    --unfixed-token-num 5 \
+    --lsp-margin-words 3 \
+    --lsp-truncate-loops 1 \
+    --lsp-diverse-loop \
+    --conditions quantized \
+    --out "$OUTDIR/guard_${CFG}.json" 2>&1 | tee -a "$LOG"
+  RC=${PIPESTATUS[0]}
+  echo "guard $CFG exit $RC" | tee -a "$LOG"
+  [ "$RC" -eq 0 ] || STATUS=3
+done
+
+"$PY" - <<'PYMETA' | tee -a "$LOG"
+import json, os, platform
+from pathlib import Path
+import torch
+out = Path(os.environ['OUTDIR'])
+meta = {
+  'experiment': 'base3_loop_guard_dev',
+  'data_split': os.environ.get('SPLIT', 'validation'),
+  'n': int(os.environ.get('N', '100')),
+  'packed': os.environ.get('PACKED'),
+  'gpu': os.environ.get('CUDA_VISIBLE_DEVICES'),
+  'job_id': os.environ.get('PBS_JOBID'),
+  'host': platform.node(),
+  'torch': torch.__version__,
+  'cuda': torch.version.cuda,
+  'guard': 'truncate_diverse_loop(window_words=20, ttr<0.5, compression<0.4)',
+  'protocol': {'chunk_ms': 320, 'max_new_tokens': 32, 'unfixed_token_num': 5,
+               'lsp_margin_words': 3, 'lsp_truncate_loops': True,
+               'lsp_diverse_loop': True, 'conditions': ['quantized']},
+  'outputs': sorted(str(p.name) for p in out.glob('*.json')),
+  'note': 'Dev-only guard validation; test confirmation is separate.',
+}
+(out / 'guard_metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+print(json.dumps(meta, indent=2))
+PYMETA
+
+exit "$STATUS"

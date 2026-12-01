@@ -1,0 +1,56 @@
+{
+  "experiment": "base3_loader_profile",
+  "packed": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "runs": [
+    {
+      "manifest_open_validate_sec": 0.014219998382031918,
+      "ternary_decode_sec": 5.7314714547246695,
+      "nonternary_decode_sec": 3.011276517994702,
+      "total_read_sec": 8.756967971101403,
+      "ternary_elements": 1409286144,
+      "ternary_bytes": 281857324,
+      "nonternary_elements": 628766336,
+      "nonternary_bytes": 1257532672,
+      "ternary_megabytes_per_sec": 49.17713125268282,
+      "nonternary_megabytes_per_sec": 417.6078365720556,
+      "file_bytes": 1539710262,
+      "ternary_layers": 196,
+      "nonternary_entries": 511,
+      "alias_count": 1
+    },
+    {
+      "manifest_open_validate_sec": 0.0109412781894207,
+      "ternary_decode_sec": 5.259080160409212,
+      "nonternary_decode_sec": 3.033497102558613,
+      "total_read_sec": 8.303518541157246,
+      "ternary_elements": 1409286144,
+      "ternary_bytes": 281857324,
+      "nonternary_elements": 628766336,
+      "nonternary_bytes": 1257532672,
+      "ternary_megabytes_per_sec": 53.59441487921122,
+      "nonternary_megabytes_per_sec": 414.5488291184884,
+      "file_bytes": 1539710262,
+      "ternary_layers": 196,
+      "nonternary_entries": 511,
+      "alias_count": 1
+    }
+  ],
+  "best": {
+    "manifest_open_validate_sec": 0.0109412781894207,
+    "ternary_decode_sec": 5.259080160409212,
+    "nonternary_decode_sec": 3.033497102558613,
+    "total_read_sec": 8.303518541157246,
+    "ternary_elements": 1409286144,
+    "ternary_bytes": 281857324,
+    "nonternary_elements": 628766336,
+    "nonternary_bytes": 1257532672,
+    "ternary_megabytes_per_sec": 53.59441487921122,
+    "nonternary_megabytes_per_sec": 414.5488291184884,
+    "file_bytes": 1539710262,
+    "ternary_layers": 196,
+    "nonternary_entries": 511,
+    "alias_count": 1
+  },
+  "peak_rss_kb": 2280596,
+  "note": "One-time CPU read/decode profile. It is not included in eval wall_sec and is not repeated per forward."
+}

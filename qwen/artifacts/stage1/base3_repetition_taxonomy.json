@@ -1,0 +1,2709 @@
+{
+  "experiment": "base3_repetition_taxonomy",
+  "n_unique_loop_utterances": 54,
+  "primary_category_counts": {
+    "near_periodic_repetition": 17,
+    "legitimate_repeated_speech": 8,
+    "eos_collapse": 4,
+    "other_repetition": 24,
+    "exact_periodic_repetition": 1
+  },
+  "label_counts": {
+    "near_periodic_repetition": 21,
+    "legitimate_repeated_speech": 8,
+    "near_tie_token_selection": 2,
+    "eos_collapse": 4,
+    "chunk_boundary_repetition": 4,
+    "rollback_related_repetition": 2,
+    "other_repetition": 24,
+    "shared_with_a": 2,
+    "exact_periodic_repetition": 1
+  },
+  "taxonomy": [
+    {
+      "utterance_id": "1089-134686-0022",
+      "reference": "HOW COMES IT THAT WHILE THE FIRST BEATITUDE PROMISES THE KINGDOM OF HEAVEN TO THE POOR OF HEART THE SECOND BEATITUDE PROMISES ALSO TO THE MEEK THAT THEY SHALL POSSESS THE LAND",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 138,
+      "reference_words": 32,
+      "wer": 406.25,
+      "loop_unit": " ON",
+      "loop_type": "char",
+      "loop_repeats": 53,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.9102564102564102,
+        "token_period": 2,
+        "char_match": 0.9017094017094017,
+        "char_period": 6
+      },
+      "diversity": {
+        "ttr": 0.05,
+        "compression": 0.15966386554621848,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "121-127105-0002",
+      "reference": "CRIED ONE OF THE WOMEN HE TOOK NO NOTICE OF HER HE LOOKED AT ME BUT AS IF INSTEAD OF ME HE SAW WHAT HE SPOKE OF",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 28,
+      "reference_words": 27,
+      "wer": 3.7037037037037033,
+      "loop_unit": " NO",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.09523809523809523,
+        "token_period": 7,
+        "char_match": 0.20689655172413793,
+        "char_period": 27
+      },
+      "diversity": {
+        "ttr": 0.7142857142857143,
+        "compression": 0.7543859649122807,
+        "words": 28
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n500/A",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 4
+    },
+    {
+      "utterance_id": "1320-122612-0012",
+      "reference": "EXTINGUISHED BRANDS WERE LYING AROUND A SPRING THE OFFALS OF A DEER WERE SCATTERED ABOUT THE PLACE AND THE TREES BORE EVIDENT MARKS OF HAVING BEEN BROWSED BY THE HORSES",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 285,
+      "reference_words": 30,
+      "wer": 943.3333333333334,
+      "loop_unit": "T HE",
+      "loop_type": "char",
+      "loop_repeats": 113,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "eos_collapse",
+      "labels": [
+        "near_periodic_repetition",
+        "near_tie_token_selection",
+        "eos_collapse",
+        "chunk_boundary_repetition",
+        "rollback_related_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6538461538461539,
+        "token_period": 2,
+        "char_match": 0.7982456140350878,
+        "char_period": 12
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.15348837209302327,
+        "words": 40
+      },
+      "trace": {
+        "available": true,
+        "rows": [
+          {
+            "path": "B",
+            "chunk_ms": 320,
+            "loop_chunk": 5,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.05690401792526245,
+            "onset_eos_rank": 1,
+            "unit": [
+              17323
+            ],
+            "repeats": 6
+          },
+          {
+            "path": "C",
+            "chunk_ms": 320,
+            "loop_chunk": 5,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.05690401792526245,
+            "onset_eos_rank": 1,
+            "unit": [
+              17323
+            ],
+            "repeats": 6
+          }
+        ]
+      },
+      "manual": {
+        "near_tie": true,
+        "eos_collapse": true,
+        "chunk_restart": true,
+        "rollback_related": true,
+        "shared_with_a": false,
+        "notes": "A/B diverge at ING vs N; A EOS; B/C repeated 'T."
+      },
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 3
+    },
+    {
+      "utterance_id": "1580-141083-0024",
+      "reference": "YOU LEFT HIM IN A CHAIR YOU SAY WHICH CHAIR BY THE WINDOW THERE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 11,
+      "reference_words": 14,
+      "wer": 35.714285714285715,
+      "loop_unit": "IC",
+      "loop_type": "char",
+      "loop_repeats": 9,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.2,
+        "token_period": 6,
+        "char_match": 0.3103448275862069,
+        "char_period": 2
+      },
+      "diversity": {
+        "ttr": 0.9090909090909091,
+        "compression": 0.7191011235955056,
+        "words": 11
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 5
+    },
+    {
+      "utterance_id": "1688-142285-0070",
+      "reference": "BUT YOU WILL BE THERE FATHER YOU SHALL OH MY HEART",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 18,
+      "reference_words": 11,
+      "wer": 72.72727272727273,
+      "loop_unit": "LE",
+      "loop_type": "char",
+      "loop_repeats": 4,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.5,
+        "token_period": 8,
+        "char_match": 0.1839080459770115,
+        "char_period": 26
+      },
+      "diversity": {
+        "ttr": 0.7222222222222222,
+        "compression": 0.6637168141592921,
+        "words": 18
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "1995-1836-0010",
+      "reference": "THE VANDERPOOLS WERE SURE OF THIS AND THE ENGLISHMAN INSTANCING INDIA BECAME QUITE ELOQUENT MISSUS GREY WAS MYSTIFIED BUT HARDLY DARED ADMIT IT THE GENERAL TREND OF THE CONVERSATION SEEMED TO BE THAT MOST INDIVIDUALS NEEDED TO BE SUBMITTED TO THE SHARPEST SCRUTINY BEFORE BEING ALLOWED MUCH EDUCATION AND AS FOR THE LOWER RACES IT WAS SIMPLY CRIMINAL TO OPEN SUCH USELESS OPPORTUNITIES TO THEM",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 181,
+      "reference_words": 65,
+      "wer": 206.15384615384613,
+      "loop_unit": "TYARD TO BE BAS",
+      "loop_type": "char",
+      "loop_repeats": 24,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.922077922077922,
+        "token_period": 3,
+        "char_match": 0.9511111111111111,
+        "char_period": 15
+      },
+      "diversity": {
+        "ttr": 0.15,
+        "compression": 0.1736842105263158,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 3
+    },
+    {
+      "utterance_id": "1998-29454-0020",
+      "reference": "NO SAID DICKIE OH NO NO I NEVER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 7,
+      "reference_words": 8,
+      "wer": 37.5,
+      "loop_unit": " NO",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.5,
+        "token_period": 5,
+        "char_match": 0.2857142857142857,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.7142857142857143,
+        "compression": 1.096774193548387,
+        "words": 7
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "1998-29454-0024",
+      "reference": "THE SUN SHOT LONG GOLDEN BEAMS THROUGH THE GAPS IN THE HEDGE",
+      "best_hypothesis_file": "artifacts/stage1/base3_samegpu_20261029/B_other.json",
+      "best_path": "B",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 19,
+      "reference_words": 12,
+      "wer": 141.66666666666669,
+      "loop_unit": " NEAR",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.16666666666666666,
+        "token_period": 1,
+        "char_match": 0.24166666666666667,
+        "char_period": 10
+      },
+      "diversity": {
+        "ttr": 0.7894736842105263,
+        "compression": 0.6384615384615384,
+        "words": 19
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_samegpu_20261029/B"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "2094-142345-0028",
+      "reference": "NO NO NO TOTTY UD GET HER FEET WET SAID MISSUS POYSER CARRYING AWAY HER IRON",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 16,
+      "reference_words": 16,
+      "wer": 18.75,
+      "loop_unit": "NO ",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.13333333333333333,
+        "token_period": 1,
+        "char_match": 0.22580645161290322,
+        "char_period": 46
+      },
+      "diversity": {
+        "ttr": 0.8125,
+        "compression": 0.9090909090909091,
+        "words": 16
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "237-126133-0010",
+      "reference": "OH YOU ARE THE DEAREST AND BEST MISTER KING I EVER SAW BUT HOW DID YOU MAKE MAMMY LET HER COME",
+      "best_hypothesis_file": "artifacts/stage1/base3_samegpu_n250/A_clean.json",
+      "best_path": "A",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 112,
+      "reference_words": 21,
+      "wer": 490.4761904761905,
+      "loop_unit": "O T",
+      "loop_type": "char",
+      "loop_repeats": 61,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "eos_collapse",
+      "labels": [
+        "near_periodic_repetition",
+        "eos_collapse",
+        "chunk_boundary_repetition",
+        "shared_with_a"
+      ],
+      "periodicity": {
+        "token_match": 0.9090909090909091,
+        "token_period": 3,
+        "char_match": 0.9156118143459916,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.05,
+        "compression": 0.14754098360655737,
+        "words": 40
+      },
+      "trace": {
+        "available": true,
+        "rows": [
+          {
+            "path": "A",
+            "chunk_ms": 160,
+            "loop_chunk": 27,
+            "audio_sec": 4.48,
+            "prompt_chars": 164,
+            "prompt_tail": "_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING",
+            "onset_eos_probability": 0.0644325539469719,
+            "onset_eos_rank": 4,
+            "unit": [
+              5146
+            ],
+            "repeats": 23
+          },
+          {
+            "path": "A",
+            "chunk_ms": 320,
+            "loop_chunk": 13,
+            "audio_sec": 4.48,
+            "prompt_chars": 159,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+            "onset_eos_probability": 0.05913589149713516,
+            "onset_eos_rank": 3,
+            "unit": [
+              5146
+            ],
+            "repeats": 22
+          },
+          {
+            "path": "B",
+            "chunk_ms": 160,
+            "loop_chunk": 27,
+            "audio_sec": 4.48,
+            "prompt_chars": 165,
+            "prompt_tail": "start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEAREST DAND BEST MISTER KING",
+            "onset_eos_probability": 6.888815562433592e-08,
+            "onset_eos_rank": 1593,
+            "unit": [
+              5146
+            ],
+            "repeats": 3
+          },
+          {
+            "path": "B",
+            "chunk_ms": 320,
+            "loop_chunk": 13,
+            "audio_sec": 4.48,
+            "prompt_chars": 159,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+            "onset_eos_probability": 0.05295991525053978,
+            "onset_eos_rank": 5,
+            "unit": [
+              5146
+            ],
+            "repeats": 22
+          },
+          {
+            "path": "C",
+            "chunk_ms": 160,
+            "loop_chunk": 27,
+            "audio_sec": 4.48,
+            "prompt_chars": 165,
+            "prompt_tail": "start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEAREST DAND BEST MISTER KING",
+            "onset_eos_probability": 6.888815562433592e-08,
+            "onset_eos_rank": 1593,
+            "unit": [
+              5146
+            ],
+            "repeats": 3
+          },
+          {
+            "path": "C",
+            "chunk_ms": 320,
+            "loop_chunk": 13,
+            "audio_sec": 4.48,
+            "prompt_chars": 159,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+            "onset_eos_probability": 0.05295991525053978,
+            "onset_eos_rank": 5,
+            "unit": [
+              5146
+            ],
+            "repeats": 22
+          }
+        ]
+      },
+      "manual": {
+        "near_tie": false,
+        "eos_collapse": true,
+        "chunk_restart": true,
+        "rollback_related": false,
+        "shared_with_a": true,
+        "notes": "A/B/C all loop on repeated TO after a content chunk."
+      },
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n250/A",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C"
+      ],
+      "n_loop_rows": 4
+    },
+    {
+      "utterance_id": "237-134493-0002",
+      "reference": "FROM THE NORWEGIAN GRAVEYARD ONE LOOKS OUT OVER A VAST CHECKER BOARD MARKED OFF IN SQUARES OF WHEAT AND CORN LIGHT AND DARK DARK AND LIGHT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 27,
+      "reference_words": 26,
+      "wer": 11.538461538461538,
+      "loop_unit": " DARK",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.07692307692307693,
+        "token_period": 1,
+        "char_match": 0.1702127659574468,
+        "char_period": 50
+      },
+      "diversity": {
+        "ttr": 0.8148148148148148,
+        "compression": 0.7222222222222222,
+        "words": 27
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "2414-159411-0005",
+      "reference": "SO THE BRAHMAN AND THE TIGER WALKED ON TILL THEY CAME TO A BANYAN TREE AND THE BRAHMAN SAID TO IT BANYAN TREE BANYAN TREE HEAR AND GIVE JUDGMENT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 45,
+      "reference_words": 29,
+      "wer": 82.75862068965517,
+      "loop_unit": " VANINTRY",
+      "loop_type": "char",
+      "loop_repeats": 4,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.09090909090909091,
+        "token_period": 1,
+        "char_match": 0.27705627705627706,
+        "char_period": 9
+      },
+      "diversity": {
+        "ttr": 0.625,
+        "compression": 0.4956521739130435,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n250/A",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/A",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 7
+    },
+    {
+      "utterance_id": "2609-169640-0010",
+      "reference": "I SOON SAW BOTH PROAS AND GLAD ENOUGH WAS I TO PERCEIVE THAT THEY HAD NOT APPROACHED MATERIALLY NEARER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 150,
+      "reference_words": 19,
+      "wer": 784.2105263157895,
+      "loop_unit": "E LEL",
+      "loop_type": "char",
+      "loop_repeats": 27,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6621621621621622,
+        "token_period": 6,
+        "char_match": 0.6425531914893617,
+        "char_period": 5
+      },
+      "diversity": {
+        "ttr": 0.05,
+        "compression": 0.21875,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "2961-960-0002",
+      "reference": "IN THE SUPPOSED DEPTHS OF THIS DIALOGUE THE NEO PLATONISTS FOUND HIDDEN MEANINGS AND CONNECTIONS WITH THE JEWISH AND CHRISTIAN SCRIPTURES AND OUT OF THEM THEY ELICITED DOCTRINES QUITE AT VARIANCE WITH THE SPIRIT OF PLATO",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 222,
+      "reference_words": 36,
+      "wer": 600.0,
+      "loop_unit": "OMO HOMO",
+      "loop_type": "char",
+      "loop_repeats": 36,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.7341772151898734,
+        "token_period": 1,
+        "char_match": 0.9008620689655172,
+        "char_period": 8
+      },
+      "diversity": {
+        "ttr": 0.125,
+        "compression": 0.10561056105610561,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3005-163389-0000",
+      "reference": "THEY SWARMED UP IN FRONT OF SHERBURN'S PALINGS AS THICK AS THEY COULD JAM TOGETHER AND YOU COULDN'T HEAR YOURSELF THINK FOR THE NOISE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 28,
+      "reference_words": 24,
+      "wer": 37.5,
+      "loop_unit": " COULD JAMMED TOGETHERANDYOU",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.24,
+        "token_period": 3,
+        "char_match": 0.422360248447205,
+        "char_period": 28
+      },
+      "diversity": {
+        "ttr": 0.7142857142857143,
+        "compression": 0.5555555555555556,
+        "words": 28
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3005-163399-0025",
+      "reference": "WHY SILAS LOOK YONDER UP THE ROAD AIN'T THAT SOMEBODY COMING",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 10,
+      "reference_words": 11,
+      "wer": 36.36363636363637,
+      "loop_unit": "'T",
+      "loop_type": "char",
+      "loop_repeats": 5,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.0,
+        "token_period": 0,
+        "char_match": 0.3,
+        "char_period": 60
+      },
+      "diversity": {
+        "ttr": 1.0,
+        "compression": 0.9714285714285714,
+        "words": 10
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 5
+    },
+    {
+      "utterance_id": "3080-5040-0024",
+      "reference": "FOR MY LIFE I CANNOT BEAT INTO THEIR HEADS A PASSION THAT MUST BE SUBJECT TO NO DECAY AN EVEN PERFECT KINDNESS THAT MUST LAST PERPETUALLY WITHOUT THE LEAST INTERMISSION",
+      "best_hypothesis_file": "artifacts/stage1/base3_chunk160_other/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 160,
+      "hypothesis_words": 36,
+      "reference_words": 30,
+      "wer": 33.33333333333333,
+      "loop_unit": "ENTIM",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.13333333333333333,
+        "token_period": 6,
+        "char_match": 0.2023121387283237,
+        "char_period": 62
+      },
+      "diversity": {
+        "ttr": 0.8333333333333334,
+        "compression": 0.5829787234042553,
+        "words": 36
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_chunk160_other/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3080-5040-0033",
+      "reference": "EVER SINCE THIS ADVENTURE I HAVE HAD SO GREAT A BELIEF IN ALL THINGS OF THIS NATURE THAT I COULD NOT FORBEAR LAYING A PEAS COD WITH NINE PEAS IN'T UNDER MY DOOR YESTERDAY AND WAS INFORMED BY IT THAT MY HUSBAND'S NAME SHOULD BE THOMAS HOW DO YOU LIKE THAT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 73,
+      "reference_words": 51,
+      "wer": 60.78431372549019,
+      "loop_unit": "NI",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.015384615384615385,
+        "token_period": 8,
+        "char_match": 0.12442396313364056,
+        "char_period": 23
+      },
+      "diversity": {
+        "ttr": 0.775,
+        "compression": 0.6064814814814815,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3331-159609-0014",
+      "reference": "IT WAS SO TENDER EARNEST AND DEFIANT THAT FANNY FORGOT THE DEFENCE OF HER OWN LOVER IN ADMIRATION OF POLLY'S LOYALTY TO HERS FOR THIS FAITHFUL ALL ABSORBING LOVE WAS A NEW REVELATION TO FANNY WHO WAS USED TO HEARING HER FRIENDS BOAST OF TWO OR THREE LOVERS A YEAR AND CALCULATE THEIR RESPECTIVE VALUES WITH ALMOST AS MUCH COOLNESS AS THE YOUNG MEN DISCUSSED THE FORTUNES OF THE GIRLS THEY WISHED FOR BUT COULD NOT AFFORD TO MARRY",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 369,
+      "reference_words": 79,
+      "wer": 463.2911392405063,
+      "loop_unit": "ON O O ",
+      "loop_type": "char",
+      "loop_repeats": 23,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.8108108108108109,
+        "token_period": 6,
+        "char_match": 0.7647058823529411,
+        "char_period": 2
+      },
+      "diversity": {
+        "ttr": 0.05,
+        "compression": 0.27710843373493976,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3528-168656-0002",
+      "reference": "EVERY YEAR SHE SOLEMNLY RENEWED HER VOWS AND AT THE MOMENT OF TAKING THE OATH SHE SAID TO THE PRIEST MONSEIGNEUR SAINT FRANCOIS GAVE IT TO MONSEIGNEUR SAINT JULIEN MONSEIGNEUR SAINT JULIEN GAVE IT TO MONSEIGNEUR SAINT EUSEBIUS MONSEIGNEUR SAINT EUSEBIUS GAVE IT TO MONSEIGNEUR SAINT PROCOPIUS ET CETERA ET CETERA",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 175,
+      "reference_words": 51,
+      "wer": 292.156862745098,
+      "loop_unit": "Y A MUSEY MARINE ARNT FAVE ",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.25675675675675674,
+        "token_period": 6,
+        "char_match": 0.45539906103286387,
+        "char_period": 27
+      },
+      "diversity": {
+        "ttr": 0.325,
+        "compression": 0.324468085106383,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3538-163624-0013",
+      "reference": "SIGURD SAID I WOULD TOUCH NONE OF IT IF BY LOSING IT I SHOULD NEVER DIE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 18,
+      "reference_words": 16,
+      "wer": 81.25,
+      "loop_unit": "BY",
+      "loop_type": "char",
+      "loop_repeats": 38,
+      "exact_periodic": true,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "exact_periodic_repetition",
+      "labels": [
+        "exact_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.23529411764705882,
+        "token_period": 1,
+        "char_match": 0.6931216931216931,
+        "char_period": 6
+      },
+      "diversity": {
+        "ttr": 0.7222222222222222,
+        "compression": 0.3333333333333333,
+        "words": 18
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3570-5695-0001",
+      "reference": "THE DEPENDENT WHO WAS FIRST DELEGATED FOR THESE DUTIES WAS THE WIFE OR THE CHIEF WIFE AND AS WOULD BE EXPECTED IN THE LATER DEVELOPMENT OF THE INSTITUTION WHEN THE NUMBER OF PERSONS BY WHOM THESE DUTIES ARE CUSTOMARILY PERFORMED GRADUALLY NARROWS THE WIFE REMAINS THE LAST",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 57,
+      "reference_words": 47,
+      "wer": 29.78723404255319,
+      "loop_unit": "LY PERFORMED GRADUAL",
+      "loop_type": "char",
+      "loop_repeats": 6,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.20754716981132076,
+        "token_period": 4,
+        "char_match": 0.5318181818181819,
+        "char_period": 20
+      },
+      "diversity": {
+        "ttr": 0.6,
+        "compression": 0.4416961130742049,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3570-5696-0003",
+      "reference": "A RECONCILIATION BETWEEN THE TWO CONFLICTING REQUIREMENTS IS EFFECTED BY A RESORT TO MAKE BELIEVE MANY AND INTRICATE POLITE OBSERVANCES AND SOCIAL DUTIES OF A CEREMONIAL NATURE ARE DEVELOPED MANY ORGANIZATIONS ARE FOUNDED WITH SOME SPECIOUS OBJECT OF AMELIORATION EMBODIED IN THEIR OFFICIAL STYLE AND TITLE THERE IS MUCH COMING AND GOING AND A DEAL OF TALK TO THE END THAT THE TALKERS MAY NOT HAVE OCCASION TO REFLECT ON WHAT IS THE EFFECTUAL ECONOMIC VALUE OF THEIR TRAFFIC",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 85,
+      "reference_words": 79,
+      "wer": 20.253164556962027,
+      "loop_unit": "ELEV",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.04,
+        "token_period": 5,
+        "char_match": 0.13756613756613756,
+        "char_period": 51
+      },
+      "diversity": {
+        "ttr": 0.75,
+        "compression": 0.6331658291457286,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3575-170457-0032",
+      "reference": "COME COME I AM GETTING REALLY TIRED OF YOUR ABSENCE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 10,
+      "reference_words": 10,
+      "wer": 20.0,
+      "loop_unit": "COME ",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.2222222222222222,
+        "token_period": 1,
+        "char_match": 0.5,
+        "char_period": 53
+      },
+      "diversity": {
+        "ttr": 0.8,
+        "compression": 1.0,
+        "words": 10
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n500/A",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 4
+    },
+    {
+      "utterance_id": "3729-6852-0006",
+      "reference": "SILVIA DID NOT THINK THAT HER GOOD CONDUCT WAS A MERIT FOR SHE KNEW THAT SHE WAS VIRTUOUS ONLY BECAUSE HER SELF LOVE COMPELLED HER TO BE SO AND SHE NEVER EXHIBITED ANY PRIDE OR ASSUMED ANY SUPERIORITY TOWARDS HER THEATRICAL SISTERS ALTHOUGH SATISFIED TO SHINE BY THEIR TALENT OR THEIR BEAUTY THEY CARED LITTLE ABOUT RENDERING THEMSELVES CONSPICUOUS BY THEIR VIRTUE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 73,
+      "reference_words": 62,
+      "wer": 20.967741935483872,
+      "loop_unit": "ON",
+      "loop_type": "char",
+      "loop_repeats": 7,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.02857142857142857,
+        "token_period": 3,
+        "char_match": 0.1188118811881188,
+        "char_period": 38
+      },
+      "diversity": {
+        "ttr": 0.825,
+        "compression": 0.6468253968253969,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "3729-6852-0046",
+      "reference": "HIS HOUSEKEEPER HAD THE MANAGEMENT OF EVERYTHING SHE NEVER ALLOWED HIM TO BE IN NEED OF ANYTHING AND SHE GAVE NO ACCOUNT OF HIS MONEY WHICH SHE KEPT ALTOGETHER BECAUSE HE NEVER ASKED HER TO RENDER ANY ACCOUNTS",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 40,
+      "reference_words": 38,
+      "wer": 18.421052631578945,
+      "loop_unit": "LE",
+      "loop_type": "char",
+      "loop_repeats": 17,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.03125,
+        "token_period": 8,
+        "char_match": 0.211864406779661,
+        "char_period": 4
+      },
+      "diversity": {
+        "ttr": 0.875,
+        "compression": 0.55859375,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "4294-14317-0014",
+      "reference": "I AM WILLING TO ENTER INTO COMPETITION WITH THE ANCIENTS AND FEEL ABLE TO SURPASS THEM FOR SINCE THOSE EARLY DAYS IN WHICH I MADE THE MEDALS OF POPE CLEMENT I HAVE LEARNED SO MUCH THAT I CAN NOW PRODUCE FAR BETTER PIECES OF THE KIND I THINK I CAN ALSO OUTDO THE COINS I STRUCK FOR DUKE ALESSANDRO WHICH ARE STILL HELD IN HIGH ESTEEM IN LIKE MANNER I COULD MAKE FOR YOU LARGE PIECES OF GOLD AND SILVER PLATE AS I DID SO OFTEN FOR THAT NOBLE MONARCH KING FRANCIS OF FRANCE THANKS TO THE GREAT CONVENIENCES HE ALLOWED ME WITHOUT EVER LOSING TIME FOR THE EXECUTION OF COLOSSAL STATUES OR OTHER WORKS OF THE SCULPTORS CRAFT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 234,
+      "reference_words": 119,
+      "wer": 115.12605042016806,
+      "loop_unit": " IS NOVELY NURTY NURTY",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.25,
+        "token_period": 4,
+        "char_match": 0.4188034188034188,
+        "char_period": 6
+      },
+      "diversity": {
+        "ttr": 0.325,
+        "compression": 0.3014354066985646,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "4350-9170-0013",
+      "reference": "EVEN IF THERE WAS ONCE A TIME WHEN OWING TO THE LOW STANDARD OF MORALS AND THE DISPOSITION OF MEN TO VIOLENCE THE EXISTENCE OF AN AUTHORITY TO RESTRAIN SUCH VIOLENCE WAS AN ADVANTAGE BECAUSE THE VIOLENCE OF GOVERNMENT WAS LESS THAN THE VIOLENCE OF INDIVIDUALS ONE CANNOT BUT SEE THAT THIS ADVANTAGE COULD NOT BE LASTING",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 109,
+      "reference_words": 57,
+      "wer": 124.56140350877195,
+      "loop_unit": " THE VIOLENT OF THE GOVERNMENT WAS LESSN",
+      "loop_type": "char",
+      "loop_repeats": 5,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.589041095890411,
+        "token_period": 7,
+        "char_match": 0.89,
+        "char_period": 40
+      },
+      "diversity": {
+        "ttr": 0.2,
+        "compression": 0.22727272727272727,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 3
+    },
+    {
+      "utterance_id": "4507-16021-0009",
+      "reference": "WHEN IT IS A QUESTION OF PROBING A WOUND A GULF A SOCIETY SINCE WHEN HAS IT BEEN CONSIDERED WRONG TO GO TOO FAR TO GO TO THE BOTTOM",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 34,
+      "reference_words": 29,
+      "wer": 24.137931034482758,
+      "loop_unit": "FLE",
+      "loop_type": "char",
+      "loop_repeats": 13,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.13333333333333333,
+        "token_period": 4,
+        "char_match": 0.3072916666666667,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.7058823529411765,
+        "compression": 0.5794871794871795,
+        "words": 34
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 3
+    },
+    {
+      "utterance_id": "4507-16021-0032",
+      "reference": "HE MUST DESCEND WITH HIS HEART FULL OF CHARITY AND SEVERITY AT THE SAME TIME AS A BROTHER AND AS A JUDGE TO THOSE IMPENETRABLE CASEMATES WHERE CRAWL PELL MELL THOSE WHO BLEED AND THOSE WHO DEAL THE BLOW THOSE WHO WEEP AND THOSE WHO CURSE THOSE WHO FAST AND THOSE WHO DEVOUR THOSE WHO ENDURE EVIL AND THOSE WHO INFLICT IT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 140,
+      "reference_words": 62,
+      "wer": 140.3225806451613,
+      "loop_unit": "O WHO BETHW",
+      "loop_type": "char",
+      "loop_repeats": 8,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.4305555555555556,
+        "token_period": 8,
+        "char_match": 0.537117903930131,
+        "char_period": 11
+      },
+      "diversity": {
+        "ttr": 0.225,
+        "compression": 0.2780487804878049,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5105-28233-0009",
+      "reference": "THE BOND OF UNION THUS EFFECTED COULD NEVER BE SEVERED AND ALTHOUGH BEN ZOOF'S ACHIEVEMENTS HAD FAIRLY EARNED HIM THE RIGHT OF RETIREMENT HE FIRMLY DECLINED ALL HONORS OR ANY PENSION THAT MIGHT PART HIM FROM HIS SUPERIOR OFFICER",
+      "best_hypothesis_file": "artifacts/stage1/base3_chunk1000_clean/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 1000,
+      "hypothesis_words": 44,
+      "reference_words": 39,
+      "wer": 33.33333333333333,
+      "loop_unit": "EN",
+      "loop_type": "char",
+      "loop_repeats": 5,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.0,
+        "token_period": 0,
+        "char_match": 0.1511111111111111,
+        "char_period": 15
+      },
+      "diversity": {
+        "ttr": 0.975,
+        "compression": 0.6090225563909775,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_chunk1000_clean/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5142-33396-0025",
+      "reference": "COME COME I CALLED WHEN NO ONE OBEYED A FIRE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 11,
+      "reference_words": 10,
+      "wer": 10.0,
+      "loop_unit": "COME ",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.2,
+        "token_period": 1,
+        "char_match": 0.2857142857142857,
+        "char_period": 35
+      },
+      "diversity": {
+        "ttr": 0.8181818181818182,
+        "compression": 0.9795918367346939,
+        "words": 11
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5142-33396-0036",
+      "reference": "SO I WILL GIVE OUT THIS LAW THAT MY MEN SHALL NEVER LEAVE YOU ALONE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 13,
+      "reference_words": 15,
+      "wer": 33.33333333333333,
+      "loop_unit": "RNEE",
+      "loop_type": "char",
+      "loop_repeats": 9,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.0,
+        "token_period": 0,
+        "char_match": 0.4742268041237113,
+        "char_period": 4
+      },
+      "diversity": {
+        "ttr": 1.0,
+        "compression": 0.6435643564356436,
+        "words": 13
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "533-131564-0006",
+      "reference": "NO I'D RATHER BE LIKE MYSELF BAD AS I AM",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 164,
+      "reference_words": 10,
+      "wer": 1620.0,
+      "loop_unit": " LE",
+      "loop_type": "char",
+      "loop_repeats": 99,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "eos_collapse",
+      "labels": [
+        "near_periodic_repetition",
+        "eos_collapse",
+        "chunk_boundary_repetition",
+        "rollback_related_repetition",
+        "shared_with_a"
+      ],
+      "periodicity": {
+        "token_match": 0.922077922077922,
+        "token_period": 3,
+        "char_match": 0.9113924050632911,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.21374045801526717,
+        "words": 40
+      },
+      "trace": {
+        "available": true,
+        "rows": [
+          {
+            "path": "A",
+            "chunk_ms": 160,
+            "loop_chunk": 11,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.016948236152529716,
+            "onset_eos_rank": 7,
+            "unit": [
+              867,
+              867,
+              11148
+            ],
+            "repeats": 5
+          },
+          {
+            "path": "A",
+            "chunk_ms": 320,
+            "loop_chunk": 5,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.016948236152529716,
+            "onset_eos_rank": 7,
+            "unit": [
+              867,
+              867,
+              11148
+            ],
+            "repeats": 5
+          },
+          {
+            "path": "B",
+            "chunk_ms": 160,
+            "loop_chunk": 11,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.008438962511718273,
+            "onset_eos_rank": 4,
+            "unit": [
+              867
+            ],
+            "repeats": 16
+          },
+          {
+            "path": "B",
+            "chunk_ms": 320,
+            "loop_chunk": 5,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.008438962511718273,
+            "onset_eos_rank": 4,
+            "unit": [
+              867
+            ],
+            "repeats": 16
+          },
+          {
+            "path": "C",
+            "chunk_ms": 160,
+            "loop_chunk": 11,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.008438962511718273,
+            "onset_eos_rank": 4,
+            "unit": [
+              867
+            ],
+            "repeats": 16
+          },
+          {
+            "path": "C",
+            "chunk_ms": 320,
+            "loop_chunk": 5,
+            "audio_sec": 1.92,
+            "prompt_chars": 121,
+            "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+            "onset_eos_probability": 0.008438962511718273,
+            "onset_eos_rank": 4,
+            "unit": [
+              867
+            ],
+            "repeats": 16
+          }
+        ]
+      },
+      "manual": {
+        "near_tie": false,
+        "eos_collapse": true,
+        "chunk_restart": true,
+        "rollback_related": true,
+        "shared_with_a": true,
+        "notes": "A/B/C loop on LE from the first content chunk; early rollback."
+      },
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5442-41168-0009",
+      "reference": "HE FORGOT AS SERGEY IVANOVITCH EXPLAINED TO HIM AFTERWARDS THIS SYLLOGISM THAT IT WAS NECESSARY FOR THE PUBLIC GOOD TO GET RID OF THE MARSHAL OF THE PROVINCE THAT TO GET RID OF THE MARSHAL IT WAS NECESSARY TO HAVE A MAJORITY OF VOTES THAT TO GET A MAJORITY OF VOTES IT WAS NECESSARY TO SECURE FLEROV'S RIGHT TO VOTE THAT TO SECURE THE RECOGNITION OF FLEROV'S RIGHT TO VOTE THEY MUST DECIDE ON THE INTERPRETATION TO BE PUT ON THE ACT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 246,
+      "reference_words": 82,
+      "wer": 234.14634146341461,
+      "loop_unit": "TE OF VOWS IT WAS NECESSARY TO HAVE A MAJOURI",
+      "loop_type": "char",
+      "loop_repeats": 6,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.0,
+        "token_period": 0,
+        "char_match": 0.5714285714285714,
+        "char_period": 44
+      },
+      "diversity": {
+        "ttr": 0.3,
+        "compression": 0.3403141361256545,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5764-299665-0007",
+      "reference": "IS HE RESPONSIBLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARRED WITH THE LASH FOR THE BABES THAT HAVE BEEN SOLD FROM THE BREASTS OF MOTHERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED",
+      "best_hypothesis_file": "artifacts/stage1/base3_chunk160_other/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 160,
+      "hypothesis_words": 133,
+      "reference_words": 39,
+      "wer": 282.05128205128204,
+      "loop_unit": " SCARDE",
+      "loop_type": "char",
+      "loop_repeats": 59,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.9102564102564102,
+        "token_period": 2,
+        "char_match": 0.8884120171673819,
+        "char_period": 7
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.11029411764705882,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_chunk160_other/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "5764-299665-0019",
+      "reference": "CAN WE SAY THAT HIS MERCY ENDURETH FOREVER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 27,
+      "reference_words": 8,
+      "wer": 262.5,
+      "loop_unit": "E FOURT",
+      "loop_type": "char",
+      "loop_repeats": 10,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.46153846153846156,
+        "token_period": 1,
+        "char_match": 0.4645161290322581,
+        "char_period": 7
+      },
+      "diversity": {
+        "ttr": 0.5555555555555556,
+        "compression": 0.4012345679012346,
+        "words": 27
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "61-70970-0000",
+      "reference": "YOUNG FITZOOTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SO SOON AS HE HAD COME OUT FROM HIS CONVERSE WITH THE SQUIRE",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 201,
+      "reference_words": 22,
+      "wer": 877.2727272727274,
+      "loop_unit": "ON ",
+      "loop_type": "char",
+      "loop_repeats": 56,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "eos_collapse",
+      "labels": [
+        "near_periodic_repetition",
+        "near_tie_token_selection",
+        "eos_collapse",
+        "chunk_boundary_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6794871794871795,
+        "token_period": 2,
+        "char_match": 0.7063829787234043,
+        "char_period": 5
+      },
+      "diversity": {
+        "ttr": 0.125,
+        "compression": 0.2828282828282828,
+        "words": 40
+      },
+      "trace": {
+        "available": true,
+        "rows": [
+          {
+            "path": "B",
+            "chunk_ms": 320,
+            "loop_chunk": 10,
+            "audio_sec": 3.52,
+            "prompt_chars": 168,
+            "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+            "onset_eos_probability": 0.0003912793763447553,
+            "onset_eos_rank": 16,
+            "unit": [
+              711
+            ],
+            "repeats": 23
+          },
+          {
+            "path": "C",
+            "chunk_ms": 320,
+            "loop_chunk": 10,
+            "audio_sec": 3.52,
+            "prompt_chars": 168,
+            "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+            "onset_eos_probability": 0.0003912793763447553,
+            "onset_eos_rank": 16,
+            "unit": [
+              711
+            ],
+            "repeats": 23
+          }
+        ]
+      },
+      "manual": {
+        "near_tie": true,
+        "eos_collapse": true,
+        "chunk_restart": true,
+        "rollback_related": false,
+        "shared_with_a": false,
+        "notes": "A/B diverge at AS vs ' AS; A emits EOS; B/C EOS collapses."
+      },
+      "seen_in": [
+        "base3_full_clean_c/C",
+        "base3_samegpu_n100/B",
+        "base3_samegpu_n100/C",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 7
+    },
+    {
+      "utterance_id": "61-70970-0037",
+      "reference": "HIS TONES RANG PLEASANTLY ON WARRENTON'S EARS AND FORTHWITH A GOOD FELLOWSHIP WAS HERALDED BETWEEN THEM",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 30,
+      "reference_words": 16,
+      "wer": 156.25,
+      "loop_unit": "O T",
+      "loop_type": "char",
+      "loop_repeats": 20,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6428571428571429,
+        "token_period": 2,
+        "char_match": 0.5294117647058824,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.3333333333333333,
+        "compression": 0.5323741007194245,
+        "words": 30
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "6432-63722-0038",
+      "reference": "AND DONOVAN TAKE A FRIEND'S ADVICE AND DON'T BE TOO FREE WITH THAT WATCH TOO FREE WITH IT",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 14,
+      "reference_words": 18,
+      "wer": 50.0,
+      "loop_unit": "ET",
+      "loop_type": "char",
+      "loop_repeats": 88,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.125,
+        "token_period": 6,
+        "char_match": 0.7652173913043478,
+        "char_period": 10
+      },
+      "diversity": {
+        "ttr": 0.9285714285714286,
+        "compression": 0.29880478087649404,
+        "words": 14
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "6432-63722-0049",
+      "reference": "AND YOU I DON'T WANT IT EITHER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 13,
+      "reference_words": 7,
+      "wer": 142.85714285714286,
+      "loop_unit": "IN",
+      "loop_type": "char",
+      "loop_repeats": 20,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.16666666666666666,
+        "token_period": 1,
+        "char_match": 0.5297029702970297,
+        "char_period": 10
+      },
+      "diversity": {
+        "ttr": 0.6923076923076923,
+        "compression": 0.25471698113207547,
+        "words": 13
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 5
+    },
+    {
+      "utterance_id": "6938-70848-0019",
+      "reference": "ON THE TWENTY SEVENTH OCCURRED THE DEBATE ON THE LAND QUESTION WHICH REVEALED THE DIFFERENCES BETWEEN THE AGRARIAN PROGRAMME OF THE BOLSHEVIKI AND THE LEFT SOCIALIST REVOLUTIONARIES",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 40,
+      "reference_words": 27,
+      "wer": 85.18518518518519,
+      "loop_unit": "IC SCOT",
+      "loop_type": "char",
+      "loop_repeats": 12,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.358974358974359,
+        "token_period": 1,
+        "char_match": 0.45132743362831856,
+        "char_period": 14
+      },
+      "diversity": {
+        "ttr": 0.5,
+        "compression": 0.4041095890410959,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "7902-96592-0014",
+      "reference": "OH THOSE BARS HE MENTALLY EXCLAIMED AND HE WAS ADVANCING TOWARD THEM WHEN JUST AS HE DREW NEAR THERE WAS A RUSTLING NOISE UNDER THE WINDOW A COUPLE OF HANDS SEIZED THE BARS THERE WAS A SCRATCHING OF BOOT TOES AGAINST STONE WORK AND RAM'S FACE APPEARED TO GAZE INTO THE ROOM BY INTENTION BUT INTO THE ASTONISHED COUNTENANCE OF THE YOUNG MIDSHIPMAN INSTEAD",
+      "best_hypothesis_file": "artifacts/stage1/base3_samegpu_n500/A_other.json",
+      "best_path": "A",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 194,
+      "reference_words": 64,
+      "wer": 235.9375,
+      "loop_unit": "S THE BOUTY TOASTEN",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.38961038961038963,
+        "token_period": 3,
+        "char_match": 0.6915422885572139,
+        "char_period": 39
+      },
+      "diversity": {
+        "ttr": 0.175,
+        "compression": 0.2364341085271318,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_samegpu_n500/A"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "7975-280084-0017",
+      "reference": "THE FIRST ONE MISSED HIM BUT THE SECOND WENT THROUGH HIS RIGHT SHOULDER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 10,
+      "reference_words": 13,
+      "wer": 53.84615384615385,
+      "loop_unit": "EQU",
+      "loop_type": "char",
+      "loop_repeats": 33,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.0,
+        "token_period": 0,
+        "char_match": 0.6863905325443787,
+        "char_period": 6
+      },
+      "diversity": {
+        "ttr": 1.0,
+        "compression": 0.3657142857142857,
+        "words": 10
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8131-117029-0021",
+      "reference": "I I OH DRAT IT I'M GETTING OLD IZZY YOU TELL HIM",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 14,
+      "reference_words": 12,
+      "wer": 33.33333333333333,
+      "loop_unit": "I ",
+      "loop_type": "char",
+      "loop_repeats": 3,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": true,
+      "primary_category": "legitimate_repeated_speech",
+      "labels": [
+        "legitimate_repeated_speech"
+      ],
+      "periodicity": {
+        "token_match": 0.15384615384615385,
+        "token_period": 1,
+        "char_match": 0.5,
+        "char_period": 51
+      },
+      "diversity": {
+        "ttr": 0.8571428571428571,
+        "compression": 1.0754716981132075,
+        "words": 14
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8188-269288-0007",
+      "reference": "IT IS THIS IF BY ANY CHANCE YOU DON'T LEAVE SAINT WODE'S ANNIE I HOPE YOU WILL ALLOW ME TO BE YOUR ROOMFELLOW AGAIN NEXT TERM",
+      "best_hypothesis_file": "artifacts/stage1/base3_samegpu_20261029/B_other.json",
+      "best_path": "B",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 47,
+      "reference_words": 26,
+      "wer": 103.84615384615385,
+      "loop_unit": "HOY ",
+      "loop_type": "char",
+      "loop_repeats": 13,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.26666666666666666,
+        "token_period": 2,
+        "char_match": 0.3771186440677966,
+        "char_period": 4
+      },
+      "diversity": {
+        "ttr": 0.65,
+        "compression": 0.5,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_samegpu_20261029/B"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8188-269290-0008",
+      "reference": "I KNOW YOU DON'T QUITE MEAN WHAT YOU SAY SAID LESLIE BUT OF COURSE IF YOU REALLY WISH ME",
+      "best_hypothesis_file": "artifacts/stage1/base3_samegpu_n500/A_other.json",
+      "best_path": "A",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 136,
+      "reference_words": 19,
+      "wer": 652.6315789473684,
+      "loop_unit": " LELE",
+      "loop_type": "char",
+      "loop_repeats": 20,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.76,
+        "token_period": 5,
+        "char_match": 0.7637130801687764,
+        "char_period": 3
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.2517985611510791,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_samegpu_n500/A"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8188-269290-0032",
+      "reference": "SCARCELY LIKELY REPLIED LESLIE SHE TOLD ME SHE WAS DETERMINED NOT TO COME TO THE MEETING",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 43,
+      "reference_words": 16,
+      "wer": 262.5,
+      "loop_unit": "FININ IN",
+      "loop_type": "char",
+      "loop_repeats": 31,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.7857142857142857,
+        "token_period": 1,
+        "char_match": 0.92,
+        "char_period": 40
+      },
+      "diversity": {
+        "ttr": 0.125,
+        "compression": 0.08177570093457943,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8188-269290-0035",
+      "reference": "THEN A ROLL CALL WAS GONE THROUGH BY ONE OF THE TUTORS THE ONLY ABSENTEE WAS ANNIE COLCHESTER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 14,
+      "reference_words": 18,
+      "wer": 100.0,
+      "loop_unit": "OO T",
+      "loop_type": "char",
+      "loop_repeats": 4,
+      "exact_periodic": false,
+      "approximate_periodic": false,
+      "diverse": false,
+      "legitimate_repeat": false,
+      "primary_category": "other_repetition",
+      "labels": [
+        "other_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.3076923076923077,
+        "token_period": 1,
+        "char_match": 0.375,
+        "char_period": 4
+      },
+      "diversity": {
+        "ttr": 0.6428571428571429,
+        "compression": 0.65,
+        "words": 14
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8224-274381-0003",
+      "reference": "THE KING'S EARS WERE NOW OPEN TO MONTROSE'S COUNSELS WHO PROPOSED NONE BUT THE BOLDEST AND MOST DARING AGREEABLY TO THE DESPERATE STATE OF THE ROYAL CAUSE IN SCOTLAND",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 96,
+      "reference_words": 29,
+      "wer": 310.3448275862069,
+      "loop_unit": "ULDN'T O'M",
+      "loop_type": "char",
+      "loop_repeats": 7,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6103896103896104,
+        "token_period": 3,
+        "char_match": 0.7180616740088106,
+        "char_period": 13
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.19254658385093168,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8280-266249-0003",
+      "reference": "AT LENGTH THE LAND HAD QUITE DISAPPEARED NOTHING COULD BE SEEN BUT THE SKY OVERHEAD AND A VAST EXPANSE OF WATER ALL AROUND AND THE PASSENGERS FOUND LEISURE TO TURN THEIR ATTENTION UPON EACH OTHER",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 179,
+      "reference_words": 35,
+      "wer": 480.0,
+      "loop_unit": " HE AVERAGE",
+      "loop_type": "char",
+      "loop_repeats": 13,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.4025974025974026,
+        "token_period": 3,
+        "char_match": 0.4978540772532189,
+        "char_period": 7
+      },
+      "diversity": {
+        "ttr": 0.1,
+        "compression": 0.2054794520547945,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 3
+    },
+    {
+      "utterance_id": "8280-266249-0028",
+      "reference": "NO DOUBT NO DOUBT RETURNED MISTER LILBURN BUT IF THY RIGHT EYE OFFEND THEE PLUCK IT OUT AND CAST IT FROM THEE FOR IT IS PROFITABLE FOR THEE THAT ONE OF THY MEMBERS SHOULD PERISH AND NOT THAT THY WHOLE BODY SHOULD BE CAST INTO HELL",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_other_c/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 102,
+      "reference_words": 46,
+      "wer": 213.0434782608696,
+      "loop_unit": "NO DOUBT ",
+      "loop_type": "char",
+      "loop_repeats": 13,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.5,
+        "token_period": 2,
+        "char_match": 0.5021645021645021,
+        "char_period": 9
+      },
+      "diversity": {
+        "ttr": 0.15,
+        "compression": 0.21794871794871795,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_other_c/C",
+        "base3_samegpu_n250/B",
+        "base3_samegpu_n250/C",
+        "base3_samegpu_n500/B",
+        "base3_samegpu_n500/C"
+      ],
+      "n_loop_rows": 5
+    },
+    {
+      "utterance_id": "8280-266249-0065",
+      "reference": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STEWARDS OF HIS BOUNTY AND THAT BECAUSE HE HAS SAID INASMUCH AS YE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BRETHREN YE HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILEGE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+      "best_hypothesis_file": "artifacts/stage1/base3_chunk160_other/C_other.json",
+      "best_path": "C",
+      "best_split": "other",
+      "best_chunk_ms": 160,
+      "hypothesis_words": 417,
+      "reference_words": 55,
+      "wer": 687.2727272727273,
+      "loop_unit": "VE DONE IT UNTO ME A GOOD STHER YOU'",
+      "loop_type": "char",
+      "loop_repeats": 11,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.9305555555555556,
+        "token_period": 8,
+        "char_match": 0.6682926829268293,
+        "char_period": 35
+      },
+      "diversity": {
+        "ttr": 0.225,
+        "compression": 0.28488372093023256,
+        "words": 40
+      },
+      "trace": {
+        "available": false,
+        "rows": []
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_chunk160_other/C"
+      ],
+      "n_loop_rows": 1
+    },
+    {
+      "utterance_id": "8463-294825-0002",
+      "reference": "FIRST AS A PARIS STOCKBROKER LATER AS A CELEBRATED AUTHOR AND YACHTSMAN HE WENT ON FREQUENT VOYAGES TO BRITAIN AMERICA THE MEDITERRANEAN",
+      "best_hypothesis_file": "artifacts/stage1/base3_full_clean_c/C_clean.json",
+      "best_path": "C",
+      "best_split": "clean",
+      "best_chunk_ms": 320,
+      "hypothesis_words": 309,
+      "reference_words": 22,
+      "wer": 1359.0909090909092,
+      "loop_unit": " ON O",
+      "loop_type": "char",
+      "loop_repeats": 40,
+      "exact_periodic": false,
+      "approximate_periodic": true,
+      "diverse": true,
+      "legitimate_repeat": false,
+      "primary_category": "near_periodic_repetition",
+      "labels": [
+        "near_periodic_repetition"
+      ],
+      "periodicity": {
+        "token_match": 0.6883116883116883,
+        "token_period": 3,
+        "char_match": 0.8669527896995708,
+        "char_period": 7
+      },
+      "diversity": {
+        "ttr": 0.075,
+        "compression": 0.2857142857142857,
+        "words": 40
+      },
+      "trace": {
+        "available": true,
+        "rows": [
+          {
+            "path": "A",
+            "chunk_ms": 160,
+            "loop_chunk": 37,
+            "audio_sec": 6.08,
+            "prompt_chars": 188,
+            "prompt_tail": ">\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CELIBRATED AUTHOR AND YAT",
+            "onset_eos_probability": 0.005078031215816736,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 27
+          },
+          {
+            "path": "A",
+            "chunk_ms": 320,
+            "loop_chunk": 18,
+            "audio_sec": 6.08,
+            "prompt_chars": 184,
+            "prompt_tail": "end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CELIBRATED AUTHOR AND",
+            "onset_eos_probability": 0.0023756916634738445,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 26
+          },
+          {
+            "path": "B",
+            "chunk_ms": 160,
+            "loop_chunk": 37,
+            "audio_sec": 6.08,
+            "prompt_chars": 187,
+            "prompt_tail": "|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CLEBRATED AUTHOR AND YAT",
+            "onset_eos_probability": 0.007328415289521217,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 27
+          },
+          {
+            "path": "B",
+            "chunk_ms": 320,
+            "loop_chunk": 18,
+            "audio_sec": 6.08,
+            "prompt_chars": 184,
+            "prompt_tail": "end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CELIBRATED AUTHOR AND",
+            "onset_eos_probability": 0.0035427839029580355,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 26
+          },
+          {
+            "path": "C",
+            "chunk_ms": 160,
+            "loop_chunk": 37,
+            "audio_sec": 6.08,
+            "prompt_chars": 187,
+            "prompt_tail": "|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CLEBRATED AUTHOR AND YAT",
+            "onset_eos_probability": 0.007328415289521217,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 27
+          },
+          {
+            "path": "C",
+            "chunk_ms": 320,
+            "loop_chunk": 18,
+            "audio_sec": 6.08,
+            "prompt_chars": 184,
+            "prompt_tail": "end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nFIRST AS A PARIS STOCK BROCKER LATER AS A CELIBRATED AUTHOR AND",
+            "onset_eos_probability": 0.0035427839029580355,
+            "onset_eos_rank": 2,
+            "unit": [
+              711
+            ],
+            "repeats": 26
+          }
+        ]
+      },
+      "manual": {},
+      "seen_in": [
+        "base3_full_clean_c/C"
+      ],
+      "n_loop_rows": 1
+    }
+  ],
+  "definitions": {
+    "exact_periodic": "truncate_trailing_loop finds an exact periodic tail",
+    "near_periodic": "token match >=0.4 and char match >=0.4 over the tail",
+    "diverse": "TTR <0.5 and compression <0.4 over the last 40 words",
+    "legitimate": "the repeated unit occurs in the reference and length ratio <=1.5",
+    "near_tie": "token-level trace shows A/B divergence at a low-margin token",
+    "eos_collapse": "token-level trace shows EOS probability collapses at/after onset",
+    "chunk_boundary": "trace shows onset at a chunk restart/content chunk",
+    "rollback": "trace shows onset after an empty/short rolled-back prompt"
+  },
+  "note": "Manual trace labels are available only for the traced cases; text-only labels cover all unique loops."
+}

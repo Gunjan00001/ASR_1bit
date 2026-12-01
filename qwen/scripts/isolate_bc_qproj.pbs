@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N asr1bit-qproj-iso
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=32gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/qproj_iso.out
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export CUBLAS_WORKSPACE_CONFIG=:4096:8
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PICK=$(bash scripts/pick_gpu_wait.sh 16000 "${PICK_WAIT_MIN:-60}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "host $(hostname) gpu $CUDA_VISIBLE_DEVICES job ${PBS_JOBID:-local} $(date)"
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+} | tee artifacts/stage1/base3_isolated_qproj_20261030.log
+"$PY" scripts/isolate_bc_qproj.py 2>&1 | tee -a artifacts/stage1/base3_isolated_qproj_20261030.log

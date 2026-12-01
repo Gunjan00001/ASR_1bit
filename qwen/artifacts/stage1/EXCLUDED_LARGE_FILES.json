@@ -1,0 +1,65 @@
+{
+ "note": "Evidence kept on the shared filesystem, intentionally not committed: repo-size policy. Hashes recorded for reproducibility.",
+ "files": [
+  {
+   "path": "artifacts/stage1/base3_b12_step1600.a3p",
+   "bytes": 1539710099,
+   "sha256": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5"
+  },
+  {
+   "path": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+   "bytes": 1539710262,
+   "sha256": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb"
+  },
+  {
+   "path": "artifacts/stage1/base3_bc_hooks_20261030/bc_hooks_clean_0.pt",
+   "bytes": 32138385,
+   "sha256": "e14cb8f85abebfd692054b536f6bb3b1b890aa32079916d62c2b5c7c1877c3ac"
+  },
+  {
+   "path": "artifacts/stage1/base3_bc_hooks_20261030/bc_hooks_clean_0_alllayers.pt",
+   "bytes": 48982225,
+   "sha256": "7e1b9f55ef32f80a049a9d1cb627fdb4a5ea0144d3c2d05745c2b9404df4d297"
+  },
+  {
+   "path": "artifacts/stage1/base3_bc_hooks_20261030/bc_hooks_clean_0_layer2.pt",
+   "bytes": 56464627,
+   "sha256": "acd1114afdc22bfe05545a5bedafdedd747be7cd5072d6d478fcdc546185486a"
+  },
+  {
+   "path": "artifacts/stage1/base3_bc_hooks_20261030/bc_hooks_clean_0_layer2b.pt",
+   "bytes": 40245613,
+   "sha256": "3c45394b48300d40845e41199520da3913b961a19a024e4ea4d48ff2563d61d0"
+  },
+  {
+   "path": "artifacts/stage1/base3_bc_hooks_20261030/bc_hooks_other_0.pt",
+   "bytes": 32138385,
+   "sha256": "d727eaac16f65d26aca4fceb2f2372a59b92797fd5e79600b61d599bbb0e8a89"
+  },
+  {
+   "path": "artifacts/stage1/base3_loop_audit.json",
+   "bytes": 7902546,
+   "sha256": "22f0987922d0fa9e0ea1d7d5d120583f5927da0592c1ec71e3611400f6581da7"
+  },
+  {
+   "path": "artifacts/stage1/base3_loop_audit_dev_clean.json",
+   "bytes": 77366,
+   "sha256": "ce0fb52dc4a275cc5856abb5b2313669a5fafda4caac8b3be61556057c287a90"
+  },
+  {
+   "path": "artifacts/stage1/base3_loop_audit_dev_other.json",
+   "bytes": 75058,
+   "sha256": "810a38a0177622ebc2b220fd242e1aa594f9de71ba8d70fad80e8318a1af0ba7"
+  },
+  {
+   "path": "artifacts/stage1/base3_loop_traces.json",
+   "bytes": 23213339,
+   "sha256": "e8c4d79d396b21f0e9b44a02f17ad20a0f75b26f7d9f013a0aaeb4d0c3762a2d"
+  },
+  {
+   "path": "artifacts/stage1/base3_loop_traces_320.json",
+   "bytes": 6244407,
+   "sha256": "bba34ed34020c6ebf56a8ff2941c1398cb65a0ac2a695b6ca33a2af1ebcc915a"
+  }
+ ]
+}

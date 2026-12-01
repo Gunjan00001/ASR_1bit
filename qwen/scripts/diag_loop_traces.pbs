@@ -1,0 +1,50 @@
+#!/bin/bash
+#PBS -N asr1bit-loop-traces
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/loop_traces.out
+#
+# Token-level loop diagnosis on selected fixed test utterances.  Diagnostic
+# only; no weights or canonical semantics are changed.
+#
+# Submit: qsub scripts/diag_loop_traces.pbs
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+OUT="${OUT:-artifacts/stage1/base3_loop_traces.json}"
+LOG="${LOG:-artifacts/stage1/base3_loop_traces.log}"
+mkdir -p "$(dirname "$LOG")"
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum data/checkpoints/qat_stream_aligned17b12/step1600.pt \
+    artifacts/stage1/base3_b12_step1600_canonical.a3p
+  "$PY" --version
+  "$PY" -c "import torch; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+} | tee "$LOG"
+
+"$PY" scripts/diag_loop_traces.py \
+  --paths A,B,C \
+  --chunk-ms 160,320,1000 \
+  --case 61-70970-0000=clean \
+  --case 1320-122612-0012=clean \
+  --case 8463-294825-0002=clean \
+  --case 237-126133-0010=clean \
+  --case 6930-75918-0004=clean \
+  --case 533-131564-0006=other \
+  --case 8280-266249-0065=other \
+  --out "$OUT" 2>&1 | tee -a "$LOG"
+RC=${PIPESTATUS[0]}
+echo "diag_loop_traces exit $RC" | tee -a "$LOG"
+exit "$RC"

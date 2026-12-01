@@ -1,0 +1,2 @@
+guard,wer,cer,wer_raw,lsp_truncations,detector_loops,guard_events,wer_delta_vs_base,ci95_low,ci95_high,rtf,wall_sec,changed_utterances,harmful_utterances
+approx,11.62280701754386,4.645927138763815,11.62280701754386,0,0,0,0.0,0.0,0.0,2.993026706366805,967.4994512461126,0,0

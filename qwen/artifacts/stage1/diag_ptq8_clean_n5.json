@@ -1,0 +1,99 @@
+{
+  "checkpoint": null,
+  "checkpoint_file_bytes": null,
+  "checkpoint_sha256": null,
+  "packed_file_sha256": null,
+  "step": null,
+  "chunk_ms": 320,
+  "config": "clean",
+  "split": "test",
+  "sample_seed": 0,
+  "n": 5,
+  "unfixed_token_num": 5,
+  "device": "cuda:0",
+  "policy": "ptq",
+  "max_new_tokens": 32,
+  "materialize_effective": false,
+  "streaming_backend": "transformers/portable ChunkedStreamer",
+  "evaluation_scope": "fixed 5-utterance test subset; not full LibriSpeech",
+  "utterance_ids": [
+    "5639-40744-0028",
+    "2830-3980-0017",
+    "672-122797-0048",
+    "1089-134691-0015",
+    "4970-29093-0001"
+  ],
+  "utterance_durations": [
+    12.25,
+    3.665,
+    6.555,
+    3.395,
+    11.92
+  ],
+  "bit_width": 8.0,
+  "group_size": null,
+  "fp16_layers": null,
+  "ptq_plan": "artifacts/stage1/ptq_diag8_plan.json",
+  "ptq_target_bits": 8.0,
+  "ptq_granularity": "per_channel",
+  "packed_checkpoint": null,
+  "packed_file_bytes": null,
+  "packed_source_checkpoint": null,
+  "packed_source_checkpoint_sha256": null,
+  "packed_load_report": null,
+  "packed_manifest": null,
+  "conditions": {
+    "quantized": {
+      "alpha": 1.0,
+      "wer": 5.1020408163265305,
+      "cer": 1.4141414141414141,
+      "rtf_decode": 4.840828716731251,
+      "wall_sec": 183.95975092984736,
+      "hypotheses": [
+        "I have great things to tell you, Signor,\" said Donna Estefania to her husband, \"the cream and substance of which is this: the fainting girl before you is your daughter, and the boy is your grandson.\"",
+        "When I was a young man, I thought Paul was making too much of his call.",
+        "If it only were not so dark here and so terribly lonely.",
+        "Words, was it their colors?",
+        "To the young American here or elsewhere, the paths to fortune are innumerable and all open. There is invitation in the air and success in all his wide horizon."
+      ],
+      "references": [
+        "I HAVE GREAT THINGS TO TELL YOU SENOR SAID DONA ESTAFANIA TO HER HUSBAND THE CREAM AND SUBSTANCE OF WHICH IS THIS THE FAINTING GIRL BEFORE YOU IS YOUR DAUGHTER AND THAT BOY IS YOUR GRANDSON",
+        "WHEN I WAS A YOUNG MAN I THOUGHT PAUL WAS MAKING TOO MUCH OF HIS CALL",
+        "IF IT ONLY WERE NOT SO DARK HERE AND SO TERRIBLY LONELY",
+        "WORDS WAS IT THEIR COLOURS",
+        "TO THE YOUNG AMERICAN HERE OR ELSEWHERE THE PATHS TO FORTUNE ARE INNUMERABLE AND ALL OPEN THERE IS INVITATION IN THE AIR AND SUCCESS IN ALL HIS WIDE HORIZON"
+      ],
+      "peak_cuda_allocated_bytes": 9774643712,
+      "peak_cuda_reserved_bytes": 15399387136,
+      "chunk_latency": {
+        "chunks": 121,
+        "first_sec": 8.661809207871556,
+        "mean_sec": 1.5116587856338044,
+        "p50_sec": 1.4465256556868553,
+        "p95_sec": 1.881328146904707,
+        "max_sec": 8.661809207871556,
+        "total_sec": 182.91071306169033
+      },
+      "decode_guard": "none",
+      "guard": {
+        "events": 0,
+        "cut_tokens": 0,
+        "reasons": {}
+      },
+      "lsp": {
+        "margin_words": 3,
+        "truncate_loops": true,
+        "diverse_loop_guard": false,
+        "revisions": 72,
+        "loop_truncations": 0,
+        "diverse_loop_truncations": 0,
+        "wer_raw": 5.1020408163265305,
+        "committed_frac": {
+          "0.5": 0.17238799250418602,
+          "0.8": 0.45447640013463414
+        }
+      }
+    }
+  },
+  "generate_kwargs": {}
+}

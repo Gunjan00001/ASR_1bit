@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq8-r2
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# R1b: confirm chunk480 at 100 utt; test 1000 ms and chunk480+unfixed8.
+set -u; unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"; cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src" TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python; LOG=artifacts/stage3/eval_ptq8_recipe2.log
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+# tag|chunk|unfixed|n
+CONFIGS=("chunk480_n100|480|5|100" "chunk1000_n50|1000|5|50" "chunk480_unfixed8_n50|480|8|50")
+for row in "${CONFIGS[@]}"; do
+  IFS='|' read -r TAG CH U N <<< "$row"
+  for CFG in clean other; do
+    echo "=== $TAG: $CFG ===" | tee -a "$LOG"
+    "$PY" scripts/eval_streaming.py --model Qwen/Qwen3-ASR-1.7B \
+      --ptq-plan artifacts/stage1/ptq_diag8_plan.json --ptq-target-bits 8.0 \
+      --ptq-granularity per_channel --chunk-ms "$CH" --n "$N" --config "$CFG" \
+      --max-new-tokens 32 --unfixed-token-num "$U" \
+      --lsp-margin-words 3 --lsp-truncate-loops 1 \
+      --out "artifacts/stage1/streaming_ptq8_${TAG}_${CFG}.json" 2>&1 | tee -a "$LOG"
+    [ "${PIPESTATUS[0]}" -ne 0 ] && exit 3
+  done
+done

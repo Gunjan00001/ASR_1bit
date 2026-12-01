@@ -1,0 +1,149 @@
+#!/bin/bash
+#PBS -N asr1bit-base3-parity
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/base3_parity.out
+#
+# Evaluate the base-3 packed checkpoint on the fixed 50-utterance clean/other
+# diagnostic subset and compare to the committed baseline artifact.
+#
+# Baseline model execution is NOT rerun: the committed baseline JSON is the
+# authoritative original-path evaluation.  Its transcript references are
+# verified against the deterministic sampler by prepare_parity_baseline.py.
+# The packed path is a fresh official streaming evaluation.
+#
+# Submit: qsub scripts/eval_base3_parity.pbs
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PACKED=artifacts/stage1/base3_b12_step1600.a3p
+LOG=artifacts/stage3/eval_base3_parity.log
+META=artifacts/stage1/base3_parity_run_metadata.json
+BASE_CLEAN=artifacts/stage1/streaming_parity_baseline_clean.json
+BASE_OTHER=artifacts/stage1/streaming_parity_baseline_other.json
+PACKED_CLEAN=artifacts/stage1/streaming_parity_packed_clean.json
+PACKED_OTHER=artifacts/stage1/streaming_parity_packed_other.json
+PARITY_CLEAN=artifacts/stage1/streaming_parity_clean.json
+PARITY_OTHER=artifacts/stage1/streaming_parity_other.json
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  echo "=== baseline artifacts: $BASE_CLEAN $BASE_OTHER ==="
+  echo "=== packed: $PACKED ==="
+} | tee "$LOG"
+
+for f in "$PACKED" "$BASE_CLEAN" "$BASE_OTHER" \
+         scripts/prepare_parity_baseline.py scripts/compare_streaming_parity.py; do
+  if [ ! -f "$f" ]; then
+    echo "missing required file: $f" | tee -a "$LOG"
+    exit 2
+  fi
+done
+
+CHECKPOINT=data/checkpoints/qat_stream_aligned17b12/step1600.pt
+CHECKPOINT_SHA=$(sha256sum "$CHECKPOINT" | awk '{print $1}')
+PACKED_SHA=$(sha256sum "$PACKED" | awk '{print $1}')
+echo "checkpoint_sha256=$CHECKPOINT_SHA" | tee -a "$LOG"
+echo "packed_sha256=$PACKED_SHA" | tee -a "$LOG"
+
+STATUS=0
+for CFG in clean other; do
+  OUT="artifacts/stage1/streaming_parity_packed_${CFG}.json"
+  echo "=== packed official eval: $CFG ===" | tee -a "$LOG"
+  "$PY" scripts/eval_streaming.py \
+    --packed-checkpoint "$PACKED" \
+    --device cuda:0 \
+    --n 50 \
+    --config "$CFG" \
+    --chunk-ms 320 \
+    --max-new-tokens 32 \
+    --unfixed-token-num 5 \
+    --lsp-margin-words 3 \
+    --lsp-truncate-loops 1 \
+    --conditions quantized \
+    --out "$OUT" \
+    2>&1 | tee -a "$LOG"
+  RC=${PIPESTATUS[0]}
+  if [ "$RC" -ne 0 ]; then
+    echo "packed eval failed for $CFG (exit $RC)" | tee -a "$LOG"
+    STATUS=3
+    break
+  fi
+  if [ ! -s "$OUT" ]; then
+    echo "packed eval produced no JSON for $CFG" | tee -a "$LOG"
+    STATUS=3
+    break
+  fi
+  BASE="$BASE_CLEAN"
+  PARITY="$PARITY_CLEAN"
+  if [ "$CFG" = "other" ]; then
+    BASE="$BASE_OTHER"
+    PARITY="$PARITY_OTHER"
+  fi
+  echo "=== compare $CFG ===" | tee -a "$LOG"
+  "$PY" scripts/compare_streaming_parity.py \
+    --baseline "$BASE" \
+    --packed "$OUT" \
+    --out "$PARITY" \
+    2>&1 | tee -a "$LOG"
+  RC=${PIPESTATUS[0]}
+  if [ "$RC" -ne 0 ]; then
+    echo "parity FAIL for $CFG (exit $RC)" | tee -a "$LOG"
+    STATUS=1
+  fi
+done
+
+"$PY" - "$CHECKPOINT_SHA" "$PACKED_SHA" "$STATUS" <<'PY' | tee -a "$LOG"
+import json, os, sys
+from pathlib import Path
+checkpoint_sha, packed_sha, status = sys.argv[1], sys.argv[2], int(sys.argv[3])
+meta = {
+    "pbs_job_id": os.environ.get("PBS_JOBID"),
+    "gpu": os.environ.get("CUDA_VISIBLE_DEVICES"),
+    "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+    "checkpoint_sha256": checkpoint_sha,
+    "packed": "artifacts/stage1/base3_b12_step1600.a3p",
+    "packed_sha256": packed_sha,
+    "baseline_artifacts": [
+        "artifacts/stage1/streaming_parity_baseline_clean.json",
+        "artifacts/stage1/streaming_parity_baseline_other.json",
+    ],
+    "packed_outputs": [
+        "artifacts/stage1/streaming_parity_packed_clean.json",
+        "artifacts/stage1/streaming_parity_packed_other.json",
+    ],
+    "parity_outputs": [
+        "artifacts/stage1/streaming_parity_clean.json",
+        "artifacts/stage1/streaming_parity_other.json",
+    ],
+    "dataset": {"configs": ["clean", "other"], "split": "test", "n": 50, "sample_seed": 0},
+    "settings": {"chunk_ms": 320, "max_new_tokens": 32, "unfixed_token_num": 5,
+                 "lsp_margin_words": 3, "lsp_truncate_loops": True,
+                 "conditions": ["quantized"], "device": "cuda:0"},
+    "exact_commands": {
+        "baseline": "committed artifacts; IDs/references verified by scripts/prepare_parity_baseline.py",
+        "packed": "python scripts/eval_streaming.py --packed-checkpoint artifacts/stage1/base3_b12_step1600.a3p --device cuda:0 --n 50 --config {clean|other} --chunk-ms 320 --max-new-tokens 32 --unfixed-token-num 5 --lsp-margin-words 3 --lsp-truncate-loops 1 --conditions quantized --out ...",
+        "compare": "python scripts/compare_streaming_parity.py --baseline ... --packed ... --out ...",
+    },
+    "status": "PASS" if status == 0 else "FAIL_OR_INCOMPLETE",
+    "wer": "see parity JSONs",
+    "runtime_and_memory": "see packed JSON conditions.wall_sec/rtf_decode/peak_cuda_*",
+}
+Path("artifacts/stage1/base3_parity_run_metadata.json").write_text(
+    json.dumps(meta, indent=2) + "\n", encoding="utf-8"
+)
+print(json.dumps(meta, indent=2))
+PY
+
+exit "$STATUS"

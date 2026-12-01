@@ -1,0 +1,110 @@
+#!/bin/bash
+#PBS -N asr1bit-decode-guards
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/decode_guards.out
+#
+# Screen decode-chunk guards on validation data.  Fixed thresholds are derived
+# from token traces, not from this run.  Test confirmation requires CONFIRM=1.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PACKED="${PACKED:-artifacts/stage1/base3_b12_step1600_canonical.a3p}"
+CFG="${CFG:-clean}"
+N="${N:-50}"
+SPLIT="${SPLIT:-validation}"
+SEED="${SEED:-0}"
+CHUNK_MS="${CHUNK_MS:-320}"
+EXCLUDE_MANIFEST="${EXCLUDE_MANIFEST:-}"
+GUARDS="${GUARDS:-none:approx:eos:state:combined}"
+OUTDIR="${OUTDIR:-artifacts/stage1/base3_decode_guards_${CFG}_n${N}_s${SEED}_c${CHUNK_MS}}"
+LOG="$OUTDIR/guards.log"
+mkdir -p "$OUTDIR"
+
+if [ "$SPLIT" = "test" ] && [ "${CONFIRM:-0}" != "1" ]; then
+  echo "guard screening must use validation; set CONFIRM=1 for a fixed test confirmation" >&2
+  exit 2
+fi
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  echo "CFG=$CFG N=$N SPLIT=$SPLIT SEED=$SEED CHUNK_MS=$CHUNK_MS GUARDS=$GUARDS"
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum "$PACKED"
+} | tee "$LOG"
+
+IFS=':' read -ra GUARD_LIST <<< "$GUARDS"
+EXCLUDE_ARG=()
+if [ -n "$EXCLUDE_MANIFEST" ]; then EXCLUDE_ARG=(--exclude-manifest "$EXCLUDE_MANIFEST"); fi
+STATUS=0
+for GUARD in "${GUARD_LIST[@]}"; do
+  echo "=== guard $GUARD: $CFG $SPLIT n=$N seed=$SEED ===" | tee -a "$LOG"
+  "$PY" scripts/eval_streaming.py \
+    --model Qwen/Qwen3-ASR-1.7B \
+    --packed-checkpoint "$PACKED" \
+    --device cuda:0 \
+    --n "$N" \
+    --config "$CFG" \
+    --split "$SPLIT" \
+    --sample-seed "$SEED" \
+    --chunk-ms "$CHUNK_MS" \
+    "${EXCLUDE_ARG[@]}" \
+    --max-new-tokens 32 \
+    --unfixed-token-num 5 \
+    --lsp-margin-words 3 \
+    --lsp-truncate-loops 1 \
+    --decode-guard "$GUARD" \
+    --conditions quantized \
+    --out "$OUTDIR/${GUARD}_${CFG}_n${N}_s${SEED}_c${CHUNK_MS}.json" 2>&1 | tee -a "$LOG"
+  RC=${PIPESTATUS[0]}
+  echo "guard $GUARD exit $RC" | tee -a "$LOG"
+  [ "$RC" -eq 0 ] || STATUS=3
+done
+
+"$PY" - <<'PYMETA' | tee -a "$LOG"
+import json, os, platform
+from pathlib import Path
+import torch
+out = Path(os.environ['OUTDIR'])
+meta = {
+  'experiment': 'base3_decode_guards',
+  'data_split': os.environ.get('SPLIT', 'validation'),
+  'sample_seed': int(os.environ.get('SEED', '0')),
+  'config': os.environ.get('CFG', 'clean'),
+  'n': int(os.environ.get('N', '50')),
+  'chunk_ms': int(os.environ.get('CHUNK_MS', '320')),
+  'exclude_manifest': os.environ.get('EXCLUDE_MANIFEST') or None,
+  'guards': os.environ.get('GUARDS', '').split(':'),
+  'packed': os.environ.get('PACKED'),
+  'gpu': os.environ.get('CUDA_VISIBLE_DEVICES'),
+  'job_id': os.environ.get('PBS_JOBID'),
+  'host': platform.node(),
+  'torch': torch.__version__,
+  'cuda': torch.version.cuda,
+  'protocol': {'chunk_ms': int(os.environ.get('CHUNK_MS', '320')), 'max_new_tokens': 32, 'unfixed_token_num': 5,
+               'lsp_margin_words': 3, 'lsp_truncate_loops': True,
+               'conditions': ['quantized']},
+  'thresholds': {
+      'approx': 'token autocorr>=0.4 and char autocorr>=0.4; token run >=4 repeats / >=6 tokens',
+      'eos': 'max_new_tokens without EOS, max EOS prob >=0.2; cut at first >=0.2',
+      'state': 'token loop + (no-EOS streak>=1 or prompt_chars<64)',
+      'combined': 'EOS guard OR (approx + max-token/no-EOS state)',
+  },
+  'outputs': sorted(str(p.name) for p in out.glob('*.json')),
+  'note': 'Validation screening; fixed trace-derived thresholds. Test confirmation separate.',
+}
+(out / 'guards_metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+print(json.dumps(meta, indent=2))
+PYMETA
+
+exit "$STATUS"

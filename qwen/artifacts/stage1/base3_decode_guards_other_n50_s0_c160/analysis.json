@@ -1,0 +1,91 @@
+{
+  "experiment": "base3_decode_guard_analysis",
+  "root": "artifacts/stage1/base3_decode_guards_other_n50_s0_c160",
+  "config": "other",
+  "n": 50,
+  "seed": 0,
+  "chunk_ms": 160,
+  "baseline": {
+    "wer": 21.780104712041883,
+    "cer": 9.843310566492567,
+    "wer_raw": 21.465968586387437,
+    "lsp_truncations": 0,
+    "detector_loops": 1,
+    "rtf": 11.576186965227349,
+    "wall_sec": 4067.1578050088137,
+    "chunk_latency": {
+      "chunks": 2222,
+      "first_sec": 0.9905863124877214,
+      "mean_sec": 1.8296571817017695,
+      "p50_sec": 1.8703906331211329,
+      "p95_sec": 2.831840217113495,
+      "max_sec": 7.065611125901341,
+      "total_sec": 4065.498257741332
+    }
+  },
+  "guards": {
+    "approx": {
+      "file": "artifacts/stage1/base3_decode_guards_other_n50_s0_c160/approx_other_n50_s0_c160.json",
+      "wer": 21.780104712041883,
+      "cer": 9.843310566492567,
+      "wer_raw": 21.465968586387437,
+      "lsp_truncations": 0,
+      "detector_loops": 1,
+      "guard_events": 0,
+      "guard_cut_tokens": 0,
+      "guard_reasons": {},
+      "rtf": 5.11257638012021,
+      "wall_sec": 1796.9382774829865,
+      "chunk_latency": {
+        "chunks": 2222,
+        "first_sec": 0.9598223026841879,
+        "mean_sec": 0.8080607300991416,
+        "p50_sec": 0.824267216026783,
+        "p95_sec": 1.2494215797632933,
+        "max_sec": 3.140161706134677,
+        "total_sec": 1795.5109422802925
+      },
+      "wer_delta_vs_base": 0.0,
+      "paired": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "changed_utterances": 0,
+      "harmful_utterances": [],
+      "helpful_utterances": []
+    },
+    "combined": {
+      "file": "artifacts/stage1/base3_decode_guards_other_n50_s0_c160/combined_other_n50_s0_c160.json",
+      "wer": 21.780104712041883,
+      "cer": 9.843310566492567,
+      "wer_raw": 21.465968586387437,
+      "lsp_truncations": 0,
+      "detector_loops": 1,
+      "guard_events": 0,
+      "guard_cut_tokens": 0,
+      "guard_reasons": {},
+      "rtf": 11.231133739305836,
+      "wall_sec": 3945.8679151739925,
+      "chunk_latency": {
+        "chunks": 2222,
+        "first_sec": 1.1080949809402227,
+        "mean_sec": 1.7751203022635702,
+        "p50_sec": 1.8341587707400322,
+        "p95_sec": 2.748743921518326,
+        "max_sec": 6.978773502632976,
+        "total_sec": 3944.317311629653
+      },
+      "wer_delta_vs_base": 0.0,
+      "paired": {
+        "delta": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "changed_utterances": 0,
+      "harmful_utterances": [],
+      "helpful_utterances": []
+    }
+  },
+  "note": "Paired delta is guard - baseline. A negative WER delta is better. Harmful utterances require guard WER > base +0.5 on a non-looping baseline."
+}

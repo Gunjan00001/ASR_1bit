@@ -1,0 +1,48 @@
+{
+  "pbs_job_id": "12911.jiit-master",
+  "gpu": "0",
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "packed": "artifacts/stage1/base3_b12_step1600.a3p",
+  "packed_sha256": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5",
+  "baseline_artifacts": [
+    "artifacts/stage1/streaming_parity_baseline_clean.json",
+    "artifacts/stage1/streaming_parity_baseline_other.json"
+  ],
+  "packed_outputs": [
+    "artifacts/stage1/streaming_parity_packed_clean.json",
+    "artifacts/stage1/streaming_parity_packed_other.json"
+  ],
+  "parity_outputs": [
+    "artifacts/stage1/streaming_parity_clean.json",
+    "artifacts/stage1/streaming_parity_other.json"
+  ],
+  "dataset": {
+    "configs": [
+      "clean",
+      "other"
+    ],
+    "split": "test",
+    "n": 50,
+    "sample_seed": 0
+  },
+  "settings": {
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "conditions": [
+      "quantized"
+    ],
+    "device": "cuda:0"
+  },
+  "exact_commands": {
+    "baseline": "committed artifacts; IDs/references verified by scripts/prepare_parity_baseline.py",
+    "packed": "python scripts/eval_streaming.py --packed-checkpoint artifacts/stage1/base3_b12_step1600.a3p --device cuda:0 --n 50 --config {clean|other} --chunk-ms 320 --max-new-tokens 32 --unfixed-token-num 5 --lsp-margin-words 3 --lsp-truncate-loops 1 --conditions quantized --out ...",
+    "compare": "python scripts/compare_streaming_parity.py --baseline ... --packed ... --out ..."
+  },
+  "status": "FAIL_OR_INCOMPLETE",
+  "wer": "see parity JSONs",
+  "runtime_and_memory": "see packed JSON conditions.wall_sec/rtf_decode/peak_cuda_*"
+}

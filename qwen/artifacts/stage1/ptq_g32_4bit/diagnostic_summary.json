@@ -1,0 +1,46 @@
+{
+  "metadata": {
+    "source": [
+      "/home/jiit_992401210050/.cache/huggingface/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00001-of-00002.safetensors",
+      "/home/jiit_992401210050/.cache/huggingface/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00002-of-00002.safetensors"
+    ],
+    "source_kind": "safetensors_shards",
+    "granularity": "per_group",
+    "group_size": 32,
+    "bits": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "target_bits": [
+      4.0
+    ],
+    "quantized_layers": 196,
+    "quantized_params": 1409286144,
+    "calibration": "USED:artifacts/stage1/ptq_calibration_cpu8.json",
+    "calibration_note": "ActivationObserver is implemented and tested; if --calibration is absent, task sensitivity is the committed first-order screen from the calibration train split and reconstruction is weight-only.",
+    "activation_weighted_reconstruction": true,
+    "sensitivity_layers_missing": [],
+    "wer": "NOT_RUN"
+  },
+  "layers": 196,
+  "plans": [
+    {
+      "target_average_bits": 4.0,
+      "average_bits": 4.0,
+      "quantized_bytes": 880803840,
+      "weighted_reconstruction_error": 0.10078662520865808,
+      "total_model_bytes": 2760753064,
+      "effective_bits_per_param": 9.4012656771252
+    }
+  ],
+  "wer": "NOT_RUN",
+  "warning": "Reconstruction error is a weight-space diagnostic, not WER.",
+  "artifacts": {
+    "layer_json": "artifacts/stage1/ptq_g32_4bit/layer_reconstruction.json",
+    "layer_csv": "artifacts/stage1/ptq_g32_4bit/layer_reconstruction.csv",
+    "plan_json": "artifacts/stage1/ptq_g32_4bit/allocation_plans.json",
+    "summary_json": "artifacts/stage1/ptq_g32_4bit/diagnostic_summary.json"
+  }
+}

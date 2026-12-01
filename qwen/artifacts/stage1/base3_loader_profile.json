@@ -1,0 +1,13 @@
+{
+  "packed": "artifacts/stage1/base3_b12_step1600.a3p",
+  "file_bytes": 1539710099,
+  "manifest_open_validate_sec": 0.014002705924212933,
+  "ternary_decode_sec": 4.165349596180022,
+  "nonternary_decode_sec": 3.443337395787239,
+  "total_read_sec": 7.622689697891474,
+  "ternary_bytes": 281857324,
+  "nonternary_bytes": 1257532672,
+  "ternary_layers": 196,
+  "nonternary_entries": 511,
+  "note": "One-time CPU read/decode profile; not included in eval wall_sec and not repeated per forward."
+}

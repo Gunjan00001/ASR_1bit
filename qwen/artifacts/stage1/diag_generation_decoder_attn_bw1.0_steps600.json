@@ -1,0 +1,109 @@
+{
+  "utterance_id": "3081-166546-0003",
+  "label": "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+  "conditions": [
+    {
+      "condition": "fp16_control",
+      "bit_width": 1.0,
+      "alpha": 0.0,
+      "quantized_effective_weight_changed": false,
+      "weight_norms": [],
+      "loss": 2.2248263359069824,
+      "token_accuracy": 0.7777777910232544,
+      "teacher_forced_text": "language ANSWADY IS NOT THE MOTHER OF THE BOYS, THEIR AUNT.",
+      "label_text": "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+      "greedy_text": "The lady is not the mother of the boys, but their aunt."
+    },
+    {
+      "condition": "fp16_after_replace",
+      "bit_width": 1.0,
+      "alpha": 0.0,
+      "quantized_effective_weight_changed": false,
+      "weight_norms": [
+        [
+          39.181392669677734,
+          39.181392669677734,
+          0.0
+        ],
+        [
+          26.992324829101562,
+          26.992324829101562,
+          0.0
+        ],
+        [
+          23.59772300720215,
+          23.59772300720215,
+          0.0
+        ]
+      ],
+      "loss": 2.2248263359069824,
+      "token_accuracy": 0.7777777910232544,
+      "teacher_forced_text": "language ANSWADY IS NOT THE MOTHER OF THE BOYS, THEIR AUNT.",
+      "label_text": "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+      "greedy_text": "The lady is not the mother of the boys, but their aunt."
+    },
+    {
+      "condition": "binary_naive",
+      "bit_width": 1.0,
+      "alpha": 1.0,
+      "quantized_effective_weight_changed": true,
+      "weight_norms": [
+        [
+          39.181392669677734,
+          29.479747772216797,
+          25.809436798095703
+        ],
+        [
+          26.992324829101562,
+          20.571325302124023,
+          17.47589111328125
+        ],
+        [
+          23.59772300720215,
+          18.498779296875,
+          14.650948524475098
+        ]
+      ],
+      "loss": 18.485862731933594,
+      "token_accuracy": 0.0,
+      "teacher_forced_text": "\u540c\u540cadsads\u8c1f\u5e73ignedIDE\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u793a\u793a\u793a",
+      "label_text": "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+      "greedy_text": "\u540c\u7684\u540c\u540c\u540c\u540c\u540c\u540c\u540c\u540c\u793a\u8c1f\u540c\u8c1f\u8c1f\u540c\u8c1f\u8c1f\u8c1f\u8c1f(ad.ad\u8c1f\u540c\u8c1f\u540c\u5e73\u8c1f\u8c1f\u8c1f\u5e73\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1fad(ad\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u5e73\u8c1f\u793a\u8c1f\u5b9e\u65bd(ad(ad(ad\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u8c1f\u5b9e\u65bd\u8c1f"
+    },
+    {
+      "condition": "binary_trained",
+      "bit_width": 1.0,
+      "alpha": 1.0,
+      "quantized_effective_weight_changed": true,
+      "weight_norms": [
+        [
+          40.39499282836914,
+          29.30333709716797,
+          26.317352294921875
+        ],
+        [
+          27.832015991210938,
+          20.447994232177734,
+          17.881887435913086
+        ],
+        [
+          24.693893432617188,
+          18.387771606445312,
+          15.245403289794922
+        ]
+      ],
+      "loss": 6.457459449768066,
+      "token_accuracy": 0.1111111119389534,
+      "teacher_forced_text": " THE THE THE THE THE THE THE THE THE THE THE THE THE THE BUT BUT BUTYS",
+      "label_text": "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+      "greedy_text": "THE THE THE THE THE THE THE THE THE THE THE THE THE THE BUT BUT BUTYS BUT BUT BUT BUT BUT BUT BUT BUT BUT BUTYSYSYS BUT BUT THEIR THE THE THE THE THE THE THE THE THE THE BUT THEIR THE THE THE THE BUT A A THEIR BUT BUT BUT BUT BUTYSYSYSYSYS"
+    }
+  ],
+  "total_sign_flips": 32329465,
+  "final_scale_stats": {
+    "scale_min": 0.014440443366765976,
+    "scale_mean": 0.01770956441760063,
+    "scale_max": 0.02210088260471821,
+    "shadow_abs_mean": 0.018650835379958153
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "strategy": "B_explicit_fixed_code",
+  "fixed_code_definition": "Q=ternary_codes*gamma; evaluate Q directly, not W+(Q-W)",
+  "original_A": {
+    "clean_wer": 15.148305084745765,
+    "other_wer": 18.977272727272727,
+    "n": 50
+  },
+  "fixed_code_packed_C": {
+    "clean_wer": 13.665254237288135,
+    "other_wer": 19.43181818181818,
+    "n": 50
+  },
+  "fixed_code_original_B": {
+    "status": "COMPLETE",
+    "job_id": 13147,
+    "host": "jiit-gpu01",
+    "gpu": "NVIDIA A100-SXM4-80GB GPU 3",
+    "clean_wer": 14.83050847457627,
+    "other_wer": 23.75,
+    "clean_cer": 6.589299763965381,
+    "other_cer": 13.389306230667255,
+    "clean_wall_sec": 1022.9694561120123,
+    "other_wall_sec": 889.1329380273819,
+    "clean_peak_allocated": 8641181696,
+    "other_peak_allocated": 8641132032,
+    "peak_reserved": 13985906688,
+    "n": 50,
+    "notes": "materialize_effective_weights applied to 196 BitLinear modules; original checkpoint unchanged"
+  },
+  "layer_equivalence": {
+    "shape": [
+      4,
+      2048
+    ],
+    "max_abs": 0.0,
+    "max_rel": 0.0,
+    "differing": 0,
+    "elements": 8192
+  },
+  "parameter_parity": {
+    "pass": true,
+    "quantized_layers_checked": 196,
+    "nonternary_tensors_checked": 512,
+    "max_effective_weight_abs_diff": 0.0,
+    "max_nonternary_abs_diff": 0.0,
+    "mismatches": [],
+    "mismatch_count": 0,
+    "note": "Raw fp32 QAT shadows are not stored; parity is on effective ternary weight codes*gamma."
+  },
+  "packed_storage_bytes": 1539710099,
+  "packed_storage_vs_slot2_same_layout_bytes": -70464212,
+  "accuracy_delta_vs_original": {
+    "clean": -1.4830508474576298,
+    "other": 0.45454545454545325
+  },
+  "conclusion": "Same-GPU control completed. B/C still differ end to end (16/50 clean, 18/50 other); B also changes A. Device confound is removed; the later B/C implementation divergence is unresolved and not localized. No promotion; 100-utterance NOT RUN.",
+  "pairwise": {
+    "A_vs_B": {
+      "clean": {
+        "status": "FAIL",
+        "baseline_wer": 15.148305084745765,
+        "packed_wer": 14.83050847457627,
+        "baseline_cer": 6.667977970102282,
+        "packed_cer": 6.589299763965381,
+        "mismatch_count": 17,
+        "exact_agreement": 33,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 4,
+            "utterance_id": "7729-102255-0041",
+            "first_diff_word_index": 10,
+            "baseline_word": "TRANSSPARENT",
+            "packed_word": "TRANSPERENT",
+            "baseline": "THE WHOLE PRECEDING WAS SO CHILDISH THE MISERABLE PLIT SO TRANSSPARENT THE OUTRAGE SO GROSSE AS TO BRING DISCUSS TO THE BETTER CLASS OF BORDER RUFFYANS WHO WERE WITNESSES AND ACCESSORIES",
+            "packed": "THE WHOLE PRECEDING WAS SO CHILDISH THE MISERABLE PLIT SO TRANSPERENT THE OUTRAGE SO GROSS AS TO BRING DISCUSS TO THE BETTER CLASS OF BORDER RUFFYANS WHO WERE WITNESSES AND ACCESSORIES"
+          },
+          {
+            "utterance_index": 5,
+            "utterance_id": "3575-170457-0013",
+            "first_diff_word_index": 20,
+            "baseline_word": "ACCOMPHISMENT",
+            "packed_word": "ACCOMPHISMANT",
+            "baseline": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMENT AND A RECREATION",
+            "packed": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMANT AND A RECREATION"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "3575-170457-0035",
+            "first_diff_word_index": 13,
+            "baseline_word": "INTERVOES",
+            "packed_word": "INTERVOESBEFORE",
+            "baseline": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOES BEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY",
+            "packed": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOESBEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY"
+          },
+          {
+            "utterance_index": 8,
+            "utterance_id": "3575-170457-0043",
+            "first_diff_word_index": 5,
+            "baseline_word": "ME.AMLY",
+            "packed_word": "ME.A",
+            "baseline": "HOWEVER REMEMBERING WHAT YOU TOLD ME.AMLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST",
+            "packed": "HOWEVER REMEMBERING WHAT YOU TOLD ME.A MINALLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST"
+          },
+          {
+            "utterance_index": 12,
+            "utterance_id": "1284-1180-0008",
+            "first_diff_word_index": 17,
+            "baseline_word": "FALLEN",
+            "packed_word": "FALLN",
+            "baseline": "ALL THE MORNING THEY TRUGGED UP THE MOUNTAIN PATH AND AT NOON UNKIN OJOO SAT ON A FALLEN TREE TRUNK AND ATE THE LAST OF THE BREAD WHICH THE OLD MUNCHIN HAD PLACED IN HIS POCKET",
+            "packed": "ALL THE MORNING THEY TRUGGED UP THE MOUNTAIN PATH AND AT NOON UNKIN OJOO SAT ON A FALLN TREE TRUNK AND ATE THE LAST OF THE BREAD WHICH THE OLD MUNCHIN HAD PLACED IN HIS POCKET"
+          },
+          {
+            "utterance_index": 13,
+            "utterance_id": "5142-36377-0024",
+            "first_diff_word_index": 0,
+            "baseline_word": "languageNOMOIME",
+            "packed_word": "NOMOHE",
+            "baseline": "languageNOMOIME SHOOK A FORFINGER REPROACHFULLY AT THEM AS IF THE TWO STURDY YOUNG FARMERS HAD BEEN TWO CHILDREN",
+            "packed": "NOMOHE SHOOK A FORFINGER REPROACHFULLY AT THEM AS IF THE TWO STURDY YOUNG FARMERS HAD BEEN TWO CHILDREN"
+          },
+          {
+            "utterance_index": 14,
+            "utterance_id": "8455-210777-0027",
+            "first_diff_word_index": 6,
+            "baseline_word": "HIMSELFAND",
+            "packed_word": "HIMSELF",
+            "baseline": "WHEN THIS CAPTAIN SHOULD HAVE TAKEN HIMSELFAND HIS VESSEL BACK TO ENGLAND I WOULD RETIRE TO A SMALL FARM WHICH I POSSESSED AT THE FURTHEREST SIDE OF THE ISLAND AND THEREIN SOULUSION WOULD I END MY DAYS",
+            "packed": "WHEN THIS CAPTAIN SHOULD HAVE TAKEN HIMSELF AND HIS VESSEL BACK TO ENGLAND I WOULD RETIRE TO A SMALL FARM WHICH I POSSESSED AT THE FURTHEREST SIDE OF THE ISLAND AND THEREIN SOULUSION WOULD I END MY DAYS"
+          },
+          {
+            "utterance_index": 24,
+            "utterance_id": "8224-274384-0012",
+            "first_diff_word_index": 37,
+            "baseline_word": "ALKAMATIONS",
+            "packed_word": "ACLAMATIONS",
+            "baseline": "IF ANY STILL RETAINED RANKER AGAINST HIM IN HIS PRESENT CONDITION THEY PASSED IN SILENCE WHILE HIS WELL WISHERS MORE GENEROUS THAN PRUDANT ACCOMPANIED HIS MARCH WITH TEARSMORE GENEROUS THAN PRUDANT ACCOMPANIED HIS MARCH WITH TEARS WITH ALKAMATIONS AND WITH PRARES FOR HIS SAFETY",
+            "packed": "IF ANY STILL RETAINED RANKER AGAINST HIM IN HIS PRESENT CONDITION THEY PASSED IN SILENCE WHILE HIS WELL WISHERS MORE GENEROUS THAN PRUDANT ACCOMPANIED HIS MARCH WITH TEARSMORE GENEROUS THAN PRUDANT ACCOMPANIED HIS MARCH WITH TEARS WITH ACLAMATIONS AND WITH PRARES FOR HIS SAFETY"
+          }
+        ]
+      },
+      "other": {
+        "status": "FAIL",
+        "baseline_wer": 18.977272727272727,
+        "packed_wer": 23.75,
+        "baseline_cer": 7.6005302695536905,
+        "packed_cer": 13.389306230667255,
+        "mismatch_count": 24,
+        "exact_agreement": 26,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 0,
+            "utterance_id": "7902-96592-0032",
+            "first_diff_word_index": 6,
+            "baseline_word": "HAY",
+            "packed_word": "HAHHELKED",
+            "baseline": "NO I CAN'T PART WITH THAT HAY HESH LAUGHED THE BOY JERINGLY",
+            "packed": "NO I CAN'T PART WITH THAT HAHHELKED THE BOY JERINGLY"
+          },
+          {
+            "utterance_index": 3,
+            "utterance_id": "3080-5040-0024",
+            "first_diff_word_index": 18,
+            "baseline_word": "CAY",
+            "packed_word": "DECAUSEION",
+            "baseline": "FOR MY LIFE I CANNOT BEAT INTO THEIR HEADS A PASSION THAT MUST BE SUGGEST TO KNOW THE CAY AN EVEN PERFECT KINDNESS THAT MUST LAST PERPETUALLY WITHOUT THE LEAST INTOMINATION",
+            "packed": "FOR MY LIFE I CANNOT BEAT INTO THEIR HEADS A PASSION THAT MUST BE SUGGEST TO KNOW THE DECAUSEION THAT MUST BE SUGGEST TO KNOW DECAHE AN EVEN PERFECT KINDNESS THAT MUST LAST PERPETURALLY WITHOUT THE LEAST INTOMINATION"
+          },
+          {
+            "utterance_index": 6,
+            "utterance_id": "8280-266249-0065",
+            "first_diff_word_index": 26,
+            "baseline_word": "DONE",
+            "packed_word": "DONEITUNTO",
+            "baseline": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STUARDS OF HIS BOUNTY AND BECAUSE HE HAS SAID IN AS MUCH AS HE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BROTHERAN YOU HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+            "packed": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STUARDS OF HIS BOUNTY AND BECAUSE HE HAS SAID IN AS MUCH AS HE HAVE DONEITUNTO ONE OF THE LEAST OF THESE MY BROTHERAN YOU HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "5764-299665-0007",
+            "first_diff_word_index": 0,
+            "baseline_word": "ISHE",
+            "packed_word": "IS",
+            "baseline": "ISHE RESPONABLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LASSHE FOR THE BABES THAT HAVE BEEN SCARED SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED",
+            "packed": "IS HE RESPONSIBLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED"
+          },
+          {
+            "utterance_index": 8,
+            "utterance_id": "6128-63241-0013",
+            "first_diff_word_index": 37,
+            "baseline_word": "BESAUR'S",
+            "packed_word": "BESAUR",
+            "baseline": "OF ALL THINGS IN THE WORLD,CONTENT WAS MOST SWEET TO HER THE WHY IT IS HARD TO EMAGINE,OR IT ALWAYS CUST HER TEARS HEADAKES A DAY OR TWO INBEAD A CUTE EMOTION AND IT WAS VERY POSSIBLE BESAUR'S RANSOME WOULD NOT CARE TO CONTEND",
+            "packed": "OF ALL THINGS IN THE WORLD,CONTENT WAS MOST SWEET TO HER THE WHY IT IS HARD TO EMAGINE,OR IT ALWAYS CUST HER TEARS HEADAKES A DAY OR TWO INBEAD A CUTE EMOTION AND IT WAS VERY POSSIBLE BESAUR RONSE WOULD NOT CARE TO CONTEND"
+          },
+          {
+            "utterance_index": 9,
+            "utterance_id": "5484-24317-0001",
+            "first_diff_word_index": 6,
+            "baseline_word": "MOUD",
+            "packed_word": "MOODE",
+            "baseline": "BUT HERMONE WAS NOT IN THE MOUD TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR TREFANER",
+            "packed": "BUT HERMONE WAS NOT IN THE MOODE TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR TREFANER"
+          },
+          {
+            "utterance_index": 10,
+            "utterance_id": "5484-24317-0030",
+            "first_diff_word_index": 18,
+            "baseline_word": "HERMON'S",
+            "packed_word": "HERMANN'S",
+            "baseline": "ONLY EVEN THOUGH LOVE HAS WHOLLY DISAPPEARED SHE STILL CLAIMS CONSIDERATION AND ALTHEA DID NOT WISH TO LOSE HERMON'S REGARD",
+            "packed": "ONLY EVEN THOUGH LOVE HAS WHOLLY DISAPPEARED SHE STILL CLAIMS CONSIDERATION AND ALTHEA DID NOT WISH TO LOSE HERMANN'S REGARD"
+          },
+          {
+            "utterance_index": 14,
+            "utterance_id": "7975-280063-0002",
+            "first_diff_word_index": 4,
+            "baseline_word": "AWAKEN",
+            "packed_word": "AWAKENED",
+            "baseline": "ACCORDINGLY I WAS SHORTLY AWAKEN TO ACCUMNY HIM TO LONE JACK WHERE HE WOULD PERSONALLY MAKE KNOWN THE SITUATION TO THE OTHER CERNALS",
+            "packed": "ACCORDINGLY I WAS SHORTLY AWAKENED TO ACCOMPANY HIM TO LONE JACK WHERE HE WOULD PERSONALLY MAKE KNOWN THE SITUATION TO THE OTHER CERNALS"
+          }
+        ]
+      }
+    },
+    "B_vs_C": {
+      "clean": {
+        "status": "FAIL",
+        "baseline_wer": 14.83050847457627,
+        "packed_wer": 13.665254237288135,
+        "baseline_cer": 6.589299763965381,
+        "packed_cer": 5.36978756884343,
+        "mismatch_count": 16,
+        "exact_agreement": 34,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 1,
+            "utterance_id": "6930-81414-0007",
+            "first_diff_word_index": 6,
+            "baseline_word": "WRIST",
+            "packed_word": "RIST",
+            "baseline": "language NOTHING MORE NOT EVEN THE WRIST TO WHICH IT MIGHT BE ATTACHED",
+            "packed": "language NOTHING MORE NOT EVEN THE RIST TO WHICH IT MIGHT BE ATTACHED"
+          },
+          {
+            "utterance_index": 2,
+            "utterance_id": "5639-40744-0028",
+            "first_diff_word_index": 15,
+            "baseline_word": "CREAM",
+            "packed_word": "CREME",
+            "baseline": "I HAVE GREAT THINGS TO TELL YOU SENIOR SAID DONAL STEAFANIA TO HER HUSBAND THE CREAM AND SUBSTANCE OF WHICH IS THIS THE FAINTING GIRL BEFORE YOU IS YOUR DAUGHTER AND THE BOY IS YOUR GRANDSON",
+            "packed": "I HAVE GREAT THINGS TO TELL YOU SENIOR SAID DONAL STEAFANIA TO HER HUSBAND THE CREME AND SUBSTANCE OF WHICH IS THIS THE FAINTING GIRL BEFORE YOU IS YOUR DAUGHTER AND THE BOY IS YOUR GRANDSON"
+          },
+          {
+            "utterance_index": 5,
+            "utterance_id": "3575-170457-0013",
+            "first_diff_word_index": 20,
+            "baseline_word": "ACCOMPHISMANT",
+            "packed_word": "ACCOMPHISMANTAND",
+            "baseline": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMANT AND A RECREATION",
+            "packed": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMANTAND A RECREATION"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "3575-170457-0035",
+            "first_diff_word_index": 13,
+            "baseline_word": "INTERVOESBEFORE",
+            "packed_word": "INTERVOUES",
+            "baseline": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOESBEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY",
+            "packed": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOUES BEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY"
+          },
+          {
+            "utterance_index": 8,
+            "utterance_id": "3575-170457-0043",
+            "first_diff_word_index": 5,
+            "baseline_word": "ME.A",
+            "packed_word": "ME",
+            "baseline": "HOWEVER REMEMBERING WHAT YOU TOLD ME.A MINALLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST",
+            "packed": "HOWEVER REMEMBERING WHAT YOU TOLD ME NAMLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST"
+          },
+          {
+            "utterance_index": 12,
+            "utterance_id": "1284-1180-0008",
+            "first_diff_word_index": 17,
+            "baseline_word": "FALLN",
+            "packed_word": "FALLEN",
+            "baseline": "ALL THE MORNING THEY TRUGGED UP THE MOUNTAIN PATH AND AT NOON UNKIN OJOO SAT ON A FALLN TREE TRUNK AND ATE THE LAST OF THE BREAD WHICH THE OLD MUNCHIN HAD PLACED IN HIS POCKET",
+            "packed": "ALL THE MORNING THEY TRUGGED UP THE MOUNTAIN PATH AND AT NOON UNKIN OJOO SAT ON A FALLEN TREE TRUNK AND ATE THE LAST OF THE BREAD WHICH THE OLD MUNCHIN HAD PLACED IN HIS POCKET"
+          },
+          {
+            "utterance_index": 17,
+            "utterance_id": "2830-3980-0023",
+            "first_diff_word_index": 0,
+            "baseline_word": "THESEPOVERTERS",
+            "packed_word": "THESE",
+            "baseline": "THESEPOVERTERS OF THE RIGHTECHENS OF CHRIST RESIST THE FATHER AND THESON AND THE WORKS OF THEM BOTH",
+            "packed": "THESE PERVERS OF THE RIGHTECHENSHE OF CHRIST RESIST THE FATHER AND THESON AND THE WORKS OF THEM BOTH"
+          },
+          {
+            "utterance_index": 23,
+            "utterance_id": "908-31957-0012",
+            "first_diff_word_index": 14,
+            "baseline_word": "FORTOLD",
+            "packed_word": "FORETOLD",
+            "baseline": "IF HE TO KEEP ONE OATH MUST LOSE ONE JOY BY HIS LIFE'S STAR FORTOLD",
+            "packed": "IF HE TO KEEP ONE OATH MUST LOSE ONE JOY BY HIS LIFE'S STAR FORETOLD"
+          }
+        ]
+      },
+      "other": {
+        "status": "FAIL",
+        "baseline_wer": 23.75,
+        "packed_wer": 19.43181818181818,
+        "baseline_cer": 13.389306230667255,
+        "packed_cer": 7.954043305346885,
+        "mismatch_count": 18,
+        "exact_agreement": 32,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 3,
+            "utterance_id": "3080-5040-0024",
+            "first_diff_word_index": 18,
+            "baseline_word": "DECAUSEION",
+            "packed_word": "CAY",
+            "baseline": "FOR MY LIFE I CANNOT BEAT INTO THEIR HEADS A PASSION THAT MUST BE SUGGEST TO KNOW THE DECAUSEION THAT MUST BE SUGGEST TO KNOW DECAHE AN EVEN PERFECT KINDNESS THAT MUST LAST PERPETURALLY WITHOUT THE LEAST INTOMINATION",
+            "packed": "FOR MY LIFE I CANNOT BEAT INTO THEIR HEADS A PASSION THAT MUST BE SUGGEST TO KNOW THE CAY AN EVEN PERFECT KINDNESS THAT MUST LAST PERPETUALLY WITHOUT THE LEAST INTOMINATION"
+          },
+          {
+            "utterance_index": 6,
+            "utterance_id": "8280-266249-0065",
+            "first_diff_word_index": 26,
+            "baseline_word": "DONEITUNTO",
+            "packed_word": "DONE",
+            "baseline": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STUARDS OF HIS BOUNTY AND BECAUSE HE HAS SAID IN AS MUCH AS HE HAVE DONEITUNTO ONE OF THE LEAST OF THESE MY BROTHERAN YOU HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+            "packed": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STUARDS OF HIS BOUNTY AND BECAUSE HE HAS SAID IN AS MUCH AS HE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BROTHERAN YOU HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "5764-299665-0007",
+            "first_diff_word_index": 0,
+            "baseline_word": "IS",
+            "packed_word": "ISHE",
+            "baseline": "IS HE RESPONSIBLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED",
+            "packed": "ISHE RESPONABLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SCARED SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED"
+          },
+          {
+            "utterance_index": 9,
+            "utterance_id": "5484-24317-0001",
+            "first_diff_word_index": 51,
+            "baseline_word": "TREFANER",
+            "packed_word": "UPHRANER",
+            "baseline": "BUT HERMONE WAS NOT IN THE MOODE TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR TREFANER",
+            "packed": "BUT HERMONE WAS NOT IN THE MOODE TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR UPHRANER"
+          },
+          {
+            "utterance_index": 14,
+            "utterance_id": "7975-280063-0002",
+            "first_diff_word_index": 4,
+            "baseline_word": "AWAKENED",
+            "packed_word": "AWAKEN",
+            "baseline": "ACCORDINGLY I WAS SHORTLY AWAKENED TO ACCOMPANY HIM TO LONE JACK WHERE HE WOULD PERSONALLY MAKE KNOWN THE SITUATION TO THE OTHER CERNALS",
+            "packed": "ACCORDINGLY I WAS SHORTLY AWAKEN TO ACCUMNY HIM TO LONE JACK WHERE HE WOULD PERSONALLY MAKE KNOWN THE SITUATION TO THE OTHER CERNALS"
+          },
+          {
+            "utterance_index": 16,
+            "utterance_id": "3005-163399-0000",
+            "first_diff_word_index": 1,
+            "baseline_word": "ES",
+            "packed_word": "WAS",
+            "baseline": "FALLPSES ES WAS ONE OF THESE LITTLE ONE HORSE COTTON PLANTATIONS AND THEY ALL LOOK ALIKE",
+            "packed": "FALLPSES WAS ONE OF THESE LITTLE ONE HORSE COTTON PLANTATIONS AND THEY ALL LOOK ALIKE"
+          },
+          {
+            "utterance_index": 18,
+            "utterance_id": "8131-117017-0000",
+            "first_diff_word_index": 15,
+            "baseline_word": "BARELY",
+            "packed_word": "BEARLY",
+            "baseline": "IT WAS NIGHT OUTSIDE AND THE FOSHER BABLES AT THE CORNERS GLOWED DIMLY GIVING HIM BARELY ENOUGH LIGHT BY WHICH TO LOCATE THE WAY TO THE EXTEMPERISED PRECINCT HOUSE",
+            "packed": "IT WAS NIGHT OUTSIDE AND THE FOSHER BABLES AT THE CORNERS GLOWED DIMLY GIVING HIM BEARLY ENOUGH LIGHT BY WHICH TO LOCATE THE WAY TO THE EXTEMPERISED PRECINCT HOUSE"
+          },
+          {
+            "utterance_index": 21,
+            "utterance_id": "367-293981-0004",
+            "first_diff_word_index": 0,
+            "baseline_word": "UNLUCKING",
+            "packed_word": "UNLUKING",
+            "baseline": "UNLUCKING ME AND THE MOTHER THAT BORE ME",
+            "packed": "UNLUKING ME AND THE MOTHER THAT BORE ME"
+          }
+        ]
+      }
+    },
+    "A_vs_C": {
+      "clean": {
+        "status": "FAIL",
+        "baseline_wer": 15.148305084745765,
+        "packed_wer": 13.665254237288135,
+        "baseline_cer": 6.667977970102282,
+        "packed_cer": 5.36978756884343,
+        "mismatch_count": 21,
+        "exact_agreement": 29,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 1,
+            "utterance_id": "6930-81414-0007",
+            "first_diff_word_index": 6,
+            "baseline_word": "WRIST",
+            "packed_word": "RIST",
+            "baseline": "language NOTHING MORE NOT EVEN THE WRIST TO WHICH IT MIGHT BE ATTACHED",
+            "packed": "language NOTHING MORE NOT EVEN THE RIST TO WHICH IT MIGHT BE ATTACHED"
+          },
+          {
+            "utterance_index": 2,
+            "utterance_id": "5639-40744-0028",
+            "first_diff_word_index": 15,
+            "baseline_word": "CREAM",
+            "packed_word": "CREME",
+            "baseline": "I HAVE GREAT THINGS TO TELL YOU SENIOR SAID DONAL STEAFANIA TO HER HUSBAND THE CREAM AND SUBSTANCE OF WHICH IS THIS THE FAINTING GIRL BEFORE YOU IS YOUR DAUGHTER AND THE BOY IS YOUR GRANDSON",
+            "packed": "I HAVE GREAT THINGS TO TELL YOU SENIOR SAID DONAL STEAFANIA TO HER HUSBAND THE CREME AND SUBSTANCE OF WHICH IS THIS THE FAINTING GIRL BEFORE YOU IS YOUR DAUGHTER AND THE BOY IS YOUR GRANDSON"
+          },
+          {
+            "utterance_index": 4,
+            "utterance_id": "7729-102255-0041",
+            "first_diff_word_index": 10,
+            "baseline_word": "TRANSSPARENT",
+            "packed_word": "TRANSPERENT",
+            "baseline": "THE WHOLE PRECEDING WAS SO CHILDISH THE MISERABLE PLIT SO TRANSSPARENT THE OUTRAGE SO GROSSE AS TO BRING DISCUSS TO THE BETTER CLASS OF BORDER RUFFYANS WHO WERE WITNESSES AND ACCESSORIES",
+            "packed": "THE WHOLE PRECEDING WAS SO CHILDISH THE MISERABLE PLIT SO TRANSPERENT THE OUTRAGE SO GROSS AS TO BRING DISCUSS TO THE BETTER CLASS OF BORDER RUFFYANS WHO WERE WITNESSES AND ACCESSORIES"
+          },
+          {
+            "utterance_index": 5,
+            "utterance_id": "3575-170457-0013",
+            "first_diff_word_index": 20,
+            "baseline_word": "ACCOMPHISMENT",
+            "packed_word": "ACCOMPHISMANTAND",
+            "baseline": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMENT AND A RECREATION",
+            "packed": "THE MORE SHE IS ENGAGED IN HER PROPER DUTIES THE LESS LEASURE WILL SHE HAVE FOR IT EVEN AS AN ACCOMPHISMANTAND A RECREATION"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "3575-170457-0035",
+            "first_diff_word_index": 13,
+            "baseline_word": "INTERVOES",
+            "packed_word": "INTERVOUES",
+            "baseline": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOES BEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY",
+            "packed": "I WISH IT WERE RECUR AGAIN BUT IT WILL TAKE TWO OR THREE INTERVOUES BEFORE THE STIFFNESS THE ENSTRANGEMENT OF THIS LONG SEPARATION WILL WEAR AWAY"
+          },
+          {
+            "utterance_index": 8,
+            "utterance_id": "3575-170457-0043",
+            "first_diff_word_index": 5,
+            "baseline_word": "ME.AMLY",
+            "packed_word": "ME",
+            "baseline": "HOWEVER REMEMBERING WHAT YOU TOLD ME.AMLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST",
+            "packed": "HOWEVER REMEMBERING WHAT YOU TOLD ME NAMLY THAT YOU HAD COMMENDED THE MATTER TO A HIGHER DECISION THAN OURS AND THAT YOU WERE RESOLVED TO SIMIT WITH RESIGNATION TO THAT DECISION WHATEVER IT MIGHT BE I HOLD IT MY DUTY TO YIELD ALSO AND TO BE SILENT AND MAY BE ALL FOR THE BEST"
+          },
+          {
+            "utterance_index": 13,
+            "utterance_id": "5142-36377-0024",
+            "first_diff_word_index": 0,
+            "baseline_word": "languageNOMOIME",
+            "packed_word": "NOMOHE",
+            "baseline": "languageNOMOIME SHOOK A FORFINGER REPROACHFULLY AT THEM AS IF THE TWO STURDY YOUNG FARMERS HAD BEEN TWO CHILDREN",
+            "packed": "NOMOHE SHOOK A FORFINGER REPROACHFULLY AT THEM AS IF THE TWO STURDY YOUNG FARMERS HAD BEEN TWO CHILDREN"
+          },
+          {
+            "utterance_index": 14,
+            "utterance_id": "8455-210777-0027",
+            "first_diff_word_index": 6,
+            "baseline_word": "HIMSELFAND",
+            "packed_word": "HIMSELF",
+            "baseline": "WHEN THIS CAPTAIN SHOULD HAVE TAKEN HIMSELFAND HIS VESSEL BACK TO ENGLAND I WOULD RETIRE TO A SMALL FARM WHICH I POSSESSED AT THE FURTHEREST SIDE OF THE ISLAND AND THEREIN SOULUSION WOULD I END MY DAYS",
+            "packed": "WHEN THIS CAPTAIN SHOULD HAVE TAKEN HIMSELF AND HIS VESSEL BACK TO ENGLAND I WOULD RETIRE TO A SMALL FARM WHICH I POSSESSED AT THE FURTHEREST SIDE OF THE ISLAND AND THEREIN SOULUSION WOULD I END MY DAYS"
+          }
+        ]
+      },
+      "other": {
+        "status": "FAIL",
+        "baseline_wer": 18.977272727272727,
+        "packed_wer": 19.43181818181818,
+        "baseline_cer": 7.6005302695536905,
+        "packed_cer": 7.954043305346885,
+        "mismatch_count": 18,
+        "exact_agreement": 32,
+        "n": 50,
+        "ids_match": true,
+        "protocol_match": true,
+        "first_diff_examples": [
+          {
+            "utterance_index": 0,
+            "utterance_id": "7902-96592-0032",
+            "first_diff_word_index": 6,
+            "baseline_word": "HAY",
+            "packed_word": "HAHHELKED",
+            "baseline": "NO I CAN'T PART WITH THAT HAY HESH LAUGHED THE BOY JERINGLY",
+            "packed": "NO I CAN'T PART WITH THAT HAHHELKED THE BOY JERINGLY"
+          },
+          {
+            "utterance_index": 7,
+            "utterance_id": "5764-299665-0007",
+            "first_diff_word_index": 16,
+            "baseline_word": "LASSHE",
+            "packed_word": "LUSH",
+            "baseline": "ISHE RESPONABLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LASSHE FOR THE BABES THAT HAVE BEEN SCARED SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED",
+            "packed": "ISHE RESPONABLE FOR THE CENTURIES OF SLAVERY FOR THE BACKS THAT HAVE BEEN SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SCARED SCARED WITH A LUSH FOR THE BABES THAT HAVE BEEN SOULD FROM THE BREASTS OF MODERS FOR THE FAMILIES THAT HAVE BEEN SEPARATED AND DESTROYED"
+          },
+          {
+            "utterance_index": 8,
+            "utterance_id": "6128-63241-0013",
+            "first_diff_word_index": 37,
+            "baseline_word": "BESAUR'S",
+            "packed_word": "BESAUR",
+            "baseline": "OF ALL THINGS IN THE WORLD,CONTENT WAS MOST SWEET TO HER THE WHY IT IS HARD TO EMAGINE,OR IT ALWAYS CUST HER TEARS HEADAKES A DAY OR TWO INBEAD A CUTE EMOTION AND IT WAS VERY POSSIBLE BESAUR'S RANSOME WOULD NOT CARE TO CONTEND",
+            "packed": "OF ALL THINGS IN THE WORLD,CONTENT WAS MOST SWEET TO HER THE WHY IT IS HARD TO EMAGINE,OR IT ALWAYS CUST HER TEARS HEADAKES A DAY OR TWO INBEAD A CUTE EMOTION AND IT WAS VERY POSSIBLE BESAUR RONSE WOULD NOT CARE TO CONTEND"
+          },
+          {
+            "utterance_index": 9,
+            "utterance_id": "5484-24317-0001",
+            "first_diff_word_index": 6,
+            "baseline_word": "MOUD",
+            "packed_word": "MOODE",
+            "baseline": "BUT HERMONE WAS NOT IN THE MOUD TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR TREFANER",
+            "packed": "BUT HERMONE WAS NOT IN THE MOODE TO SHARE A JOYOUS RELVE AND HE FRANKLY SAID SO ALTHOUGH IMMEDIATELY AFTER HIS RETURN HE HAD ACCEPTED THE INVITATION TO THE FESTIVAL WHICH THE WHOLE FELLOSHIP OF ARTISTS WOULD GIVE THE FOLLOWING DAY IN HONOUR OF THE SEVENTIETH BIRTHDAY OF THE OLD SULPOR UPHRANER"
+          },
+          {
+            "utterance_index": 10,
+            "utterance_id": "5484-24317-0030",
+            "first_diff_word_index": 18,
+            "baseline_word": "HERMON'S",
+            "packed_word": "HERMANN'S",
+            "baseline": "ONLY EVEN THOUGH LOVE HAS WHOLLY DISAPPEARED SHE STILL CLAIMS CONSIDERATION AND ALTHEA DID NOT WISH TO LOSE HERMON'S REGARD",
+            "packed": "ONLY EVEN THOUGH LOVE HAS WHOLLY DISAPPEARED SHE STILL CLAIMS CONSIDERATION AND ALTHEA DID NOT WISH TO LOSE HERMANN'S REGARD"
+          },
+          {
+            "utterance_index": 15,
+            "utterance_id": "7975-280063-0008",
+            "first_diff_word_index": 4,
+            "baseline_word": "CLOTHESIN",
+            "packed_word": "CLOTHES",
+            "baseline": "THEY DID MARK MY CLOTHESIN ONE OR TWO PLACES HOWEVER",
+            "packed": "THEY DID MARK MY CLOTHES IN ONE OR TWO PLACES HOWEVER"
+          },
+          {
+            "utterance_index": 18,
+            "utterance_id": "8131-117017-0000",
+            "first_diff_word_index": 7,
+            "baseline_word": "BOBLES",
+            "packed_word": "BABLES",
+            "baseline": "IT WAS NIGHT OUTSIDE AND THE FOSHER BOBLES AT THE CORNERS GLOWED DIMLY GIVING HIM BARELY ENOUGH LIGHT BY WHICH TO LOCATE THE WAY TO THE EXTEMPERISED PRECINCT HOUSE",
+            "packed": "IT WAS NIGHT OUTSIDE AND THE FOSHER BABLES AT THE CORNERS GLOWED DIMLY GIVING HIM BEARLY ENOUGH LIGHT BY WHICH TO LOCATE THE WAY TO THE EXTEMPERISED PRECINCT HOUSE"
+          },
+          {
+            "utterance_index": 21,
+            "utterance_id": "367-293981-0004",
+            "first_diff_word_index": 0,
+            "baseline_word": "UNLUCKING",
+            "packed_word": "UNLUKING",
+            "baseline": "UNLUCKING ME AND THE MOTHER THAT BORE ME",
+            "packed": "UNLUKING ME AND THE MOTHER THAT BORE ME"
+          }
+        ]
+      }
+    }
+  },
+  "device_confound": "ELIMINATED by same-GPU job 13230; B/C still differ, so device ID is not the cause.",
+  "same_gpu_control": {
+    "job_id": 13230,
+    "gpu_index": 6,
+    "gpu_uuid": "NOT_RECORDED",
+    "status": "COMPLETE",
+    "execution": "A/B/C executed in one job and one CUDA_VISIBLE_DEVICES=6 allocation",
+    "B_vs_C_clean": {
+      "wer": [
+        14.83050847457627,
+        13.665254237288135
+      ],
+      "mismatch": 16,
+      "exact": 34
+    },
+    "B_vs_C_other": {
+      "wer": [
+        23.75,
+        19.43181818181818
+      ],
+      "mismatch": 18,
+      "exact": 32
+    },
+    "A_vs_B_clean": {
+      "mismatch": 17,
+      "exact": 33
+    },
+    "A_vs_B_other": {
+      "mismatch": 24,
+      "exact": 26
+    },
+    "A_vs_C_clean": {
+      "mismatch": 21,
+      "exact": 29
+    },
+    "A_vs_C_other": {
+      "mismatch": 18,
+      "exact": 32
+    },
+    "runtime": {
+      "A_clean": 1003.72,
+      "B_clean": 1016.36,
+      "C_clean": 1011.8,
+      "A_other": 859.93,
+      "B_other": 890.77,
+      "C_other": 869.69,
+      "peak_allocated": 8641133568,
+      "peak_reserved": 13985906688
+    },
+    "gpu_uuid_note": "same physical GPU index 6 held by PBS job; UUID was not captured"
+  }
+}

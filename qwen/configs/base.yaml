@@ -1,0 +1,31 @@
+# NOTE (2026-10-16): this file is not loaded by any script yet - the runner
+# builds its flags in code and the .pbs launchers set them explicitly. Kept
+# for provenance. When configs are wired in, validate every key first.
+# Base run configuration (Stage 0).
+name: base
+
+model:
+  student: Qwen/Qwen3-ASR-0.6B
+  teacher: Qwen/Qwen3-ASR-0.6B
+  aligner: Qwen/Qwen3-ForcedAligner-0.6B
+
+quantization:
+  bit_width: 1          # 1 = binary {-1,+1}; 1.58 = ternary {-1,0,+1}
+  quantize_activations: true
+  learnable_scales: true
+  layer_policy: decoder_attn_ffn  # real policy name; "decoder_projections" never existed
+
+streaming:
+  chunk_ms: 320
+  lookahead_ms: 0
+  # NOTE: our model config intentionally differs from the official Qwen
+  # baseline (which uses unfixed_chunk_num=2, unfixed_token_num=5,
+  # chunk_size_sec=2.0). This is not a bug.
+  unfixed_token_num: 1
+
+eval:
+  datasets: [librispeech_test_clean, librispeech_test_other]
+  chunk_sizes_ms: [160, 320, 1000]
+  # Official published numbers use language=None (no language parameter).
+  # Set to "English" only when forcing language for our model.
+  language: null

@@ -1,0 +1,42 @@
+{
+  "experiment": "base3_samegpu_n250",
+  "job_id": "13572.jiit-master",
+  "host": "jiit-gpu01",
+  "gpu_visible": "1",
+  "python": "3.13.12",
+  "torch": "2.11.0+cu126",
+  "cuda_build": "12.6",
+  "cuda_available": true,
+  "allow_tf32_matmul": false,
+  "allow_tf32_cudnn": true,
+  "float32_matmul_precision": "highest",
+  "baseline_checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "packed_checkpoint": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "dataset": {
+    "configs": [
+      "clean",
+      "other"
+    ],
+    "split": "test",
+    "n": 250,
+    "sample_seed": 0
+  },
+  "settings": {
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "conditions": [
+      "quantized"
+    ],
+    "device": "cuda:0"
+  },
+  "paths": {
+    "A": "original shadow forward",
+    "B": "materialized Q",
+    "C": "packed Q"
+  },
+  "n_utterances": 250,
+  "one_hundred_utterance": "RUN"
+}

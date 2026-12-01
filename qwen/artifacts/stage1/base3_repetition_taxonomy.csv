@@ -1,0 +1,55 @@
+utterance_id,primary_category,labels,loop_unit,loop_repeats,hypothesis_words,reference_words,wer,exact_periodic,approximate_periodic,diverse,legitimate_repeat,seen_in
+1089-134686-0022,near_periodic_repetition,near_periodic_repetition, ON,53,138,32,406.25,False,True,True,False,['base3_full_clean_c/C']
+121-127105-0002,legitimate_repeated_speech,legitimate_repeated_speech, NO,3,28,27,3.7037037037037033,False,False,False,True,"['base3_full_clean_c/C', 'base3_samegpu_n500/A', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+1320-122612-0012,eos_collapse,near_periodic_repetition;near_tie_token_selection;eos_collapse;chunk_boundary_repetition;rollback_related_repetition,T HE,113,285,30,943.3333333333334,False,True,True,False,"['base3_full_clean_c/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+1580-141083-0024,other_repetition,other_repetition,IC,9,11,14,35.714285714285715,False,False,False,False,"['base3_full_clean_c/C', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+1688-142285-0070,other_repetition,other_repetition,LE,4,18,11,72.72727272727273,False,False,False,False,['base3_full_other_c/C']
+1995-1836-0010,near_periodic_repetition,near_periodic_repetition,TYARD TO BE BAS,24,181,65,206.15384615384613,False,True,True,False,"['base3_full_clean_c/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+1998-29454-0020,legitimate_repeated_speech,legitimate_repeated_speech, NO,3,7,8,37.5,False,False,False,True,['base3_full_other_c/C']
+1998-29454-0024,other_repetition,other_repetition, NEAR,3,19,12,141.66666666666669,False,False,False,False,['base3_samegpu_20261029/B']
+2094-142345-0028,legitimate_repeated_speech,legitimate_repeated_speech,NO ,3,16,16,18.75,False,False,False,True,['base3_full_clean_c/C']
+237-126133-0010,eos_collapse,near_periodic_repetition;eos_collapse;chunk_boundary_repetition;shared_with_a,O T,61,112,21,490.4761904761905,False,True,True,False,"['base3_full_clean_c/C', 'base3_samegpu_n250/A', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C']"
+237-134493-0002,legitimate_repeated_speech,legitimate_repeated_speech, DARK,3,27,26,11.538461538461538,False,False,False,True,['base3_full_clean_c/C']
+2414-159411-0005,other_repetition,other_repetition, VANINTRY,4,45,29,82.75862068965517,False,False,False,False,"['base3_full_other_c/C', 'base3_samegpu_n250/A', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/A', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+2609-169640-0010,near_periodic_repetition,near_periodic_repetition,E LEL,27,150,19,784.2105263157895,False,True,True,False,['base3_full_other_c/C']
+2961-960-0002,near_periodic_repetition,near_periodic_repetition,OMO HOMO,36,222,36,600.0,False,True,True,False,['base3_full_clean_c/C']
+3005-163389-0000,other_repetition,other_repetition, COULD JAMMED TOGETHERANDYOU,3,28,24,37.5,False,False,False,False,['base3_full_other_c/C']
+3005-163399-0025,other_repetition,other_repetition,'T,5,10,11,36.36363636363637,False,False,False,False,"['base3_full_other_c/C', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+3080-5040-0024,other_repetition,other_repetition,ENTIM,3,36,30,33.33333333333333,False,False,False,False,['base3_chunk160_other/C']
+3080-5040-0033,other_repetition,other_repetition,NI,3,73,51,60.78431372549019,False,False,False,False,['base3_full_other_c/C']
+3331-159609-0014,near_periodic_repetition,near_periodic_repetition,ON O O ,23,369,79,463.2911392405063,False,True,True,False,['base3_full_other_c/C']
+3528-168656-0002,other_repetition,other_repetition,Y A MUSEY MARINE ARNT FAVE ,3,175,51,292.156862745098,False,False,True,False,['base3_full_other_c/C']
+3538-163624-0013,exact_periodic_repetition,exact_periodic_repetition,BY,38,18,16,81.25,True,False,False,False,['base3_full_other_c/C']
+3570-5695-0001,other_repetition,other_repetition,LY PERFORMED GRADUAL,6,57,47,29.78723404255319,False,False,False,False,['base3_full_clean_c/C']
+3570-5696-0003,other_repetition,other_repetition,ELEV,3,85,79,20.253164556962027,False,False,False,False,['base3_full_clean_c/C']
+3575-170457-0032,legitimate_repeated_speech,legitimate_repeated_speech,COME ,3,10,10,20.0,False,False,False,True,"['base3_full_clean_c/C', 'base3_samegpu_n500/A', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+3729-6852-0006,other_repetition,other_repetition,ON,7,73,62,20.967741935483872,False,False,False,False,['base3_full_clean_c/C']
+3729-6852-0046,other_repetition,other_repetition,LE,17,40,38,18.421052631578945,False,False,False,False,['base3_full_clean_c/C']
+4294-14317-0014,other_repetition,other_repetition, IS NOVELY NURTY NURTY,3,234,119,115.12605042016806,False,False,True,False,['base3_full_other_c/C']
+4350-9170-0013,near_periodic_repetition,near_periodic_repetition, THE VIOLENT OF THE GOVERNMENT WAS LESSN,5,109,57,124.56140350877195,False,True,True,False,"['base3_full_other_c/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+4507-16021-0009,other_repetition,other_repetition,FLE,13,34,29,24.137931034482758,False,False,False,False,"['base3_full_clean_c/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+4507-16021-0032,near_periodic_repetition,near_periodic_repetition,O WHO BETHW,8,140,62,140.3225806451613,False,True,True,False,['base3_full_clean_c/C']
+5105-28233-0009,legitimate_repeated_speech,legitimate_repeated_speech,EN,5,44,39,33.33333333333333,False,False,False,True,['base3_chunk1000_clean/C']
+5142-33396-0025,legitimate_repeated_speech,legitimate_repeated_speech,COME ,3,11,10,10.0,False,False,False,True,['base3_full_clean_c/C']
+5142-33396-0036,other_repetition,other_repetition,RNEE,9,13,15,33.33333333333333,False,False,False,False,['base3_full_clean_c/C']
+533-131564-0006,eos_collapse,near_periodic_repetition;eos_collapse;chunk_boundary_repetition;rollback_related_repetition;shared_with_a, LE,99,164,10,1620.0,False,True,True,False,['base3_full_other_c/C']
+5442-41168-0009,other_repetition,other_repetition,TE OF VOWS IT WAS NECESSARY TO HAVE A MAJOURI,6,246,82,234.14634146341461,False,False,True,False,['base3_full_other_c/C']
+5764-299665-0007,near_periodic_repetition,near_periodic_repetition, SCARDE,59,133,39,282.05128205128204,False,True,True,False,['base3_chunk160_other/C']
+5764-299665-0019,near_periodic_repetition,near_periodic_repetition,E FOURT,10,27,8,262.5,False,True,False,False,['base3_full_other_c/C']
+61-70970-0000,eos_collapse,near_periodic_repetition;near_tie_token_selection;eos_collapse;chunk_boundary_repetition,ON ,56,201,22,877.2727272727274,False,True,True,False,"['base3_full_clean_c/C', 'base3_samegpu_n100/B', 'base3_samegpu_n100/C', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+61-70970-0037,near_periodic_repetition,near_periodic_repetition,O T,20,30,16,156.25,False,True,False,False,['base3_full_clean_c/C']
+6432-63722-0038,other_repetition,other_repetition,ET,88,14,18,50.0,False,False,False,False,['base3_full_other_c/C']
+6432-63722-0049,other_repetition,other_repetition,IN,20,13,7,142.85714285714286,False,False,False,False,"['base3_full_other_c/C', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+6938-70848-0019,other_repetition,other_repetition,IC SCOT,12,40,27,85.18518518518519,False,False,False,False,['base3_full_other_c/C']
+7902-96592-0014,other_repetition,other_repetition,S THE BOUTY TOASTEN,3,194,64,235.9375,False,False,True,False,['base3_samegpu_n500/A']
+7975-280084-0017,other_repetition,other_repetition,EQU,33,10,13,53.84615384615385,False,False,False,False,['base3_full_other_c/C']
+8131-117029-0021,legitimate_repeated_speech,legitimate_repeated_speech,I ,3,14,12,33.33333333333333,False,False,False,True,['base3_full_other_c/C']
+8188-269288-0007,other_repetition,other_repetition,HOY ,13,47,26,103.84615384615385,False,False,False,False,['base3_samegpu_20261029/B']
+8188-269290-0008,near_periodic_repetition,near_periodic_repetition, LELE,20,136,19,652.6315789473684,False,True,True,False,['base3_samegpu_n500/A']
+8188-269290-0032,near_periodic_repetition,near_periodic_repetition,FININ IN,31,43,16,262.5,False,True,True,False,['base3_full_other_c/C']
+8188-269290-0035,other_repetition,other_repetition,OO T,4,14,18,100.0,False,False,False,False,['base3_full_other_c/C']
+8224-274381-0003,near_periodic_repetition,near_periodic_repetition,ULDN'T O'M,7,96,29,310.3448275862069,False,True,True,False,['base3_full_clean_c/C']
+8280-266249-0003,near_periodic_repetition,near_periodic_repetition, HE AVERAGE,13,179,35,480.0,False,True,True,False,"['base3_full_other_c/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+8280-266249-0028,near_periodic_repetition,near_periodic_repetition,NO DOUBT ,13,102,46,213.0434782608696,False,True,True,False,"['base3_full_other_c/C', 'base3_samegpu_n250/B', 'base3_samegpu_n250/C', 'base3_samegpu_n500/B', 'base3_samegpu_n500/C']"
+8280-266249-0065,near_periodic_repetition,near_periodic_repetition,VE DONE IT UNTO ME A GOOD STHER YOU',11,417,55,687.2727272727273,False,True,True,False,['base3_chunk160_other/C']
+8463-294825-0002,near_periodic_repetition,near_periodic_repetition, ON O,40,309,22,1359.0909090909092,False,True,True,False,['base3_full_clean_c/C']

@@ -1,0 +1,64 @@
+A 61-70970-0000       160 no-token-loop rawW  22 lspW  22 trunc=0
+A 61-70970-0000       320 no-token-loop rawW  22 lspW  22 trunc=0
+A 61-70970-0000      1000 no-token-loop rawW  22 lspW  22 trunc=0
+A 1320-122612-0012    160 no-token-loop rawW  30 lspW  30 trunc=0
+A 1320-122612-0012    320 no-token-loop rawW  30 lspW  30 trunc=0
+A 1320-122612-0012   1000 no-token-loop rawW  30 lspW  30 trunc=0
+A 8463-294825-0002    160 loop@37 audio=6.08s onsetTok=5 unit=['ON'] x27 eosP=0.00508 eosRank=2 rawW 678 lspW 195 trunc=24
+A 8463-294825-0002    320 loop@18 audio=6.08s onsetTok=6 unit=['ON'] x26 eosP=0.00238 eosRank=2 rawW 323 lspW 179 trunc=12
+A 8463-294825-0002   1000 no-token-loop rawW  23 lspW  23 trunc=0
+A 237-126133-0010     160 loop@27 audio=4.48s onsetTok=9 unit=[' TO'] x23 eosP=0.0644 eosRank=4 rawW  52 lspW  52 trunc=2
+A 237-126133-0010     320 loop@13 audio=4.48s onsetTok=10 unit=[' TO'] x22 eosP=0.0591 eosRank=3 rawW 120 lspW 112 trunc=6
+A 237-126133-0010    1000 no-token-loop rawW  20 lspW  20 trunc=0
+A 6930-75918-0004     160 no-token-loop rawW  31 lspW  31 trunc=0
+A 6930-75918-0004     320 no-token-loop rawW  31 lspW  31 trunc=0
+A 6930-75918-0004    1000 no-token-loop rawW  31 lspW  31 trunc=0
+A 533-131564-0006     160 loop@11 audio=1.92s onsetTok=15 unit=['LE', 'LE', ' LE'] x5 eosP=0.0169 eosRank=7 rawW 372 lspW  69 trunc=16
+A 533-131564-0006     320 loop@5 audio=1.92s onsetTok=15 unit=['LE', 'LE', ' LE'] x5 eosP=0.0169 eosRank=7 rawW 175 lspW  63 trunc=8
+A 533-131564-0006    1000 no-token-loop rawW  10 lspW  10 trunc=0
+A 8280-266249-0065    160 no-token-loop rawW 456 lspW 435 trunc=7
+A 8280-266249-0065    320 no-token-loop rawW  56 lspW  56 trunc=0
+A 8280-266249-0065   1000 no-token-loop rawW  67 lspW  67 trunc=0
+B 61-70970-0000       160 no-token-loop rawW  22 lspW  22 trunc=0
+B 61-70970-0000       320 loop@10 audio=3.52s onsetTok=9 unit=['ON'] x23 eosP=0.000391 eosRank=16 rawW 201 lspW 201 trunc=6
+B 61-70970-0000      1000 no-token-loop rawW  22 lspW  22 trunc=0
+B 1320-122612-0012    160 no-token-loop rawW  38 lspW  38 trunc=0
+B 1320-122612-0012    320 loop@5 audio=1.92s onsetTok=12 unit=["'T"] x6 eosP=0.0569 eosRank=1 rawW 299 lspW 285 trunc=24
+B 1320-122612-0012   1000 no-token-loop rawW  30 lspW  30 trunc=0
+B 8463-294825-0002    160 loop@37 audio=6.08s onsetTok=5 unit=['ON'] x27 eosP=0.00733 eosRank=2 rawW 635 lspW 283 trunc=23
+B 8463-294825-0002    320 loop@18 audio=6.08s onsetTok=6 unit=['ON'] x26 eosP=0.00354 eosRank=2 rawW 315 lspW 309 trunc=11
+B 8463-294825-0002   1000 no-token-loop rawW  23 lspW  23 trunc=0
+B 237-126133-0010     160 loop@27 audio=4.48s onsetTok=28 unit=[' TO'] x3 eosP=6.89e-08 eosRank=1593 rawW 319 lspW  34 trunc=12
+B 237-126133-0010     320 loop@13 audio=4.48s onsetTok=10 unit=[' TO'] x22 eosP=0.053 eosRank=5 rawW 121 lspW 100 trunc=6
+B 237-126133-0010    1000 no-token-loop rawW  20 lspW  20 trunc=0
+B 6930-75918-0004     160 no-token-loop rawW  31 lspW  31 trunc=0
+B 6930-75918-0004     320 no-token-loop rawW  31 lspW  31 trunc=0
+B 6930-75918-0004    1000 no-token-loop rawW  31 lspW  31 trunc=0
+B 533-131564-0006     160 loop@11 audio=1.92s onsetTok=6 unit=['LE'] x16 eosP=0.00844 eosRank=4 rawW 366 lspW  77 trunc=17
+B 533-131564-0006     320 loop@5 audio=1.92s onsetTok=6 unit=['LE'] x16 eosP=0.00844 eosRank=4 rawW 164 lspW 164 trunc=8
+B 533-131564-0006    1000 no-token-loop rawW  11 lspW  11 trunc=0
+B 8280-266249-0065    160 no-token-loop rawW 433 lspW 417 trunc=10
+B 8280-266249-0065    320 no-token-loop rawW  56 lspW  56 trunc=0
+B 8280-266249-0065   1000 no-token-loop rawW  67 lspW  67 trunc=0
+C 61-70970-0000       160 no-token-loop rawW  22 lspW  22 trunc=0
+C 61-70970-0000       320 loop@10 audio=3.52s onsetTok=9 unit=['ON'] x23 eosP=0.000391 eosRank=16 rawW 201 lspW 201 trunc=6
+C 61-70970-0000      1000 no-token-loop rawW  22 lspW  22 trunc=0
+C 1320-122612-0012    160 no-token-loop rawW  38 lspW  38 trunc=0
+C 1320-122612-0012    320 loop@5 audio=1.92s onsetTok=12 unit=["'T"] x6 eosP=0.0569 eosRank=1 rawW 299 lspW 285 trunc=24
+C 1320-122612-0012   1000 no-token-loop rawW  30 lspW  30 trunc=0
+C 8463-294825-0002    160 loop@37 audio=6.08s onsetTok=5 unit=['ON'] x27 eosP=0.00733 eosRank=2 rawW 635 lspW 283 trunc=23
+C 8463-294825-0002    320 loop@18 audio=6.08s onsetTok=6 unit=['ON'] x26 eosP=0.00354 eosRank=2 rawW 315 lspW 309 trunc=11
+C 8463-294825-0002   1000 no-token-loop rawW  23 lspW  23 trunc=0
+C 237-126133-0010     160 loop@27 audio=4.48s onsetTok=28 unit=[' TO'] x3 eosP=6.89e-08 eosRank=1593 rawW 319 lspW  34 trunc=12
+C 237-126133-0010     320 loop@13 audio=4.48s onsetTok=10 unit=[' TO'] x22 eosP=0.053 eosRank=5 rawW 121 lspW 100 trunc=6
+C 237-126133-0010    1000 no-token-loop rawW  20 lspW  20 trunc=0
+C 6930-75918-0004     160 no-token-loop rawW  31 lspW  31 trunc=0
+C 6930-75918-0004     320 no-token-loop rawW  31 lspW  31 trunc=0
+C 6930-75918-0004    1000 no-token-loop rawW  31 lspW  31 trunc=0
+C 533-131564-0006     160 loop@11 audio=1.92s onsetTok=6 unit=['LE'] x16 eosP=0.00844 eosRank=4 rawW 366 lspW  77 trunc=17
+C 533-131564-0006     320 loop@5 audio=1.92s onsetTok=6 unit=['LE'] x16 eosP=0.00844 eosRank=4 rawW 164 lspW 164 trunc=8
+C 533-131564-0006    1000 no-token-loop rawW  11 lspW  11 trunc=0
+C 8280-266249-0065    160 no-token-loop rawW 433 lspW 417 trunc=10
+C 8280-266249-0065    320 no-token-loop rawW  56 lspW  56 trunc=0
+C 8280-266249-0065   1000 no-token-loop rawW  67 lspW  67 trunc=0
+wrote artifacts/stage1/base3_loop_trace_summary_all.json

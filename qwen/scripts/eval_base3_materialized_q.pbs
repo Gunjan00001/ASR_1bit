@@ -1,0 +1,60 @@
+#!/bin/bash
+#PBS -N asr1bit-base3-B
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/base3_B_q.out
+#
+# Diagnostic path B: original model with Q explicitly materialized in memory.
+# This is opt-in only; it does not modify the checkpoint or default baseline.
+# Compare B against the already measured packed path C and original A.
+#
+# Submit: qsub scripts/eval_base3_materialized_q.pbs
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+CKPT=data/checkpoints/qat_stream_aligned17b12/step1600.pt
+LOG=artifacts/stage3/eval_base3_materialized_q.log
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum "$CKPT"
+} | tee "$LOG"
+
+for CFG in clean other; do
+  OUT="artifacts/stage1/streaming_materialized_q_${CFG}.json"
+  echo "=== diagnostic B (materialized Q): $CFG ===" | tee -a "$LOG"
+  "$PY" scripts/eval_streaming.py \
+    --model Qwen/Qwen3-ASR-1.7B \
+    --checkpoint "$CKPT" \
+    --policy decoder_attn_ffn \
+    --bit-width 1.58 \
+    --group-size 0 \
+    --materialize-effective 1 \
+    --device cuda:0 \
+    --n 50 \
+    --config "$CFG" \
+    --chunk-ms 320 \
+    --max-new-tokens 32 \
+    --unfixed-token-num 5 \
+    --lsp-margin-words 3 \
+    --lsp-truncate-loops 1 \
+    --conditions quantized \
+    --out "$OUT" \
+    2>&1 | tee -a "$LOG"
+  RC=${PIPESTATUS[0]}
+  if [ "$RC" -ne 0 ] || [ ! -s "$OUT" ]; then
+    echo "diagnostic B failed for $CFG (exit $RC)" | tee -a "$LOG"
+    exit 3
+  fi
+done

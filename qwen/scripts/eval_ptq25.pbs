@@ -1,0 +1,48 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq25-eval
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/ptq25_eval.out
+#
+# Official 50-utt diagnostic evaluation of the 2.5-bit calibrated-PTQ plan.
+# The model uses fixed PTQ codes/scales; no training and no per-forward
+# requantization. The protocol matches the baseline: 320 ms, unfixed 5,
+# LSP margin 3 + loop truncation, greedy, 32 tokens/chunk.
+#
+# Prerequisite: artifacts/stage1/ptq_fp16_calibrated8/allocation_plans.json
+# Submit: qsub scripts/eval_ptq25.pbs
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+LOG=artifacts/stage3/eval_ptq25.log
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PLAN=artifacts/stage1/ptq_fp16_calibrated8/allocation_plans.json
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+PICK="${QAT_GPU:-$PICK}"
+export CUDA_VISIBLE_DEVICES="$PICK"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,noheader
+} | tee "$LOG"
+for SPLIT in clean other; do
+  "$PY" scripts/eval_streaming.py \
+    --model Qwen/Qwen3-ASR-1.7B \
+    --ptq-plan "$PLAN" \
+    --ptq-target-bits 2.5 \
+    --ptq-granularity per_channel \
+    --chunk-ms 320 \
+    --n 50 \
+    --config "$SPLIT" \
+    --unfixed-token-num 5 \
+    --lsp-margin-words 3 \
+    --lsp-truncate-loops 1 \
+    --out "artifacts/stage1/streaming_ptq25_${SPLIT}.json" \
+    2>&1 | tee -a "$LOG"
+done

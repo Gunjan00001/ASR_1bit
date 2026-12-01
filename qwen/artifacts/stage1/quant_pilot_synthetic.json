@@ -1,0 +1,37 @@
+{
+  "runs": [
+    {
+      "bit_width": 1.58,
+      "seed": 0,
+      "steps": 150,
+      "initial_mse": 12.265097618103027,
+      "final_mse": 1.1307783126831055,
+      "relative_loss_drop": 0.907805192596747,
+      "seconds": 0.34067398123443127,
+      "int4_code_stats": {},
+      "wer": "NOT_RUN",
+      "note": "Synthetic CPU numerical pilot; not an ASR result."
+    },
+    {
+      "bit_width": 4.0,
+      "seed": 0,
+      "steps": 150,
+      "initial_mse": 12.287125587463379,
+      "final_mse": 0.21890789270401,
+      "relative_loss_drop": 0.9821839622989316,
+      "seconds": 0.20087739918380976,
+      "int4_code_stats": {
+        "layers": 2,
+        "levels": 16,
+        "unique_min": 16,
+        "unique_mean": 16.0,
+        "unique_max": 16
+      },
+      "wer": "NOT_RUN",
+      "note": "Synthetic CPU numerical pilot; not an ASR result."
+    }
+  ],
+  "comparison": "same seed, data, optimizer and 150 full-batch steps",
+  "wer": "NOT_RUN",
+  "warning": "Synthetic loss is not WER and cannot promote a model."
+}

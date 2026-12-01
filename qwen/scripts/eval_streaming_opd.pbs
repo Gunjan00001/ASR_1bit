@@ -1,0 +1,75 @@
+#!/bin/bash
+#PBS -N asr1bit-eval-opd
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=48gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/eval_opd.out
+#
+# WP1 decisive test — the *official* prefix algorithm (unfixed_token_num=5,
+# 32-token budget, 320 ms chunks) on the on-policy streaming-SFT checkpoint,
+# reported with the LSP emission policy (margin 3 words) for the append-only
+# commit latency / revision count.
+# WP3: add `-v CFG=other` to run the test-other half of the clean/other pair.
+# Usage: qsub scripts/eval_streaming_opd.pbs   (optionally -v CKPT=..., EVAL_GPU=n)
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+CKPT="${CKPT:-data/checkpoints/qat_stream_opd/last.pt}"
+CFG="${CFG:-clean}"
+TAG="${TAG:-}"
+TRUNC="${TRUNC:-0}"
+CHUNK="${CHUNK:-320}"
+SUFFIX=""
+[ "$CFG" = "other" ] && SUFFIX="_other"
+SUFFIX="${SUFFIX}$([ "$CHUNK" != "320" ] && echo "_c${CHUNK}")"
+LOG="artifacts/stage1/eval_streaming_opd${TAG}${SUFFIX}.log"
+
+if [ -x /tmp/asr1bit/miniconda3/bin/python ]; then
+  PY=/tmp/asr1bit/miniconda3/bin/python
+else
+  PY=/home/jiit_992401210050/miniconda3/bin/python
+fi
+if [ -d /tmp/asr1bit/models/Qwen3-ASR-0.6B ]; then
+  MODEL=/tmp/asr1bit/models/Qwen3-ASR-0.6B
+else
+  MODEL=Qwen/Qwen3-ASR-0.6B
+fi
+
+PICK=$(for _ in 1 2 3; do
+  nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits
+  sleep 1
+done | awk -F', ' '$2 < 45000 {u[$1]+=$3; m[$1]=$2} END {for (g in u) print u[g], m[g], g}' \
+  | sort -n | head -1 | awk '{print $3}')
+[ -z "$PICK" ] && PICK=$(nvidia-smi --query-gpu=index,memory.used --format=csv,noheader,nounits \
+  | sort -t, -k2 -n | head -1 | cut -d, -f1 | tr -d ' ')
+PICK="${EVAL_GPU:-$PICK}"
+export CUDA_VISIBLE_DEVICES="$PICK"
+
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | ckpt $CKPT | config $CFG | tag ${TAG:-none} | chunk ${CHUNK}ms | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,noheader
+} | tee "$LOG"
+
+"$PY" scripts/eval_streaming.py \
+  --model "$MODEL" \
+  --checkpoint "$CKPT" \
+  --policy decoder_attn_ffn \
+  --bit-width 1.58 \
+  --chunk-ms "$CHUNK" \
+  --n 50 \
+  --config "$CFG" \
+  --max-new-tokens 32 \
+  --unfixed-token-num 5 \
+  --lsp-margin-words 3 \
+  --lsp-truncate-loops "$TRUNC" \
+  --conditions quantized \
+  --out "artifacts/stage1/streaming_opd${TAG}${SUFFIX}_quantized.json" \
+  2>&1 | tee -a "$LOG"

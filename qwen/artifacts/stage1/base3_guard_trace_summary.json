@@ -1,0 +1,490 @@
+{
+  "approx": {
+    "cases": [
+      {
+        "path": "A",
+        "id": "8463-294825-0002",
+        "loop_chunks": 15,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 11,
+        "latency_chunks": 2
+      },
+      {
+        "path": "A",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "A",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 8,
+        "latency_chunks": 1
+      },
+      {
+        "path": "B",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 11,
+        "events": 7,
+        "latency_chunks": 1
+      },
+      {
+        "path": "B",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 26,
+        "latency_chunks": 1
+      },
+      {
+        "path": "B",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 11,
+        "latency_chunks": 2
+      },
+      {
+        "path": "B",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 8,
+        "latency_chunks": 1
+      },
+      {
+        "path": "C",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 11,
+        "events": 7,
+        "latency_chunks": 1
+      },
+      {
+        "path": "C",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 26,
+        "latency_chunks": 1
+      },
+      {
+        "path": "C",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 11,
+        "latency_chunks": 2
+      },
+      {
+        "path": "C",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 8,
+        "latency_chunks": 1
+      }
+    ],
+    "false_positive_cases": []
+  },
+  "eos": {
+    "cases": [
+      {
+        "path": "A",
+        "id": "8463-294825-0002",
+        "loop_chunks": 15,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "A",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": null,
+        "events": 0,
+        "latency_chunks": null
+      },
+      {
+        "path": "A",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 10,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": null,
+        "events": 0,
+        "latency_chunks": null
+      },
+      {
+        "path": "B",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": null,
+        "events": 0,
+        "latency_chunks": null
+      },
+      {
+        "path": "C",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 10,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 1,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": null,
+        "events": 0,
+        "latency_chunks": null
+      },
+      {
+        "path": "C",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": null,
+        "events": 0,
+        "latency_chunks": null
+      }
+    ],
+    "false_positive_cases": []
+  },
+  "state": {
+    "cases": [
+      {
+        "path": "A",
+        "id": "8463-294825-0002",
+        "loop_chunks": 15,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 3,
+        "latency_chunks": 2
+      },
+      {
+        "path": "A",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 14,
+        "events": 1,
+        "latency_chunks": 1
+      },
+      {
+        "path": "A",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 9,
+        "events": 1,
+        "latency_chunks": 4
+      },
+      {
+        "path": "B",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 14,
+        "events": 2,
+        "latency_chunks": 4
+      },
+      {
+        "path": "B",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 24,
+        "events": 7,
+        "latency_chunks": 19
+      },
+      {
+        "path": "B",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 3,
+        "latency_chunks": 2
+      },
+      {
+        "path": "B",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 14,
+        "events": 1,
+        "latency_chunks": 1
+      },
+      {
+        "path": "B",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 7,
+        "events": 1,
+        "latency_chunks": 2
+      },
+      {
+        "path": "C",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 14,
+        "events": 2,
+        "latency_chunks": 4
+      },
+      {
+        "path": "C",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 24,
+        "events": 7,
+        "latency_chunks": 19
+      },
+      {
+        "path": "C",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 20,
+        "events": 3,
+        "latency_chunks": 2
+      },
+      {
+        "path": "C",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 14,
+        "events": 1,
+        "latency_chunks": 1
+      },
+      {
+        "path": "C",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 7,
+        "events": 1,
+        "latency_chunks": 2
+      }
+    ],
+    "false_positive_cases": []
+  },
+  "combined": {
+    "cases": [
+      {
+        "path": "A",
+        "id": "8463-294825-0002",
+        "loop_chunks": 15,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 12,
+        "latency_chunks": 0
+      },
+      {
+        "path": "A",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "A",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 9,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 10,
+        "events": 8,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 27,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 12,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "B",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 8,
+        "latency_chunks": 1
+      },
+      {
+        "path": "C",
+        "id": "61-70970-0000",
+        "loop_chunks": 9,
+        "first_loop": 10,
+        "first_event": 10,
+        "events": 8,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "1320-122612-0012",
+        "loop_chunks": 28,
+        "first_loop": 5,
+        "first_event": 5,
+        "events": 27,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "8463-294825-0002",
+        "loop_chunks": 14,
+        "first_loop": 18,
+        "first_event": 18,
+        "events": 12,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "237-126133-0010",
+        "loop_chunks": 5,
+        "first_loop": 13,
+        "first_event": 13,
+        "events": 5,
+        "latency_chunks": 0
+      },
+      {
+        "path": "C",
+        "id": "533-131564-0006",
+        "loop_chunks": 9,
+        "first_loop": 5,
+        "first_event": 6,
+        "events": 8,
+        "latency_chunks": 1
+      }
+    ],
+    "false_positive_cases": []
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "experiment": "base3_final_validation",
+  "date": "2026-11-01",
+  "artifacts": {
+    "checkpoint": {
+      "path": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+      "sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+      "expected": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+      "bytes": 5637272841
+    },
+    "canonical": {
+      "path": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+      "sha256": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb",
+      "expected": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb",
+      "bytes": 1539710262
+    },
+    "old": {
+      "path": "artifacts/stage1/base3_b12_step1600.a3p",
+      "sha256": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5",
+      "expected": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5",
+      "bytes": 1539710099
+    }
+  },
+  "canonical_rule": "gamma=fp32(exp_fp64(log_scale)) clamped [1e-8,1]; ratio=fp64(weight)/fp64(gamma); round-half-to-even; clamp [-1,1]",
+  "verification": {
+    "layers": 196,
+    "elements": 1409286144,
+    "canonical_vs_packed_code_differences": 0,
+    "b_vs_c_effective_weight_differences": 0,
+    "max_effective_weight_error": 0.0,
+    "exact_half_ratio_count": 34
+  },
+  "parameter_parity": {
+    "pass": true,
+    "quantized_layers_checked": 196,
+    "nonternary_tensors_checked": 512,
+    "ternary_code_mismatch_layers": 0,
+    "max_effective_weight_abs_diff": 0.0,
+    "max_nonternary_abs_diff": 0.0,
+    "mismatches": [],
+    "mismatch_count": 0,
+    "note": "Raw fp32 QAT shadows are not stored; parity is on canonical ternary codes and effective weight codes*gamma."
+  },
+  "loader": {
+    "manifest_open_validate_sec": 0.0109412781894207,
+    "ternary_decode_sec": 5.259080160409212,
+    "nonternary_decode_sec": 3.033497102558613,
+    "total_read_sec": 8.303518541157246,
+    "ternary_elements": 1409286144,
+    "ternary_bytes": 281857324,
+    "nonternary_elements": 628766336,
+    "nonternary_bytes": 1257532672,
+    "ternary_megabytes_per_sec": 53.59441487921122,
+    "nonternary_megabytes_per_sec": 414.5488291184884,
+    "file_bytes": 1539710262,
+    "ternary_layers": 196,
+    "nonternary_entries": 511,
+    "alias_count": 1
+  },
+  "storage": {
+    "file_bytes": 1539710262,
+    "ternary_bytes": 281857324,
+    "nonternary_bytes": 1257532672,
+    "effective_bits_per_parameter": 6.0438493203079835,
+    "same_layout_2bit_estimate": 1610174474
+  },
+  "problematic_index": {
+    "layer": "thinker.model.layers.2.self_attn.q_proj",
+    "row_col": [
+      656,
+      300
+    ],
+    "weight": -0.011211405508220196,
+    "log_scale": -3.7976765632629395,
+    "canonical_code": -1
+  },
+  "tests": {
+    "pytest": "484 passed, 2 skipped",
+    "ruff": "clean",
+    "note": "Recorded from the local run; rerun the commands in \u00a77."
+  },
+  "checks": {
+    "checkpoint_hash": true,
+    "canonical_hash": true,
+    "old_hash": true,
+    "canonical_vs_packed_codes_equal": true,
+    "b_vs_c_effective_weights_equal": true,
+    "b_vs_c_max_weight_error_zero": true,
+    "parameter_parity_pass": true,
+    "quantized_layers_196": true,
+    "nonternary_tensors_512": true,
+    "ternary_code_mismatch_zero": true,
+    "problematic_index_code_minus_one": true,
+    "problematic_weight_matches": true,
+    "problematic_log_scale_matches": true
+  },
+  "pass": true,
+  "wer": "see the completed evaluation reports; this file does not claim WER"
+}

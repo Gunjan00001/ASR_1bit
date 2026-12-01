@@ -1,0 +1,3544 @@
+{
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "packed": "artifacts/stage1/base3_b12_step1600.a3p",
+  "packed_sha256": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5",
+  "layers": [
+    {
+      "layer": "thinker.model.layers.0.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.0.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.1.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.2.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.3.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.4.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.5.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.6.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.7.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.8.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.9.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.10.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.11.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.12.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.13.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.14.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.15.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.16.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.17.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.18.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.19.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.20.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.21.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.22.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.23.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.24.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.25.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.26.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.self_attn.q_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.self_attn.k_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.self_attn.v_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          1024,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 2097152,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.self_attn.o_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 4194304,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.mlp.gate_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.mlp.up_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          6144,
+          2048
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    },
+    {
+      "layer": "thinker.model.layers.27.mlp.down_proj",
+      "gpu_vs_cpu": {
+        "shape": [
+          2048,
+          6144
+        ],
+        "dtype": "torch.float32",
+        "differing": 0,
+        "elements": 12582912,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0
+      },
+      "codes_equal": true,
+      "packed_codes_equal_cpu": true,
+      "packed_codes_equal_gpu": true
+    }
+  ],
+  "code_elements": 1409286144,
+  "gpu_vs_cpu_differing": 0,
+  "first_differing_layer": null,
+  "layers_differing": [],
+  "all_packed_codes_equal_cpu": true,
+  "all_packed_codes_equal_gpu": true,
+  "wer": "NOT_RUN",
+  "note": "Code-generation diagnostic only; no ASR evaluation."
+}

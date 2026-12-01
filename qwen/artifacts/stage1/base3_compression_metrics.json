@@ -1,0 +1,48 @@
+{
+  "artifact": "base3_b12_step1600_canonical.a3p",
+  "sha256": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb",
+  "bytes": {
+    "checkpoint_fp32_shadows": 5637272841,
+    "canonical_base3": 1539710262,
+    "old_precanonical_base3": 1539710099,
+    "bf16_deployed_reference": 4699000000,
+    "historical_2bit_total": 2232271152,
+    "same_layout_2bit_total": 1610174474,
+    "ternary_packed_weights": 281857324,
+    "same_layout_2bit_weight_slots": 352321536,
+    "nonternary_bf16_state": 1257532672,
+    "scales_fp32": 784,
+    "manifest_json": 252270,
+    "zip_and_padding_overhead": 67212
+  },
+  "parameters": {
+    "unique_represented": 2038052480,
+    "logical_duplicate_inclusive": 2349000000
+  },
+  "bits_per_parameter": {
+    "unique_basis": 6.0438493203079835,
+    "logical_duplicate_inclusive_basis": 5.243798252873563
+  },
+  "compression_ratios": {
+    "vs_fp32_checkpoint": 3.66125561420724,
+    "vs_bf16_deployed": 3.0518728854195296,
+    "vs_historical_2bit_total": 1.4497994896133257,
+    "vs_same_layout_2bit_total": 1.0457645920398497,
+    "ternary_field_vs_2bit_slots": 1.2499995778005755
+  },
+  "savings": {
+    "vs_fp32_checkpoint_bytes": 4097562579,
+    "vs_bf16_deployed_bytes": 3159289738,
+    "vs_historical_2bit_bytes": 692560890,
+    "vs_same_layout_2bit_bytes": 70464212,
+    "ternary_field_vs_2bit_slots_bytes": 70464212,
+    "ternary_field_vs_2bit_slots_percent": 19.999972979227703,
+    "vs_same_layout_2bit_percent": 4.3761848878992975
+  },
+  "shares": {
+    "nonternary_fraction_of_file": 0.8167333186222538,
+    "ternary_fraction_of_file": 0.18305867730847142,
+    "metadata_fraction_of_file": 0.00020800406927469058
+  },
+  "near_optimal_note": "5 trits/byte = 1.6 bits/trit; log2(3)=1.58496 bits/trit; gap 0.015 bits/trit (~0.95% of the ternary field)."
+}

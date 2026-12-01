@@ -1,0 +1,128 @@
+{
+  "experiment": "quantization_pilots_20261130",
+  "date": "2026-11-30",
+  "branch": "quant-methods",
+  "baseline": {
+    "clean": 15.1483,
+    "other": 18.9773,
+    "n": 50,
+    "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+    "sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345"
+  },
+  "int4_pilot": {
+    "jobs": [
+      "12894",
+      "12895"
+    ],
+    "status": "already run 2026-10-27; not re-run",
+    "int4": {
+      "steps": 100,
+      "max_grad_norm": 711.6066284179688,
+      "last_grad_norm": 131.2501678466797,
+      "loss_first": 0.10374564677476883,
+      "loss_min": 0.09131985902786255,
+      "loss_last": 2.9096295833587646,
+      "qat_seconds": 60.778992999345064,
+      "peak_gpu_bytes": 47539119104
+    },
+    "ternary_control": {
+      "steps": 100,
+      "max_grad_norm": 82.11582946777344,
+      "last_grad_norm": 30.717388153076172,
+      "loss_first": 0.10374564677476883,
+      "loss_min": 0.08883876353502274,
+      "loss_last": 1.1432393789291382,
+      "qat_seconds": 59.30733705125749,
+      "peak_gpu_bytes": 47531792896
+    },
+    "formal_abort_criteria": "PASS (max grad 711.6 < 1000, not consecutive; no non-finite; 196 layers; 16/16 levels; checkpoint reload verified)",
+    "code_stats": {
+      "layers": 196,
+      "levels": 16,
+      "unique_min": 16,
+      "unique_mean": 16.0,
+      "unique_max": 16
+    },
+    "checkpoint": {
+      "path": "data/checkpoints/qat_4bit_pilot100_lsq/last.pt",
+      "bytes": 5637261905,
+      "step": 100,
+      "tensors": 392,
+      "nonfinite": 0
+    },
+    "storage_estimate": {
+      "packed_bytes": 2585000000,
+      "effective_bits_per_param": 8.8,
+      "note": "from docs/quantization_research_decision.md; 2.585 GB > ternary 2.232 GB"
+    },
+    "official_wer": "NOT RUN (eval_n=2 is not a WER result)"
+  },
+  "ptq_2_5": {
+    "job": "17137",
+    "status": "completed",
+    "n": 50,
+    "chunk_ms": 320,
+    "grid": "per_channel affine, mixed 2/3/4/8 bits (119 layers at 2-bit)",
+    "clean": {
+      "wer": 625.8474576271187,
+      "cer": 770.5940204563336,
+      "rtf_decode": 1.8582742980576428,
+      "loop_truncations": 6,
+      "delta_vs_b12": 610.6992,
+      "bootstrap_95ci": [
+        572.1519,
+        649.0482
+      ],
+      "worse_utterances": 50,
+      "note": "compare_wer labels are inverted; recomputed counts here"
+    },
+    "other": {
+      "wer": 557.0454545454545,
+      "cer": 797.1277065841803,
+      "rtf_decode": 1.8640350306008775,
+      "loop_truncations": 3,
+      "delta_vs_b12": 538.0682,
+      "bootstrap_95ci": [
+        501.8428,
+        577.1139
+      ],
+      "worse_utterances": 50,
+      "note": "compare_wer labels are inverted; recomputed counts here"
+    },
+    "storage": {
+      "total_model_bytes": 2322644904,
+      "effective_bits_per_param": 7.909,
+      "note": "larger than the 2.232 GB ternary baseline"
+    },
+    "decision": "REJECT: both splits catastrophically worse than baseline"
+  },
+  "ptq_4_0_diagnostic": {
+    "job": "17138",
+    "status": "completed",
+    "n": 10,
+    "split": "clean",
+    "chunk_ms": 320,
+    "wer": 211.7948717948718,
+    "cer": 116.23376623376625,
+    "rtf_decode": 19.514969978625484,
+    "loop_truncations": 139,
+    "interpretation": "collapse persists at 4-bit; not an inference-path artefact"
+  },
+  "ptq_8_0_control": {
+    "job": "17139",
+    "status": "completed",
+    "n": 5,
+    "split": "clean",
+    "chunk_ms": 320,
+    "wer": 5.1020408163265305,
+    "cer": 1.4141414141414141,
+    "rtf_decode": 4.840828716731251,
+    "loop_truncations": 0,
+    "interpretation": "path validated: 8-bit PTQ recovers sane output (WER 5.10, 0 loops)"
+  },
+  "conclusion": {
+    "ptq": "NO-GO; branch closed (acceptance requires both splits below 15.148/18.977)",
+    "int4": "pilot formally passed but gradients are ~9x the ternary control; full 2000-step run requires approval",
+    "tooling_note": "scripts/compare_wer.py inverts candidate_better/worse counts; WER/delta/CI are correct"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "source": [
+      "/tmp/asr1bit/hf/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00001-of-00002.safetensors",
+      "/tmp/asr1bit/hf/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00002-of-00002.safetensors"
+    ],
+    "source_kind": "safetensors_shards",
+    "granularity": "per_channel",
+    "group_size": null,
+    "bits": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "target_bits": [
+      2.5,
+      3.0,
+      4.0
+    ],
+    "quantized_layers": 196,
+    "quantized_params": 1409286144,
+    "calibration": "USED:artifacts/stage1/ptq_calibration_cpu.json",
+    "calibration_note": "ActivationObserver is implemented and tested; if --calibration is absent, task sensitivity is the committed first-order screen from the calibration train split and reconstruction is weight-only.",
+    "activation_weighted_reconstruction": true,
+    "sensitivity_layers_missing": [],
+    "wer": "NOT_RUN"
+  },
+  "layers": 196,
+  "plans": [
+    {
+      "target_average_bits": 2.5,
+      "average_bits": 2.5,
+      "quantized_bytes": 442695680,
+      "weighted_reconstruction_error": 0.16025221595061287,
+      "total_model_bytes": 2322644904,
+      "effective_bits_per_param": 7.909364332819937
+    },
+    {
+      "target_average_bits": 3.0,
+      "average_bits": 3.0,
+      "quantized_bytes": 530776064,
+      "weighted_reconstruction_error": 0.06488046033525419,
+      "total_model_bytes": 2410725288,
+      "effective_bits_per_param": 8.20930680204152
+    },
+    {
+      "target_average_bits": 4.0,
+      "average_bits": 4.0,
+      "quantized_bytes": 706936832,
+      "weighted_reconstruction_error": 0.024863475223538354,
+      "total_model_bytes": 2586886056,
+      "effective_bits_per_param": 8.809191740484682
+    }
+  ],
+  "wer": "NOT_RUN",
+  "warning": "Reconstruction error is a weight-space diagnostic, not WER.",
+  "artifacts": {
+    "layer_json": "artifacts/stage1/ptq_fp16_calibrated/layer_reconstruction.json",
+    "layer_csv": "artifacts/stage1/ptq_fp16_calibrated/layer_reconstruction.csv",
+    "plan_json": "artifacts/stage1/ptq_fp16_calibrated/allocation_plans.json",
+    "summary_json": "artifacts/stage1/ptq_fp16_calibrated/diagnostic_summary.json"
+  }
+}

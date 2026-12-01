@@ -1,0 +1,38 @@
+{
+  "experiment": "base3_loop_interventions",
+  "data_split": "validation",
+  "config": "clean",
+  "n": 100,
+  "packed": null,
+  "gpu": "1",
+  "job_id": "14108.jiit-master",
+  "host": "jiit-gpu01",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "protocol": {
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "conditions": [
+      "quantized"
+    ],
+    "split": "validation"
+  },
+  "interventions": [
+    "base",
+    "rep1.1",
+    "rep1.2",
+    "ngram4",
+    "ngram3"
+  ],
+  "outputs": [
+    "base_clean.json",
+    "ngram3_clean.json",
+    "ngram4_clean.json",
+    "rep1.1_clean.json",
+    "rep1.2_clean.json"
+  ],
+  "note": "Dev-only selection run; final test confirmation is separate."
+}

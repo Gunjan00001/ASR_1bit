@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -N asr1bit-gpu-codes
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=32gb
+#PBS -l walltime=00:40:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/base3_gpu_codes.out
+#
+# Targeted CPU-vs-GPU ternary code audit; no full model, no ASR eval.
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PICK=$(bash scripts/pick_gpu_wait.sh 10000 "${PICK_WAIT_MIN:-60}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+echo "host $(hostname) gpu $CUDA_VISIBLE_DEVICES job ${PBS_JOBID:-local} $(date)" | tee artifacts/stage3/gpu_code_audit.log
+nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader | tee -a artifacts/stage3/gpu_code_audit.log
+"$PY" scripts/audit_gpu_ternary_codes.py 2>&1 | tee -a artifacts/stage3/gpu_code_audit.log

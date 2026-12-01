@@ -1,0 +1,25 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq8
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# R0a: official 50-utt eval of the all-196-layer 8-bit PTQ plan.
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"; cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src" TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+LOG=artifacts/stage3/eval_ptq8.log
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{ echo "=== $(hostname) | GPU $CUDA_VISIBLE_DEVICES | $(date) ==="; nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader; } | tee "$LOG"
+for CFG in clean other; do
+  "$PY" scripts/eval_streaming.py --model Qwen/Qwen3-ASR-1.7B \
+    --ptq-plan artifacts/stage1/ptq_diag8_plan.json --ptq-target-bits 8.0 \
+    --ptq-granularity per_channel --chunk-ms 320 --n 50 --config "$CFG" \
+    --unfixed-token-num 5 --lsp-margin-words 3 --lsp-truncate-loops 1 \
+    --out "artifacts/stage1/streaming_ptq8_${CFG}.json" 2>&1 | tee -a "$LOG"
+  [ "${PIPESTATUS[0]}" -ne 0 ] && exit 3
+done
+echo "=== ptq8 done $(date) ===" | tee -a "$LOG"

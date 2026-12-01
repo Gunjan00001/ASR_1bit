@@ -1,0 +1,3569 @@
+{
+  "experiment": "base3_loop_trace_summary",
+  "traces": "artifacts/stage1/base3_loop_traces_320.json",
+  "summary": [
+    {
+      "path": "A",
+      "utterance_id": "61-70970-0000",
+      "reference": "YOUNG FITZOOTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SO SOON AS HE HAD COME OUT FROM HIS CONVERSE WITH THE SQUIRE",
+      "chunk_ms": 320,
+      "final_raw_words": 22,
+      "final_lsp_words": 22,
+      "lsp_revisions": 7,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "A",
+      "utterance_id": "1320-122612-0012",
+      "reference": "EXTINGUISHED BRANDS WERE LYING AROUND A SPRING THE OFFALS OF A DEER WERE SCATTERED ABOUT THE PLACE AND THE TREES BORE EVIDENT MARKS OF HAVING BEEN BROWSED BY THE HORSES",
+      "chunk_ms": 320,
+      "final_raw_words": 30,
+      "final_lsp_words": 30,
+      "lsp_revisions": 13,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "A",
+      "utterance_id": "237-126133-0010",
+      "reference": "OH YOU ARE THE DEAREST AND BEST MISTER KING I EVER SAW BUT HOW DID YOU MAKE MAMMY LET HER COME",
+      "chunk_ms": 320,
+      "final_raw_words": 120,
+      "final_lsp_words": 112,
+      "lsp_revisions": 6,
+      "lsp_loop_truncations": 6,
+      "loop_chunk_count": 5,
+      "first_loop": {
+        "chunk": 13,
+        "audio_sec": 4.48,
+        "prompt_chars": 159,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+        "onset_token": 10,
+        "unit_ids": [
+          5146
+        ],
+        "unit_tokens": [
+          " TO"
+        ],
+        "repeats": 22,
+        "width": 1,
+        "onset_token_id": 5146,
+        "onset_token_text": " TO",
+        "onset_token_probability": 0.27015796303749084,
+        "onset_eos_probability": 0.05913589149713516,
+        "onset_eos_rank": 3,
+        "loop_min_eos_probability": 1.5752599438201287e-06,
+        "loop_max_eos_probability": 0.05913589149713516,
+        "generated_tokens": 32,
+        "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 159,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+          "onset_token": 10,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 22,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.27015796303749084,
+          "onset_eos_probability": 0.05913589149713516,
+          "onset_eos_rank": 3,
+          "loop_min_eos_probability": 1.5752599438201287e-06,
+          "loop_max_eos_probability": 0.05913589149713516,
+          "generated_tokens": 32,
+          "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 237,
+          "prompt_tail": "audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 2,
+          "unit_ids": [
+            5146,
+            46
+          ],
+          "unit_tokens": [
+            " TO",
+            "O"
+          ],
+          "repeats": 15,
+          "width": 2,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.3640870153903961,
+          "onset_eos_probability": 5.73572242501541e-06,
+          "onset_eos_rank": 713,
+          "loop_min_eos_probability": 2.2183694170507806e-07,
+          "loop_max_eos_probability": 5.73572242501541e-06,
+          "generated_tokens": 32,
+          "text": "O TO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 273,
+          "prompt_tail": "sistant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOO",
+          "onset_token": 1,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 31,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.12855136394500732,
+          "onset_eos_probability": 7.939120791888854e-07,
+          "onset_eos_rank": 1901,
+          "loop_min_eos_probability": 6.222735748906416e-08,
+          "loop_max_eos_probability": 7.939120791888854e-07,
+          "generated_tokens": 32,
+          "text": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.08,
+          "prompt_chars": 352,
+          "prompt_tail": " TO TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOOO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 0,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.5312681794166565,
+          "onset_eos_probability": 1.229643515898715e-07,
+          "onset_eos_rank": 2621,
+          "loop_min_eos_probability": 5.679378389800149e-08,
+          "loop_max_eos_probability": 1.983817696782353e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 19,
+          "audio_sec": 6.24,
+          "prompt_chars": 433,
+          "prompt_tail": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 13,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 9,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.6757090091705322,
+          "onset_eos_probability": 4.911723294753756e-08,
+          "onset_eos_rank": 3533,
+          "loop_min_eos_probability": 3.243953727860571e-08,
+          "loop_max_eos_probability": 1.739640111964036e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TO TOO TO TO TOO TO TO TO TO TO TO TO TO TOO TO TO TO TO TO TO TO TO TO"
+        }
+      ]
+    },
+    {
+      "path": "A",
+      "utterance_id": "533-131564-0006",
+      "reference": "NO I'D RATHER BE LIKE MYSELF BAD AS I AM",
+      "chunk_ms": 320,
+      "final_raw_words": 175,
+      "final_lsp_words": 63,
+      "lsp_revisions": 3,
+      "lsp_loop_truncations": 8,
+      "loop_chunk_count": 9,
+      "first_loop": {
+        "chunk": 5,
+        "audio_sec": 1.92,
+        "prompt_chars": 121,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+        "onset_token": 15,
+        "unit_ids": [
+          867,
+          867,
+          11148
+        ],
+        "unit_tokens": [
+          "LE",
+          "LE",
+          " LE"
+        ],
+        "repeats": 5,
+        "width": 3,
+        "onset_token_id": 867,
+        "onset_token_text": "LE",
+        "onset_token_probability": 0.40775546431541443,
+        "onset_eos_probability": 0.016948236152529716,
+        "onset_eos_rank": 7,
+        "loop_min_eos_probability": 0.0002954626106657088,
+        "loop_max_eos_probability": 0.016948236152529716,
+        "generated_tokens": 32,
+        "text": "NO I'D RATHERBELELELELELELELELELELELE LELELE LELELE LELELE LELELE LELE LE"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 5,
+          "audio_sec": 1.92,
+          "prompt_chars": 121,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+          "onset_token": 15,
+          "unit_ids": [
+            867,
+            867,
+            11148
+          ],
+          "unit_tokens": [
+            "LE",
+            "LE",
+            " LE"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.40775546431541443,
+          "onset_eos_probability": 0.016948236152529716,
+          "onset_eos_rank": 7,
+          "loop_min_eos_probability": 0.0002954626106657088,
+          "loop_max_eos_probability": 0.016948236152529716,
+          "generated_tokens": 32,
+          "text": "NO I'D RATHERBELELELELELELELELELELELE LELELE LELELE LELELE LELELE LELE LE"
+        },
+        {
+          "chunk": 6,
+          "audio_sec": 2.24,
+          "prompt_chars": 182,
+          "prompt_tail": "m_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELE LELELE LELELE LELELE LE",
+          "onset_token": 9,
+          "unit_ids": [
+            867,
+            867,
+            11148
+          ],
+          "unit_tokens": [
+            "LE",
+            "LE",
+            " LE"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.3287333846092224,
+          "onset_eos_probability": 0.007114943582564592,
+          "onset_eos_rank": 17,
+          "loop_min_eos_probability": 0.00016411489923484623,
+          "loop_max_eos_probability": 0.010221737436950207,
+          "generated_tokens": 32,
+          "text": "LELELELELELELELELELELE LELELE LELELE LELELE LELELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 7,
+          "audio_sec": 2.56,
+          "prompt_chars": 242,
+          "prompt_tail": "_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELE LELELE LELELE LELELE LELELELELELELELELELELELE LELELE LELELE LELELE LELELE LELE LELE",
+          "onset_token": 14,
+          "unit_ids": [
+            11148,
+            969
+          ],
+          "unit_tokens": [
+            " LE",
+            "AL"
+          ],
+          "repeats": 5,
+          "width": 2,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.6060346364974976,
+          "onset_eos_probability": 0.053209759294986725,
+          "onset_eos_rank": 2,
+          "loop_min_eos_probability": 0.0001220313788508065,
+          "loop_max_eos_probability": 0.053209759294986725,
+          "generated_tokens": 32,
+          "text": " LELE LELE LELE LELE LEAL LELE LEUEL LEAL LEAL LEAL LEAL LEAL LELE LEAL LEAL LELE"
+        },
+        {
+          "chunk": 8,
+          "audio_sec": 2.88,
+          "prompt_chars": 311,
+          "prompt_tail": "ELELELE LELELE LELELE LELELE LELELELELELELELELELELELE LELELE LELELE LELELE LELELE LELE LELE LELE LELE LELE LELE LEAL LELE LEUEL LEAL LEAL LEAL LEAL LEAL LELE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            867,
+            11148
+          ],
+          "unit_tokens": [
+            "LE",
+            " LE"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.2411644458770752,
+          "onset_eos_probability": 4.567814903566614e-05,
+          "onset_eos_rank": 547,
+          "loop_min_eos_probability": 4.834443643630948e-06,
+          "loop_max_eos_probability": 9.08400397747755e-05,
+          "generated_tokens": 32,
+          "text": "LE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 9,
+          "audio_sec": 3.2,
+          "prompt_chars": 378,
+          "prompt_tail": " LELELE LELELE LELE LELE LELE LELE LELE LELE LEAL LELE LEUEL LEAL LEAL LEAL LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE",
+          "onset_token": 20,
+          "unit_ids": [
+            11148,
+            11148,
+            969,
+            11148
+          ],
+          "unit_tokens": [
+            " LE",
+            " LE",
+            "AL",
+            " LE"
+          ],
+          "repeats": 3,
+          "width": 4,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.5702299475669861,
+          "onset_eos_probability": 7.330605058086803e-06,
+          "onset_eos_rank": 589,
+          "loop_min_eos_probability": 9.152967095360509e-07,
+          "loop_max_eos_probability": 7.330605058086803e-06,
+          "generated_tokens": 32,
+          "text": " LE LEAL LE LE LE LE LE LEAL LE LE LE LE LE LE LE LE LEAL LE LEAL LE LE LEAL LE LE LEAL LE"
+        },
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 454,
+          "prompt_tail": "LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE LEAL LE LE LE LE LE LEAL LE LE LE LE LE LE LE LE LEAL LE LEAL LE LE LEAL",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.663344144821167,
+          "onset_eos_probability": 7.686476237722673e-07,
+          "onset_eos_rank": 1019,
+          "loop_min_eos_probability": 4.286237356154743e-07,
+          "loop_max_eos_probability": 8.960437298810575e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 535,
+          "prompt_tail": "ELE LE LEAL LE LE LE LE LE LEAL LE LE LE LE LE LE LE LE LEAL LE LEAL LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.16229881346225739,
+          "onset_eos_probability": 4.044429431360186e-07,
+          "onset_eos_rank": 3233,
+          "loop_min_eos_probability": 1.4080391963489092e-07,
+          "loop_max_eos_probability": 4.044429431360186e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 616,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.22631505131721497,
+          "onset_eos_probability": 2.307573225834858e-07,
+          "onset_eos_rank": 3124,
+          "loop_min_eos_probability": 1.4070884901684622e-07,
+          "loop_max_eos_probability": 2.666082536961767e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.215,
+          "prompt_chars": 697,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.20943056046962738,
+          "onset_eos_probability": 2.0991060978303722e-07,
+          "onset_eos_rank": 3186,
+          "loop_min_eos_probability": 8.41023606312774e-08,
+          "loop_max_eos_probability": 2.1051526744031435e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        }
+      ]
+    },
+    {
+      "path": "A",
+      "utterance_id": "8280-266249-0065",
+      "reference": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STEWARDS OF HIS BOUNTY AND THAT BECAUSE HE HAS SAID INASMUCH AS YE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BRETHREN YE HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILEGE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+      "chunk_ms": 320,
+      "final_raw_words": 56,
+      "final_lsp_words": 56,
+      "lsp_revisions": 16,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "A",
+      "utterance_id": "6930-75918-0004",
+      "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+      "chunk_ms": 320,
+      "final_raw_words": 31,
+      "final_lsp_words": 31,
+      "lsp_revisions": 8,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "B",
+      "utterance_id": "61-70970-0000",
+      "reference": "YOUNG FITZOOTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SO SOON AS HE HAD COME OUT FROM HIS CONVERSE WITH THE SQUIRE",
+      "chunk_ms": 320,
+      "final_raw_words": 201,
+      "final_lsp_words": 201,
+      "lsp_revisions": 4,
+      "lsp_loop_truncations": 6,
+      "loop_chunk_count": 9,
+      "first_loop": {
+        "chunk": 10,
+        "audio_sec": 3.52,
+        "prompt_chars": 168,
+        "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+        "onset_token": 9,
+        "unit_ids": [
+          711
+        ],
+        "unit_tokens": [
+          "ON"
+        ],
+        "repeats": 23,
+        "width": 1,
+        "onset_token_id": 711,
+        "onset_token_text": "ON",
+        "onset_token_probability": 0.9569330215454102,
+        "onset_eos_probability": 0.0003912793763447553,
+        "onset_eos_rank": 16,
+        "loop_min_eos_probability": 0.00038947290158830583,
+        "loop_max_eos_probability": 0.03856900706887245,
+        "generated_tokens": 32,
+        "text": "'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONON"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 168,
+          "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+          "onset_token": 9,
+          "unit_ids": [
+            711
+          ],
+          "unit_tokens": [
+            "ON"
+          ],
+          "repeats": 23,
+          "width": 1,
+          "onset_token_id": 711,
+          "onset_token_text": "ON",
+          "onset_token_probability": 0.9569330215454102,
+          "onset_eos_probability": 0.0003912793763447553,
+          "onset_eos_rank": 16,
+          "loop_min_eos_probability": 0.00038947290158830583,
+          "loop_max_eos_probability": 0.03856900706887245,
+          "generated_tokens": 32,
+          "text": "'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONON"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 227,
+          "prompt_tail": "io_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONON",
+          "onset_token": 0,
+          "unit_ids": [
+            711
+          ],
+          "unit_tokens": [
+            "ON"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 711,
+          "onset_token_text": "ON",
+          "onset_token_probability": 0.7027214765548706,
+          "onset_eos_probability": 0.0031640292145311832,
+          "onset_eos_rank": 9,
+          "loop_min_eos_probability": 0.0010697980178520083,
+          "loop_max_eos_probability": 0.012234851717948914,
+          "generated_tokens": 32,
+          "text": "ONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON ON ON ON ON ON"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 289,
+          "prompt_tail": "TZOUTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON",
+          "onset_token": 0,
+          "unit_ids": [
+            6197
+          ],
+          "unit_tokens": [
+            " ON"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.2829240560531616,
+          "onset_eos_probability": 0.005143560003489256,
+          "onset_eos_rank": 15,
+          "loop_min_eos_probability": 1.788688314263709e-05,
+          "loop_max_eos_probability": 0.005143560003489256,
+          "generated_tokens": 32,
+          "text": " ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 370,
+          "prompt_tail": "NONONONONONONONONONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON",
+          "onset_token": 0,
+          "unit_ids": [
+            6197
+          ],
+          "unit_tokens": [
+            " ON"
+          ],
+          "repeats": 23,
+          "width": 1,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.31252241134643555,
+          "onset_eos_probability": 0.00040109865949489176,
+          "onset_eos_rank": 69,
+          "loop_min_eos_probability": 7.990501217136625e-06,
+          "loop_max_eos_probability": 0.0010169818997383118,
+          "generated_tokens": 32,
+          "text": " ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON ON UNO'ON"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 448,
+          "prompt_tail": "N ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON",
+          "onset_token": 15,
+          "unit_ids": [
+            6197,
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " ON",
+            " O",
+            " NE"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.12674759328365326,
+          "onset_eos_probability": 0.00029131543124094605,
+          "onset_eos_rank": 173,
+          "loop_min_eos_probability": 1.9000110114575364e-05,
+          "loop_max_eos_probability": 0.00884663313627243,
+          "generated_tokens": 32,
+          "text": " ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE ON O NE ON O"
+        },
+        {
+          "chunk": 15,
+          "audio_sec": 5.12,
+          "prompt_chars": 513,
+          "prompt_tail": "ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE",
+          "onset_token": 0,
+          "unit_ids": [
+            6197,
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " ON",
+            " O",
+            " NE"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.2522679269313812,
+          "onset_eos_probability": 2.314787889190484e-05,
+          "onset_eos_rank": 579,
+          "loop_min_eos_probability": 5.088924808660522e-06,
+          "loop_max_eos_probability": 0.0007009058608673513,
+          "generated_tokens": 32,
+          "text": " ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE O NE O NE O"
+        },
+        {
+          "chunk": 16,
+          "audio_sec": 5.44,
+          "prompt_chars": 584,
+          "prompt_tail": " ON ON ON ON ON UNOIN ON ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE",
+          "onset_token": 0,
+          "unit_ids": [
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " O",
+            " NE"
+          ],
+          "repeats": 11,
+          "width": 2,
+          "onset_token_id": 506,
+          "onset_token_text": " O",
+          "onset_token_probability": 0.4220634996891022,
+          "onset_eos_probability": 9.753625818120781e-06,
+          "onset_eos_rank": 517,
+          "loop_min_eos_probability": 1.3378520407059113e-06,
+          "loop_max_eos_probability": 3.015172842424363e-05,
+          "generated_tokens": 32,
+          "text": " O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O NE O NE O NE"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 651,
+          "prompt_tail": "N O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O",
+          "onset_token": 5,
+          "unit_ids": [
+            6197,
+            6643,
+            46
+          ],
+          "unit_tokens": [
+            " ON",
+            " UN",
+            "O"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.22657883167266846,
+          "onset_eos_probability": 4.378173343866365e-06,
+          "onset_eos_rank": 884,
+          "loop_min_eos_probability": 4.887305067313719e-07,
+          "loop_max_eos_probability": 1.627831079531461e-05,
+          "generated_tokens": 32,
+          "text": " ON O NE ON O ON UNO ON UNO ON UNO ON UNO ON UNO O NE O NE O NE O NE O O NE O"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.075,
+          "prompt_chars": 716,
+          "prompt_tail": " O NE O NE ON O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O ON O NE ON O ON UNO ON UNO ON UNO ON UNO ON UNO O NE O NE O NE O",
+          "onset_token": 4,
+          "unit_ids": [
+            506,
+            7856,
+            506
+          ],
+          "unit_tokens": [
+            " O",
+            " NE",
+            " O"
+          ],
+          "repeats": 3,
+          "width": 3,
+          "onset_token_id": 506,
+          "onset_token_text": " O",
+          "onset_token_probability": 0.8073871731758118,
+          "onset_eos_probability": 2.3903614874143386e-06,
+          "onset_eos_rank": 522,
+          "loop_min_eos_probability": 4.4828922796114057e-07,
+          "loop_max_eos_probability": 2.9076036298647523e-05,
+          "generated_tokens": 32,
+          "text": " NE O O NE O NE O O NE O O NE O O NO O NE O NO O NO O NE O NO O NO ON O NE O NO"
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "utterance_id": "1320-122612-0012",
+      "reference": "EXTINGUISHED BRANDS WERE LYING AROUND A SPRING THE OFFALS OF A DEER WERE SCATTERED ABOUT THE PLACE AND THE TREES BORE EVIDENT MARKS OF HAVING BEEN BROWSED BY THE HORSES",
+      "chunk_ms": 320,
+      "final_raw_words": 299,
+      "final_lsp_words": 285,
+      "lsp_revisions": 10,
+      "lsp_loop_truncations": 24,
+      "loop_chunk_count": 28,
+      "first_loop": {
+        "chunk": 5,
+        "audio_sec": 1.92,
+        "prompt_chars": 121,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+        "onset_token": 12,
+        "unit_ids": [
+          17323
+        ],
+        "unit_tokens": [
+          "'T"
+        ],
+        "repeats": 6,
+        "width": 1,
+        "onset_token_id": 17323,
+        "onset_token_text": "'T",
+        "onset_token_probability": 0.7905107736587524,
+        "onset_eos_probability": 0.05690401792526245,
+        "onset_eos_rank": 1,
+        "loop_min_eos_probability": 2.1711680346925277e-06,
+        "loop_max_eos_probability": 0.2415638566017151,
+        "generated_tokens": 32,
+        "text": "EXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T H"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 5,
+          "audio_sec": 1.92,
+          "prompt_chars": 121,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+          "onset_token": 12,
+          "unit_ids": [
+            17323
+          ],
+          "unit_tokens": [
+            "'T"
+          ],
+          "repeats": 6,
+          "width": 1,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.7905107736587524,
+          "onset_eos_probability": 0.05690401792526245,
+          "onset_eos_rank": 1,
+          "loop_min_eos_probability": 2.1711680346925277e-06,
+          "loop_max_eos_probability": 0.2415638566017151,
+          "generated_tokens": 32,
+          "text": "EXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T H"
+        },
+        {
+          "chunk": 6,
+          "audio_sec": 2.24,
+          "prompt_chars": 177,
+          "prompt_tail": "m\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            17323
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            "'T"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.6418604254722595,
+          "onset_eos_probability": 0.0011812809389084578,
+          "onset_eos_rank": 8,
+          "loop_min_eos_probability": 7.486042932214332e-07,
+          "loop_max_eos_probability": 0.00309355347417295,
+          "generated_tokens": 32,
+          "text": " HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T"
+        },
+        {
+          "chunk": 7,
+          "audio_sec": 2.56,
+          "prompt_chars": 224,
+          "prompt_tail": "audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            17323,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            "'T",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.8461541533470154,
+          "onset_eos_probability": 0.005805214401334524,
+          "onset_eos_rank": 8,
+          "loop_min_eos_probability": 3.3184920766871073e-07,
+          "loop_max_eos_probability": 0.005805214401334524,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN"
+        },
+        {
+          "chunk": 8,
+          "audio_sec": 2.88,
+          "prompt_chars": 272,
+          "prompt_tail": "ssistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET",
+          "onset_token": 0,
+          "unit_ids": [
+            45,
+            17323,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            "N",
+            "'T",
+            " H",
+            "ET"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 45,
+          "onset_token_text": "N",
+          "onset_token_probability": 0.5737464427947998,
+          "onset_eos_probability": 0.0003003499296028167,
+          "onset_eos_rank": 78,
+          "loop_min_eos_probability": 6.401467800287719e-08,
+          "loop_max_eos_probability": 0.0003501233586575836,
+          "generated_tokens": 32,
+          "text": "N'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET"
+        },
+        {
+          "chunk": 9,
+          "audio_sec": 3.2,
+          "prompt_chars": 319,
+          "prompt_tail": "'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            45,
+            17323,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            "N",
+            "'T",
+            " H"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.7377293705940247,
+          "onset_eos_probability": 3.7991874535237e-08,
+          "onset_eos_rank": 3766,
+          "loop_min_eos_probability": 4.041559975576092e-09,
+          "loop_max_eos_probability": 1.866100137704052e-05,
+          "generated_tokens": 32,
+          "text": "ETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T H"
+        },
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 366,
+          "prompt_tail": "HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            17323
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            "'T"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7765998840332031,
+          "onset_eos_probability": 2.836042654053017e-07,
+          "onset_eos_rank": 1269,
+          "loop_min_eos_probability": 2.648999686272191e-09,
+          "loop_max_eos_probability": 5.602112196356757e-06,
+          "generated_tokens": 32,
+          "text": " HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 413,
+          "prompt_tail": "T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            17323,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            "'T",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 5,
+          "width": 4,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.5136184692382812,
+          "onset_eos_probability": 3.2394852951256325e-06,
+          "onset_eos_rank": 759,
+          "loop_min_eos_probability": 2.218731420811082e-09,
+          "loop_max_eos_probability": 3.2394852951256325e-06,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 461,
+          "prompt_tail": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN",
+          "onset_token": 14,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            " H",
+            "ET"
+          ],
+          "repeats": 3,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7910119295120239,
+          "onset_eos_probability": 2.0755680907313945e-07,
+          "onset_eos_rank": 1485,
+          "loop_min_eos_probability": 5.421108451031387e-09,
+          "loop_max_eos_probability": 6.677671990473755e-06,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 509,
+          "prompt_tail": "N'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            " H",
+            "ET"
+          ],
+          "repeats": 4,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.3639323115348816,
+          "onset_eos_probability": 4.283038833818864e-06,
+          "onset_eos_rank": 698,
+          "loop_min_eos_probability": 2.8498181592340188e-08,
+          "loop_max_eos_probability": 4.283038833818864e-06,
+          "generated_tokens": 32,
+          "text": " HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET H"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 557,
+          "prompt_tail": "TN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            45,
+            472,
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            "N",
+            " H",
+            "ET",
+            " H"
+          ],
+          "repeats": 6,
+          "width": 5,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.2048492729663849,
+          "onset_eos_probability": 8.808783746871995e-08,
+          "onset_eos_rank": 4222,
+          "loop_min_eos_probability": 1.978216168652125e-08,
+          "loop_max_eos_probability": 3.5221673897467554e-06,
+          "generated_tokens": 32,
+          "text": "ETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN"
+        },
+        {
+          "chunk": 15,
+          "audio_sec": 5.12,
+          "prompt_chars": 605,
+          "prompt_tail": "ETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 4,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7020216584205627,
+          "onset_eos_probability": 9.20465140552551e-07,
+          "onset_eos_rank": 1071,
+          "loop_min_eos_probability": 1.1140605771231549e-08,
+          "loop_max_eos_probability": 2.499497668395634e-06,
+          "generated_tokens": 32,
+          "text": " HET HETN HET HETN HET HETN HET HETN HET HET HET HETN HET H"
+        },
+        {
+          "chunk": 16,
+          "audio_sec": 5.44,
+          "prompt_chars": 655,
+          "prompt_tail": " HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.27696672081947327,
+          "onset_eos_probability": 7.42962384947532e-08,
+          "onset_eos_rank": 4205,
+          "loop_min_eos_probability": 7.42962384947532e-08,
+          "loop_max_eos_probability": 3.6682479276350932e-06,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 709,
+          "prompt_tail": "TN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.4074733257293701,
+          "onset_eos_probability": 1.6001907852114527e-06,
+          "onset_eos_rank": 1130,
+          "loop_min_eos_probability": 7.701309812091495e-08,
+          "loop_max_eos_probability": 2.172178255932522e-06,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.08,
+          "prompt_chars": 763,
+          "prompt_tail": "TN HET HETN HET HETN HET HETN HET HETN HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.2654195725917816,
+          "onset_eos_probability": 6.121975815176484e-08,
+          "onset_eos_rank": 4401,
+          "loop_min_eos_probability": 3.928721525880974e-08,
+          "loop_max_eos_probability": 1.6721694464649772e-06,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 19,
+          "audio_sec": 6.4,
+          "prompt_chars": 817,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.5953458547592163,
+          "onset_eos_probability": 5.145290629116062e-07,
+          "onset_eos_rank": 1649,
+          "loop_min_eos_probability": 2.2808091415527088e-08,
+          "loop_max_eos_probability": 7.402108508358651e-07,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 20,
+          "audio_sec": 6.72,
+          "prompt_chars": 871,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.3916054964065552,
+          "onset_eos_probability": 2.6658868890194753e-08,
+          "onset_eos_rank": 5308,
+          "loop_min_eos_probability": 2.0967206637578784e-08,
+          "loop_max_eos_probability": 4.696836128914583e-07,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 21,
+          "audio_sec": 7.04,
+          "prompt_chars": 925,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8118444681167603,
+          "onset_eos_probability": 2.881933767184819e-07,
+          "onset_eos_rank": 1496,
+          "loop_min_eos_probability": 1.53075134790015e-08,
+          "loop_max_eos_probability": 2.881933767184819e-07,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 22,
+          "audio_sec": 7.36,
+          "prompt_chars": 979,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.3854537010192871,
+          "onset_eos_probability": 1.9533400674731638e-08,
+          "onset_eos_rank": 5842,
+          "loop_min_eos_probability": 9.947383361463835e-09,
+          "loop_max_eos_probability": 1.0547795170623431e-07,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 23,
+          "audio_sec": 7.68,
+          "prompt_chars": 1033,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8734595775604248,
+          "onset_eos_probability": 5.224288912586417e-08,
+          "onset_eos_rank": 2192,
+          "loop_min_eos_probability": 1.5473862191583976e-08,
+          "loop_max_eos_probability": 7.885488173542399e-08,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 24,
+          "audio_sec": 8.0,
+          "prompt_chars": 1087,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 1,
+          "unit_ids": [
+            472,
+            1348,
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            " H",
+            "ES"
+          ],
+          "repeats": 7,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8181945085525513,
+          "onset_eos_probability": 4.926876329136576e-08,
+          "onset_eos_rank": 2397,
+          "loop_min_eos_probability": 7.428503923101459e-10,
+          "loop_max_eos_probability": 5.106569389567994e-08,
+          "generated_tokens": 32,
+          "text": "ET HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET H"
+        },
+        {
+          "chunk": 25,
+          "audio_sec": 8.32,
+          "prompt_chars": 1141,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HES HET HES HET HES HET HES HET HES HET HES HET",
+          "onset_token": 16,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 8,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7412293553352356,
+          "onset_eos_probability": 7.120585898690024e-09,
+          "onset_eos_rank": 3355,
+          "loop_min_eos_probability": 3.3979488667235103e-10,
+          "loop_max_eos_probability": 3.093957445798878e-08,
+          "generated_tokens": 32,
+          "text": " HES HET HES HET HES HET HES HAT HES HES HES HES HES HES HES HES"
+        },
+        {
+          "chunk": 26,
+          "audio_sec": 8.64,
+          "prompt_chars": 1195,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HAT HES HES HES HES HES H",
+          "onset_token": 20,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 6,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.782253623008728,
+          "onset_eos_probability": 4.603413650272614e-09,
+          "onset_eos_rank": 3348,
+          "loop_min_eos_probability": 2.3398469273239186e-10,
+          "loop_max_eos_probability": 3.16388195642503e-08,
+          "generated_tokens": 32,
+          "text": "ES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HES HES"
+        },
+        {
+          "chunk": 27,
+          "audio_sec": 8.96,
+          "prompt_chars": 1250,
+          "prompt_tail": "HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HAT HES HES HES HES HES HES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES H",
+          "onset_token": 13,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 9,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.787889838218689,
+          "onset_eos_probability": 4.241623940970385e-09,
+          "onset_eos_rank": 3640,
+          "loop_min_eos_probability": 2.1304204234073865e-10,
+          "loop_max_eos_probability": 5.940195180187402e-08,
+          "generated_tokens": 32,
+          "text": "ES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HES H"
+        },
+        {
+          "chunk": 28,
+          "audio_sec": 9.28,
+          "prompt_chars": 1304,
+          "prompt_tail": "S HET HES HET HES HET HES HAT HES HES HES HES HES HES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES",
+          "onset_token": 3,
+          "unit_ids": [
+            828,
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            "AT",
+            " H",
+            "ES"
+          ],
+          "repeats": 9,
+          "width": 3,
+          "onset_token_id": 828,
+          "onset_token_text": "AT",
+          "onset_token_probability": 0.43848228454589844,
+          "onset_eos_probability": 1.8845174032389167e-10,
+          "onset_eos_rank": 13068,
+          "loop_min_eos_probability": 1.8845174032389167e-10,
+          "loop_max_eos_probability": 1.5603578162881604e-07,
+          "generated_tokens": 32,
+          "text": " HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT H"
+        },
+        {
+          "chunk": 29,
+          "audio_sec": 9.6,
+          "prompt_chars": 1358,
+          "prompt_tail": "HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES",
+          "onset_token": 11,
+          "unit_ids": [
+            472,
+            1570,
+            828
+          ],
+          "unit_tokens": [
+            " H",
+            "ES",
+            "AT"
+          ],
+          "repeats": 7,
+          "width": 3,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.26365989446640015,
+          "onset_eos_probability": 6.737269586665207e-08,
+          "onset_eos_rank": 4623,
+          "loop_min_eos_probability": 7.014037961550201e-11,
+          "loop_max_eos_probability": 1.5593268187785725e-07,
+          "generated_tokens": 32,
+          "text": "AT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 30,
+          "audio_sec": 9.92,
+          "prompt_chars": 1412,
+          "prompt_tail": " HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT H",
+          "onset_token": 0,
+          "unit_ids": [
+            1570,
+            828,
+            472
+          ],
+          "unit_tokens": [
+            "ES",
+            "AT",
+            " H"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 1570,
+          "onset_token_text": "ES",
+          "onset_token_probability": 0.9956225752830505,
+          "onset_eos_probability": 1.439531133184957e-10,
+          "onset_eos_rank": 4884,
+          "loop_min_eos_probability": 4.7096875011032324e-11,
+          "loop_max_eos_probability": 2.6571456146484707e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 31,
+          "audio_sec": 10.24,
+          "prompt_chars": 1466,
+          "prompt_tail": "ES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT H",
+          "onset_token": 14,
+          "unit_ids": [
+            472,
+            1570,
+            828
+          ],
+          "unit_tokens": [
+            " H",
+            "ES",
+            "AT"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8040241003036499,
+          "onset_eos_probability": 1.1936113253341318e-07,
+          "onset_eos_rank": 2085,
+          "loop_min_eos_probability": 7.816301078600318e-11,
+          "loop_max_eos_probability": 3.542141371326579e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 32,
+          "audio_sec": 10.49,
+          "prompt_chars": 1520,
+          "prompt_tail": " HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT H",
+          "onset_token": 0,
+          "unit_ids": [
+            1570,
+            828,
+            472
+          ],
+          "unit_tokens": [
+            "ES",
+            "AT",
+            " H"
+          ],
+          "repeats": 10,
+          "width": 3,
+          "onset_token_id": 1570,
+          "onset_token_text": "ES",
+          "onset_token_probability": 0.9969190359115601,
+          "onset_eos_probability": 1.5983964152255226e-10,
+          "onset_eos_rank": 4290,
+          "loop_min_eos_probability": 8.808084123179682e-11,
+          "loop_max_eos_probability": 6.577250246664335e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT"
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "utterance_id": "237-126133-0010",
+      "reference": "OH YOU ARE THE DEAREST AND BEST MISTER KING I EVER SAW BUT HOW DID YOU MAKE MAMMY LET HER COME",
+      "chunk_ms": 320,
+      "final_raw_words": 121,
+      "final_lsp_words": 100,
+      "lsp_revisions": 6,
+      "lsp_loop_truncations": 6,
+      "loop_chunk_count": 5,
+      "first_loop": {
+        "chunk": 13,
+        "audio_sec": 4.48,
+        "prompt_chars": 159,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+        "onset_token": 10,
+        "unit_ids": [
+          5146
+        ],
+        "unit_tokens": [
+          " TO"
+        ],
+        "repeats": 22,
+        "width": 1,
+        "onset_token_id": 5146,
+        "onset_token_text": " TO",
+        "onset_token_probability": 0.23367410898208618,
+        "onset_eos_probability": 0.05295991525053978,
+        "onset_eos_rank": 5,
+        "loop_min_eos_probability": 1.9769897789956303e-06,
+        "loop_max_eos_probability": 0.05295991525053978,
+        "generated_tokens": 32,
+        "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 159,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+          "onset_token": 10,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 22,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.23367410898208618,
+          "onset_eos_probability": 0.05295991525053978,
+          "onset_eos_rank": 5,
+          "loop_min_eos_probability": 1.9769897789956303e-06,
+          "loop_max_eos_probability": 0.05295991525053978,
+          "generated_tokens": 32,
+          "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 237,
+          "prompt_tail": "audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 2,
+          "unit_ids": [
+            5146,
+            46
+          ],
+          "unit_tokens": [
+            " TO",
+            "O"
+          ],
+          "repeats": 15,
+          "width": 2,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.38720256090164185,
+          "onset_eos_probability": 8.047763003560249e-06,
+          "onset_eos_rank": 657,
+          "loop_min_eos_probability": 2.8389675321705e-07,
+          "loop_max_eos_probability": 8.047763003560249e-06,
+          "generated_tokens": 32,
+          "text": "O TO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 277,
+          "prompt_tail": "ant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOO TOO",
+          "onset_token": 1,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 31,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.17360785603523254,
+          "onset_eos_probability": 7.02611657743546e-07,
+          "onset_eos_rank": 1990,
+          "loop_min_eos_probability": 6.751013614803014e-08,
+          "loop_max_eos_probability": 7.02611657743546e-07,
+          "generated_tokens": 32,
+          "text": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.08,
+          "prompt_chars": 356,
+          "prompt_tail": "TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOO TOOO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 0,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.5483209490776062,
+          "onset_eos_probability": 8.689259090033374e-08,
+          "onset_eos_rank": 2552,
+          "loop_min_eos_probability": 5.8607398045751324e-08,
+          "loop_max_eos_probability": 1.8708858817717555e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 19,
+          "audio_sec": 6.24,
+          "prompt_chars": 437,
+          "prompt_tail": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 16,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 16,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.7457821369171143,
+          "onset_eos_probability": 1.9872388179464906e-08,
+          "onset_eos_rank": 4065,
+          "loop_min_eos_probability": 1.9872388179464906e-08,
+          "loop_max_eos_probability": 1.0968375363518135e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TOO TO TO TOO TO TO TOO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "utterance_id": "533-131564-0006",
+      "reference": "NO I'D RATHER BE LIKE MYSELF BAD AS I AM",
+      "chunk_ms": 320,
+      "final_raw_words": 164,
+      "final_lsp_words": 164,
+      "lsp_revisions": 2,
+      "lsp_loop_truncations": 8,
+      "loop_chunk_count": 9,
+      "first_loop": {
+        "chunk": 5,
+        "audio_sec": 1.92,
+        "prompt_chars": 121,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+        "onset_token": 6,
+        "unit_ids": [
+          867
+        ],
+        "unit_tokens": [
+          "LE"
+        ],
+        "repeats": 16,
+        "width": 1,
+        "onset_token_id": 867,
+        "onset_token_text": "LE",
+        "onset_token_probability": 0.798204243183136,
+        "onset_eos_probability": 0.008438962511718273,
+        "onset_eos_rank": 4,
+        "loop_min_eos_probability": 0.000271346332738176,
+        "loop_max_eos_probability": 0.1582937091588974,
+        "generated_tokens": 32,
+        "text": "NO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELE LELELE LE"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 5,
+          "audio_sec": 1.92,
+          "prompt_chars": 121,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+          "onset_token": 6,
+          "unit_ids": [
+            867
+          ],
+          "unit_tokens": [
+            "LE"
+          ],
+          "repeats": 16,
+          "width": 1,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.798204243183136,
+          "onset_eos_probability": 0.008438962511718273,
+          "onset_eos_rank": 4,
+          "loop_min_eos_probability": 0.000271346332738176,
+          "loop_max_eos_probability": 0.1582937091588974,
+          "generated_tokens": 32,
+          "text": "NO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELE LELELE LE"
+        },
+        {
+          "chunk": 6,
+          "audio_sec": 2.24,
+          "prompt_chars": 180,
+          "prompt_tail": "|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELE",
+          "onset_token": 0,
+          "unit_ids": [
+            867
+          ],
+          "unit_tokens": [
+            "LE"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.4310855269432068,
+          "onset_eos_probability": 0.0275797788053751,
+          "onset_eos_rank": 4,
+          "loop_min_eos_probability": 0.000179030786966905,
+          "loop_max_eos_probability": 0.029089627787470818,
+          "generated_tokens": 32,
+          "text": "LELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 7,
+          "audio_sec": 2.56,
+          "prompt_chars": 240,
+          "prompt_tail": "io_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELE",
+          "onset_token": 12,
+          "unit_ids": [
+            11148,
+            969
+          ],
+          "unit_tokens": [
+            " LE",
+            "AL"
+          ],
+          "repeats": 10,
+          "width": 2,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.1697302758693695,
+          "onset_eos_probability": 0.01585862971842289,
+          "onset_eos_rank": 9,
+          "loop_min_eos_probability": 0.00021805027790833265,
+          "loop_max_eos_probability": 0.03977004438638687,
+          "generated_tokens": 32,
+          "text": "LE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL"
+        },
+        {
+          "chunk": 8,
+          "audio_sec": 2.88,
+          "prompt_chars": 307,
+          "prompt_tail": "ELELELELELELELELELELE LELELE LELELELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELELE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LE",
+          "onset_token": 0,
+          "unit_ids": [
+            867,
+            11148
+          ],
+          "unit_tokens": [
+            "LE",
+            " LE"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.23597310483455658,
+          "onset_eos_probability": 0.00011163861199747771,
+          "onset_eos_rank": 346,
+          "loop_min_eos_probability": 6.674199084955035e-06,
+          "loop_max_eos_probability": 0.000321399187669158,
+          "generated_tokens": 32,
+          "text": "LE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 9,
+          "audio_sec": 3.2,
+          "prompt_chars": 374,
+          "prompt_tail": "LELE LELELE LELE LELE LELELE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE",
+          "onset_token": 14,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.5397934317588806,
+          "onset_eos_probability": 1.0067587027151603e-05,
+          "onset_eos_rank": 542,
+          "loop_min_eos_probability": 9.43361442296009e-07,
+          "loop_max_eos_probability": 1.0067587027151603e-05,
+          "generated_tokens": 32,
+          "text": " LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL LE LEAL LE A"
+        },
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 448,
+          "prompt_tail": "L LEAL LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.604907751083374,
+          "onset_eos_probability": 1.8428445400786586e-06,
+          "onset_eos_rank": 889,
+          "loop_min_eos_probability": 3.9312675426117494e-07,
+          "loop_max_eos_probability": 1.8428445400786586e-06,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 529,
+          "prompt_tail": " LELE LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.13778911530971527,
+          "onset_eos_probability": 3.5663774156091677e-07,
+          "onset_eos_rank": 3330,
+          "loop_min_eos_probability": 1.7541668739795568e-07,
+          "loop_max_eos_probability": 3.5663774156091677e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 610,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.17951196432113647,
+          "onset_eos_probability": 2.5283586069235753e-07,
+          "onset_eos_rank": 3063,
+          "loop_min_eos_probability": 1.5027471533812786e-07,
+          "loop_max_eos_probability": 3.261910137553059e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.215,
+          "prompt_chars": 691,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 18,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.19079992175102234,
+          "onset_eos_probability": 1.927934363266104e-07,
+          "onset_eos_rank": 3311,
+          "loop_min_eos_probability": 5.435948580156946e-09,
+          "loop_max_eos_probability": 2.55036439966716e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LUEL LEAL LE LUEL LELE LELE LE LEAL"
+        }
+      ]
+    },
+    {
+      "path": "B",
+      "utterance_id": "8280-266249-0065",
+      "reference": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STEWARDS OF HIS BOUNTY AND THAT BECAUSE HE HAS SAID INASMUCH AS YE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BRETHREN YE HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILEGE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+      "chunk_ms": 320,
+      "final_raw_words": 56,
+      "final_lsp_words": 56,
+      "lsp_revisions": 14,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "B",
+      "utterance_id": "6930-75918-0004",
+      "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+      "chunk_ms": 320,
+      "final_raw_words": 31,
+      "final_lsp_words": 31,
+      "lsp_revisions": 10,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "C",
+      "utterance_id": "61-70970-0000",
+      "reference": "YOUNG FITZOOTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SO SOON AS HE HAD COME OUT FROM HIS CONVERSE WITH THE SQUIRE",
+      "chunk_ms": 320,
+      "final_raw_words": 201,
+      "final_lsp_words": 201,
+      "lsp_revisions": 4,
+      "lsp_loop_truncations": 6,
+      "loop_chunk_count": 9,
+      "first_loop": {
+        "chunk": 10,
+        "audio_sec": 3.52,
+        "prompt_chars": 168,
+        "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+        "onset_token": 9,
+        "unit_ids": [
+          711
+        ],
+        "unit_tokens": [
+          "ON"
+        ],
+        "repeats": 23,
+        "width": 1,
+        "onset_token_id": 711,
+        "onset_token_text": "ON",
+        "onset_token_probability": 0.9569330215454102,
+        "onset_eos_probability": 0.0003912793763447553,
+        "onset_eos_rank": 16,
+        "loop_min_eos_probability": 0.00038947290158830583,
+        "loop_max_eos_probability": 0.03856900706887245,
+        "generated_tokens": 32,
+        "text": "'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONON"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 168,
+          "prompt_tail": "rt|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER",
+          "onset_token": 9,
+          "unit_ids": [
+            711
+          ],
+          "unit_tokens": [
+            "ON"
+          ],
+          "repeats": 23,
+          "width": 1,
+          "onset_token_id": 711,
+          "onset_token_text": "ON",
+          "onset_token_probability": 0.9569330215454102,
+          "onset_eos_probability": 0.0003912793763447553,
+          "onset_eos_rank": 16,
+          "loop_min_eos_probability": 0.00038947290158830583,
+          "loop_max_eos_probability": 0.03856900706887245,
+          "generated_tokens": 32,
+          "text": "'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONON"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 227,
+          "prompt_tail": "io_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nYOUNG FITZOUTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONON",
+          "onset_token": 0,
+          "unit_ids": [
+            711
+          ],
+          "unit_tokens": [
+            "ON"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 711,
+          "onset_token_text": "ON",
+          "onset_token_probability": 0.7027214765548706,
+          "onset_eos_probability": 0.0031640292145311832,
+          "onset_eos_rank": 9,
+          "loop_min_eos_probability": 0.0010697980178520083,
+          "loop_max_eos_probability": 0.012234851717948914,
+          "generated_tokens": 32,
+          "text": "ONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON ON ON ON ON ON"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 289,
+          "prompt_tail": "TZOUTH HAD BEEN COMMANDED TO HIS MOTHER'S CHAMBER SOON ASON ASONONONONONONONONONONONONONONONONONONONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON",
+          "onset_token": 0,
+          "unit_ids": [
+            6197
+          ],
+          "unit_tokens": [
+            " ON"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.2829240560531616,
+          "onset_eos_probability": 0.005143560003489256,
+          "onset_eos_rank": 15,
+          "loop_min_eos_probability": 1.788688314263709e-05,
+          "loop_max_eos_probability": 0.005143560003489256,
+          "generated_tokens": 32,
+          "text": " ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 370,
+          "prompt_tail": "NONONONONONONONONONONONONONONONONONONONON ONONONONON ONONON ONON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON",
+          "onset_token": 0,
+          "unit_ids": [
+            6197
+          ],
+          "unit_tokens": [
+            " ON"
+          ],
+          "repeats": 23,
+          "width": 1,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.31252241134643555,
+          "onset_eos_probability": 0.00040109865949489176,
+          "onset_eos_rank": 69,
+          "loop_min_eos_probability": 7.990501217136625e-06,
+          "loop_max_eos_probability": 0.0010169818997383118,
+          "generated_tokens": 32,
+          "text": " ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON ON UNO'ON"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 448,
+          "prompt_tail": "N ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON",
+          "onset_token": 15,
+          "unit_ids": [
+            6197,
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " ON",
+            " O",
+            " NE"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.12674759328365326,
+          "onset_eos_probability": 0.00029131543124094605,
+          "onset_eos_rank": 173,
+          "loop_min_eos_probability": 1.9000110114575364e-05,
+          "loop_max_eos_probability": 0.00884663313627243,
+          "generated_tokens": 32,
+          "text": " ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE ON O NE ON O"
+        },
+        {
+          "chunk": 15,
+          "audio_sec": 5.12,
+          "prompt_chars": 513,
+          "prompt_tail": "ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON ON UNOIN ON ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE",
+          "onset_token": 0,
+          "unit_ids": [
+            6197,
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " ON",
+            " O",
+            " NE"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.2522679269313812,
+          "onset_eos_probability": 2.314787889190484e-05,
+          "onset_eos_rank": 579,
+          "loop_min_eos_probability": 5.088924808660522e-06,
+          "loop_max_eos_probability": 0.0007009058608673513,
+          "generated_tokens": 32,
+          "text": " ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE O NE O NE O"
+        },
+        {
+          "chunk": 16,
+          "audio_sec": 5.44,
+          "prompt_chars": 584,
+          "prompt_tail": " ON ON ON ON ON UNOIN ON ON ON UNOIN ON UNO'ON ON O NON O ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE",
+          "onset_token": 0,
+          "unit_ids": [
+            506,
+            7856
+          ],
+          "unit_tokens": [
+            " O",
+            " NE"
+          ],
+          "repeats": 11,
+          "width": 2,
+          "onset_token_id": 506,
+          "onset_token_text": " O",
+          "onset_token_probability": 0.4220634996891022,
+          "onset_eos_probability": 9.753625818120781e-06,
+          "onset_eos_rank": 517,
+          "loop_min_eos_probability": 1.3378520407059113e-06,
+          "loop_max_eos_probability": 3.015172842424363e-05,
+          "generated_tokens": 32,
+          "text": " O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O NE O NE O NE"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 651,
+          "prompt_tail": "N O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE ON O NE O NE ON O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O",
+          "onset_token": 5,
+          "unit_ids": [
+            6197,
+            6643,
+            46
+          ],
+          "unit_tokens": [
+            " ON",
+            " UN",
+            "O"
+          ],
+          "repeats": 5,
+          "width": 3,
+          "onset_token_id": 6197,
+          "onset_token_text": " ON",
+          "onset_token_probability": 0.22657883167266846,
+          "onset_eos_probability": 4.378173343866365e-06,
+          "onset_eos_rank": 884,
+          "loop_min_eos_probability": 4.887305067313719e-07,
+          "loop_max_eos_probability": 1.627831079531461e-05,
+          "generated_tokens": 32,
+          "text": " ON O NE ON O ON UNO ON UNO ON UNO ON UNO ON UNO O NE O NE O NE O NE O O NE O"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.075,
+          "prompt_chars": 716,
+          "prompt_tail": " O NE O NE ON O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NE O NO O NE O ON O NE ON O ON UNO ON UNO ON UNO ON UNO ON UNO O NE O NE O NE O",
+          "onset_token": 4,
+          "unit_ids": [
+            506,
+            7856,
+            506
+          ],
+          "unit_tokens": [
+            " O",
+            " NE",
+            " O"
+          ],
+          "repeats": 3,
+          "width": 3,
+          "onset_token_id": 506,
+          "onset_token_text": " O",
+          "onset_token_probability": 0.8073871731758118,
+          "onset_eos_probability": 2.3903614874143386e-06,
+          "onset_eos_rank": 522,
+          "loop_min_eos_probability": 4.4828922796114057e-07,
+          "loop_max_eos_probability": 2.9076036298647523e-05,
+          "generated_tokens": 32,
+          "text": " NE O O NE O NE O O NE O O NE O O NO O NE O NO O NO O NE O NO O NO ON O NE O NO"
+        }
+      ]
+    },
+    {
+      "path": "C",
+      "utterance_id": "1320-122612-0012",
+      "reference": "EXTINGUISHED BRANDS WERE LYING AROUND A SPRING THE OFFALS OF A DEER WERE SCATTERED ABOUT THE PLACE AND THE TREES BORE EVIDENT MARKS OF HAVING BEEN BROWSED BY THE HORSES",
+      "chunk_ms": 320,
+      "final_raw_words": 299,
+      "final_lsp_words": 285,
+      "lsp_revisions": 10,
+      "lsp_loop_truncations": 24,
+      "loop_chunk_count": 28,
+      "first_loop": {
+        "chunk": 5,
+        "audio_sec": 1.92,
+        "prompt_chars": 121,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+        "onset_token": 12,
+        "unit_ids": [
+          17323
+        ],
+        "unit_tokens": [
+          "'T"
+        ],
+        "repeats": 6,
+        "width": 1,
+        "onset_token_id": 17323,
+        "onset_token_text": "'T",
+        "onset_token_probability": 0.7905107736587524,
+        "onset_eos_probability": 0.05690401792526245,
+        "onset_eos_rank": 1,
+        "loop_min_eos_probability": 2.1711680346925277e-06,
+        "loop_max_eos_probability": 0.2415638566017151,
+        "generated_tokens": 32,
+        "text": "EXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T H"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 5,
+          "audio_sec": 1.92,
+          "prompt_chars": 121,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+          "onset_token": 12,
+          "unit_ids": [
+            17323
+          ],
+          "unit_tokens": [
+            "'T"
+          ],
+          "repeats": 6,
+          "width": 1,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.7905107736587524,
+          "onset_eos_probability": 0.05690401792526245,
+          "onset_eos_rank": 1,
+          "loop_min_eos_probability": 2.1711680346925277e-06,
+          "loop_max_eos_probability": 0.2415638566017151,
+          "generated_tokens": 32,
+          "text": "EXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T H"
+        },
+        {
+          "chunk": 6,
+          "audio_sec": 2.24,
+          "prompt_chars": 177,
+          "prompt_tail": "m\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            17323
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            "'T"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.6418604254722595,
+          "onset_eos_probability": 0.0011812809389084578,
+          "onset_eos_rank": 8,
+          "loop_min_eos_probability": 7.486042932214332e-07,
+          "loop_max_eos_probability": 0.00309355347417295,
+          "generated_tokens": 32,
+          "text": " HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T"
+        },
+        {
+          "chunk": 7,
+          "audio_sec": 2.56,
+          "prompt_chars": 224,
+          "prompt_tail": "audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            17323,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            "'T",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.8461541533470154,
+          "onset_eos_probability": 0.005805214401334524,
+          "onset_eos_rank": 8,
+          "loop_min_eos_probability": 3.3184920766871073e-07,
+          "loop_max_eos_probability": 0.005805214401334524,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN"
+        },
+        {
+          "chunk": 8,
+          "audio_sec": 2.88,
+          "prompt_chars": 272,
+          "prompt_tail": "ssistant\nEXTINUISHED BRANDS WERE LIEN'T'T'T'T'T'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET",
+          "onset_token": 0,
+          "unit_ids": [
+            45,
+            17323,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            "N",
+            "'T",
+            " H",
+            "ET"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 45,
+          "onset_token_text": "N",
+          "onset_token_probability": 0.5737464427947998,
+          "onset_eos_probability": 0.0003003499296028167,
+          "onset_eos_rank": 78,
+          "loop_min_eos_probability": 6.401467800287719e-08,
+          "loop_max_eos_probability": 0.0003501233586575836,
+          "generated_tokens": 32,
+          "text": "N'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET"
+        },
+        {
+          "chunk": 9,
+          "audio_sec": 3.2,
+          "prompt_chars": 319,
+          "prompt_tail": "'T HETN'T'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            45,
+            17323,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            "N",
+            "'T",
+            " H"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.7377293705940247,
+          "onset_eos_probability": 3.7991874535237e-08,
+          "onset_eos_rank": 3766,
+          "loop_min_eos_probability": 4.041559975576092e-09,
+          "loop_max_eos_probability": 1.866100137704052e-05,
+          "generated_tokens": 32,
+          "text": "ETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T H"
+        },
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 366,
+          "prompt_tail": "HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            17323
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            "'T"
+          ],
+          "repeats": 8,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7765998840332031,
+          "onset_eos_probability": 2.836042654053017e-07,
+          "onset_eos_rank": 1269,
+          "loop_min_eos_probability": 2.648999686272191e-09,
+          "loop_max_eos_probability": 5.602112196356757e-06,
+          "generated_tokens": 32,
+          "text": " HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 413,
+          "prompt_tail": "T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            17323,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            "'T",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 5,
+          "width": 4,
+          "onset_token_id": 17323,
+          "onset_token_text": "'T",
+          "onset_token_probability": 0.5136184692382812,
+          "onset_eos_probability": 3.2394852951256325e-06,
+          "onset_eos_rank": 759,
+          "loop_min_eos_probability": 2.218731420811082e-09,
+          "loop_max_eos_probability": 3.2394852951256325e-06,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 461,
+          "prompt_tail": "'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN",
+          "onset_token": 14,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            " H",
+            "ET"
+          ],
+          "repeats": 3,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7910119295120239,
+          "onset_eos_probability": 2.0755680907313945e-07,
+          "onset_eos_rank": 1485,
+          "loop_min_eos_probability": 5.421108451031387e-09,
+          "loop_max_eos_probability": 6.677671990473755e-06,
+          "generated_tokens": 32,
+          "text": "'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 509,
+          "prompt_tail": "N'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            45,
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            "N",
+            " H",
+            "ET"
+          ],
+          "repeats": 4,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.3639323115348816,
+          "onset_eos_probability": 4.283038833818864e-06,
+          "onset_eos_rank": 698,
+          "loop_min_eos_probability": 2.8498181592340188e-08,
+          "loop_max_eos_probability": 4.283038833818864e-06,
+          "generated_tokens": 32,
+          "text": " HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET H"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 557,
+          "prompt_tail": "TN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            45,
+            472,
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            "N",
+            " H",
+            "ET",
+            " H"
+          ],
+          "repeats": 6,
+          "width": 5,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.2048492729663849,
+          "onset_eos_probability": 8.808783746871995e-08,
+          "onset_eos_rank": 4222,
+          "loop_min_eos_probability": 1.978216168652125e-08,
+          "loop_max_eos_probability": 3.5221673897467554e-06,
+          "generated_tokens": 32,
+          "text": "ETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN"
+        },
+        {
+          "chunk": 15,
+          "audio_sec": 5.12,
+          "prompt_chars": 605,
+          "prompt_tail": "ETN'T HET N HETN'T HETN'T HET HETN HETN'T HETN HET HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348,
+            472,
+            1348,
+            45
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            " H",
+            "ET",
+            "N"
+          ],
+          "repeats": 4,
+          "width": 5,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7020216584205627,
+          "onset_eos_probability": 9.20465140552551e-07,
+          "onset_eos_rank": 1071,
+          "loop_min_eos_probability": 1.1140605771231549e-08,
+          "loop_max_eos_probability": 2.499497668395634e-06,
+          "generated_tokens": 32,
+          "text": " HET HETN HET HETN HET HETN HET HETN HET HET HET HETN HET H"
+        },
+        {
+          "chunk": 16,
+          "audio_sec": 5.44,
+          "prompt_chars": 655,
+          "prompt_tail": " HETN HET HETN HETN HET HETN HET HETN HET HETN HETN HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.27696672081947327,
+          "onset_eos_probability": 7.42962384947532e-08,
+          "onset_eos_rank": 4205,
+          "loop_min_eos_probability": 7.42962384947532e-08,
+          "loop_max_eos_probability": 3.6682479276350932e-06,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 709,
+          "prompt_tail": "TN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HETN HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.4074733257293701,
+          "onset_eos_probability": 1.6001907852114527e-06,
+          "onset_eos_rank": 1130,
+          "loop_min_eos_probability": 7.701309812091495e-08,
+          "loop_max_eos_probability": 2.172178255932522e-06,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.08,
+          "prompt_chars": 763,
+          "prompt_tail": "TN HET HETN HET HETN HET HETN HET HETN HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.2654195725917816,
+          "onset_eos_probability": 6.121975815176484e-08,
+          "onset_eos_rank": 4401,
+          "loop_min_eos_probability": 3.928721525880974e-08,
+          "loop_max_eos_probability": 1.6721694464649772e-06,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 19,
+          "audio_sec": 6.4,
+          "prompt_chars": 817,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.5953458547592163,
+          "onset_eos_probability": 5.145290629116062e-07,
+          "onset_eos_rank": 1649,
+          "loop_min_eos_probability": 2.2808091415527088e-08,
+          "loop_max_eos_probability": 7.402108508358651e-07,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 20,
+          "audio_sec": 6.72,
+          "prompt_chars": 871,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.3916054964065552,
+          "onset_eos_probability": 2.6658868890194753e-08,
+          "onset_eos_rank": 5308,
+          "loop_min_eos_probability": 2.0967206637578784e-08,
+          "loop_max_eos_probability": 4.696836128914583e-07,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 21,
+          "audio_sec": 7.04,
+          "prompt_chars": 925,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8118444681167603,
+          "onset_eos_probability": 2.881933767184819e-07,
+          "onset_eos_rank": 1496,
+          "loop_min_eos_probability": 1.53075134790015e-08,
+          "loop_max_eos_probability": 2.881933767184819e-07,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 22,
+          "audio_sec": 7.36,
+          "prompt_chars": 979,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 0,
+          "unit_ids": [
+            1348,
+            472
+          ],
+          "unit_tokens": [
+            "ET",
+            " H"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 1348,
+          "onset_token_text": "ET",
+          "onset_token_probability": 0.3854537010192871,
+          "onset_eos_probability": 1.9533400674731638e-08,
+          "onset_eos_rank": 5842,
+          "loop_min_eos_probability": 9.947383361463835e-09,
+          "loop_max_eos_probability": 1.0547795170623431e-07,
+          "generated_tokens": 32,
+          "text": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H"
+        },
+        {
+          "chunk": 23,
+          "audio_sec": 7.68,
+          "prompt_chars": 1033,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET",
+          "onset_token": 0,
+          "unit_ids": [
+            472,
+            1348
+          ],
+          "unit_tokens": [
+            " H",
+            "ET"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8734595775604248,
+          "onset_eos_probability": 5.224288912586417e-08,
+          "onset_eos_rank": 2192,
+          "loop_min_eos_probability": 1.5473862191583976e-08,
+          "loop_max_eos_probability": 7.885488173542399e-08,
+          "generated_tokens": 32,
+          "text": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET"
+        },
+        {
+          "chunk": 24,
+          "audio_sec": 8.0,
+          "prompt_chars": 1087,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET H",
+          "onset_token": 1,
+          "unit_ids": [
+            472,
+            1348,
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ET",
+            " H",
+            "ES"
+          ],
+          "repeats": 7,
+          "width": 4,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8181945085525513,
+          "onset_eos_probability": 4.926876329136576e-08,
+          "onset_eos_rank": 2397,
+          "loop_min_eos_probability": 7.428503923101459e-10,
+          "loop_max_eos_probability": 5.106569389567994e-08,
+          "generated_tokens": 32,
+          "text": "ET HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET H"
+        },
+        {
+          "chunk": 25,
+          "audio_sec": 8.32,
+          "prompt_chars": 1141,
+          "prompt_tail": " HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HES HET HES HET HES HET HES HET HES HET HES HET",
+          "onset_token": 16,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 8,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.7412293553352356,
+          "onset_eos_probability": 7.120585898690024e-09,
+          "onset_eos_rank": 3355,
+          "loop_min_eos_probability": 3.3979488667235103e-10,
+          "loop_max_eos_probability": 3.093957445798878e-08,
+          "generated_tokens": 32,
+          "text": " HES HET HES HET HES HET HES HAT HES HES HES HES HES HES HES HES"
+        },
+        {
+          "chunk": 26,
+          "audio_sec": 8.64,
+          "prompt_chars": 1195,
+          "prompt_tail": "ET HET HET HET HET HET HET HET HET HET HET HET HET HET HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HAT HES HES HES HES HES H",
+          "onset_token": 20,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 6,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.782253623008728,
+          "onset_eos_probability": 4.603413650272614e-09,
+          "onset_eos_rank": 3348,
+          "loop_min_eos_probability": 2.3398469273239186e-10,
+          "loop_max_eos_probability": 3.16388195642503e-08,
+          "generated_tokens": 32,
+          "text": "ES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HES HES"
+        },
+        {
+          "chunk": 27,
+          "audio_sec": 8.96,
+          "prompt_chars": 1250,
+          "prompt_tail": "HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HET HES HAT HES HES HES HES HES HES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES H",
+          "onset_token": 13,
+          "unit_ids": [
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            " H",
+            "ES"
+          ],
+          "repeats": 9,
+          "width": 2,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.787889838218689,
+          "onset_eos_probability": 4.241623940970385e-09,
+          "onset_eos_rank": 3640,
+          "loop_min_eos_probability": 2.1304204234073865e-10,
+          "loop_max_eos_probability": 5.940195180187402e-08,
+          "generated_tokens": 32,
+          "text": "ES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HES H"
+        },
+        {
+          "chunk": 28,
+          "audio_sec": 9.28,
+          "prompt_chars": 1304,
+          "prompt_tail": "S HET HES HET HES HET HES HAT HES HES HES HES HES HES HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES",
+          "onset_token": 3,
+          "unit_ids": [
+            828,
+            472,
+            1570
+          ],
+          "unit_tokens": [
+            "AT",
+            " H",
+            "ES"
+          ],
+          "repeats": 9,
+          "width": 3,
+          "onset_token_id": 828,
+          "onset_token_text": "AT",
+          "onset_token_probability": 0.43848228454589844,
+          "onset_eos_probability": 1.8845174032389167e-10,
+          "onset_eos_rank": 13068,
+          "loop_min_eos_probability": 1.8845174032389167e-10,
+          "loop_max_eos_probability": 1.5603578162881604e-07,
+          "generated_tokens": 32,
+          "text": " HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT H"
+        },
+        {
+          "chunk": 29,
+          "audio_sec": 9.6,
+          "prompt_chars": 1358,
+          "prompt_tail": "HAT HES ET HES HET HES HAT HES HES HAT HES HES HES HES HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES",
+          "onset_token": 11,
+          "unit_ids": [
+            472,
+            1570,
+            828
+          ],
+          "unit_tokens": [
+            " H",
+            "ES",
+            "AT"
+          ],
+          "repeats": 7,
+          "width": 3,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.26365989446640015,
+          "onset_eos_probability": 6.737269586665207e-08,
+          "onset_eos_rank": 4623,
+          "loop_min_eos_probability": 7.014037961550201e-11,
+          "loop_max_eos_probability": 1.5593268187785725e-07,
+          "generated_tokens": 32,
+          "text": "AT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 30,
+          "audio_sec": 9.92,
+          "prompt_chars": 1412,
+          "prompt_tail": " HESAT HESAT HESAT HESAT HES HES HES HES HES HES HES HES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT H",
+          "onset_token": 0,
+          "unit_ids": [
+            1570,
+            828,
+            472
+          ],
+          "unit_tokens": [
+            "ES",
+            "AT",
+            " H"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 1570,
+          "onset_token_text": "ES",
+          "onset_token_probability": 0.9956225752830505,
+          "onset_eos_probability": 1.439531133184957e-10,
+          "onset_eos_rank": 4884,
+          "loop_min_eos_probability": 4.7096875011032324e-11,
+          "loop_max_eos_probability": 2.6571456146484707e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 31,
+          "audio_sec": 10.24,
+          "prompt_chars": 1466,
+          "prompt_tail": "ES HAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT H",
+          "onset_token": 14,
+          "unit_ids": [
+            472,
+            1570,
+            828
+          ],
+          "unit_tokens": [
+            " H",
+            "ES",
+            "AT"
+          ],
+          "repeats": 6,
+          "width": 3,
+          "onset_token_id": 472,
+          "onset_token_text": " H",
+          "onset_token_probability": 0.8040241003036499,
+          "onset_eos_probability": 1.1936113253341318e-07,
+          "onset_eos_rank": 2085,
+          "loop_min_eos_probability": 7.816301078600318e-11,
+          "loop_max_eos_probability": 3.542141371326579e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT HESAT HESAT"
+        },
+        {
+          "chunk": 32,
+          "audio_sec": 10.49,
+          "prompt_chars": 1520,
+          "prompt_tail": " HES HES HES HES HES HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT HESES HESES HESAT HESAT HESAT HESAT H",
+          "onset_token": 0,
+          "unit_ids": [
+            1570,
+            828,
+            472
+          ],
+          "unit_tokens": [
+            "ES",
+            "AT",
+            " H"
+          ],
+          "repeats": 10,
+          "width": 3,
+          "onset_token_id": 1570,
+          "onset_token_text": "ES",
+          "onset_token_probability": 0.9969190359115601,
+          "onset_eos_probability": 1.5983964152255226e-10,
+          "onset_eos_rank": 4290,
+          "loop_min_eos_probability": 8.808084123179682e-11,
+          "loop_max_eos_probability": 6.577250246664335e-07,
+          "generated_tokens": 32,
+          "text": "ESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT HESAT"
+        }
+      ]
+    },
+    {
+      "path": "C",
+      "utterance_id": "237-126133-0010",
+      "reference": "OH YOU ARE THE DEAREST AND BEST MISTER KING I EVER SAW BUT HOW DID YOU MAKE MAMMY LET HER COME",
+      "chunk_ms": 320,
+      "final_raw_words": 121,
+      "final_lsp_words": 100,
+      "lsp_revisions": 6,
+      "lsp_loop_truncations": 6,
+      "loop_chunk_count": 5,
+      "first_loop": {
+        "chunk": 13,
+        "audio_sec": 4.48,
+        "prompt_chars": 159,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+        "onset_token": 10,
+        "unit_ids": [
+          5146
+        ],
+        "unit_tokens": [
+          " TO"
+        ],
+        "repeats": 22,
+        "width": 1,
+        "onset_token_id": 5146,
+        "onset_token_text": " TO",
+        "onset_token_probability": 0.23367410898208618,
+        "onset_eos_probability": 0.05295991525053978,
+        "onset_eos_rank": 5,
+        "loop_min_eos_probability": 1.9769897789956303e-06,
+        "loop_max_eos_probability": 0.05295991525053978,
+        "generated_tokens": 32,
+        "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 13,
+          "audio_sec": 4.48,
+          "prompt_chars": 159,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER",
+          "onset_token": 10,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 22,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.23367410898208618,
+          "onset_eos_probability": 0.05295991525053978,
+          "onset_eos_rank": 5,
+          "loop_min_eos_probability": 1.9769897789956303e-06,
+          "loop_max_eos_probability": 0.05295991525053978,
+          "generated_tokens": 32,
+          "text": " KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 14,
+          "audio_sec": 4.8,
+          "prompt_chars": 237,
+          "prompt_tail": "audio_end|><|im_end|>\n<|im_start|>assistant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 2,
+          "unit_ids": [
+            5146,
+            46
+          ],
+          "unit_tokens": [
+            " TO",
+            "O"
+          ],
+          "repeats": 15,
+          "width": 2,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.38720256090164185,
+          "onset_eos_probability": 8.047763003560249e-06,
+          "onset_eos_rank": 657,
+          "loop_min_eos_probability": 2.8389675321705e-07,
+          "loop_max_eos_probability": 8.047763003560249e-06,
+          "generated_tokens": 32,
+          "text": "O TO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO TOO"
+        },
+        {
+          "chunk": 17,
+          "audio_sec": 5.76,
+          "prompt_chars": 277,
+          "prompt_tail": "ant\nOH YOU ARE THE DEARESTDAND BEST MISTER KING I EVER SAW BUTHOWDOTO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOO TOO",
+          "onset_token": 1,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 31,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.17360785603523254,
+          "onset_eos_probability": 7.02611657743546e-07,
+          "onset_eos_rank": 1990,
+          "loop_min_eos_probability": 6.751013614803014e-08,
+          "loop_max_eos_probability": 7.02611657743546e-07,
+          "generated_tokens": 32,
+          "text": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 18,
+          "audio_sec": 6.08,
+          "prompt_chars": 356,
+          "prompt_tail": "TO TO TO TO TO TO TO TO TO TO TO TO TO TOO TO TOO TOO TOO TOO TOO TOO TOO TOO TOOO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 0,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.5483209490776062,
+          "onset_eos_probability": 8.689259090033374e-08,
+          "onset_eos_rank": 2552,
+          "loop_min_eos_probability": 5.8607398045751324e-08,
+          "loop_max_eos_probability": 1.8708858817717555e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        },
+        {
+          "chunk": 19,
+          "audio_sec": 6.24,
+          "prompt_chars": 437,
+          "prompt_tail": "O TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO",
+          "onset_token": 16,
+          "unit_ids": [
+            5146
+          ],
+          "unit_tokens": [
+            " TO"
+          ],
+          "repeats": 16,
+          "width": 1,
+          "onset_token_id": 5146,
+          "onset_token_text": " TO",
+          "onset_token_probability": 0.7457821369171143,
+          "onset_eos_probability": 1.9872388179464906e-08,
+          "onset_eos_rank": 4065,
+          "loop_min_eos_probability": 1.9872388179464906e-08,
+          "loop_max_eos_probability": 1.0968375363518135e-07,
+          "generated_tokens": 32,
+          "text": " TO TO TO TO TO TO TOO TO TO TOO TO TO TOO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO TO"
+        }
+      ]
+    },
+    {
+      "path": "C",
+      "utterance_id": "533-131564-0006",
+      "reference": "NO I'D RATHER BE LIKE MYSELF BAD AS I AM",
+      "chunk_ms": 320,
+      "final_raw_words": 164,
+      "final_lsp_words": 164,
+      "lsp_revisions": 2,
+      "lsp_loop_truncations": 8,
+      "loop_chunk_count": 9,
+      "first_loop": {
+        "chunk": 5,
+        "audio_sec": 1.92,
+        "prompt_chars": 121,
+        "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+        "onset_token": 6,
+        "unit_ids": [
+          867
+        ],
+        "unit_tokens": [
+          "LE"
+        ],
+        "repeats": 16,
+        "width": 1,
+        "onset_token_id": 867,
+        "onset_token_text": "LE",
+        "onset_token_probability": 0.798204243183136,
+        "onset_eos_probability": 0.008438962511718273,
+        "onset_eos_rank": 4,
+        "loop_min_eos_probability": 0.000271346332738176,
+        "loop_max_eos_probability": 0.1582937091588974,
+        "generated_tokens": 32,
+        "text": "NO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELE LELELE LE"
+      },
+      "loop_chunks": [
+        {
+          "chunk": 5,
+          "audio_sec": 1.92,
+          "prompt_chars": 121,
+          "prompt_tail": "<|im_start|>system\n<|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\n",
+          "onset_token": 6,
+          "unit_ids": [
+            867
+          ],
+          "unit_tokens": [
+            "LE"
+          ],
+          "repeats": 16,
+          "width": 1,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.798204243183136,
+          "onset_eos_probability": 0.008438962511718273,
+          "onset_eos_rank": 4,
+          "loop_min_eos_probability": 0.000271346332738176,
+          "loop_max_eos_probability": 0.1582937091588974,
+          "generated_tokens": 32,
+          "text": "NO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELE LELELE LE"
+        },
+        {
+          "chunk": 6,
+          "audio_sec": 2.24,
+          "prompt_chars": 180,
+          "prompt_tail": "|im_end|>\n<|im_start|>user\n<|audio_start|><|audio_pad|><|audio_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELE",
+          "onset_token": 0,
+          "unit_ids": [
+            867
+          ],
+          "unit_tokens": [
+            "LE"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.4310855269432068,
+          "onset_eos_probability": 0.0275797788053751,
+          "onset_eos_rank": 4,
+          "loop_min_eos_probability": 0.000179030786966905,
+          "loop_max_eos_probability": 0.029089627787470818,
+          "generated_tokens": 32,
+          "text": "LELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 7,
+          "audio_sec": 2.56,
+          "prompt_chars": 240,
+          "prompt_tail": "io_end|><|im_end|>\n<|im_start|>assistant\nNO I'D RATHERBELELELELELELELELELELELELELELELELE LELELE LELELELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELE",
+          "onset_token": 12,
+          "unit_ids": [
+            11148,
+            969
+          ],
+          "unit_tokens": [
+            " LE",
+            "AL"
+          ],
+          "repeats": 10,
+          "width": 2,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.1697302758693695,
+          "onset_eos_probability": 0.01585862971842289,
+          "onset_eos_rank": 9,
+          "loop_min_eos_probability": 0.00021805027790833265,
+          "loop_max_eos_probability": 0.03977004438638687,
+          "generated_tokens": 32,
+          "text": "LE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL LEAL"
+        },
+        {
+          "chunk": 8,
+          "audio_sec": 2.88,
+          "prompt_chars": 307,
+          "prompt_tail": "ELELELELELELELELELELE LELELE LELELELELELELELELELELELELELE LELELE LELELE LELELE LELE LELE LELELE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LE",
+          "onset_token": 0,
+          "unit_ids": [
+            867,
+            11148
+          ],
+          "unit_tokens": [
+            "LE",
+            " LE"
+          ],
+          "repeats": 16,
+          "width": 2,
+          "onset_token_id": 867,
+          "onset_token_text": "LE",
+          "onset_token_probability": 0.23597310483455658,
+          "onset_eos_probability": 0.00011163861199747771,
+          "onset_eos_rank": 346,
+          "loop_min_eos_probability": 6.674199084955035e-06,
+          "loop_max_eos_probability": 0.000321399187669158,
+          "generated_tokens": 32,
+          "text": "LE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE"
+        },
+        {
+          "chunk": 9,
+          "audio_sec": 3.2,
+          "prompt_chars": 374,
+          "prompt_tail": "LELE LELELE LELE LELE LELELE LELELE LELE LEAL LEAL LELE LEAL LEAL LEAL LEAL LEAL LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE",
+          "onset_token": 14,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 12,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.5397934317588806,
+          "onset_eos_probability": 1.0067587027151603e-05,
+          "onset_eos_rank": 542,
+          "loop_min_eos_probability": 9.43361442296009e-07,
+          "loop_max_eos_probability": 1.0067587027151603e-05,
+          "generated_tokens": 32,
+          "text": " LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL LE LEAL LE A"
+        },
+        {
+          "chunk": 10,
+          "audio_sec": 3.52,
+          "prompt_chars": 448,
+          "prompt_tail": "L LEAL LEAL LEAL LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.604907751083374,
+          "onset_eos_probability": 1.8428445400786586e-06,
+          "onset_eos_rank": 889,
+          "loop_min_eos_probability": 3.9312675426117494e-07,
+          "loop_max_eos_probability": 1.8428445400786586e-06,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 11,
+          "audio_sec": 3.84,
+          "prompt_chars": 529,
+          "prompt_tail": " LELE LELE LELE LELE LELE LELE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LEAL LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.13778911530971527,
+          "onset_eos_probability": 3.5663774156091677e-07,
+          "onset_eos_rank": 3330,
+          "loop_min_eos_probability": 1.7541668739795568e-07,
+          "loop_max_eos_probability": 3.5663774156091677e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 12,
+          "audio_sec": 4.16,
+          "prompt_chars": 610,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 32,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.17951196432113647,
+          "onset_eos_probability": 2.5283586069235753e-07,
+          "onset_eos_rank": 3063,
+          "loop_min_eos_probability": 1.5027471533812786e-07,
+          "loop_max_eos_probability": 3.261910137553059e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE"
+        },
+        {
+          "chunk": 13,
+          "audio_sec": 4.215,
+          "prompt_chars": 691,
+          "prompt_tail": "E LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE",
+          "onset_token": 0,
+          "unit_ids": [
+            11148
+          ],
+          "unit_tokens": [
+            " LE"
+          ],
+          "repeats": 18,
+          "width": 1,
+          "onset_token_id": 11148,
+          "onset_token_text": " LE",
+          "onset_token_probability": 0.19079992175102234,
+          "onset_eos_probability": 1.927934363266104e-07,
+          "onset_eos_rank": 3311,
+          "loop_min_eos_probability": 5.435948580156946e-09,
+          "loop_max_eos_probability": 2.55036439966716e-07,
+          "generated_tokens": 32,
+          "text": " LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LE LUEL LEAL LE LUEL LELE LELE LE LEAL"
+        }
+      ]
+    },
+    {
+      "path": "C",
+      "utterance_id": "8280-266249-0065",
+      "reference": "WE FEEL MY HUSBAND AND I THAT WE ARE ONLY THE STEWARDS OF HIS BOUNTY AND THAT BECAUSE HE HAS SAID INASMUCH AS YE HAVE DONE IT UNTO ONE OF THE LEAST OF THESE MY BRETHREN YE HAVE DONE IT UNTO ME IT IS THE GREATEST PRIVILEGE AND DELIGHT TO DO ANYTHING FOR HIS PEOPLE",
+      "chunk_ms": 320,
+      "final_raw_words": 56,
+      "final_lsp_words": 56,
+      "lsp_revisions": 14,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    },
+    {
+      "path": "C",
+      "utterance_id": "6930-75918-0004",
+      "reference": "SHE TAUGHT HER DAUGHTER THEN BY HER OWN AFFECTION FOR IT THAT LOVE FOR A COUNTRY WHERE THEY HAD BOTH BEEN HOSPITABLY RECEIVED AND WHERE A BRILLIANT FUTURE OPENED BEFORE THEM",
+      "chunk_ms": 320,
+      "final_raw_words": 31,
+      "final_lsp_words": 31,
+      "lsp_revisions": 10,
+      "lsp_loop_truncations": 0,
+      "loop_chunk_count": 0,
+      "first_loop": null,
+      "loop_chunks": []
+    }
+  ],
+  "note": "First loop is the first chunk containing a repeated token n-gram (1-5 tokens, >=3 repeats). EOS probability/rank are measured at the loop onset token."
+}

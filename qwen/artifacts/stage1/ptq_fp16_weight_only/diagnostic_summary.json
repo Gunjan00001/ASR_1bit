@@ -1,0 +1,63 @@
+{
+  "metadata": {
+    "source": [
+      "/tmp/asr1bit/hf/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00001-of-00002.safetensors",
+      "/tmp/asr1bit/hf/hub/models--Qwen--Qwen3-ASR-1.7B/snapshots/7278e1e70fe206f11671096ffdd38061171dd6e5/model-00002-of-00002.safetensors"
+    ],
+    "source_kind": "safetensors_shards",
+    "granularity": "per_channel",
+    "group_size": null,
+    "bits": [
+      2,
+      3,
+      4,
+      8
+    ],
+    "target_bits": [
+      2.5,
+      3.0,
+      4.0
+    ],
+    "quantized_layers": 196,
+    "quantized_params": 1409286144,
+    "calibration": "NOT_RUN_FOR_1.7B",
+    "calibration_note": "ActivationObserver is implemented and tested; the 1.7B activation calibration was not run in this pass. Task sensitivity is the committed first-order screen from the calibration train split.",
+    "sensitivity_layers_missing": [],
+    "wer": "NOT_RUN"
+  },
+  "layers": 196,
+  "plans": [
+    {
+      "target_average_bits": 2.5,
+      "average_bits": 2.5,
+      "quantized_bytes": 442695680,
+      "weighted_reconstruction_error": 0.2803156889662716,
+      "total_model_bytes": 2322644904,
+      "effective_bits_per_param": 7.909364332819937
+    },
+    {
+      "target_average_bits": 3.0,
+      "average_bits": 3.0,
+      "quantized_bytes": 530776064,
+      "weighted_reconstruction_error": 0.18583475529986804,
+      "total_model_bytes": 2410725288,
+      "effective_bits_per_param": 8.20930680204152
+    },
+    {
+      "target_average_bits": 4.0,
+      "average_bits": 4.0,
+      "quantized_bytes": 706936832,
+      "weighted_reconstruction_error": 0.09311283856013126,
+      "total_model_bytes": 2586886056,
+      "effective_bits_per_param": 8.809191740484682
+    }
+  ],
+  "wer": "NOT_RUN",
+  "warning": "Reconstruction error is a weight-space diagnostic, not WER.",
+  "artifacts": {
+    "layer_json": "/tmp/commandcode-1222/-home-jiit-992401210050-Desktop-ASR-1bit-qwen/63eed217-7b32-4eaf-b005-e383712273bc/scratchpad/ptq_fp16_full/layer_reconstruction.json",
+    "layer_csv": "/tmp/commandcode-1222/-home-jiit-992401210050-Desktop-ASR-1bit-qwen/63eed217-7b32-4eaf-b005-e383712273bc/scratchpad/ptq_fp16_full/layer_reconstruction.csv",
+    "plan_json": "/tmp/commandcode-1222/-home-jiit-992401210050-Desktop-ASR-1bit-qwen/63eed217-7b32-4eaf-b005-e383712273bc/scratchpad/ptq_fp16_full/allocation_plans.json",
+    "summary_json": "/tmp/commandcode-1222/-home-jiit-992401210050-Desktop-ASR-1bit-qwen/63eed217-7b32-4eaf-b005-e383712273bc/scratchpad/ptq_fp16_full/diagnostic_summary.json"
+  }
+}

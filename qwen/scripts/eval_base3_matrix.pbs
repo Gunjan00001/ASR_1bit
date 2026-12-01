@@ -1,0 +1,168 @@
+#!/bin/bash
+#PBS -N asr1bit-base3-matrix
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=24:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/base3_matrix.out
+#
+# Parameterized canonical A/B/C evaluation on one GPU allocation.
+#
+#   N=100 CFG=clean PATHS=ABC OUTDIR=... qsub -v ... scripts/eval_base3_matrix.pbs
+#
+# PATHS is any subset of ABC.  Each selected path runs on the same fixed
+# 50/100/...-utterance prefix (sample_n, seed 0) with the official 320 ms
+# prefix algorithm and the LSP loop policy.
+#
+# This launcher never overwrites the Phase 1 outputs unless OUTDIR points at
+# them; the caller supplies a fresh OUTDIR.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+
+CKPT=data/checkpoints/qat_stream_aligned17b12/step1600.pt
+PACKED="${PACKED:-artifacts/stage1/base3_b12_step1600_canonical.a3p}"
+N="${N:-50}"
+CFG="${CFG:-clean}"
+PATHS="${PATHS:-ABC}"
+CHUNK_MS="${CHUNK_MS:-320}"
+OUTDIR="${OUTDIR:-artifacts/stage1/base3_matrix_n${N}_${CFG}}"
+EXPERIMENT="${EXPERIMENT:-base3_matrix_n${N}_${CFG}}"
+export PACKED N CFG PATHS CHUNK_MS OUTDIR EXPERIMENT
+
+case "$N" in
+  ''|*[!0-9]*) echo "N must be a positive integer, got '$N'" >&2; exit 2 ;;
+esac
+case "$CFG" in
+  clean|other) ;;
+  *) echo "CFG must be clean or other, got '$CFG'" >&2; exit 2 ;;
+esac
+case "$PATHS" in
+  *[!ABC]*|'') echo "PATHS must be a non-empty subset of ABC, got '$PATHS'" >&2; exit 2 ;;
+esac
+
+LOG="$OUTDIR/matrix_run.log"
+mkdir -p "$OUTDIR"
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  echo "N=$N CFG=$CFG PATHS=$PATHS CHUNK_MS=$CHUNK_MS"
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum "$CKPT" "$PACKED"
+} | tee "$LOG"
+
+COMMON=(
+  --model Qwen/Qwen3-ASR-1.7B
+  --policy decoder_attn_ffn
+  --bit-width 1.58
+  --group-size 0
+  --device cuda:0
+  --n "$N"
+  --config "$CFG"
+  --chunk-ms "$CHUNK_MS"
+  --max-new-tokens 32
+  --unfixed-token-num 5
+  --lsp-margin-words 3
+  --lsp-truncate-loops 1
+  --conditions quantized
+)
+
+run_path() {
+  local path="$1"
+  local out="$OUTDIR/${path}_${CFG}.json"
+  local rc=0
+  case "$path" in
+    A)
+      echo "=== A original: $CFG n=$N ===" | tee -a "$LOG"
+      "$PY" scripts/eval_streaming.py "${COMMON[@]}" \
+        --checkpoint "$CKPT" --out "$out" 2>&1 | tee -a "$LOG"
+      rc=${PIPESTATUS[0]}
+      ;;
+    B)
+      echo "=== B materialized: $CFG n=$N ===" | tee -a "$LOG"
+      "$PY" scripts/eval_streaming.py "${COMMON[@]}" \
+        --checkpoint "$CKPT" --materialize-effective 1 \
+        --out "$out" 2>&1 | tee -a "$LOG"
+      rc=${PIPESTATUS[0]}
+      ;;
+    C)
+      echo "=== C packed: $CFG n=$N ===" | tee -a "$LOG"
+      "$PY" scripts/eval_streaming.py "${COMMON[@]}" \
+        --packed-checkpoint "$PACKED" --out "$out" 2>&1 | tee -a "$LOG"
+      rc=${PIPESTATUS[0]}
+      ;;
+  esac
+  return "$rc"
+}
+
+for path in A B C; do
+  case "$PATHS" in
+    *"$path"*) run_path "$path" || exit 3 ;;
+  esac
+done
+
+for PAIR in A_B B_C A_C; do
+  LEFT="${PAIR%_*}"
+  RIGHT="${PAIR#*_}"
+  case "$PATHS" in *"$LEFT"*) LEFT_OK=1 ;; *) LEFT_OK=0 ;; esac
+  case "$PATHS" in *"$RIGHT"*) RIGHT_OK=1 ;; *) RIGHT_OK=0 ;; esac
+  if [ "$LEFT_OK" -eq 1 ] && [ "$RIGHT_OK" -eq 1 ]; then
+    echo "=== $PAIR $CFG n=$N ===" | tee -a "$LOG"
+    "$PY" scripts/compare_streaming_parity.py \
+      --baseline "$OUTDIR/${LEFT}_${CFG}.json" \
+      --packed "$OUTDIR/${RIGHT}_${CFG}.json" \
+      --out "$OUTDIR/${PAIR}_${CFG}.json" 2>&1 | tee -a "$LOG" || true
+  fi
+done
+
+"$PY" - <<'PYMETA' | tee -a "$LOG"
+import json, os, platform
+from pathlib import Path
+import torch
+out = Path(os.environ['OUTDIR'])
+meta = {
+  'experiment': os.environ.get('EXPERIMENT', out.name),
+  'phase': 'matrix',
+  'job_id': os.environ.get('PBS_JOBID'),
+  'host': platform.node(),
+  'gpu_visible': os.environ.get('CUDA_VISIBLE_DEVICES'),
+  'python': platform.python_version(),
+  'torch': torch.__version__,
+  'cuda_build': torch.version.cuda,
+  'cuda_available': torch.cuda.is_available(),
+  'baseline_checkpoint': 'data/checkpoints/qat_stream_aligned17b12/step1600.pt',
+  'checkpoint_sha256': '0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345',
+  'packed_checkpoint': os.environ['PACKED'],
+  'packed_sha256': 'f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb',
+  'dataset': {
+      'config': os.environ['CFG'],
+      'split': 'test',
+      'n': int(os.environ['N']),
+      'sample_seed': 0,
+  },
+  'settings': {
+      'chunk_ms': int(os.environ['CHUNK_MS']),
+      'max_new_tokens': 32,
+      'unfixed_token_num': 5,
+      'lsp_margin_words': 3,
+      'lsp_truncate_loops': True,
+      'conditions': ['quantized'],
+      'device': 'cuda:0',
+      'paths': os.environ['PATHS'],
+  },
+  'outputs': sorted(str(p.name) for p in out.glob('*.json')),
+  'wer': 'see per-path JSONs',
+}
+(out / 'matrix_metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+print(json.dumps(meta, indent=2))
+PYMETA
+
+exit 0

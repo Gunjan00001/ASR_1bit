@@ -1,0 +1,135 @@
+{
+  "checkpoint": null,
+  "checkpoint_file_bytes": null,
+  "checkpoint_sha256": null,
+  "packed_file_sha256": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb",
+  "step": null,
+  "chunk_ms": 320,
+  "config": "clean",
+  "split": "validation",
+  "sample_seed": 0,
+  "n": 2,
+  "unfixed_token_num": 5,
+  "device": "cuda:0",
+  "policy": "packed",
+  "max_new_tokens": 32,
+  "materialize_effective": false,
+  "streaming_backend": "transformers/portable ChunkedStreamer",
+  "evaluation_scope": "fixed 2-utterance validation subset; not full LibriSpeech",
+  "utterance_ids": [
+    "3081-166546-0003",
+    "1462-170142-0007"
+  ],
+  "utterance_durations": [
+    4.125,
+    2.44
+  ],
+  "bit_width": 1.58,
+  "group_size": null,
+  "fp16_layers": null,
+  "ptq_plan": null,
+  "ptq_target_bits": null,
+  "ptq_granularity": null,
+  "packed_checkpoint": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "packed_file_bytes": 1539710262,
+  "packed_source_checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "packed_source_checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "packed_load_report": {
+    "quantized_layers": 196,
+    "nonternary_entries": 511,
+    "alias_names": 512,
+    "ternary_bytes": 281857324,
+    "nonternary_bytes": 1257532672
+  },
+  "packed_manifest": {
+    "format": {
+      "byte_order": "little-endian",
+      "created_utc": "2026-11-01T10:05:06+00:00",
+      "digit_order": "least-significant-first",
+      "magic": "ASR1BIT-BASE3",
+      "padding": "trailing digit 0; ignored by count, verified by reader",
+      "ternary_code_rule": "canonical-v1: gamma=fp32(exp_fp64(log_scale)) clamped to [1e-8,1]; ratio=fp64(weight)/fp64(gamma); round-half-to-even; clamp to [-1,1]",
+      "trit_to_digit": {
+        "-1": 0,
+        "0": 1,
+        "1": 2
+      },
+      "trits_per_byte": 5,
+      "version": 1
+    },
+    "model": {
+      "bit_width": 1.58,
+      "group_size": null,
+      "learnable_scale": true,
+      "name": "Qwen/Qwen3-ASR-1.7B",
+      "policy": "decoder_attn_ffn",
+      "quantize_activations": true
+    },
+    "source": {
+      "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+      "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345"
+    },
+    "totals": {
+      "alias_count": 1,
+      "nonternary_bytes": 1257532672,
+      "nonternary_count": 511,
+      "nonternary_parameters": 628766336,
+      "padding_trits": 476,
+      "quantized_parameters": 1409286144,
+      "scale_bytes": 784,
+      "scale_encoding": "raw log-scale, float32, identical to BitLinear.weight_scale",
+      "slot2_bytes": 352321536,
+      "ternary_bytes": 281857324,
+      "ternary_count": 196,
+      "total_parameters": 2038052480
+    }
+  },
+  "conditions": {
+    "quantized": {
+      "alpha": 1.0,
+      "wer": 10.0,
+      "cer": 4.3478260869565215,
+      "rtf_decode": 6.755325192499052,
+      "wall_sec": 44.36856454797089,
+      "hypotheses": [
+        "THE LADY IS NOT TO THE MOTHER OF THE BOYS BUT THEIR AUNT",
+        "I NEVER DREAMED IT WOULD BE YOU BARTLY"
+      ],
+      "references": [
+        "THE LADY IS NOT THE MOTHER OF THE BOYS BUT THEIR AUNT",
+        "I NEVER DREAMED IT WOULD BE YOU BARTLEY"
+      ],
+      "peak_cuda_allocated_bytes": 8548750848,
+      "peak_cuda_reserved_bytes": 13943963648,
+      "chunk_latency": {
+        "chunks": 21,
+        "first_sec": 1.0548292193561792,
+        "mean_sec": 2.111843328036013,
+        "p50_sec": 2.3399019222706556,
+        "p95_sec": 3.002149360254407,
+        "max_sec": 3.2971394304186106,
+        "total_sec": 44.348709888756275
+      },
+      "decode_guard": "approx",
+      "guard": {
+        "events": 0,
+        "cut_tokens": 0,
+        "reasons": {}
+      },
+      "lsp": {
+        "margin_words": 3,
+        "truncate_loops": true,
+        "diverse_loop_guard": false,
+        "revisions": 9,
+        "loop_truncations": 0,
+        "diverse_loop_truncations": 0,
+        "wer_raw": 10.0,
+        "committed_frac": {
+          "0.5": 0.03571428571428571,
+          "0.8": 0.4783834586466165
+        }
+      }
+    }
+  },
+  "generate_kwargs": {}
+}

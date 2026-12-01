@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq-calib
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=32gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/ptq_calibration.out
+#
+# Eight-utterance activation calibration for the calibrated-PTQ prototype.
+# Training-cache utterances only; disjoint from the fixed 50/100 test IDs.
+# No WER is evaluated by this job.
+#
+# Submit: qsub scripts/calibrate_ptq.pbs
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+LOG=artifacts/stage3/ptq_calibration_cuda8.log
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PICK=$(bash scripts/pick_gpu_wait.sh 30000 "${PICK_WAIT_MIN:-120}") || exit 0
+PICK="${QAT_GPU:-$PICK}"
+export CUDA_VISIBLE_DEVICES="$PICK"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,utilization.gpu --format=csv,noheader
+} | tee "$LOG"
+"$PY" scripts/calibrate_ptq_activations.py \
+  --n 8 \
+  --device cuda:0 \
+  --max-samples-per-layer 4096 \
+  --out artifacts/stage1/ptq_calibration_cuda8.json \
+  2>&1 | tee -a "$LOG"

@@ -1,0 +1,239 @@
+{
+  "experiment": "base3_isolated_qproj_20261030",
+  "layer": "thinker.model.layers.2.self_attn.q_proj",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.11.0+cu126",
+  "cuda_build": "12.6",
+  "settings": {
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "float32_matmul_precision": "highest",
+    "deterministic_algorithms": false
+  },
+  "shape": [
+    1,
+    19,
+    2048
+  ],
+  "strides": {
+    "input": [
+      38912,
+      2048,
+      1
+    ],
+    "weight_b": [
+      2048,
+      1
+    ],
+    "weight_c": [
+      2048,
+      1
+    ]
+  },
+  "dtype": {
+    "input": "torch.float32",
+    "weight": "torch.float32"
+  },
+  "hashes": {
+    "input": "f9cb0effc49e91da954cfc6e1820b55473d41388bafe9abaedd3f2a7a2e22361",
+    "weight_b": "a4864c11c7ce67e2cce50edc81267e518c98c58e4fd4324f1866ff73de78dff7",
+    "weight_c": "a4864c11c7ce67e2cce50edc81267e518c98c58e4fd4324f1866ff73de78dff7",
+    "codes_b": "91f284fd069eb67e743f894dfdeb06a99bdf8856fca22d792f426ac43e7b964b",
+    "codes_c": "91f284fd069eb67e743f894dfdeb06a99bdf8856fca22d792f426ac43e7b964b",
+    "scale_b": "baea249bc9eed32bacd76b9984354bf33863ee1b7af66a8e5d2f916264e04fea",
+    "scale_c": "baea249bc9eed32bacd76b9984354bf33863ee1b7af66a8e5d2f916264e04fea",
+    "isolated_b": "863108e405059f571dd403ea1e3a9afe4783049957d9b70de7e8b3b116a08724",
+    "isolated_c": "863108e405059f571dd403ea1e3a9afe4783049957d9b70de7e8b3b116a08724",
+    "captured_b": "6d3352588ed067bc265287aedb9ac5353b50c1e2873f6171618064d709725cae",
+    "captured_c": "4ea3f37ff2edb9c09a59dee512ffeec5ac9a588a843736f647f3ea29f729e6b1"
+  },
+  "equality": {
+    "inputs_equal": true,
+    "effective_weights_equal": true,
+    "codes_equal": true,
+    "scales_equal": true
+  },
+  "comparisons": {
+    "isolated_b_vs_c": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "isolated_b_repeat": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "isolated_c_repeat": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "matmul_b_vs_linear_b": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "matmul_c_vs_linear_c": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "separate_alloc_b_vs_linear": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "separate_alloc_c_vs_linear": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "captured_b_vs_isolated_b": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.007574260234832764,
+      "max_rel": 1.4901161418072376e+22,
+      "mean_abs": 1.4296721246864763e-06,
+      "differing": 31595,
+      "elements": 38912
+    },
+    "captured_c_vs_isolated_c": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 2.384185791015625e-07,
+      "max_rel": 1.4901161418072376e+22,
+      "mean_abs": 1.9448428645318927e-08,
+      "differing": 31591,
+      "elements": 38912
+    },
+    "captured_b_vs_c": {
+      "shape": [
+        1,
+        19,
+        2048
+      ],
+      "dtype": "torch.float32",
+      "strides": [
+        38912,
+        2048,
+        1
+      ],
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.012668952345848083,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    }
+  },
+  "note": "Isolated projection diagnostic; no WER."
+}

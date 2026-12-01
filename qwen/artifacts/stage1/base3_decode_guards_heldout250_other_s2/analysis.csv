@@ -1,0 +1,2 @@
+guard,wer,cer,wer_raw,lsp_truncations,detector_loops,guard_events,wer_delta_vs_base,ci95_low,ci95_high,rtf,wall_sec,changed_utterances,harmful_utterances
+combined,20.493273542600896,9.85234548543055,20.156950672645742,16,2,2,-0.2017937219730932,-0.6269046788676214,0.0,3.436632078639886,5490.789902597666,1,0

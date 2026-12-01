@@ -1,0 +1,26 @@
+{
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "packed": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "packed_file_bytes": 1539710262,
+  "load_report": {
+    "quantized_layers": 196,
+    "nonternary_entries": 511,
+    "alias_names": 512,
+    "ternary_bytes": 281857324,
+    "nonternary_bytes": 1257532672
+  },
+  "parameter_parity": {
+    "pass": true,
+    "quantized_layers_checked": 196,
+    "nonternary_tensors_checked": 512,
+    "ternary_code_mismatch_layers": 0,
+    "max_effective_weight_abs_diff": 0.0,
+    "max_nonternary_abs_diff": 0.0,
+    "mismatches": [],
+    "mismatch_count": 0,
+    "note": "Raw fp32 QAT shadows are not stored; parity is on canonical ternary codes and effective weight codes*gamma."
+  },
+  "wer": "NOT_RUN",
+  "note": "Effective ternary weights and non-ternary state only; streaming inference is separate."
+}

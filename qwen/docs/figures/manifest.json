@@ -1,0 +1,324 @@
+{
+  "generated_by": "scripts/make_plots.py",
+  "protocol": "Qwen3-ASR official prefix algorithm; 320 ms chunks; greedy; 32 tokens/chunk; LSP margin 3 with loop truncation; 50-utt fixed diagnostic subset (seed 0); not full LibriSpeech.",
+  "baseline": {
+    "clean": 15.148305084745765,
+    "other": 18.977272727272727,
+    "n": 50
+  },
+  "baseline_100": null,
+  "gate": {
+    "clean": 3.74,
+    "other": 6.11
+  },
+  "best_clean": "baseline",
+  "best_other": "ct25",
+  "best_joint": null,
+  "promotion": "NONE",
+  "experiments": {
+    "baseline": {
+      "clean": 15.148305084745765,
+      "other": 18.977272727272727,
+      "status": "CONTROL",
+      "other_status": "COMPLETED",
+      "packed_bytes": 2232271152,
+      "effective_bits": 7.601612196683713,
+      "quantized_layers": 196,
+      "weight_bits": 2.0
+    },
+    "qec": {
+      "clean": 15.466101694915254,
+      "other": 19.090909090909093,
+      "status": "REJECTED",
+      "other_status": "REJECTED",
+      "packed_bytes": 2232271152,
+      "effective_bits": 7.601612196683713,
+      "quantized_layers": 196,
+      "weight_bits": 2.0
+    },
+    "ct25": {
+      "clean": 16.3135593220339,
+      "other": 17.386363636363637,
+      "status": "REJECTED",
+      "other_status": "REJECTED",
+      "packed_bytes": 2232271152,
+      "effective_bits": 7.601612196683713,
+      "quantized_layers": 196,
+      "weight_bits": 2.0
+    },
+    "ct125": {
+      "clean": 16.52542372881356,
+      "other": 18.295454545454547,
+      "status": "REJECTED",
+      "other_status": "REJECTED",
+      "packed_bytes": 2232271152,
+      "effective_bits": 7.601612196683713,
+      "quantized_layers": 196,
+      "weight_bits": 2.0
+    },
+    "mixed": {
+      "clean": 37.71186440677966,
+      "other": null,
+      "status": "REJECTED",
+      "other_status": "NOT_RUN",
+      "packed_bytes": 2335031544,
+      "effective_bits": 7.951544886743939,
+      "quantized_layers": 168,
+      "weight_bits": 2.0
+    }
+  },
+  "figures": [
+    {
+      "file": "01_experiment_comparison.png",
+      "files": [
+        "01_experiment_comparison.png"
+      ],
+      "question": "A",
+      "title": "Baseline versus each evaluated candidate",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_clean.json",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_other.json",
+        "artifacts/stage1/streaming_qec_step1600_clean.json",
+        "artifacts/stage1/streaming_qec_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_other.json",
+        "artifacts/stage1/streaming_mixed_k_step1600_clean.json"
+      ],
+      "caveats": [
+        "50-utt diagnostic subset, not full LibriSpeech",
+        "mixed k-fp16 other = NOT RUN (not zero)"
+      ]
+    },
+    {
+      "file": "02_accuracy_vs_size.png",
+      "files": [
+        "02_accuracy_vs_size.png"
+      ],
+      "question": "B",
+      "title": "Accuracy versus packed checkpoint size",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "artifacts/stage1/packed_size_aligned17b12_step1600.json",
+        "artifacts/stage1/packed_size_qec_step1600.json",
+        "artifacts/stage1/packed_size_cotrain_step1600.json",
+        "artifacts/stage1/packed_size_cotrain12_step1600.json",
+        "artifacts/stage1/packed_size_mixed_k_step1600.json",
+        "artifacts/stage0/gate_results.csv"
+      ],
+      "caveats": [
+        "packed serialization only; no runtime measurement",
+        "fp16 reference is a different 500-utt subset",
+        "mixed other NOT RUN"
+      ]
+    },
+    {
+      "file": "03_split_tradeoff.png",
+      "files": [
+        "03_split_tradeoff.png"
+      ],
+      "question": "C",
+      "title": "Clean versus other trade-off",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_clean.json",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_other.json",
+        "artifacts/stage1/streaming_qec_step1600_clean.json",
+        "artifacts/stage1/streaming_qec_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_other.json",
+        "artifacts/stage1/streaming_mixed_k_step1600_clean.json"
+      ],
+      "caveats": [
+        "no averaging of splits",
+        "mixed other NOT RUN"
+      ]
+    },
+    {
+      "file": "04_delta_vs_baseline.png",
+      "files": [
+        "04_delta_vs_baseline.png"
+      ],
+      "question": "D",
+      "title": "Change relative to baseline",
+      "data_sources": [
+        "docs/experiment_results.csv"
+      ],
+      "caveats": [
+        "mixed other NOT RUN; not zero",
+        "green = verified split improvement only"
+      ]
+    },
+    {
+      "file": "05_quantization_compression.png",
+      "files": [
+        "05_quantization_compression.png"
+      ],
+      "question": "E",
+      "title": "Quantization and compression",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "docs/experiment_results_stage1.csv",
+        "artifacts/stage1/diag_quant_error.json",
+        "artifacts/stage1/packed_size_*.json",
+        "artifacts/stage0/gate_results.csv"
+      ],
+      "caveats": [
+        "effective bpw is computed from parameter coverage",
+        "only baseline/mixed/fp16 packed sizes are measured",
+        "reconstruction error is not a WER proxy",
+        "1.7B binary NOT RUN"
+      ]
+    },
+    {
+      "file": "06_training_stability.png",
+      "files": [
+        "06_training_stability.png"
+      ],
+      "question": "F",
+      "title": "Training stability",
+      "data_sources": [
+        "artifacts/stage1/stage1_*_n2400*.json",
+        "artifacts/stage1/run_summary_cotrain12_step1600.json",
+        "artifacts/stage1/run_summary_mixed_k_step1600.json",
+        "artifacts/stage3/qat_cotrain12_b12.log",
+        "artifacts/stage3/qat_mixed_k.log"
+      ],
+      "caveats": [
+        "training-time readout is offline n=50, not streaming",
+        "CT12.5/mixed final summaries are reconstructed",
+        "rolling median is display-only"
+      ]
+    },
+    {
+      "file": "07_streaming_runtime.png",
+      "files": [
+        "07_streaming_runtime.png"
+      ],
+      "question": "G",
+      "title": "Runtime and streaming behavior",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_clean.json",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_other.json",
+        "artifacts/stage1/streaming_qec_step1600_clean.json",
+        "artifacts/stage1/streaming_qec_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain_step1600_other.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_clean.json",
+        "artifacts/stage1/streaming_cotrain12_step1600_other.json",
+        "artifacts/stage1/streaming_mixed_k_step1600_clean.json"
+      ],
+      "caveats": [
+        "RTF is contention-dependent, not controlled",
+        "mixed other NOT RUN",
+        "no memory/latency-distribution measurement"
+      ]
+    },
+    {
+      "file": "08_research_decision.png",
+      "files": [
+        "08_research_decision.png"
+      ],
+      "question": "H",
+      "title": "Research decision summary",
+      "data_sources": [
+        "docs/experiment_results.csv",
+        "docs/experiment_results_stage1.csv"
+      ],
+      "caveats": [
+        "no candidate promoted",
+        "best-other is single-split",
+        "mixed other NOT RUN",
+        "50-utt diagnostic, not full LibriSpeech"
+      ]
+    },
+    {
+      "file": "09_layer_sensitivity.png",
+      "files": [
+        "09_layer_sensitivity.png"
+      ],
+      "question": "sensitivity",
+      "title": "Layer sensitivity",
+      "data_sources": [
+        "artifacts/stage1/layer_sensitivity.json"
+      ],
+      "caveats": [
+        "first-order screen on 16 chunks; not WER",
+        "used to shortlist k_proj"
+      ]
+    },
+    {
+      "file": "10_streaming_recipe_history.png",
+      "files": [
+        "10_streaming_recipe_history.png"
+      ],
+      "question": "history",
+      "title": "Streaming recipe history",
+      "data_sources": [
+        "artifacts/stage1/streaming_ternary_prefix_quantized.json",
+        "artifacts/stage1/streaming_opd_quantized.json",
+        "artifacts/stage1/streaming_opd_distill_quantized.json",
+        "artifacts/stage1/streaming_opd_distill2_quantized.json",
+        "artifacts/stage1/streaming_opd_distill3_quantized.json",
+        "artifacts/stage1/streaming_opd_lspdistill3_quantized.json",
+        "artifacts/stage1/streaming_opd_aligned2_quantized.json",
+        "artifacts/stage1/streaming_opd_aligned2bin_quantized.json",
+        "artifacts/stage1/streaming_al5_step1000.json",
+        "artifacts/stage1/streaming_opd_al8s1000_quantized.json",
+        "artifacts/stage1/streaming_opd_al8s1000_other_quantized.json",
+        "artifacts/stage1/streaming_qat_stream_aligned17b12_step1600_clean.json"
+      ],
+      "caveats": [
+        "0.6B and 1.7B are different models",
+        "0.6B history is clean-only; best other annotated",
+        "binary readout is not the ternary path"
+      ]
+    }
+  ],
+  "retired": [
+    {
+      "file": "wer_trajectories.png",
+      "reason": "Read untracked stage-1/2 logs; replaced by the data-driven current-matrix stability figure 06."
+    },
+    {
+      "file": "final_wer.png",
+      "reason": "Most values were hardcoded; the current matrix and historical quantization arms are now 01/05."
+    },
+    {
+      "file": "quantizer_error.png",
+      "reason": "Duplicated the reconstruction panel now embedded in 05; kept as a diagnostic, not a WER proxy."
+    },
+    {
+      "file": "fp16_drift.png",
+      "reason": "Read untracked logs; the committed current-matrix shadow readout is panel D of 06."
+    },
+    {
+      "file": "roadmap.png",
+      "reason": "Hardcoded status percentages; replaced by the evidence-based decision card 08."
+    },
+    {
+      "file": "streaming_results.png",
+      "reason": "Split across the current comparison (01/03), runtime (07) and the 0.6B recipe history (10)."
+    },
+    {
+      "file": "stage3_offline.png",
+      "reason": "Per-step trajectories came from untracked logs; not reproducible from committed artifacts. Final-state metrics remain in the committed JSONs and reports."
+    },
+    {
+      "file": "stage3_streaming.png",
+      "reason": "Merged into the current split trade-off (03) and decision card (08); historical single-split records are documented rather than promoted."
+    }
+  ],
+  "missing": [
+    "The 100-utt baseline rows exist in docs/experiment_results.csv but their artifacts are not present on this branch (they live on state-distill); they are deliberately not plotted.",
+    "Per-step stage-3 offline recovery curves are not regenerated because the underlying logs are untracked.",
+    "g64 / 2-bit / FFN-only packed sizes were not separately measured; only their WER and computed effective bits are shown.",
+    "The 1.7B binary arm was never trained; it is shown as NOT RUN.",
+    "Runtime memory, latency distributions and deployment throughput were not measured."
+  ]
+}

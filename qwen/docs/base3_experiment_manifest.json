@@ -1,0 +1,328 @@
+{
+  "project": "ASR-1-bit-Qwen canonical Base-3 ternary",
+  "generated_utc": "2026-11-01T11:00:00Z",
+  "branch": "quant-methods",
+  "commit": "90979e9",
+  "canonical_rule": {
+    "implementation": "src/asr1bit/quant.py::canonical_ternary_codes",
+    "scale": "fp32(exp_fp64(log_scale)) clamped with target-dtype bounds",
+    "ratio": "fp64(weight) / fp64(gamma)",
+    "rounding": "nearest integer, exact ties to even",
+    "clamp": [
+      -1,
+      1
+    ],
+    "codes_dtype": "int8",
+    "training_forward": "unchanged FP32/STE path"
+  },
+  "reference_checkpoint": {
+    "path": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+    "sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+    "bytes": 5637272841,
+    "step": 1600
+  },
+  "artifacts": {
+    "canonical_base3": {
+      "path": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+      "sha256": "f212ee4b3912397be310f21d68f4abc9b810cadd3027589a5ed39d7c85cce4bb",
+      "bytes": 1539710262,
+      "ternary_bytes": 281857324,
+      "nonternary_bytes": 1257532672,
+      "parameter_parity": "PASS",
+      "tests": "484 passed, 2 skipped; ruff clean",
+      "loader_profile": "artifacts/stage1/base3_canonical_loader_profile.json",
+      "storage_report": "artifacts/stage1/base3_b12_step1600_canonical_storage.json"
+    },
+    "precanonical_base3": {
+      "path": "artifacts/stage1/base3_b12_step1600.a3p",
+      "sha256": "6e4e1c2f0c4c4a023d688b59cf0e42e659e77e3aa4f92c1e7fca9da74f1d1ef5",
+      "bytes": 1539710099,
+      "note": "preserved; do not use for canonical B/C parity"
+    }
+  },
+  "protocol": {
+    "backend": "transformers/portable ChunkedStreamer",
+    "algorithm": "official Qwen3-ASR prefix algorithm",
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "conditions": [
+      "quantized"
+    ],
+    "device": "cuda:0",
+    "sample_seed": 0,
+    "splits": [
+      "clean",
+      "other"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "13561.jiit-master",
+      "phase": "1-same-gpu-abc",
+      "launcher": "scripts/eval_base3_samegpu.pbs",
+      "outdir": "artifacts/stage1/base3_samegpu_20261101",
+      "n": 50,
+      "splits": [
+        "clean",
+        "other"
+      ],
+      "gpu": "jiit-gpu01 GPU 3",
+      "status": "COMPLETE; B/C exact 50/50 both splits; clean 13.877/5.409, other 19.318/7.910",
+      "submitted": "2026-11-01T16:32:28+05:30"
+    },
+    {
+      "id": "13571.jiit-master",
+      "phase": "2-n100",
+      "launcher": "scripts/eval_base3_samegpu.pbs",
+      "outdir": "artifacts/stage1/base3_samegpu_n100",
+      "n": 100,
+      "splits": [
+        "clean",
+        "other"
+      ],
+      "gpu": "jiit-gpu01 GPU 0",
+      "status": "COMPLETE clean+other; B/C exact 100/100; clean loop outlier",
+      "submitted": "2026-11-01T17:28:26+05:30"
+    },
+    {
+      "id": "13572.jiit-master",
+      "phase": "2-n250",
+      "launcher": "scripts/eval_base3_samegpu.pbs",
+      "outdir": "artifacts/stage1/base3_samegpu_n250",
+      "n": 250,
+      "splits": [
+        "clean",
+        "other"
+      ],
+      "gpu": "jiit-gpu01 GPU 1",
+      "status": "COMPLETE clean+other; B/C exact 250/250; 12/45 loops",
+      "submitted": "2026-11-01T17:28:26+05:30"
+    },
+    {
+      "id": "13573.jiit-master",
+      "phase": "2-n500",
+      "launcher": "scripts/eval_base3_samegpu.pbs",
+      "outdir": "artifacts/stage1/base3_samegpu_n500",
+      "n": 500,
+      "splits": [
+        "clean",
+        "other"
+      ],
+      "gpu": "jiit-gpu01 GPU 2",
+      "status": "COMPLETE clean+other; B/C exact 500/500; 41/74 loops",
+      "submitted": "2026-11-01T17:28:26+05:30"
+    },
+    {
+      "id": "13574.jiit-master",
+      "phase": "5-chunk160-clean",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_chunk160_clean",
+      "n": 50,
+      "splits": [
+        "clean"
+      ],
+      "paths": "C",
+      "chunk_ms": 160,
+      "gpu": "jiit-gpu01 GPU 4",
+      "status": "RUNNING",
+      "submitted": "2026-11-01T17:28:26+05:30"
+    },
+    {
+      "id": "13575.jiit-master",
+      "phase": "5-chunk1000-clean",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_chunk1000_clean",
+      "n": 50,
+      "splits": [
+        "clean"
+      ],
+      "paths": "C",
+      "chunk_ms": 1000,
+      "gpu": "jiit-gpu01 GPU 4",
+      "status": "COMPLETE; WER 17.37 CER 10.48 RTF 1.461"
+    },
+    {
+      "id": "13576.jiit-master",
+      "phase": "5-chunk160-other",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_chunk160_other",
+      "n": 50,
+      "splits": [
+        "other"
+      ],
+      "paths": "C",
+      "chunk_ms": 160,
+      "gpu": "jiit-gpu01 GPU 4",
+      "status": "RUNNING"
+    },
+    {
+      "id": "13577.jiit-master",
+      "phase": "5-chunk1000-other",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_chunk1000_other",
+      "n": 50,
+      "splits": [
+        "other"
+      ],
+      "paths": "C",
+      "chunk_ms": 1000,
+      "gpu": "jiit-gpu01 GPU 5",
+      "status": "RUNNING"
+    },
+    {
+      "id": "13578.jiit-master",
+      "phase": "2-full-clean-c",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_full_clean_c",
+      "n": 2620,
+      "splits": [
+        "clean"
+      ],
+      "paths": "C",
+      "chunk_ms": 320,
+      "gpu": "jiit-gpu01 GPU 3",
+      "status": "COMPLETE full-split C"
+    },
+    {
+      "id": "13579.jiit-master",
+      "phase": "2-full-other-c",
+      "launcher": "scripts/eval_base3_matrix.pbs",
+      "outdir": "artifacts/stage1/base3_full_other_c",
+      "n": 2939,
+      "splits": [
+        "other"
+      ],
+      "paths": "C",
+      "chunk_ms": 320,
+      "gpu": "jiit-gpu01 GPU 4",
+      "status": "COMPLETE full-split C"
+    },
+    {
+      "id": "14106.jiit-master",
+      "phase": "robustness-trace",
+      "status": "FAILED: duplicate return_dict_in_generate in diagnostic",
+      "note": "preserved as negative"
+    },
+    {
+      "id": "14111.jiit-master",
+      "phase": "robustness-trace-full",
+      "status": "COMPLETE: full 160/320/1000 token traces"
+    },
+    {
+      "id": "14119.jiit-master",
+      "phase": "robustness-trace-320",
+      "status": "COMPLETE: 320 ms token traces; B/C identical"
+    },
+    {
+      "id": "14108.jiit-master",
+      "phase": "robustness-interventions-clean",
+      "status": "COMPLETE: base, rep1.1, rep1.2, ngram4, ngram3"
+    },
+    {
+      "id": "14109.jiit-master",
+      "phase": "robustness-interventions-other",
+      "status": "COMPLETE: base, rep1.1, rep1.2, ngram4, ngram3"
+    },
+    {
+      "id": "14120.jiit-master",
+      "phase": "robustness-guard-dev",
+      "status": "COMPLETE: dev guard (clean neutral, other 22.18 vs 23.00)"
+    },
+    {
+      "id": "14145.jiit-master",
+      "phase": "robustness-guard-test50",
+      "status": "COMPLETE: test-50 guard (WER-neutral, 2.1x RTF old code)"
+    }
+  ],
+  "evaluations": [
+    "artifacts/stage1/base3_samegpu_20261101/A_clean.json",
+    "artifacts/stage1/base3_samegpu_20261101/B_clean.json",
+    "artifacts/stage1/base3_samegpu_20261101/C_clean.json",
+    "artifacts/stage1/base3_samegpu_20261101/A_other.json",
+    "artifacts/stage1/base3_samegpu_20261101/B_other.json",
+    "artifacts/stage1/base3_samegpu_20261101/C_other.json",
+    "artifacts/stage1/base3_samegpu_n100/A_clean.json",
+    "artifacts/stage1/base3_samegpu_n100/B_clean.json",
+    "artifacts/stage1/base3_samegpu_n100/C_clean.json",
+    "artifacts/stage1/base3_samegpu_n100/A_other.json",
+    "artifacts/stage1/base3_samegpu_n100/B_other.json",
+    "artifacts/stage1/base3_samegpu_n100/C_other.json",
+    "artifacts/stage1/base3_samegpu_n250/A_clean.json",
+    "artifacts/stage1/base3_samegpu_n250/B_clean.json",
+    "artifacts/stage1/base3_samegpu_n250/C_clean.json",
+    "artifacts/stage1/base3_samegpu_n250/A_other.json",
+    "artifacts/stage1/base3_samegpu_n250/B_other.json",
+    "artifacts/stage1/base3_samegpu_n250/C_other.json",
+    "artifacts/stage1/base3_samegpu_n500/A_clean.json",
+    "artifacts/stage1/base3_samegpu_n500/B_clean.json",
+    "artifacts/stage1/base3_samegpu_n500/C_clean.json",
+    "artifacts/stage1/base3_samegpu_n500/A_other.json",
+    "artifacts/stage1/base3_samegpu_n500/B_other.json",
+    "artifacts/stage1/base3_samegpu_n500/C_other.json",
+    "artifacts/stage1/base3_full_clean_c/C_clean.json",
+    "artifacts/stage1/base3_full_other_c/C_other.json"
+  ],
+  "analysis_tools": {
+    "pairwise_comparator": "scripts/compare_streaming_parity.py",
+    "per_utterance_analysis": "scripts/analyze_base3_eval.py",
+    "canonical_tensor_verification": "scripts/verify_canonical_ternary.py",
+    "storage_report": "scripts/report_packed_storage.py",
+    "matrix_launcher": "scripts/eval_base3_matrix.pbs"
+  },
+  "compression": "artifacts/stage1/base3_compression_metrics.json",
+  "reports": {
+    "canonical": "docs/base3_canonical_quantization_report.md",
+    "compression": "docs/base3_compression_analysis.md",
+    "accuracy": "docs/base3_accuracy_analysis.md",
+    "ablation": "docs/base3_ablation_studies.md",
+    "reproducibility": "docs/base3_reproducibility.md"
+  },
+  "phase_status": {
+    "0_audit": "complete",
+    "1_same_gpu_abc": "PASS: B/C exact 50/50 clean and other; A/B non-significant split-dependent trade-off",
+    "2_extended_accuracy": "COMPLETE: A/B/C n=50/100/250/500 both splits; full C clean/other",
+    "3_compression": "complete: 4.376% smaller than same-layout 2-bit; 81.7% non-ternary",
+    "4_inference_optimization": "loader 20.68s -> 8.30s; C~=B runtime; guard overhead measured and TTR pre-check optimized 5x in CPU microbenchmark",
+    "5_streaming_validation": "complete: 160 other unstable; 320 recommended; 1000 lower RTF/worse WER",
+    "6_ablations": "COMPLETE: canonical/base3/loader/A-B-C/chunk/interventions/guard",
+    "7_final_validation": "PASS tensor/format; NO-GO deployment due loop collapse and 160 ms other"
+  },
+  "pending": [
+    "Phase 1 A/B/C completion and parity analysis",
+    "Phase 2 100/250/500/full-split evaluations",
+    "Phase 4 GPU runtime comparison from Phase 1",
+    "Phase 5 chunk-size streaming validation",
+    "Phase 6 chunk and A/B/C ablations",
+    "Phase 7 final report and validation"
+  ],
+  "summary_artifacts": [
+    "artifacts/stage1/base3_accuracy_summary.json",
+    "artifacts/stage1/base3_runtime_memory_metrics.json",
+    "artifacts/stage1/base3_streaming_metrics.json",
+    "artifacts/stage1/base3_compression_metrics.json",
+    "artifacts/stage1/base3_canonical_loader_profile.json",
+    "artifacts/stage1/base3_final_validation.json"
+  ],
+  "robustness_artifacts": [
+    "artifacts/stage1/base3_loop_audit.json",
+    "artifacts/stage1/base3_loop_traces_320.json",
+    "artifacts/stage1/base3_loop_trace_summary_320.json",
+    "artifacts/stage1/base3_loop_guard_dev/",
+    "artifacts/stage1/base3_loop_guard_test50/",
+    "artifacts/stage1/base3_loop_intervention_summary.json",
+    "docs/base3_loop_robustness.md"
+  ],
+  "robustness_summary": {
+    "loop_audit": "artifacts/stage1/base3_loop_audit.json",
+    "traces_320": "artifacts/stage1/base3_loop_traces_320.json",
+    "traces_all": "artifacts/stage1/base3_loop_traces.json",
+    "interventions": "artifacts/stage1/base3_loop_intervention_summary.json",
+    "guard_dev": "artifacts/stage1/base3_loop_guard_dev/",
+    "guard_test50": "artifacts/stage1/base3_loop_guard_test50/",
+    "report": "docs/base3_loop_robustness.md",
+    "decision": "NO-GO for deployment/promotion; canonical parity GO; 320 ms provisional"
+  }
+}

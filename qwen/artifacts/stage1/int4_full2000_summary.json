@@ -1,0 +1,116 @@
+{
+  "experiment": "int4_full2000",
+  "date": "2026-12-01",
+  "job": "17140 (train) + 17141 (sweep)",
+  "baseline": {
+    "clean": {
+      "wer": 15.1483,
+      "cer": 6.6679
+    },
+    "other": {
+      "wer": 18.9773,
+      "cer": 7.6005
+    },
+    "n": 50,
+    "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt"
+  },
+  "training": {
+    "steps": 2000,
+    "max_grad_norm": 713.79296875,
+    "steps_above_1000": 0,
+    "loss_first": 0.10374564677476883,
+    "loss_min": 0.06637292355298996,
+    "loss_last": 3.5208899974823,
+    "qat_seconds": 1273.7153257504106,
+    "peak_gpu_bytes": 47614661120,
+    "code_stats": {
+      "layers": 196,
+      "levels": 16,
+      "unique_min": 16,
+      "unique_mean": 16.0,
+      "unique_max": 16
+    },
+    "abort": "none (no step > 1000 grad)"
+  },
+  "sweep": {
+    "1200": {
+      "clean": {
+        "wer": 24.470338983050848,
+        "cer": 8.221872541306057,
+        "rtf_decode": 2.792431468238289,
+        "loop_truncations": 1
+      },
+      "other": {
+        "wer": 30.795454545454547,
+        "cer": 13.98585947856827,
+        "rtf_decode": 2.827895048510797,
+        "loop_truncations": 10
+      }
+    },
+    "1600": {
+      "clean": {
+        "wer": 21.504237288135595,
+        "cer": 5.271439811172305,
+        "rtf_decode": 2.746097729767071,
+        "loop_truncations": 0
+      },
+      "other": {
+        "wer": 27.386363636363637,
+        "cer": 7.711003093239063,
+        "rtf_decode": 2.707647738298184,
+        "loop_truncations": 0
+      }
+    },
+    "2000": {
+      "clean": {
+        "wer": 19.279661016949152,
+        "cer": 4.523996852871755,
+        "rtf_decode": 2.7752816509219613,
+        "loop_truncations": 0,
+        "delta_vs_b12": 4.1314,
+        "bootstrap_95ci": [
+          0.0,
+          8.9041
+        ],
+        "worse_utterances": 22,
+        "better_utterances": 14,
+        "ties": 14
+      },
+      "other": {
+        "wer": 26.136363636363637,
+        "cer": 7.556341140079541,
+        "rtf_decode": 2.735826825277221,
+        "loop_truncations": 0,
+        "delta_vs_b12": 7.1591,
+        "bootstrap_95ci": [
+          2.9474,
+          11.6931
+        ],
+        "worse_utterances": 32,
+        "better_utterances": 5,
+        "ties": 13
+      }
+    }
+  },
+  "segmentation_finding": {
+    "observation": "INT4 clean CER improves (4.52 vs 6.67) while WER degrades (19.28 vs 15.15)",
+    "cause": "word-boundary spaces are lost; hypotheses merge words",
+    "examples": [
+      "NOTHINGMORE",
+      "THEWHOLEPERCEATING",
+      "DONALASTAFANI",
+      "I HAVE GREAT THINGS ... SENOR SAID DONALASTAFANI"
+    ],
+    "implication": "the WER damage is a real boundary-token regression, not a tokenizer/normalizer artefact"
+  },
+  "decision": {
+    "verdict": "REJECT",
+    "rule": "docs/next_experiment_plan.md \u00a71: reject if either split is worse",
+    "detail": "both splits worse at every measured state; step 2000 is the best pair but still +4.13 clean / +7.16 other",
+    "storage": "int4 is larger than ternary (2.585 GB vs 2.232 GB), so no accuracy or size argument"
+  },
+  "artifacts": {
+    "clean": "artifacts/stage1/streaming_qat_4bit_step2000_clean.json",
+    "other": "artifacts/stage1/streaming_qat_4bit_step2000_other.json"
+  }
+}

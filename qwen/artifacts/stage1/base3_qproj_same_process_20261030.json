@@ -1,0 +1,240 @@
+{
+  "experiment": "base3_qproj_same_process_20261030",
+  "layer": "thinker.model.layers.2.self_attn.q_proj",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "settings": {
+    "allow_tf32_matmul": false,
+    "allow_tf32_cudnn": true,
+    "float32_matmul_precision": "highest",
+    "deterministic": false
+  },
+  "equal": {
+    "input": true,
+    "effective_weights": false
+  },
+  "comparisons": {
+    "B_module_vs_C_module": {
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.012668952345848083,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    },
+    "B_xq_vs_C_xq": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "B_direct_vs_C_direct": {
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.012668952345848083,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    },
+    "B_module_vs_B_direct": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "C_module_vs_C_direct": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "B_module_vs_captured_B": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "C_module_vs_captured_C": {
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "mean_abs": 0.0,
+      "differing": 0,
+      "elements": 38912
+    },
+    "B_module_vs_captured_C": {
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.012668952345848083,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    },
+    "C_module_vs_captured_B": {
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.01283151376992464,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    },
+    "captured_B_vs_captured_C": {
+      "max_abs": 0.007574319839477539,
+      "max_rel": 0.012668952345848083,
+      "mean_abs": 1.4102391787673696e-06,
+      "differing": 18,
+      "elements": 38912
+    }
+  },
+  "B": {
+    "tag": "B",
+    "attrs": {
+      "alpha": 1.0,
+      "quantize_activations": true,
+      "stochastic": false,
+      "group_size": null,
+      "bias_is_none": true,
+      "weight_dtype": "torch.float32",
+      "weight_device": "cuda:0"
+    },
+    "weight_shape": [
+      2048,
+      2048
+    ],
+    "weight_stride": [
+      2048,
+      1
+    ],
+    "weight_ptr": 23445342283776,
+    "xq_shape": [
+      1,
+      19,
+      2048
+    ],
+    "xq_stride": [
+      38912,
+      2048,
+      1
+    ],
+    "xq_ptr": 93827930592832,
+    "module_ptr": 23433930664960,
+    "hashes": {
+      "input_xq": "f6e790874530e34032278db40db028bb6585277575bd6ff569977b26e67a94c1",
+      "effective_weight": "485d27f541f90f868e4f867ed5c58e2a5c2653b02dbe10633241b923acc5db23",
+      "module_output": "6d3352588ed067bc265287aedb9ac5353b50c1e2873f6171618064d709725cae",
+      "direct_output": "6d3352588ed067bc265287aedb9ac5353b50c1e2873f6171618064d709725cae",
+      "captured_output": "6d3352588ed067bc265287aedb9ac5353b50c1e2873f6171618064d709725cae"
+    },
+    "repeat": {
+      "module_runs_equal": true,
+      "xq_runs_equal": true,
+      "direct_runs_equal": true,
+      "module_vs_direct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      }
+    },
+    "against_captured": {
+      "module": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      },
+      "direct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      },
+      "xq": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      }
+    }
+  },
+  "C": {
+    "tag": "C",
+    "attrs": {
+      "alpha": 1.0,
+      "quantize_activations": true,
+      "stochastic": false,
+      "group_size": null,
+      "bias_is_none": true,
+      "weight_dtype": "torch.float32",
+      "weight_device": "cuda:0"
+    },
+    "weight_shape": [
+      2048,
+      2048
+    ],
+    "weight_stride": [
+      2048,
+      1
+    ],
+    "weight_ptr": 23448453933056,
+    "xq_shape": [
+      1,
+      19,
+      2048
+    ],
+    "xq_stride": [
+      38912,
+      2048,
+      1
+    ],
+    "xq_ptr": 93830711997056,
+    "module_ptr": 23433930664960,
+    "hashes": {
+      "input_xq": "f6e790874530e34032278db40db028bb6585277575bd6ff569977b26e67a94c1",
+      "effective_weight": "397f33976a2bde2c4b351c6cd3810686fa10e2a8a1fde910ade077879efc381b",
+      "module_output": "4ea3f37ff2edb9c09a59dee512ffeec5ac9a588a843736f647f3ea29f729e6b1",
+      "direct_output": "4ea3f37ff2edb9c09a59dee512ffeec5ac9a588a843736f647f3ea29f729e6b1",
+      "captured_output": "4ea3f37ff2edb9c09a59dee512ffeec5ac9a588a843736f647f3ea29f729e6b1"
+    },
+    "repeat": {
+      "module_runs_equal": true,
+      "xq_runs_equal": true,
+      "direct_runs_equal": true,
+      "module_vs_direct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      }
+    },
+    "against_captured": {
+      "module": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      },
+      "direct": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      },
+      "xq": {
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "mean_abs": 0.0,
+        "differing": 0,
+        "elements": 38912
+      }
+    }
+  },
+  "note": "Same-process projection diagnostic; no WER or generation."
+}

@@ -1,0 +1,41 @@
+#!/bin/bash
+#PBS -N asr1bit-loop-traces320
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/loop_traces320.out
+#
+# Focused 320 ms token-level loop traces on the key loop cases and control.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+OUT="${OUT:-artifacts/stage1/base3_loop_traces_320.json}"
+LOG="${LOG:-artifacts/stage1/base3_loop_traces_320.log}"
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+} | tee "$LOG"
+
+"$PY" scripts/diag_loop_traces.py \
+  --paths A,B,C \
+  --chunk-ms 320 \
+  --case 61-70970-0000=clean \
+  --case 1320-122612-0012=clean \
+  --case 237-126133-0010=clean \
+  --case 533-131564-0006=other \
+  --case 8280-266249-0065=other \
+  --case 6930-75918-0004=clean \
+  --out "$OUT" 2>&1 | tee -a "$LOG"
+RC=${PIPESTATUS[0]}
+echo "diag_loop_traces_320 exit $RC" | tee -a "$LOG"
+exit "$RC"

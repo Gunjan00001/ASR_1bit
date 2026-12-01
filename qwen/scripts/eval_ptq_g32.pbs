@@ -1,0 +1,23 @@
+#!/bin/bash
+#PBS -N asr1bit-ptq-g32
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+# R2: official 50-utt eval of the per-group-32 4-bit PTQ plan.
+set -u; unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"; cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src" TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python; LOG=artifacts/stage3/eval_ptq_g32.log
+PLAN=artifacts/stage1/ptq_g32_4bit/allocation_plans.json
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+for CFG in clean other; do
+  "$PY" scripts/eval_streaming.py --model Qwen/Qwen3-ASR-1.7B \
+    --ptq-plan "$PLAN" --ptq-target-bits 4.0 \
+    --ptq-granularity per_group --ptq-group-size 32 \
+    --chunk-ms 320 --n 50 --config "$CFG" --unfixed-token-num 5 \
+    --lsp-margin-words 3 --lsp-truncate-loops 1 \
+    --out "artifacts/stage1/streaming_ptq_g32_${CFG}.json" 2>&1 | tee -a "$LOG"
+  [ "${PIPESTATUS[0]}" -ne 0 ] && exit 3
+done

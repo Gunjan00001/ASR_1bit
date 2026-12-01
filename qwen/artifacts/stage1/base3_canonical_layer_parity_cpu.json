@@ -1,0 +1,33 @@
+{
+  "experiment": "base3_canonical_layer_parity_cpu",
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "packed": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "device": "cpu",
+  "torch": "2.11.0+cu126",
+  "layers_compared": 196,
+  "layers_with_output_differences": 0,
+  "total_differing_output_elements": 0,
+  "max_abs_output_difference": 0.0,
+  "weight_mismatch_layers": 0,
+  "scale_mismatch_layers": 0,
+  "problematic_layer": {
+    "layer": "thinker.model.layers.2.self_attn.q_proj",
+    "weight_equal": true,
+    "scale_equal": true,
+    "output_differing": 0,
+    "output_max_abs": 0.0,
+    "weight_656_300": -0.022422809153795242,
+    "code_656_300": -1
+  },
+  "first_mismatches": [],
+  "load_report": {
+    "quantized_layers": 196,
+    "nonternary_entries": 511,
+    "alias_names": 512,
+    "ternary_bytes": 281857324,
+    "nonternary_bytes": 1257532672
+  },
+  "manifest_ternary_code_rule": "canonical-v1: gamma=fp32(exp_fp64(log_scale)) clamped to [1e-8,1]; ratio=fp64(weight)/fp64(gamma); round-half-to-even; clamp to [-1,1]",
+  "wer": "NOT_RUN",
+  "note": "CPU layer-by-layer B/C check with identical inputs; no WER."
+}

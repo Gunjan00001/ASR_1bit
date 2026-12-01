@@ -1,0 +1,96 @@
+{
+  "experiment": "activation_int8_b12",
+  "date": "2026-12-01",
+  "jobs": {
+    "train": "17143",
+    "sweep": "17144"
+  },
+  "baseline": {
+    "clean": 15.1483,
+    "other": 18.9773,
+    "n": 50
+  },
+  "training": {
+    "steps": 2000,
+    "max_grad_norm": 621.9244384765625,
+    "steps_above_1000": 0,
+    "loss_first": 0.10599563270807266,
+    "loss_min": 0.033604055643081665,
+    "loss_last": 3.830371141433716,
+    "qat_seconds": 1291.859021384269,
+    "peak_gpu_bytes": 47837259264,
+    "activation_quant": 1
+  },
+  "sweep": {
+    "1200": {
+      "clean": {
+        "wer": 31.885593220338983,
+        "cer": 22.97403619197482,
+        "loops": 1,
+        "rtf": 2.8831599608905436,
+        "activation_quant": true
+      },
+      "other": {
+        "wer": 32.5,
+        "cer": 19.310649580203272,
+        "loops": 10,
+        "rtf": 2.8469078347435297,
+        "activation_quant": true
+      }
+    },
+    "1600": {
+      "clean": {
+        "wer": 16.843220338983052,
+        "cer": 6.471282454760032,
+        "loops": 0,
+        "rtf": 2.756437324709497,
+        "activation_quant": true,
+        "delta_vs_b12": 1.6949,
+        "bootstrap_95ci": [
+          -0.883,
+          4.2381
+        ],
+        "worse": 18,
+        "better": 9,
+        "ties": 23
+      },
+      "other": {
+        "wer": 23.977272727272727,
+        "cer": 9.854175872735308,
+        "loops": 1,
+        "rtf": 2.747430967141676,
+        "activation_quant": true,
+        "delta_vs_b12": 5.0,
+        "bootstrap_95ci": [
+          2.2152,
+          7.9762
+        ],
+        "worse": 17,
+        "better": 5,
+        "ties": 28
+      }
+    },
+    "2000": {
+      "clean": {
+        "wer": 68.32627118644068,
+        "cer": 29.50432730133753,
+        "loops": 20,
+        "rtf": 2.9486578065954414,
+        "activation_quant": true
+      },
+      "other": {
+        "wer": 23.636363636363637,
+        "cer": 10.914714980114892,
+        "loops": 1,
+        "rtf": 2.7558061044652367,
+        "activation_quant": true
+      }
+    }
+  },
+  "decision": {
+    "verdict": "REJECT",
+    "rule": "both splits strictly below 15.148/18.977 required",
+    "detail": "best state 1600 is +1.69 clean / +5.00 other; other CI [2.22,7.98] excludes zero; step 2000 clean collapses to 68.33 with 20 loops",
+    "wire": "all six evals report activation_quant=true; log confirms 196 BitLayer layers"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "layers": 196,
+  "quantized_parameters": 1409286144,
+  "learned_gamma_vs_mean_codes": {
+    "different_codes": 6986350,
+    "fraction": 0.004957367976506551,
+    "worst_layer_fraction": 0.014729897181193033,
+    "byte_count_unchanged": true
+  },
+  "note": "Actual QAT BitLinear codes use learned gamma; the historical base-3 size helper used mean|W|. The packed loader stores the learned-gamma codes."
+}

@@ -1,0 +1,49 @@
+{
+  "experiment": "canonical_ternary_verification",
+  "checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "packed": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "layers": 196,
+  "elements": 1409286144,
+  "canonical_rule": "gamma=fp32(exp_fp64(log_scale)) clamped [1e-8,1]; ratio=fp64(weight)/fp64(gamma); round-half-to-even; clamp [-1,1]",
+  "old_cpu_fp32_vs_canonical_code_differences": 1,
+  "old_cpu_fp32_vs_canonical_fraction": 7.09579104468936e-10,
+  "canonical_vs_packed_code_differences": 0,
+  "canonical_vs_packed_differing_layers": 0,
+  "exact_half_ratio_count": 34,
+  "b_vs_c_canonical_effective_weight_differences": 0,
+  "b_vs_c_canonical_max_abs_weight_error": 0.0,
+  "b_vs_legacy_loader_effective_weight_differences": 18706785,
+  "b_vs_legacy_loader_max_abs_weight_error": 1.862645149230957e-09,
+  "problematic_index": {
+    "layer": "thinker.model.layers.2.self_attn.q_proj",
+    "row_col": [
+      656,
+      300
+    ],
+    "weight": -0.011211405508220196,
+    "log_scale": -3.7976765632629395,
+    "gamma_canonical": 0.022422809153795242,
+    "ratio_fp64": -0.5000000415346074,
+    "code_old_cpu_fp32": -1,
+    "code_canonical": -1,
+    "code_packed": -1,
+    "canonical_effective_weight": -0.022422809153795242
+  },
+  "changed_code_details": [
+    {
+      "layer": "thinker.model.layers.23.mlp.up_proj",
+      "row": 429,
+      "col": 1358,
+      "flat_index": 879950,
+      "weight": 0.012711351737380028,
+      "log_scale": -3.6721127033233643,
+      "gamma_canonical": 0.025422701612114906,
+      "ratio_fp64": 0.5000000366335013,
+      "code_old_cpu_fp32": 0,
+      "code_canonical": 1,
+      "code_packed": 1
+    }
+  ],
+  "wer": "NOT_RUN",
+  "note": "Tensor-level canonical parity only. B is canonical materialization; C is packed codes with canonical gamma. The legacy comparison uses the old CPU FP32 exp gamma to show why device-independent gamma is required."
+}

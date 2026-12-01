@@ -1,0 +1,45 @@
+{
+  "experiment": "base3_decode_guards",
+  "data_split": "validation",
+  "sample_seed": 0,
+  "config": "clean",
+  "n": 50,
+  "guards": [
+    "none",
+    "approx",
+    "eos",
+    "state",
+    "combined"
+  ],
+  "packed": null,
+  "gpu": "0",
+  "job_id": "14461.jiit-master",
+  "host": "jiit-gpu01",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "protocol": {
+    "chunk_ms": 320,
+    "max_new_tokens": 32,
+    "unfixed_token_num": 5,
+    "lsp_margin_words": 3,
+    "lsp_truncate_loops": true,
+    "conditions": [
+      "quantized"
+    ]
+  },
+  "thresholds": {
+    "approx": "token autocorr>=0.4 and char autocorr>=0.4; token run >=4 repeats / >=6 tokens",
+    "eos": "max_new_tokens without EOS, max EOS prob >=0.2; cut at first >=0.2",
+    "state": "token loop + (no-EOS streak>=1 or prompt_chars<64)",
+    "combined": "EOS guard OR (approx + max-token/no-EOS state)"
+  },
+  "outputs": [
+    "analysis_clean.json",
+    "approx_clean_n50_s0.json",
+    "combined_clean_n50_s0.json",
+    "eos_clean_n50_s0.json",
+    "none_clean_n50_s0.json",
+    "state_clean_n50_s0.json"
+  ],
+  "note": "Validation screening; fixed trace-derived thresholds. Test confirmation separate."
+}

@@ -1,0 +1,110 @@
+#!/bin/bash
+#PBS -N asr1bit-loop-interventions
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+#PBS -o /home/jiit_992401210050/loop_interventions.out
+#
+# Pre-registered decoding interventions on the LibriSpeech validation split
+# (dev-only; NOT the final test set).
+#
+#   CFG=clean EVAL_GPU=1 qsub -v ... scripts/eval_loop_interventions.pbs
+#
+# Every row uses the canonical packed C model, 320 ms chunks, greedy decoding,
+# LSP margin 3 + loop truncation.  WER/CER and loop frequency are reported
+# together; no intervention is promoted from this run alone.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src"
+export TOKENIZERS_PARALLELISM=false
+export HF_HOME=/tmp/asr1bit/hf
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PACKED="${PACKED:-artifacts/stage1/base3_b12_step1600_canonical.a3p}"
+CFG="${CFG:-clean}"
+N="${N:-100}"
+SPLIT="${SPLIT:-validation}"
+OUTDIR="${OUTDIR:-artifacts/stage1/base3_loop_interventions_${CFG}}"
+LOG="$OUTDIR/interventions.log"
+mkdir -p "$OUTDIR"
+
+if [ "$SPLIT" = "test" ]; then
+  echo "refusing to select interventions on the final test split; use validation" >&2
+  exit 2
+fi
+
+PICK=$(bash scripts/pick_gpu_wait.sh 20000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  echo "CFG=$CFG N=$N SPLIT=$SPLIT"
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+  sha256sum "$PACKED"
+} | tee "$LOG"
+
+COMMON=(
+  --model Qwen/Qwen3-ASR-1.7B
+  --packed-checkpoint "$PACKED"
+  --device cuda:0
+  --n "$N"
+  --config "$CFG"
+  --split "$SPLIT"
+  --chunk-ms 320
+  --max-new-tokens 32
+  --unfixed-token-num 5
+  --lsp-margin-words 3
+  --lsp-truncate-loops 1
+  --conditions quantized
+)
+
+run_one() {
+  local name="$1"
+  shift
+  local out="$OUTDIR/${name}_${CFG}.json"
+  echo "=== intervention $name: $CFG $SPLIT n=$N ===" | tee -a "$LOG"
+  "$PY" scripts/eval_streaming.py "${COMMON[@]}" "$@" --out "$out" 2>&1 | tee -a "$LOG"
+  local rc=${PIPESTATUS[0]}
+  echo "intervention $name exit $rc" | tee -a "$LOG"
+  return "$rc"
+}
+
+STATUS=0
+run_one base || STATUS=3
+run_one rep1.1 --repetition-penalty 1.1 || STATUS=3
+run_one rep1.2 --repetition-penalty 1.2 || STATUS=3
+run_one ngram4 --no-repeat-ngram 4 || STATUS=3
+run_one ngram3 --no-repeat-ngram 3 || STATUS=3
+
+"$PY" - <<'PYMETA' | tee -a "$LOG"
+import json, os, platform
+from pathlib import Path
+import torch
+out = Path(os.environ['OUTDIR'])
+meta = {
+  'experiment': 'base3_loop_interventions',
+  'data_split': os.environ.get('SPLIT', 'validation'),
+  'config': os.environ.get('CFG', 'clean'),
+  'n': int(os.environ.get('N', '100')),
+  'packed': os.environ.get('PACKED'),
+  'gpu': os.environ.get('CUDA_VISIBLE_DEVICES'),
+  'job_id': os.environ.get('PBS_JOBID'),
+  'host': platform.node(),
+  'torch': torch.__version__,
+  'cuda': torch.version.cuda,
+  'protocol': {
+      'chunk_ms': 320, 'max_new_tokens': 32, 'unfixed_token_num': 5,
+      'lsp_margin_words': 3, 'lsp_truncate_loops': True,
+      'conditions': ['quantized'], 'split': os.environ.get('SPLIT', 'validation'),
+  },
+  'interventions': ['base', 'rep1.1', 'rep1.2', 'ngram4', 'ngram3'],
+  'outputs': sorted(str(p.name) for p in out.glob('*.json')),
+  'note': 'Dev-only selection run; final test confirmation is separate.',
+}
+(out / 'interventions_metadata.json').write_text(json.dumps(meta, indent=2) + '\n')
+print(json.dumps(meta, indent=2))
+PYMETA
+
+exit "$STATUS"

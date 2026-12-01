@@ -1,0 +1,53 @@
+#!/bin/bash
+#PBS -N asr1bit-act8-sweep
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=08:00:00
+#PBS -j oe
+# -o set at submission
+#
+# Official 50-utt state sweep for the activation-INT8 arm.
+# Requires the matching --activation-quant 1 runtime flag.
+
+set -u
+unset CUDA_VISIBLE_DEVICES
+ROOT="/home/jiit_992401210050/Desktop/ASR 1bit qwen"
+cd "$ROOT" || exit 1
+export PYTHONPATH="$ROOT/src" TOKENIZERS_PARALLELISM=false HF_HOME=/tmp/asr1bit/hf
+CKPT_DIR="${CKPT_DIR:-data/checkpoints/qat_act8_b12}"
+STEPS="${STEPS:-1200 1600 2000}"
+LOG="artifacts/stage3/eval_act8_b12.log"
+PY=/home/jiit_992401210050/miniconda3/bin/python
+PICK=$(bash scripts/pick_gpu_wait.sh 45000 "${PICK_WAIT_MIN:-120}") || exit 0
+export CUDA_VISIBLE_DEVICES="${EVAL_GPU:-$PICK}"
+{
+  echo "=== host $(hostname) | GPU $CUDA_VISIBLE_DEVICES | job ${PBS_JOBID:-local} | $(date) ==="
+  nvidia-smi --query-gpu=index,name,memory.used,memory.total --format=csv,noheader
+} | tee "$LOG"
+for STEP in $STEPS; do
+  CKPT="$CKPT_DIR/step${STEP}.pt"
+  if [ ! -f "$CKPT" ]; then
+    echo "missing $CKPT — skipping" | tee -a "$LOG"
+    continue
+  fi
+  sha256sum "$CKPT" | tee -a "$LOG"
+  for CFG in clean other; do
+    OUT="artifacts/stage1/streaming_qat_act8_step${STEP}_${CFG}.json"
+    echo "=== act8 step $STEP: $CFG ===" | tee -a "$LOG"
+    "$PY" scripts/eval_streaming.py \
+      --model Qwen/Qwen3-ASR-1.7B --checkpoint "$CKPT" \
+      --policy decoder_attn_ffn --bit-width 1.58 --group-size 0 \
+      --activation-quant 1 \
+      --device cuda:0 --n 50 --config "$CFG" \
+      --chunk-ms 320 --max-new-tokens 32 --unfixed-token-num 5 \
+      --lsp-margin-words 3 --lsp-truncate-loops 1 \
+      --conditions quantized --out "$OUT" \
+      2>&1 | tee -a "$LOG"
+    RC=${PIPESTATUS[0]}
+    if [ "$RC" -ne 0 ]; then
+      echo "act8 step $STEP $CFG eval failed (exit $RC)" | tee -a "$LOG"
+      exit 3
+    fi
+  done
+done
+echo "=== act8 sweep complete $(date) ===" | tee -a "$LOG"

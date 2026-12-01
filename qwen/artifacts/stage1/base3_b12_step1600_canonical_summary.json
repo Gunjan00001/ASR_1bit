@@ -1,0 +1,40 @@
+{
+  "path": "artifacts/stage1/base3_b12_step1600_canonical.a3p",
+  "file_bytes": 1539710262,
+  "ternary_bytes": 281857324,
+  "nonternary_bytes": 1257532672,
+  "scale_bytes": 784,
+  "manifest_bytes": 252270,
+  "slot2_bytes": 352321536,
+  "total_parameters": 2038052480,
+  "ternary_count": 196,
+  "nonternary_count": 511,
+  "alias_count": 1,
+  "padding_trits": 476,
+  "effective_bits_per_param": 6.0438493203079835,
+  "packed_weight_saving_bytes": 70464212,
+  "packed_weight_saving_percent": 19.999972979227703,
+  "source_checkpoint": "data/checkpoints/qat_stream_aligned17b12/step1600.pt",
+  "source_checkpoint_sha256": "0728fe2e09f0679b3043bb7c301f4c8c7f6f86c08859c7b6cd7dc9fe78b1e345",
+  "source_checkpoint_step": 1600,
+  "packing": "base3 learned-gamma codes + bf16-exact nonternary state",
+  "wer": "NOT_RUN",
+  "parameter_parity": {
+    "pass": true,
+    "quantized_layers_checked": 196,
+    "nonternary_tensors_checked": 512,
+    "ternary_code_mismatch_layers": 0,
+    "max_effective_weight_abs_diff": 0.0,
+    "max_nonternary_abs_diff": 0.0,
+    "mismatches": [],
+    "mismatch_count": 0,
+    "note": "Raw fp32 QAT shadows are not stored; parity is on canonical ternary codes and effective weight codes*gamma."
+  },
+  "load_report": {
+    "quantized_layers": 196,
+    "nonternary_entries": 511,
+    "alias_names": 512,
+    "ternary_bytes": 281857324,
+    "nonternary_bytes": 1257532672
+  }
+}

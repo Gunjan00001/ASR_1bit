@@ -1,0 +1,85 @@
+{
+  "layer": "thinker.model.layers.0.self_attn.q_proj",
+  "weight_shape": [
+    2048,
+    2048
+  ],
+  "paths": {
+    "A": "original BitLinear raw-shadow forward",
+    "B": "same model with Q materialized",
+    "C": "base-3 packed loader"
+  },
+  "layer_outputs": {
+    "A_vs_B": {
+      "shape": [
+        4,
+        2048
+      ],
+      "max_abs": 5.364418029785156e-07,
+      "max_rel": 0.0007608902524225414,
+      "differing": 5025,
+      "elements": 8192
+    },
+    "B_vs_C": {
+      "shape": [
+        4,
+        2048
+      ],
+      "max_abs": 0.0,
+      "max_rel": 0.0,
+      "differing": 0,
+      "elements": 8192
+    },
+    "A_vs_C": {
+      "shape": [
+        4,
+        2048
+      ],
+      "max_abs": 5.364418029785156e-07,
+      "max_rel": 0.0007608902524225414,
+      "differing": 5025,
+      "elements": 8192
+    }
+  },
+  "weight_A_vs_Q": {
+    "shape": [
+      2048,
+      2048
+    ],
+    "max_abs": 9.313225746154785e-09,
+    "max_rel": 4.057586124872614e-07,
+    "differing": 307506,
+    "elements": 4194304
+  },
+  "first_divergence": "first quantized projection (BitLinear alpha=1 STE shadow term)",
+  "streaming": {
+    "clean": {
+      "baseline_wer": 15.148305084745765,
+      "packed_wer": 13.665254237288135,
+      "hypothesis_mismatch_count": 21,
+      "baseline_lsp_revisions": 346,
+      "packed_lsp_revisions": 349,
+      "baseline_loop_truncations": 0,
+      "packed_loop_truncations": 0
+    },
+    "other": {
+      "baseline_wer": 18.977272727272727,
+      "packed_wer": 19.43181818181818,
+      "hypothesis_mismatch_count": 18,
+      "baseline_lsp_revisions": 353,
+      "packed_lsp_revisions": 372,
+      "baseline_loop_truncations": 4,
+      "packed_loop_truncations": 4
+    }
+  },
+  "wer": "see current parity artifacts",
+  "note": "A/B/C layer diagnostic; B/C share the same effective Q matrix. Full-model block/logit instrumentation was not run; final streaming JSONs provide the end-to-end evidence.",
+  "scale_parity": {
+    "checkpoint_gamma_vs_packed_exp_log_equal": true,
+    "max_abs": 0.0
+  },
+  "codes_parity": {
+    "codes_equal": true,
+    "differing": 0
+  }
+}

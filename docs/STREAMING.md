@@ -15,8 +15,9 @@ semantics. The default path is the best justified bounded-context approximation:
 - the segment is encoded with persistent **left** and **right** audio context;
 - the encoder is not re-run over the full history;
 - the CTC decoder and audio/context state persist across chunks;
-- the final transcript is the incremental decoder output, not a separate full
-  offline pass.
+- streamed partials are the incremental decoder output; the final transcript is
+  refined by one offline full-utterance pass at finalize (two-pass finalize).
+  The partials remain bounded-context approximations.
 
 The browser labels both the mode and its limitation.
 

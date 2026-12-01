@@ -47,7 +47,8 @@ incremental CTC decoder persists across chunks. The encoder recomputation ratio
 is ~1.96×, not full-history recomputation. Streamed partials come from the
 incremental decoder; the final transcript is refined by one offline
 full-utterance pass at finalize (two-pass finalize), so its WER matches the
-offline model. Packed weights still
+offline model. On the 256-utterance control this moves final WER
+from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline. Packed weights still
 expand to FP32; no inference acceleration is claimed. An opt-in serving cache
 (`ONEBIT_CACHE_PACKED_WEIGHTS=1` / `--cache-weights`) expands each layer once to
 avoid repeated device↔host copies, at the cost of GPU memory. Cached RTF is

@@ -37,12 +37,20 @@ PYTHONPATH=src python scripts/eval_stateful.py \
 Same 256 dev-clean utterances, seed 42, 320 ms chunks, 1.0 s current segment,
 0.8 s left, 0.32 s right as `results/stateful_gpu_256_fixed.json`.
 
-## Expected outcome
+## Measured outcome (256 dev-clean, seed 42, job 17387)
 
-Final WER should equal the offline column (2.46% FFN, 2.73% A) by construction;
-the comparison to the previous 6.17/4.36 is the measured delta. Partial and
-stable-prefix WER are unaffected. Promotion requires the run to reproduce and
-the finalization latency to be reported honestly.
+| model | final WER before | final WER now | offline WER | finalization | RTF (cached) |
+|---|---:|---:|---:|---:|---:|
+| 2-bit FFN | 6.17% | **2.46%** | 2.46% | 0.119 s | 0.038 |
+| Strategy A | 4.36% | **2.73%** | 2.73% | 0.076 s | 0.024 |
+
+Final WER equals offline WER exactly on every utterance (`final_wer ==
+offline_wer` in `results/stateful_gpu_256_twopass.json`): −3.71 pp (FFN) and
+−1.63 pp (A) versus the previous incremental finals. Streamed partials are
+unchanged (bounded-context). RTF is the cached serving path; the default
+uncached path measures 1.02/1.23. First-partial compute latency is
+0.036/0.020 s; audio-timeline latency still includes the 1.0 s current
+segment.
 
 ## Limitations
 

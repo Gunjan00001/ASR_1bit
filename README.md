@@ -51,11 +51,12 @@ offline model. On the 256-utterance control this moves final WER
 from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline. A 0.5 s current
 segment lowers streamed partial WER to 10.94%/8.48% (from 12.78%/11.07%) with
 no final-WER change. Packed weights still
-expand to FP32; no inference acceleration is claimed. An opt-in serving cache
-(`ONEBIT_CACHE_PACKED_WEIGHTS=1` / `--cache-weights`) expands each layer once to
-avoid repeated device↔host copies, at the cost of GPU memory. Cached RTF is
-0.021/0.020 with identical WER, but the default path remains RTF 1.02–1.23 and
-neither configuration makes the ~1.02 s audio-timeline first partial real-time.
+expand to FP32; no inference acceleration is claimed. The serving cache is now **on by default**
+(`ONEBIT_CACHE_PACKED_WEIGHTS=0` disables it): each packed layer is expanded
+once instead of on every forward, at ~1.3 GB extra device memory. Measured
+cached RTF is 0.021/0.020 (and 0.069/0.068 with the 0.5 s current segment) with
+identical WER; the uncached path remains RTF 1.02–1.23. The audio-timeline
+first partial is still bounded by the current segment (0.5 s) plus compute.
 
 The layer-by-layer audit is in
 [`docs/PERSISTENT_CONFORMER.md`](docs/PERSISTENT_CONFORMER.md). The feature

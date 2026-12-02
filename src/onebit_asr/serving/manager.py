@@ -34,9 +34,14 @@ class ModelManager:
         import os
 
         if cache_packed_weights is None:
-            cache_packed_weights = os.environ.get(
-                "ONEBIT_CACHE_PACKED_WEIGHTS", ""
-            ).strip().lower() in {"1", "true", "yes", "on"}
+            raw = os.environ.get("ONEBIT_CACHE_PACKED_WEIGHTS")
+            # Default on: the cache expands each packed layer once (measured RTF
+            # 0.069 vs 1.02 uncached, identical WER) at ~1.3 GB extra device
+            # memory. Set the variable to 0/false to opt out.
+            cache_packed_weights = (
+                True if raw is None
+                else raw.strip().lower() in {"1", "true", "yes", "on"}
+            )
         self.cache_packed_weights = bool(cache_packed_weights)
         self.deploy_root = Path(deploy_root or os.environ.get("ONEBIT_DEPLOY_DIR", DEFAULT_DEPLOY))
         self._lock = threading.RLock()

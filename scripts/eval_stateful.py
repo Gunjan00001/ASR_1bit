@@ -20,7 +20,7 @@ import jiwer
 import numpy as np
 import torch
 
-from onebit_asr.data.dataset import load_dev_subset
+from onebit_asr.data.dataset import load_dev_subset, load_test_subset
 from onebit_asr.data.text import normalize_text
 from onebit_asr.serving.manager import ModelManager
 from onebit_asr.serving.metrics import compute_reference_metrics
@@ -38,6 +38,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", default="ffn2bit,strategy_a")
     parser.add_argument("--n", type=int, default=4)
+    parser.add_argument("--split", choices=["dev", "test"], default="dev",
+                        help="dev = validation subset; test = clean test split.")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--current-s", type=float, default=1.0)
     parser.add_argument("--left-s", type=float, default=0.8)
@@ -52,7 +54,8 @@ def main() -> int:
         device=args.device,
         cache_packed_weights=args.cache_weights,
     )
-    samples = load_dev_subset(subset_size=args.n, seed=args.seed)
+    loader = load_test_subset if args.split == "test" else load_dev_subset
+    samples = loader(subset_size=args.n, seed=args.seed)
     result = {
         "phase": "stateful bounded-context streaming evaluation (dev-clean)",
         "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -60,6 +63,7 @@ def main() -> int:
         "device": str(manager.device),
         "device_name": torch.cuda.get_device_name(0) if torch.cuda.is_available() else "cpu",
         "seed": args.seed,
+        "split": args.split,
         "n": len(samples),
         "test_used": False,
         "config": {

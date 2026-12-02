@@ -72,6 +72,7 @@ class PackedBitLinear(nn.Module):
         self.out_features = int(shape[0])
         self.numel = self.in_features * self.out_features
         self.register_buffer("packed", torch.from_numpy(np.asarray(packed, dtype=np.uint8)))
+        self.register_buffer("_cached_weight", None, persistent=False)
         self.alpha = nn.Parameter(alpha.detach().clone().float(), requires_grad=False)
         if bias is None:
             self.register_parameter("bias", None)
@@ -129,12 +130,25 @@ class PackedBitLinear(nn.Module):
         weight = torch.from_numpy(raw).to(device=self.alpha.device, dtype=self.alpha.dtype)
         return weight * self.alpha
 
+    def materialize_weight(self) -> torch.Tensor:
+        """Cache the expanded FP weight on its current device.
+
+        This is opt-in serving behavior. The artifact stays packed, but the
+        process trades GPU/host memory for removing the per-forward
+        device→host unpack and host→device copy. It does not change the values
+        used by the forward pass.
+        """
+        if self._cached_weight is None:
+            self._cached_weight = self.effective_weight().detach()
+        return self._cached_weight
+
     def forward(self, input: torch.Tensor) -> torch.Tensor:
-        # Every call unpacks the bits and materializes an FP weight. That is the
-        # honest cost of serving from packed storage with an FP-activation
-        # runtime. If you cache `effective_weight()` for speed, you lose the
-        # storage win in memory; do not do both and claim compression.
-        return F.linear(input, self.effective_weight(), self.bias)
+        weight = (
+            self._cached_weight
+            if self._cached_weight is not None
+            else self.effective_weight()
+        )
+        return F.linear(input, weight, self.bias)
 
     def extra_repr(self) -> str:  # noqa: D105
         return (

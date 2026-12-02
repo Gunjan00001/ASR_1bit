@@ -1,0 +1,15 @@
+#!/bin/bash
+#PBS -N serve_streaming_gpu
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=00:20:00
+#PBS -j oe
+
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile
+export PYTHONUNBUFFERED=1
+export TOKENIZERS_PARALLELISM=false
+exec .venv/bin/python scripts/run_streaming_app.py --host 0.0.0.0 --port 7865 --device cuda

@@ -17,6 +17,7 @@ def load_packed_model(
     model_dir: str | Path,
     artifact_path: str | Path,
     device: torch.device | str = "cpu",
+    cache_weights: bool = False,
 ) -> tuple[torch.nn.Module, dict]:
     """Rebuild a model solely from a model directory and a packed artifact.
 
@@ -62,12 +63,17 @@ def load_packed_model(
     if load_result.unexpected_keys:
         raise ValueError(f"unexpected artifact keys: {load_result.unexpected_keys[:5]}")
     model.to(device)
+    if cache_weights:
+        for module in model.modules():
+            if isinstance(module, PackedBitLinear):
+                module.materialize_weight()
     model.eval()
     return model, {
         "n_packed_layers": replaced,
         "bits": int(manifest["bits"]),
         "scale_mode": manifest.get("scale_mode"),
         "artifact_bytes": artifact_path.stat().st_size,
+        "cached_expanded_weights": bool(cache_weights),
         "artifact": str(artifact_path),
         "manifest": str(manifest_path),
     }

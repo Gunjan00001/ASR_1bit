@@ -472,32 +472,156 @@ forward is **19.6×** slower for FFN and **22.0×** slower for Strategy A than F
 because codes are expanded to FP32 before `F.linear`. See
 `results/final_benchmark.json` and `results/final_audit.json`.
 
-## 19. Live streaming demo (CPU fallback)
+## 19. Stateful bounded-context streaming (CPU fallback)
 
-The streaming UI uses 320 ms PCM chunks from an AudioWorklet, a WebSocket
-backend, and overlapping 2.0 s windows (0.5 s overlap). The online session is
-chunked, not stateful. A 4-utterance dev-clean CPU sweep was run because the GPU
-streaming job was blocked by the account's four-job limit.
+The default browser path uses persistent audio/CTC state and non-overlapping
+1.0 s current segments with 0.8 s left and 0.32 s right context. It runs the
+encoder once per current segment, not over the full history. The CTC decoder
+persists blank/repeat/word state and flushes at stop; there is no separate full
+offline refinement. This is not exact KV-cache streaming because Conformer
+attention is bidirectional.
 
-| Model / window | Final WER | Streaming WER | First partial | Avg update | Finalization | RTF | Updates |
+Four dev-clean CPU utterances
+(`results/stateful_eval_cpu_absolute_positions.json`; CPU fallback; GPU run is
+reported below):
+
+| Model | Final WER | Partial WER | Stable-prefix WER | Offline WER | First partial | Avg/p95 update | Finalization | RTF | Encoder ratio | Frame agreement |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2-bit FFN | 3.57% | 28.57% | 32.14% | 3.57% | 2.51 s | 4.02/4.26 s | 4.60 s | 3.61 | 1.85× | 95.6% |
+| Strategy A | 3.57% | 28.57% | 32.14% | 3.57% | 3.48 s | 2.61/3.04 s | 2.88 s | 3.34 | 1.85× | 96.1% |
+
+Max absolute logit differences versus offline were 10.23/8.68; exact equivalence
+is not claimed. Final WER matches offline on this tiny sample, but partial and
+stable-prefix WER remain high and are reported separately. A direct 2.595 s
+WebSocket stream produced exact final text for both models; CPU first partial
+3.50/4.35 s, finalization 2.76/3.37 s, RTF 3.27/4.58.
+
+The legacy overlapping-window path (`results/streaming_eval_cpu.json`) remains
+historical: 2.0 s windows had 25.0% FFN / 21.4% A chunk-merged WER and 320 ms
+windows were unusable (117.9%/150.0%).
+
+### GPU streaming result (A100-SXM4-80GB, 256 dev utterances)
+
+`results/stateful_gpu_256_fixed.json` records `device=cuda`, both selected
+models, no dropped chunks, and peak GPU allocation 1.894 GB. The earlier
+`results/stateful_gpu_256.json` is preserved as the pre-frame-alignment-fix
+historical measurement.
+
+| Model | Final WER | Final CER | Partial WER | Stable WER | Offline WER | First partial | Avg/p95 update | Finalization | RTF | Frame agreement |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2-bit FFN | 6.17% | 2.06% | 12.78% | 14.40% | 2.46% | 0.96 s | 0.96/0.97 s | 1.08 s | 1.02 | 90.9% |
+| Strategy A | 4.36% | 1.27% | 11.07% | 12.65% | 2.73% | 1.16 s | 1.16/1.17 s | 1.30 s | 1.23 | 92.7% |
+
+The first-partial column is batch compute after chunks are available. Adding the
+1.0 s current-segment delay gives ~1.96/2.16 s; the browser measured 2.51 s for
+FFN. This is real CUDA inference, but it misses the real-time targets: RTF > 1,
+first partial is ~1 s, updates and finalization > 500 ms, and final WER is well
+above offline. The earlier four-utterance CPU match was not representative.
+A CUDA WebSocket E2E (`results/stateful_websocket_gpu.json`) passed with exact
+final text on one utterance, 2 partials, first partial 1.76 s, RTF 1.64, and
+1.21 GB peak. A real Chrome AudioWorklet browser run against the CUDA server
+also finalized (`results/browser_gpu_e2e.json`,
+`docs/frontend-streaming-gpu.png`): first partial 2.51 s, average/p95 update
+1.25/1.28 s, finalization 1.29 s, RTF 1.30. Chrome's fake microphone loops the
+2.6 s WAV, so the repeated transcript is not an accuracy result.
+
+### Cached-weight serving result
+
+The opt-in serving cache (`results/stateful_gpu_256_cached.json`) keeps the
+packed artifacts unchanged and produces identical WER/CER:
+
+| Model | Final WER | Partial WER | Stable WER | RTF | First-partial compute | Audio-timeline estimate | Peak GPU |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| FFN · 2.0 s / 0.5 s | 3.57% | 25.00% | 2.08 s | 2.43 s | 5.22 s | 2.77 | 4 |
-| A · 2.0 s / 0.5 s | 3.57% | 21.43% | 2.67 s | 2.31 s | 5.18 s | 2.92 | 4 |
-| FFN · 320 ms window | 3.57% | 117.86% | 4.91 s | 2.04 s | 7.81 s | 11.11 | 43 |
-| A · 320 ms window | 3.57% | 150.00% | 4.05 s | 2.19 s | 3.03 s | 9.43 | 43 |
+| FFN | 6.17% | 12.78% | 14.40% | **0.021** | 0.019 s | 1.018 s | 3.22 GB |
+| A | 4.36% | 11.07% | 12.65% | **0.020** | 0.017 s | 1.017 s | 3.26 GB |
 
-Final WER is the full-utterance refinement, not a pure streaming metric. The
-320 ms window is unusable and rejected. A real WebSocket test of a 2.595 s dev
-utterance produced exact final text for both models on CPU; first partial
-2.47/2.85 s, finalization 4.44/5.82 s, RTF 2.54/3.22. No GPU streaming result is
-claimed.
+The cache trades ~1.3–1.4 GB extra GPU memory for removing the per-forward
+packed expansion/copy path. It is not the default. The audio-timeline first
+partial still misses <1 s by ~18 ms because of the 1.0 s current segment.
+
+### Persistent-state follow-up
+
+`docs/PERSISTENT_CONFORMER.md` records a layer audit and two prototypes. The
+feature encoder is exactly streamable: 129/129 frames, 2.98e-6 max feature
+difference, and 100% logit agreement when fed the same globally normalized
+audio (`results/persistent_feature_encoder.json`). The historical full
+persistent-feature session was 7.14% on four utterances, but that was caused by
+a feature-frame off-by-one. After fixing `feature_frame_index`, it matches the
+default on four utterances (3.57% final WER, 25.00% partial, RTF 2.58,
+`results/persistent_features_eval_cpu_fixed.json`) and is 5.90% vs 5.74% on the
+32-utterance diagnostic. It was still not promoted because feature state does
+not fix bounded attention. A causal KV-cache attention
+prototype matches a causal reference across chunks, but changes the trained
+bidirectional semantics and has no full-model WER. Exact persistent encoder
+state still requires retraining; no training was run. The GPU benchmark above
+is for the default bounded path, not this feature-only prototype.
+
+### Milestone 4 root-cause diagnostic
+
+`docs/STREAMING_ROOT_CAUSE_REPORT.md` and
+`results/streaming_diagnostic_gpu_fixed.json` record a 32-utterance CUDA
+offline/streaming comparison with per-stage forward hooks:
+
+| Path | Final WER | Final CER | Partial WER | Stable WER | RTF |
+|---|---:|---:|---:|---:|---:|
+| Offline | 2.87% | 0.81% | — | — | — |
+| Actual bounded streaming | 5.74% | 1.80% | 12.28% | 14.51% | 1.04 |
+| Globally normalized windows | 5.58% | 1.83% | 12.12% | 14.35% | 1.02 |
+| Exact global features, bounded encoder | 5.90% | 1.86% | 12.44% | 14.67% | 1.02 |
+| Persistent features, global normalization | 5.90% | 1.86% | 12.44% | 14.67% | 1.02 |
+
+Earliest divergence: window-local input normalization (max 2.39). After
+normalization is controlled, features match offline (0.0007 max), but layer-0
+attention differs by 4.84 max and convolution by 12.97 max. Bounded
+bidirectional context is the primary final-WER cause, not the decoder.
+
+A feature-frame off-by-one was found and fixed: `feat_frames(offset)` is a frame
+count, while the frame index is `offset // 320`. This corrected the rejected
+persistent-feature session from 7.14% to 3.57% on four utterances and from
+6.54% to 5.90% on the 32-utterance control. It did not materially change the
+full-set gap: the corrected 256-utterance result is 6.17% FFN / 4.36% A.
+
+Partial/stable reporting is a separate issue: on the 256 run, final WER is
+6.17%/4.36%, last-partial 12.78%/11.07%, stable-prefix 14.40%/12.65%, and the
+last partial equals final in only 28.1% of the 32-utterance diagnostic. The
+stable prefix withholds the last word; finalization is after stop.
+
+### Milestone 4 performance
+
+`docs/STREAMING_PERFORMANCE_REPORT.md` records the corrected end-to-end table:
+
+| Model | First partial | Avg/p95 update | Finalization | RTF | Encoder recompute |
+|---|---:|---:|---:|---:|---:|
+| FFN | 0.96 s (compute; ~1.96 s audio timeline) | 0.96/0.97 s | 1.08 s | 1.02 | 1.96× |
+| A | 1.16 s (compute; ~2.16 s audio timeline) | 1.16/1.17 s | 1.30 s | 1.23 | 1.96× |
+
+Still not real-time on the default path. The component profile shows the
+encoder is 98.8% of a 0.985 s window; the context ablation and cached profile
+completed; no unexecuted benchmark is reported as complete.
+
+### Context ablation and cache
+
+`results/streaming_ablation_ffn_64_fixed.json` (FFN, 64 dev utterances) shows
+left/right context is essential: removing left context gives 33.41% final WER
+and removing right context 17.88%. Increasing right context to 0.64 s gives
+4.85% (Δ −1.05 pp; paired 95% CI −1.95 to −0.15), but partial/stable WER worsens
+and recompute rises to 2.22×. Current 1.5 s gives 4.85% with CI including zero;
+neither is promoted.
+
+The CUDA profile found 79 host-to-device copies and 85.8 ms of `aten::copy_`
+per window from per-forward packed expansion. An opt-in `materialize_weight()`
+cache was added; cached and uncached forwards are bit-identical in tests. The
+cached 256-utterance run preserves WER/CER and measures RTF 0.021/0.020 at
+3.22/3.26 GB peak; it is not the default. The audio-timeline first partial is
+still ~1.02 s.
 
 ## 20. Honest reading
 
 - Accuracy numbers are greedy CTC on fixed LibriSpeech subsets; they are not
   comparable to LM-assisted leaderboard numbers.
 - A 1-bit weight model is smaller on disk only to the extent that the artifact
-  is packed. The runtime in this repository expands weights before `F.linear`,
-  so packed storage does **not** imply faster inference.
+  is packed. The default runtime expands weights before `F.linear`; the opt-in
+  expanded-weight cache removes the repeated unpack/copy cost but increases
+  GPU memory. Packed storage alone does **not** imply faster inference.
 - The FP32 master weights are retained for QAT; the deploy artifact excludes
   them, but an in-memory training model still holds them.

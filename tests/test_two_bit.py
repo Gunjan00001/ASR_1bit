@@ -247,3 +247,20 @@ def test_2bit_state_dict_roundtrip_preserves_forward():
     fresh.load_state_dict(torch.load(buffer))
     with torch.no_grad():
         assert torch.allclose(fresh(x), expected, atol=1e-6)
+
+
+def test_2bit_cached_weight_matches_uncached_forward():
+    torch.manual_seed(4)
+    bit = BitLinear(4, 3, bias=True, bits=2)
+    with torch.no_grad():
+        bit.weight.copy_(_weight((3, 4)))
+        bit.bias.copy_(torch.randn(3))
+    packed = PackedBitLinear.from_bitlinear(bit)
+    x = torch.randn(5, 4)
+    with torch.no_grad():
+        uncached = packed(x)
+        cached_weight = packed.materialize_weight()
+        cached = packed(x)
+    assert cached_weight.shape == (3, 4)
+    torch.testing.assert_close(cached, uncached, atol=0.0, rtol=0.0)
+    torch.testing.assert_close(packed._cached_weight, cached_weight, atol=0.0, rtol=0.0)

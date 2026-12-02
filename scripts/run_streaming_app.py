@@ -18,8 +18,12 @@ def main() -> int:
     parser.add_argument("--device", default=os.environ.get("ASR_DEVICE", "auto"),
                         choices=["auto", "cpu", "cuda"])
     parser.add_argument("--log-level", default="info")
+    parser.add_argument("--cache-weights", action="store_true")
     args = parser.parse_args()
-    manager = ModelManager(device=args.device)
+    manager = ModelManager(
+        device=args.device,
+        cache_packed_weights=args.cache_weights,
+    )
     app = create_app(manager)
     uvicorn.run(app, host=args.host, port=args.port, log_level=args.log_level)
     return 0

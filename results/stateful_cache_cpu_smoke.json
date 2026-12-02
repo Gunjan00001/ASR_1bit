@@ -1,0 +1,122 @@
+{
+  "phase": "stateful bounded-context streaming evaluation (dev-clean)",
+  "timestamp_utc": "2026-11-07T02:36:03.464844+00:00",
+  "platform": "Linux-4.18.0-477.10.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "device": "cpu",
+  "device_name": "cpu",
+  "seed": 42,
+  "n": 1,
+  "test_used": false,
+  "config": {
+    "chunk_ms": 320,
+    "current_s": 1.0,
+    "left_s": 0.8,
+    "right_s": 0.32,
+    "streaming_version": "stateful"
+  },
+  "models": {
+    "ffn2bit": {
+      "load": {
+        "model_id": "ffn2bit",
+        "cached": false,
+        "load_time_s": 10.056088777258992,
+        "device": "cpu",
+        "n_packed_layers": 79,
+        "bits": 2,
+        "scale_mode": "per_tensor_mean_abs",
+        "artifact_bytes": 1131269460,
+        "cached_expanded_weights": true,
+        "artifact": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors",
+        "manifest": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors.manifest.json",
+        "kind": "packed"
+      },
+      "rows": [
+        {
+          "id": "1988-24833-0026",
+          "reference": "ive decided to enlist in the army",
+          "final": "ive decided to enlist in the army",
+          "last_partial": "ive decided to enlist in the army",
+          "stable_prefix": "ive decided to enlist in the",
+          "final_metrics": {
+            "reference": "ive decided to enlist in the army",
+            "hypothesis": "ive decided to enlist in the army",
+            "wer": 0.0,
+            "cer": 0.0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "hits": 7
+          },
+          "partial_metrics": {
+            "reference": "ive decided to enlist in the army",
+            "hypothesis": "ive decided to enlist in the army",
+            "wer": 0.0,
+            "cer": 0.0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "hits": 7
+          },
+          "stable_metrics": {
+            "reference": "ive decided to enlist in the army",
+            "hypothesis": "ive decided to enlist in the",
+            "wer": 0.14285714285714285,
+            "cer": 0.15151515151515152,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 0,
+            "hits": 6
+          },
+          "offline": "ive decided to enlist in the army",
+          "offline_metrics": {
+            "reference": "ive decided to enlist in the army",
+            "hypothesis": "ive decided to enlist in the army",
+            "wer": 0.0,
+            "cer": 0.0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "hits": 7
+          },
+          "first_partial_latency_s": 1.4140653386712074,
+          "first_partial_audio_s": 1.0,
+          "first_partial_processing_s": 1.4122679140418768,
+          "first_partial_end_to_end_estimate_s": 2.412267914041877,
+          "average_update_interval_s": 0.5498401881195605,
+          "p95_update_interval_s": 0.5977269979659467,
+          "finalization_latency_s": 0.49715439323335886,
+          "processing_s": 2.5096817072480917,
+          "rtf": 0.9671220451823088,
+          "encoder_calls": 3,
+          "encoder_recompute_ratio": 1.8631984585741816,
+          "committed_words": 7,
+          "revisions": 28,
+          "dropped_chunks": 0,
+          "audio_duration_s": 2.595,
+          "max_abs_logit_diff": 3.9368395805358887,
+          "mean_abs_logit_diff": 0.3276865780353546,
+          "frame_argmax_agreement": 0.9534883720930233,
+          "stream_frames": 129,
+          "offline_frames": 129
+        }
+      ],
+      "final_wer": 0.0,
+      "final_cer": 0.0,
+      "partial_wer": 0.0,
+      "partial_cer": 0.0,
+      "stable_prefix_wer": 0.14285714285714285,
+      "stable_prefix_cer": 0.15151515151515152,
+      "offline_wer": 0.0,
+      "offline_cer": 0.0,
+      "first_partial_latency_s": 1.4140653386712074,
+      "average_update_interval_s": 0.5498401881195605,
+      "p95_update_interval_s": 0.5977269979659467,
+      "finalization_latency_s": 0.49715439323335886,
+      "rtf": 0.9671220451823088,
+      "encoder_recompute_ratio": 1.8631984585741816,
+      "max_abs_logit_diff": 3.9368395805358887,
+      "frame_argmax_agreement": 0.9534883720930233,
+      "dropped_chunks": 0
+    }
+  }
+}

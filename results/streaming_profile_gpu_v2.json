@@ -1,0 +1,199 @@
+{
+  "phase": "CUDA component profile for one streaming window",
+  "timestamp_utc": "2026-11-07T02:20:58.936832+00:00",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "device": "cuda",
+  "device_name": "NVIDIA A100-SXM4-80GB",
+  "torch": "2.11.0+cu126",
+  "cuda": "12.6",
+  "model": "ffn2bit",
+  "model_load": {
+    "model_id": "ffn2bit",
+    "cached": false,
+    "load_time_s": 6.149950876832008,
+    "device": "cuda",
+    "n_packed_layers": 79,
+    "bits": 2,
+    "scale_mode": "per_tensor_mean_abs",
+    "artifact_bytes": 1131269460,
+    "artifact": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors",
+    "manifest": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors.manifest.json",
+    "kind": "packed"
+  },
+  "utterance": "1988-24833-0026",
+  "audio_seconds": 2.595,
+  "window_seconds": 1.32,
+  "normalization_s": 0.0006579495966434479,
+  "h2d_s": 0.00016369111835956573,
+  "cpu_decode_s": 0.0003158021718263626,
+  "components": {
+    "feature_extractor": {
+      "n": 10,
+      "median_s": 0.0008678399920463562,
+      "mean_s": 0.0008727551996707916,
+      "p95_s": 0.0009000447928905487,
+      "min_s": 0.0008540160059928894,
+      "max_s": 0.0009041919708251953
+    },
+    "feature_projection": {
+      "n": 10,
+      "median_s": 7.27040022611618e-05,
+      "mean_s": 7.526400089263916e-05,
+      "p95_s": 8.248319812119007e-05,
+      "min_s": 7.065600156784058e-05,
+      "max_s": 8.294399827718735e-05
+    },
+    "encoder": {
+      "n": 10,
+      "median_s": 0.9473945617675781,
+      "mean_s": 0.9518414855957031,
+      "p95_s": 0.9635487396240234,
+      "min_s": 0.9416929321289063,
+      "max_s": 0.9639547119140625
+    },
+    "ctc_head": {
+      "n": 10,
+      "median_s": 5.939200147986412e-05,
+      "mean_s": 5.888000056147576e-05,
+      "p95_s": 6.200319863855838e-05,
+      "min_s": 5.529600009322166e-05,
+      "max_s": 6.246399879455566e-05
+    },
+    "full_model": {
+      "n": 10,
+      "median_s": 0.9520901184082031,
+      "mean_s": 0.9521105895996094,
+      "p95_s": 0.9623986724853516,
+      "min_s": 0.9400903930664063,
+      "max_s": 0.9637161254882812
+    }
+  },
+  "peak_gpu_allocated_bytes": 1184156672,
+  "max_rss_bytes": 3280904192,
+  "top_cuda_ops": [
+    {
+      "op": "aten::copy_",
+      "calls": 219,
+      "self_cuda_ms": 85.7670410000006,
+      "self_cpu_ms": 1.3196199999987723
+    },
+    {
+      "op": "Memcpy HtoD (Pageable -> Device)",
+      "calls": 79,
+      "self_cuda_ms": 81.72340299999979,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::addmm",
+      "calls": 194,
+      "self_cuda_ms": 12.437723000000318,
+      "self_cpu_ms": 3.211915999999628
+    },
+    {
+      "op": "ampere_sgemm_32x32_sliced1x4_tn",
+      "calls": 146,
+      "self_cuda_ms": 8.692666000000477,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "ampere_sgemm_128x32_sliced1x4_tn",
+      "calls": 48,
+      "self_cuda_ms": 3.674878999999859,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "Memcpy DtoH (Device -> Pageable)",
+      "calls": 79,
+      "self_cuda_ms": 3.6535940000006843,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::mul",
+      "calls": 175,
+      "self_cuda_ms": 2.398684999999965,
+      "self_cpu_ms": 1.5893439999998773
+    },
+    {
+      "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+      "calls": 127,
+      "self_cuda_ms": 2.26335700000008,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::cudnn_convolution",
+      "calls": 55,
+      "self_cuda_ms": 1.9536950000001687,
+      "self_cpu_ms": 1.4880870000002397
+    },
+    {
+      "op": "aten::bmm",
+      "calls": 48,
+      "self_cuda_ms": 1.10550400000019,
+      "self_cpu_ms": 0.5187059999999692
+    },
+    {
+      "op": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x64_32x6_nn_align1>(cutlass_80_tensorop_s1688gemm_64x64_32x6_nn_align1::Params)",
+      "calls": 24,
+      "self_cuda_ms": 0.9092140000001927,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::native_layer_norm",
+      "calls": 129,
+      "self_cuda_ms": 0.8627840000001786,
+      "self_cpu_ms": 0.9122960000006626
+    },
+    {
+      "op": "void at::native::(anonymous namespace)::vectorized_layer_norm_kernel<float, float, false>(int, float, float const*, float const*, float const*, float*, float*, float*)",
+      "calls": 129,
+      "self_cuda_ms": 0.8627840000001786,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "ampere_sgemm_128x128_nn",
+      "calls": 24,
+      "self_cuda_ms": 0.5775349999999635,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "void cutlass::Kernel2<cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align1>(cutlass_80_tensorop_s1688gemm_64x64_16x6_nn_align1::Params)",
+      "calls": 24,
+      "self_cuda_ms": 0.536606000000007,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "ampere_sgemm_128x128_tn",
+      "calls": 24,
+      "self_cuda_ms": 0.5279690000002265,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::add",
+      "calls": 120,
+      "self_cuda_ms": 0.40360400000007574,
+      "self_cpu_ms": 0.678133999998794
+    },
+    {
+      "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+      "calls": 61,
+      "self_cuda_ms": 0.39004400000012857,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+      "calls": 96,
+      "self_cuda_ms": 0.2866790000001056,
+      "self_cpu_ms": 0.0
+    },
+    {
+      "op": "aten::silu",
+      "calls": 72,
+      "self_cuda_ms": 0.25740899999967953,
+      "self_cpu_ms": 0.48123199999961797
+    }
+  ],
+  "notes": [
+    "Component timings use CUDA events; the encoder includes positional convolution and all 24 layers.",
+    "WebSocket serialization and browser rendering are outside this process measurement."
+  ]
+}

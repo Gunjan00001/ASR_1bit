@@ -17,6 +17,51 @@ an exact, reproducible repository state.
   EXTRACTED / 8% INFERRED / 0% AMBIGUOUS, with no import cycles. No source or
   measured result was changed. Regenerate with `graphify .`.
 
+## Unreleased — streaming root-cause investigation
+
+- Added deterministic offline/streaming diagnostic harness with per-stage
+  feature, attention, convolution, encoder, and logit comparisons; controls for
+  global waveform normalization and global feature extraction.
+- Found and fixed a feature-frame off-by-one: `feat_frames()` is a count, while
+  the absolute index is `offset // 320`. Persistent-feature four-utterance WER
+  improved 7.14% → 3.57%; the full-set gap remained.
+- Root cause: bounded bidirectional attention context. On 32 dev utterances,
+  offline 2.87%, actual 5.74%, global-normalization control 5.58%, exact-feature
+  control 5.90%. The decoder is not the origin.
+- Corrected 256-utterance GPU run: FFN final **6.17%**, partial 12.78%,
+  stable 14.40%, RTF 1.02, first partial 0.96 s; A final **4.36%**, partial
+  11.07%, stable 12.65%, RTF 1.23, first partial 1.16 s. Not real-time.
+- Added context/chunk ablation and CUDA component-profile scripts. The
+  component profile shows the 24-layer encoder is 98.8% of a 0.985 s window;
+  feature extraction/CTC/decode are negligible. Added an opt-in serving-only
+  expanded-weight cache (`materialize_weight`), bit-identical in tests. The
+  cached 256-utterance run preserves WER/CER and measures RTF 0.021/0.020
+  (peak 3.22/3.26 GB); the cache is opt-in, not the default. 192 tests pass.
+
+## Unreleased — persistent-state Conformer audit
+
+- Added `docs/PERSISTENT_CONFORMER.md`: layer-by-layer state-reuse feasibility
+  for the 24-layer rotary Conformer, exact feature-encoder prototype, causal
+  KV-cache prototype, and measured limitations.
+- Added `IncrementalFeatureEncoder` and `PersistentFeatureStreamingSession`.
+  The feature encoder is exact on identical normalized audio (129/129 frames,
+  2.98e-6 max diff, 100% logit agreement). The full persistent session was
+  **not promoted**: 7.14% final / 32.14% partial WER, 68.9% frame agreement,
+  RTF 2.98 on four dev utterances (`results/persistent_features_eval_cpu.json`).
+- Added a causal KV-cache prototype that matches a causal reference across
+  chunks; it changes bidirectional attention semantics and has no WER claim.
+- Supplied absolute rotary positions to bounded windows; refreshed the default
+  stateful CPU rows in `stateful_eval_cpu_absolute_positions.json`.
+- **GPU streaming completed:** A100-SXM4-80GB, 256 dev utterances, CUDA. FFN
+  final WER 6.19% vs 2.46% offline, RTF 1.39, first partial 1.32 s; A final
+  WER 4.21% vs 2.73% offline, RTF 1.53, first partial 1.45 s; peak 1.89 GB.
+  No dropped chunks. CUDA WebSocket E2E passed on one utterance (exact final
+  text, first partial 1.76 s, RTF 1.64). Real Chrome AudioWorklet browser E2E
+  against the CUDA server also finalized (first partial 2.51 s, RTF 1.30,
+  finalization 1.29 s); fake-mic repeat is not an accuracy result. Not
+  real-time. 183 tests pass.
+
+
 ## Unreleased — 2-bit attention screen and A/B pilots
 
 - Added checkpoint-aware 2-bit attention screen on the 2-bit FFN base; dev-16
@@ -61,7 +106,14 @@ an exact, reproducible repository state.
   320 ms window rejected; GPU streaming evaluation blocked by the four-job GPU
   limit. No LFS upload was attempted because the account has no confirmed
   2.12 GB data pack and the new URL is a separate Qwen repository.
-- **171 tests** pass.
+- Added a stateful bounded-context streaming backend: persistent incremental
+  CTC state, non-overlapping 1.0 s current segments, 0.8 s left/0.32 s right
+  context, sequence-numbered PCM, and final flush without a separate offline
+  refinement. Measured CPU final WER 3.57% (matching offline on 4 dev utts),
+  partial/stable WER 28.57%/32.14%, RTF 2.76–2.81, encoder recompute 1.85×.
+  Exact KV-cache equivalence is not claimed (bidirectional Conformer). GPU
+  streaming benchmark blocked by the four-job limit.
+- **179 tests** pass.
 
 ## Unreleased — genuine 2-bit FFN: pilot passes gate
 

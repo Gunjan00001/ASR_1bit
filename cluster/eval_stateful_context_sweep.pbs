@@ -1,0 +1,41 @@
+#!/bin/bash
+#PBS -N eval_stateful_sweep
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=06:00:00
+#PBS -j oe
+#
+# P3: partial/stable-prefix context sweep at fixed n=64 (screening), seed 42.
+# One variable per arm against the measured control (current 1.0 / left 0.8 /
+# right 0.32). Final WER is offline-refined in every arm; the outcome of
+# interest is partial/stable WER vs added latency.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+mkdir -p logs results
+LOG="logs/eval_stateful_context_sweep.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+# tag|current|left|right
+ARMS=(
+ "control|1.0|0.8|0.32"
+ "right064|1.0|0.8|0.64"
+ "right100|1.0|0.8|1.0"
+ "current050|0.5|0.8|0.32"
+ "left160|1.0|1.6|0.32"
+)
+for row in "${ARMS[@]}"; do
+  IFS='|' read -r TAG CUR LEFT RIGHT <<< "$row"
+  OUT="results/stateful_sweep_${TAG}.json"
+  [ -e "$OUT" ] && { echo "skip existing $OUT"; continue; }
+  echo "=== $TAG current=$CUR left=$LEFT right=$RIGHT ==="
+  .venv/bin/python scripts/eval_stateful.py \
+    --models ffn2bit,strategy_a --n 64 --seed 42 --version stateful \
+    --current-s "$CUR" --left-s "$LEFT" --right-s "$RIGHT" \
+    --cache-weights --output "$OUT"
+  echo "exit $? for $TAG"
+done
+echo "=== finished at $(date -Is) ==="

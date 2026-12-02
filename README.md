@@ -37,14 +37,46 @@ python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
 Open `http://127.0.0.1:7860`, select a selected model, click **Start recording**,
 allow microphone access, and speak. Finalized words are dark; provisional words
 are amber. The app streams microphone PCM through an AudioWorklet and WebSocket
-to the actual packed model.
+to the actual packed model, using a persistent incremental CTC decoder and a
+bounded-context stateful session.
 
-**Important:** this is a **chunked-overlap approximation**, not a stateful
-streaming encoder. Each window re-runs the full encoder. On stop, the UI exposes
-a full-utterance refinement separately from the chunk-merged hypothesis. Packed
-weights are expanded to FP32 for computation: the artifacts reduce storage, not
-inference latency. CPU fallback is functional but not real-time; use CUDA for a
-live demo.
+**Important:** Wav2Vec2-Conformer uses bidirectional attention, so this is a
+**bounded-context stateful approximation**, not exact KV-cache streaming. Each
+non-overlapping current segment is encoded once with left/right context; the
+incremental CTC decoder persists across chunks. The encoder recomputation ratio
+is ~1.96×, not full-history recomputation. Streamed partials come from the
+incremental decoder; the final transcript is refined by one offline
+full-utterance pass at finalize (two-pass finalize), so its WER matches the
+offline model. On the 256-utterance control this moves final WER
+from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline — and **2.58%/2.74%**
+on the full 2,620-utterance test-clean split. A 0.5 s current
+segment lowers streamed partial WER to 10.94%/8.48% (from 12.78%/11.07%) with
+no final-WER change. Packed weights still
+expand to FP32; no inference acceleration is claimed. The serving cache is now **on by default**
+(`ONEBIT_CACHE_PACKED_WEIGHTS=0` disables it): each packed layer is expanded
+once instead of on every forward, at ~1.3 GB extra device memory. Measured
+cached RTF is 0.021/0.020 (and 0.069/0.068 with the 0.5 s current segment) with
+identical WER; the uncached path remains RTF 1.02–1.23. The audio-timeline
+first partial is still bounded by the current segment (0.5 s) plus compute.
+
+The layer-by-layer audit is in
+[`docs/PERSISTENT_CONFORMER.md`](docs/PERSISTENT_CONFORMER.md). The feature
+encoder is exactly streamable. The earlier persistent-feature 7.14% result was
+caused by a feature-frame off-by-one; after the fix it matches the default on
+four utterances (3.57%) and is 5.90% vs 5.74% on the 32-utterance control, so
+it is still not the default. Causal KV-cache attention is a separate retraining-dependent design,
+not an equivalent checkpoint. The 256-utterance CUDA streaming run measured
+6.17% final WER (FFN) / 4.36% (A), versus 2.46% / 2.73% offline, with RTF
+1.02 / 1.23. It is still not real-time on the default path. The batch
+first-partial **compute** values are 0.96/1.16 s; including the 1.0 s current
+segment gives ~1.96/2.16 s, and the browser measured 2.51 s for FFN. With the
+opt-in `ONEBIT_CACHE_PACKED_WEIGHTS=1` serving cache, the same 256-utterance run
+keeps identical WER/CER and measures RTF **0.021/0.020**, first-partial compute
+**0.019/0.017 s**, and peak GPU **3.22/3.26 GB**; audio-timeline first partial
+is still ~1.02 s. The cache is not enabled by default.
+A real Chrome AudioWorklet → WebSocket → CUDA run also finalized successfully
+(`docs/frontend-streaming-gpu.png`); the fake microphone repeats the 2.6 s WAV,
+so its transcript is not an accuracy result.
 
 See [`docs/STREAMING.md`](docs/STREAMING.md) for architecture, API, privacy,
 model resolution, and limitations.
@@ -97,6 +129,9 @@ results remain below and in [`RESULTS.md`](RESULTS.md).
 | [`RESEARCH_REPORT.md`](RESEARCH_REPORT.md) | final 12-section research report with selected models, benchmark, rejected experiments, and limitations | you want the publication-style account |
 | [`FINAL_MODEL_CARD.md`](FINAL_MODEL_CARD.md) | frozen selected models, hashes, policies, artifacts, and benchmark | you need the model/artifact handoff |
 | [`docs/STREAMING.md`](docs/STREAMING.md) | live streaming architecture, browser test flow, API, privacy, and limitations | you want to run or modify the live demo |
+| [`docs/PERSISTENT_CONFORMER.md`](docs/PERSISTENT_CONFORMER.md) | layer-by-layer state-reuse audit, persistent feature encoder, causal KV prototype, and status | you want to know what internal Conformer state can be reused |
+| [`docs/STREAMING_ROOT_CAUSE_REPORT.md`](docs/STREAMING_ROOT_CAUSE_REPORT.md) | measured offline/streaming divergence, controls, feature-index defect, partial metrics | you need the root-cause evidence |
+| [`docs/STREAMING_PERFORMANCE_REPORT.md`](docs/STREAMING_PERFORMANCE_REPORT.md) | CUDA/CPU latency, component-profile status, bottlenecks, reproduction | you need performance evidence |
 | [`deepdive.md`](deepdive.md) | a from-scratch, easy teaching guide to ASR, CTC, 1-bit math, QAT, KD, packing, benchmarks, streaming, and debugging | you are new to the project or to low-bit ML |
 | [`EXPERIMENT_LOG.md`](EXPERIMENT_LOG.md) | what we did, why, did it work, why not, what we changed, and what worked | you want the reasoning behind every number |
 | [`RESULTS.md`](RESULTS.md) | generated measured tables (no hand-entered numbers) | you want the final numbers and artifact sizes |

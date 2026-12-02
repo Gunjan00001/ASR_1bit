@@ -1,0 +1,60 @@
+{
+  "phase": "stateful WebSocket API end-to-end on CUDA",
+  "timestamp_utc": "2026-11-04T12:21:06.219667+00:00",
+  "model": "ffn2bit",
+  "n": 1,
+  "rows": [
+    {
+      "id": "1988-24833-0026",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "final": "ive decided to enlist in the army",
+      "metrics": {
+        "reference": "ive decided to enlist in the army",
+        "hypothesis": "ive decided to enlist in the army",
+        "wer": 0.0,
+        "cer": 0.0,
+        "substitutions": 0,
+        "deletions": 0,
+        "insertions": 0,
+        "hits": 7
+      },
+      "partials": 2,
+      "first_partial_latency_s": 1.7595455814152956,
+      "rtf": 1.6366970727151988,
+      "device": null,
+      "mode": "stateful-bounded-context",
+      "exact_offline_equivalence": false,
+      "status": {
+        "type": "status",
+        "status": "loading_model",
+        "model_id": "ffn2bit"
+      },
+      "load": {
+        "model_id": "ffn2bit",
+        "cached": false,
+        "load_time_s": 8.348069440573454,
+        "device": "cuda",
+        "n_packed_layers": 79,
+        "bits": 2,
+        "scale_mode": "per_tensor_mean_abs",
+        "artifact_bytes": 1131269460,
+        "artifact": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors",
+        "manifest": "/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit/checkpoints/qat_ffn_mixed_2bit_full_packed_v2/model_packed.safetensors.manifest.json",
+        "kind": "packed"
+      },
+      "config": {
+        "chunk_ms": 320,
+        "current_s": 1.0,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context"
+      }
+    }
+  ],
+  "device": "cuda",
+  "cuda_available": true,
+  "peak_gpu_allocated_bytes": 1208041472,
+  "browser": false,
+  "note": "This exercises the real FastAPI WebSocket protocol, sequence headers, model load, and stateful session on CUDA. It is not an AudioWorklet browser run; the browser UI was tested separately on CPU with Chrome's fake microphone."
+}

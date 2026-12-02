@@ -8,6 +8,15 @@ an exact, reproducible repository state.
 
 ---
 
+## Unreleased — architecture knowledge graph
+
+- Added a generated architecture knowledge graph over the 388-file corpus
+  (325 code files, 54 docs, 9 figures): 1,153 nodes, 2,444 edges, 86
+  communities. Outputs are `graphify-out/GRAPH_REPORT.md`,
+  `graphify-out/graph.html`, and `graphify-out/graph.json`. The audit is 92%
+  EXTRACTED / 8% INFERRED / 0% AMBIGUOUS, with no import cycles. No source or
+  measured result was changed. Regenerate with `graphify .`.
+
 ## Unreleased — streaming root-cause investigation
 
 - Added deterministic offline/streaming diagnostic harness with per-stage
@@ -51,6 +60,7 @@ an exact, reproducible repository state.
   against the CUDA server also finalized (first partial 2.51 s, RTF 1.30,
   finalization 1.29 s); fake-mic repeat is not an accuracy result. Not
   real-time. 183 tests pass.
+
 
 ## Unreleased — 2-bit attention screen and A/B pilots
 

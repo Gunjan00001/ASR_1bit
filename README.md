@@ -140,9 +140,14 @@ results remain below and in [`RESULTS.md`](RESULTS.md).
 | [`cluster/README.md`](cluster/README.md) | PBS/A100 execution layer, GPU selection, job scripts | you want to rerun the training |
 | [`kaggle/README.md`](kaggle/README.md) | Kaggle T4 execution layer | you want the first cloud-GPU path |
 | [`one_bit_asr_implementation_plan.md`](one_bit_asr_implementation_plan.md) | the original specification (unchanged) | you want the project's requirements |
+| [`graphify-out/GRAPH_REPORT.md`](graphify-out/GRAPH_REPORT.md) | generated architecture knowledge graph: 1,153 nodes, 2,444 edges, 86 communities, god nodes, and cross-file connections | you want a codebase map or a fast orientation |
 
 **Reading order for a newcomer:** this file's “Results at a glance” → `deepdive.md`
 §1–§4 → `deepdive.md` §6–§9 → `EXPERIMENT_LOG.md` E8–E17 → `RESULTS.md`.
+
+**Architecture graph:** open [`graphify-out/graph.html`](graphify-out/graph.html)
+for the interactive view, or regenerate after code changes with `graphify .`
+(outputs `graphify-out/graph.json`, `GRAPH_REPORT.md`, and `graph.html`).
 
 ---
 

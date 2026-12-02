@@ -48,7 +48,8 @@ is ~1.96×, not full-history recomputation. Streamed partials come from the
 incremental decoder; the final transcript is refined by one offline
 full-utterance pass at finalize (two-pass finalize), so its WER matches the
 offline model. On the 256-utterance control this moves final WER
-from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline. A 0.5 s current
+from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline — and **2.58%/2.74%**
+on the full 2,620-utterance test-clean split. A 0.5 s current
 segment lowers streamed partial WER to 10.94%/8.48% (from 12.78%/11.07%) with
 no final-WER change. Packed weights still
 expand to FP32; no inference acceleration is claimed. The serving cache is now **on by default**

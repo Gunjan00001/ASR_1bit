@@ -57,3 +57,16 @@ segment.
 - This is two-pass ASR: the final answer arrives after one offline pass at
   utterance end, not incrementally. Partials remain bounded-context.
 - No exact KV-cache equivalence is claimed.
+
+## Full test-clean verification (2,620 utts, job 17701)
+
+| model | streaming final WER | offline WER | final CER | partial WER | RTF |
+|---|---:|---:|---:|---:|---:|
+| 2-bit FFN | **2.58%** | 2.58% | 0.73% | 13.15% | 0.069 |
+| Strategy A | **2.74%** | 2.74% | 0.76% | 11.74% | 0.072 |
+
+`final_wer == offline_wer` on the full clean test split, with mean
+finalization 0.22 s. This run used the 1.0 s current segment for comparability
+with the previous reference; the shipped 0.5 s profile was confirmed on 256
+utterances (partial 12.78/11.07 -> 10.94/8.48, finals unchanged).
+Artifact: `results/stateful_gpu_testclean_twopass.json`.

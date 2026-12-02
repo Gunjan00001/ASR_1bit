@@ -41,7 +41,7 @@ def main() -> int:
     parser.add_argument("--split", choices=["dev", "test"], default="dev",
                         help="dev = validation subset; test = clean test split.")
     parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--current-s", type=float, default=1.0)
+    parser.add_argument("--current-s", type=float, default=0.5)
     parser.add_argument("--left-s", type=float, default=0.8)
     parser.add_argument("--right-s", type=float, default=0.32)
     parser.add_argument("--chunk-ms", type=int, default=320)

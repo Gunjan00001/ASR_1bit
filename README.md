@@ -1200,3 +1200,4 @@ one-bit-asr/
 ├── planning.md                          living research history & execution plan
 └── one_bit_asr_implementation_plan.md   original (unchanged) specification
 ```
+<!-- last updated: 2026-12-03 -->

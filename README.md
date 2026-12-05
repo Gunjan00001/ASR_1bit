@@ -1201,3 +1201,4 @@ one-bit-asr/
 └── one_bit_asr_implementation_plan.md   original (unchanged) specification
 ```
 <!-- last updated: 2026-12-03 -->
+<!-- last updated: 2026-12-05 -->

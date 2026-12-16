@@ -31,13 +31,21 @@ the rescored WER by 0.000 pp (2.288% both), so the limit is the LM, not the
 candidate list. The oracle shows the headroom: a stronger LM (4-gram or a
 small neural LM) could capture more of the 1.31% gap.
 
-## Integration note
+## Integration
 
-The offline finalization pass of the streaming session can optionally run this
-rescoring instead of greedy decoding; measured cost is **~1.87 s per
-utterance** (CPU beam search; full test-clean 4,901 s for 2,620 utts). It is
-not enabled by default — adopt it when the final transcript is allowed to wait
-a couple of seconds for ~0.09 pp.
+The streaming session exposes it as an **opt-in** finalization path:
+
+```python
+StatefulStreamingSession(..., rescore_lm_path="artifacts/lm/librispeech_train100_trigram.json",
+                         rescore_alpha=0.15, rescore_beta=0.5,
+                         rescore_beam_width=50, rescore_nbest=25)
+```
+
+When set, the offline final pass runs beam search + LM rescoring instead of
+greedy decoding (falling back to greedy on any error). Measured cost is
+**~1.87 s per utterance** (CPU beam search; full test-clean 4,901 s for 2,620
+uttss). It is off by default — adopt it when the final transcript is allowed
+to wait a couple of seconds for ~0.09 pp.
 
 ## Reproduce
 

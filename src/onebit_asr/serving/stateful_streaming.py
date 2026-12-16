@@ -12,6 +12,7 @@ from __future__ import annotations
 import time
 
 import numpy as np
+import torch
 
 from onebit_asr.data.text import normalize_text
 from onebit_asr.serving.audio import (
@@ -19,6 +20,8 @@ from onebit_asr.serving.audio import (
     chunk_rms,
     prepare_pcm_f32,
 )
+from onebit_asr.decoding.decode import prefix_beam_search
+from onebit_asr.decoding.word_lm import load_lm
 from onebit_asr.serving.incremental_ctc import IncrementalCTCDecoder
 from onebit_asr.serving.metrics import compute_reference_metrics
 from onebit_asr.streaming import greedy_full_utterance
@@ -53,6 +56,11 @@ class StatefulStreamingSession:
         speech_rms: float = 0.008,
         expect_sequence: bool = True,
         capture_logits: bool = False,
+        rescore_lm_path: str | None = None,
+        rescore_alpha: float = 0.15,
+        rescore_beta: float = 0.5,
+        rescore_beam_width: int = 50,
+        rescore_nbest: int = 25,
     ) -> None:
         self.manager = manager
         self.model_id = model_id
@@ -92,6 +100,12 @@ class StatefulStreamingSession:
         self.speech_rms = float(speech_rms)
         self.expect_sequence = bool(expect_sequence)
         self.capture_logits = bool(capture_logits)
+        self.rescore_lm_path = rescore_lm_path
+        self.rescore_alpha = float(rescore_alpha)
+        self.rescore_beta = float(rescore_beta)
+        self.rescore_beam_width = int(rescore_beam_width)
+        self.rescore_nbest = int(rescore_nbest)
+        self._rescore_lm = None
         self.logits_chunks: list[np.ndarray] = []
         self.logit_frame_ranges: list[tuple[int, int]] = []
 
@@ -262,6 +276,10 @@ class StatefulStreamingSession:
         if model is None or processor is None or not self.full_audio_chunks:
             return None
         audio = np.concatenate(self.full_audio_chunks)
+        if self.rescore_lm_path:
+            rescored = self._rescore_offline_text(model, processor, audio)
+            if rescored:
+                return rescored
         try:
             text = greedy_full_utterance(
                 model, processor, audio, sample_rate=SAMPLE_RATE,
@@ -270,6 +288,41 @@ class StatefulStreamingSession:
         except Exception:  # noqa: BLE001 - refinement must never break finalize
             return None
         return normalize_text(text)
+
+    def _rescore_offline_text(self, model, processor, audio) -> str | None:
+        """Offline beam + word-LM rescoring of the full utterance (opt-in)."""
+        try:
+            if self._rescore_lm is None:
+                self._rescore_lm = load_lm(self.rescore_lm_path)
+            tokenizer = self.manager.tokenizer()
+            model.eval()
+            inputs = processor(
+                audio, sampling_rate=SAMPLE_RATE, return_tensors="pt", padding=True
+            )
+            values = inputs.input_values.to(getattr(self.manager, "device", None))
+            with torch.no_grad():
+                logits = model(values).logits[0].float().cpu()
+            nbest = prefix_beam_search(
+                logits,
+                beam_width=self.rescore_beam_width,
+                nbest=self.rescore_nbest,
+            )
+            best_text, best_score = "", float("-inf")
+            for acoustic, ids in nbest:
+                text = normalize_text(
+                    tokenizer.decode(ids, skip_special_tokens=True, group_tokens=False)
+                )
+                words = text.split()
+                score = (
+                    float(acoustic)
+                    + self.rescore_alpha * self._rescore_lm.logprob(words)
+                    + self.rescore_beta * len(words)
+                )
+                if score > best_score:
+                    best_text, best_score = text, score
+            return best_text or None
+        except Exception:  # noqa: BLE001 - rescoring must never break finalize
+            return None
 
     def finalize(self, reference: str = "") -> dict:
         t0 = time.perf_counter()
@@ -367,4 +420,9 @@ class StatefulStreamingSession:
             speech_rms=self.speech_rms,
             expect_sequence=self.expect_sequence,
             capture_logits=self.capture_logits,
+            rescore_lm_path=self.rescore_lm_path,
+            rescore_alpha=self.rescore_alpha,
+            rescore_beta=self.rescore_beta,
+            rescore_beam_width=self.rescore_beam_width,
+            rescore_nbest=self.rescore_nbest,
         )

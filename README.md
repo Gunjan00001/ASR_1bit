@@ -51,7 +51,9 @@ offline model. On the 256-utterance control this moves final WER
 from 6.17%/4.36% to **2.46%/2.73%** (FFN/A), equal to offline — and **2.58%/2.74%**
 on the full 2,620-utterance test-clean split. A 0.5 s current
 segment lowers streamed partial WER to 10.94%/8.48% (from 12.78%/11.07%) with
-no final-WER change. Packed weights still
+no final-WER change. An opt-in finalization path adds CTC beam + train.100 word-trigram
+LM rescoring: full test-clean **2.58% → 2.49%** at ~1.9 s/utterance, off by
+default (see [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md)). Packed weights still
 expand to FP32; no inference acceleration is claimed. The serving cache is now **on by default**
 (`ONEBIT_CACHE_PACKED_WEIGHTS=0` disables it): each packed layer is expanded
 once instead of on every forward, at ~1.3 GB extra device memory. Measured

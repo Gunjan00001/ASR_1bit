@@ -1,5 +1,6 @@
 import numpy as np
 import pytest
+import torch
 
 from onebit_asr.serving.stateful_streaming import (
     StatefulStreamingSession,
@@ -153,3 +154,54 @@ def test_refinement_failure_falls_back_to_incremental(monkeypatch):
     assert final["final_text"] == final["streaming_text"]
     assert final["refined_text"] == ""
     assert final["final_text_source"] == "incremental"
+
+
+class _Out:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
+class FakeRescoreModel:
+    def eval(self):
+        return self
+
+    def __call__(self, values):
+        return _Out(logits=torch.zeros(1, 2, 5))
+
+
+class FakeRescoreProcessor:
+    def __call__(self, audio, sampling_rate=16000, return_tensors="pt", padding=True):
+        return _Out(input_values=torch.zeros(1, 4))
+
+
+class FakeRescoreTokenizer:
+    def decode(self, ids, skip_special_tokens=True, group_tokens=False):
+        return "".join({1: "A", 4: " "}.get(int(i), "") for i in ids)
+
+
+class FakeRescoreLM:
+    def logprob(self, words):
+        return -50.0 if len(words) > 1 else 0.0
+
+
+def test_finalize_rescore_picks_lm_best_candidate(monkeypatch):
+    import onebit_asr.serving.stateful_streaming as mod
+
+    monkeypatch.setattr(mod, "load_lm", lambda path: FakeRescoreLM())
+    monkeypatch.setattr(
+        mod, "prefix_beam_search",
+        lambda logits, beam_width=50, nbest=25: [(-0.1, [1, 4, 1]), (-0.2, [1])],
+    )
+    manager = FakeManagerWithModel()
+    manager.model = FakeRescoreModel()
+    manager.processor = FakeRescoreProcessor()
+    manager.tokenizer = lambda: FakeRescoreTokenizer()
+    session = StatefulStreamingSession(
+        manager, "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0,
+        rescore_lm_path="unused.json",
+    )
+    session.append_pcm(pcm(), sequence=0)
+    final = session.finalize("ref")
+    assert final["final_text"] == "a"
+    assert final["refined_text"] == "a"
+    assert final["final_text_source"] == "offline_refined"

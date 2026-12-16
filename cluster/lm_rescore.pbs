@@ -2,10 +2,10 @@
 #PBS -N lm_rescore
 #PBS -q gpu
 #PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
-#PBS -l walltime=02:00:00
+#PBS -l walltime=03:00:00
 #PBS -j oe
 #
-# N5: CTC n-best rescoring with the train.100 word-bigram LM (dev-256 tuning).
+# N5: CTC n-best rescoring with the train.100 word-trigram LM (dev-256 tuning).
 set -uo pipefail
 REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
 cd "$REPO" || exit 1
@@ -13,14 +13,14 @@ source cluster/pick_gpu.sh
 export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
 mkdir -p logs results
-LOG="logs/lm_rescore_dev256.log"
+LOG="logs/lm_rescore_dev256_trigram.log"
 exec > >(tee -a "$LOG") 2>&1
 echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
 nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
 .venv/bin/python scripts/lm_rescore.py \
   --model ffn2bit --split dev --n 256 --seed 42 \
-  --beam-width 25 --nbest 10 \
-  --lm artifacts/lm/librispeech_train100_bigram.json \
-  --alphas 0.2,0.3,0.4,0.5,0.6 --betas=-0.5,0.0,0.5,1.0 \
-  --device cuda --out results/lm_rescore_ffn2bit_dev256.json
+  --beam-width 50 --nbest 25 \
+  --lm artifacts/lm/librispeech_train100_trigram.json \
+  --alphas 0.05,0.1,0.15,0.2,0.3,0.4,0.5 --betas=-1.0,-0.5,0.0,0.5,1.0,1.5 \
+  --device cuda --out results/lm_rescore_ffn2bit_dev256_trigram.json
 echo "exit $?"

@@ -197,23 +197,42 @@ values. Each aggregate key has `{count, p50, p95, max}` (nulls when `count` is
 }
 ```
 
-## 5. GPU results (to be filled by the main agent)
+## 5. GPU results (measured)
 
-Model: `ffn2bit`; `current_s=0.5`, `chunk_ms=320`, `left_s=0.8`,
-`right_s=0.32`, `streaming_version=stateful`, `seq_header=1`; default dev-clean
-utterance (id: TBD after run), `audio_seconds=5`, `--realtime`, GPU device from
-`ready` message (TBD).
+A100-SXM4-80GB, `ffn2bit`, `current_s=0.5`, `chunk_ms=320`, `left_s=0.8`,
+`right_s=0.32`, stateful, 5 s dev-clean utterance `1988-24833-0026` (tiled),
+`--realtime`, cached packed weights **on** (default; the earlier uncached run
+was a CLI default bug, now fixed), LM rescoring off. One server process;
+`logits_array` serializes model forwards behind a lock, so concurrency is
+admission-controlled rather than parallel. Job `20356`, git `a01436a`.
 
-| N streams | Wall (s) | Ready p50 (s) | First partial wall p50 / p95 / max (s) | First partial audio-timeline p50 / p95 / max (s) | Update interval p50 / p95 / max (s) | Finalization p50 / p95 / max (s) | RTF p50 / p95 / max | Errors / timeouts | Output file |
-|---:|---:|---:|---|---|---|---|---|---|---|
-| 1  | TBD | TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD | `results/load_test_n1.json` |
-| 4  | TBD | TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD | `results/load_test_n4.json` |
-| 8  | TBD | TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD | `results/load_test_n8.json` |
-| 16 | TBD | TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD / TBD / TBD | TBD | `results/load_test_n16.json` |
+| N streams | Wall (s) | Ready p50 (s) | First partial wall p50 / p95 / max (s) | First partial audio-timeline p50 / p95 / max (s) | Update interval p50 / p95 / max (s) | Finalization p50 / p95 / max (s) | Server RTF p50 / p95 / max | Errors / timeouts |
+|---:|---:|---:|---|---|---|---|---|---|
+| 1 | 19.4 | 14.26 | 1.30 / 1.30 / 1.30 | 1.47 / 1.47 / 1.47 | 0.48 / 0.65 / 0.65 | 0.34 / 0.34 / 0.34 | 0.27 / 0.27 / 0.27 | 0 / 0 |
+| 4 | 5.8 | 0.01 | 0.88 / 0.95 / 0.96 | 1.06 / 1.12 / 1.14 | 0.56 / 0.91 / 1.02 | 0.96 / 0.96 / 0.96 | 0.17 / 0.17 / 0.17 | 0 / 0 |
+| 8 | 8.7 | 0.01 | 1.08 / 1.36 / 1.39 | 1.25 / 1.53 / 1.56 | 0.53 / 1.53 / 2.04 | 3.32 / 3.78 / 3.82 | 0.17 / 0.25 / 0.27 | 0 / 0 |
+| 16 | 15.6 | 0.01 | 1.35 / 2.04 / 2.48 | 1.52 / 2.21 / 2.65 | 1.27 / 2.40 / 3.50 | 9.25 / 10.60 / 10.74 | 0.17 / 0.22 / 0.22 | 0 / 0 |
 
-Notes / caveats (fill after run): GPU model, `ONEBIT_CACHE_PACKED_WEIGHTS`
-setting, `ONEBIT_RESCORE_LM` setting, cold vs cached model load, any shared-GPU
-contention, `git_head`, and whether `--no-realtime` was also measured.
+Reading:
+
+- **Zero errors/timeouts up to 16 streams.**
+- **Real-time capacity on one A100 is ~4 streams** (n=4 wall 5.8 s for a 5 s
+  stream). At n=8 the wall is 1.7× real time and at n=16 3.1×, because forward
+  passes are serialized behind the manager lock.
+- First-partial latency stays near the audio timeline (1.5 s p95 at n=8,
+  2.2 s at n=16).
+- **Finalization latency grows under load** (0.34 s at n=4, 3.8 s p95 at n=8,
+  10.6 s at n=16). For a local single-user product, **n ≤ 4** is the safe
+  operating point; 8 is usable for batch-like use; 16 needs a scheduler /
+  batched inference (future work).
+- The n=1 run pays a 14.3 s cold model load (ready p50); subsequent runs have
+  the model cached (ready ~0.01 s). The first run of a fresh server pays this
+  once.
+- These numbers replace an earlier run that (a) had the cache disabled by a CLI
+  default bug (RTF ~3.3, first partial 3.4 s) and (b) errored at n ≥ 8 due to
+  the client's fixed duration limit under that slower path.
+
+Artifacts: `results/load_test_n{1,4,8,16}.json`, `logs/load_test_gpu.log`.
 
 ## 6. Tests
 

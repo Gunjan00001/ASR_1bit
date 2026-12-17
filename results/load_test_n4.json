@@ -1,0 +1,311 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-17T17:51:49.219200+00:00",
+  "config": {
+    "tag": "n4",
+    "url": "ws://127.0.0.1:7860/ws/stream?model_id=ffn2bit&device=cuda&chunk_ms=320&current_s=0.5&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1",
+    "base_url": "ws://127.0.0.1:7860",
+    "model": "ffn2bit",
+    "device_query": "cuda",
+    "n_streams": 4,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "left_s": 0.8,
+    "right_s": 0.32,
+    "streaming_version": "stateful",
+    "seq_header": true,
+    "audio_seconds": 5.0,
+    "audio_source": "librispeech_dev_clean",
+    "wav": null,
+    "realtime": true,
+    "duration_s": 180.0,
+    "timeouts": {
+      "connect_s": 15.0,
+      "ready_s": 180.0,
+      "message_s": 60.0,
+      "session_s": 180.0
+    },
+    "backend": "auto",
+    "out": "results/load_test_n4.json",
+    "sample_rate": 16000
+  },
+  "audio": {
+    "source": "librispeech_dev_clean",
+    "utterance_id": "1988-24833-0026",
+    "utterance_ids": [
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026"
+    ],
+    "sources": [
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean"
+    ],
+    "audio_seconds": 5.0,
+    "sample_rate": 16000,
+    "n_samples": 80000
+  },
+  "n_streams": 4,
+  "sessions": [
+    {
+      "stream_index": 0,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.025065,
+      "connect_s": 0.022557,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 0.881677,
+      "first_partial_audio_timeline_s": 1.058281,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.503326,
+        0.519981,
+        0.436342,
+        0.323785,
+        0.618869,
+        0.354191,
+        0.872062,
+        0.599593
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.962349,
+      "rtf": 0.162046,
+      "e2e_rtf": 1.152912,
+      "server_finalization_latency_s": 0.652977,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 1,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.007665,
+      "connect_s": 0.003816,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 0.788232,
+      "first_partial_audio_timeline_s": 0.965478,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.845526,
+        0.186909,
+        0.598956,
+        0.40535,
+        0.961696,
+        0.097583,
+        0.448914,
+        0.774738
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.864609,
+      "rtf": 0.168986,
+      "e2e_rtf": 1.133348,
+      "server_finalization_latency_s": 0.557803,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 2,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.00757,
+      "connect_s": 0.003771,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 0.960384,
+      "first_partial_audio_timeline_s": 1.135686,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.860377,
+        0.15072,
+        0.597948,
+        0.182154,
+        0.696111,
+        0.252417,
+        0.807218,
+        0.60029
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.958517,
+      "rtf": 0.153982,
+      "e2e_rtf": 1.152398,
+      "server_finalization_latency_s": 0.653232,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 3,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.007497,
+      "connect_s": 0.003779,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 0.878689,
+      "first_partial_audio_timeline_s": 1.052046,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.662411,
+        0.195009,
+        1.01555,
+        0.152291,
+        0.471649,
+        0.410959,
+        0.631381,
+        0.688865
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.956687,
+      "rtf": 0.171114,
+      "e2e_rtf": 1.152309,
+      "server_finalization_latency_s": 0.652878,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    }
+  ],
+  "aggregates": {
+    "first_partial_wall_s": {
+      "count": 4,
+      "p50": 0.880183,
+      "p95": 0.94857795,
+      "max": 0.960384
+    },
+    "first_partial_audio_timeline_s": {
+      "count": 4,
+      "p50": 1.0551635,
+      "p95": 1.12407525,
+      "max": 1.135686
+    },
+    "update_interval_s": {
+      "count": 32,
+      "p50": 0.5589645000000001,
+      "p95": 0.9123973,
+      "max": 1.01555
+    },
+    "finalization_latency_s": {
+      "count": 4,
+      "p50": 0.957602,
+      "p95": 0.9617742,
+      "max": 0.962349
+    },
+    "rtf": {
+      "count": 4,
+      "p50": 0.165516,
+      "p95": 0.1707948,
+      "max": 0.171114
+    },
+    "e2e_rtf": {
+      "count": 4,
+      "p50": 1.1523535,
+      "p95": 1.1528349,
+      "max": 1.152912
+    },
+    "ready_latency_s": {
+      "count": 4,
+      "p50": 0.0076175,
+      "p95": 0.022454999999999992,
+      "max": 0.025065
+    }
+  },
+  "error_counts": {
+    "total": 4,
+    "failed": 0,
+    "by_status": {
+      "ok": 4
+    }
+  },
+  "wall_time_s": 5.790208827704191,
+  "provenance": {
+    "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+    "system": "Linux",
+    "release": "4.18.0-477.27.1.el8_8.x86_64",
+    "machine": "x86_64",
+    "python": "3.13.12",
+    "git_head": "a01436ad4b0ba4daf8e8e3793327de86b97c1a00",
+    "git_dirty": true,
+    "device": "cuda",
+    "ready_devices": [
+      "cuda"
+    ]
+  }
+}

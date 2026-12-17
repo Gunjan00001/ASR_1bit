@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N load_test_gpu
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+# P4: server on the GPU node (cached weights default) + load test 1/4/8/16.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+unset CUDA_VISIBLE_DEVICES
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+mkdir -p logs results
+LOG="logs/load_test_gpu.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
+.venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device cuda --log-level warning &
+SERVER=$!
+trap 'kill $SERVER 2>/dev/null' EXIT
+for i in $(seq 1 60); do curl -sf http://127.0.0.1:7860/api/health >/dev/null && break; sleep 2; done
+curl -s http://127.0.0.1:7860/api/version | head -c 400; echo
+for N in 1 4 8 16; do
+  echo "=== load test n=$N ==="
+  .venv/bin/python scripts/load_test.py --url ws://127.0.0.1:7860 --model ffn2bit \
+    --device cuda --current-s 0.5 --chunk-ms 320 --left-s 0.8 --right-s 0.32 \
+    --n-streams "$N" --audio-seconds 5 --realtime --duration-s 180 \
+    --out "results/load_test_n${N}.json"
+  echo "n=$N exit $?"
+done

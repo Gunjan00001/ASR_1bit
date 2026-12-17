@@ -1,0 +1,511 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-17T17:52:01.222295+00:00",
+  "config": {
+    "tag": "n8",
+    "url": "ws://127.0.0.1:7860/ws/stream?model_id=ffn2bit&device=cuda&chunk_ms=320&current_s=0.5&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1",
+    "base_url": "ws://127.0.0.1:7860",
+    "model": "ffn2bit",
+    "device_query": "cuda",
+    "n_streams": 8,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "left_s": 0.8,
+    "right_s": 0.32,
+    "streaming_version": "stateful",
+    "seq_header": true,
+    "audio_seconds": 5.0,
+    "audio_source": "librispeech_dev_clean",
+    "wav": null,
+    "realtime": true,
+    "duration_s": 180.0,
+    "timeouts": {
+      "connect_s": 15.0,
+      "ready_s": 180.0,
+      "message_s": 60.0,
+      "session_s": 180.0
+    },
+    "backend": "auto",
+    "out": "results/load_test_n8.json",
+    "sample_rate": 16000
+  },
+  "audio": {
+    "source": "librispeech_dev_clean",
+    "utterance_id": "1988-24833-0026",
+    "utterance_ids": [
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026",
+      "1988-24833-0026"
+    ],
+    "sources": [
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean",
+      "librispeech_dev_clean"
+    ],
+    "audio_seconds": 5.0,
+    "sample_rate": 16000,
+    "n_samples": 80000
+  },
+  "n_streams": 8,
+  "sessions": [
+    {
+      "stream_index": 0,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.026084,
+      "connect_s": 0.022323,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.079595,
+      "first_partial_audio_timeline_s": 1.25696,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.734645,
+        0.786656,
+        1.661548,
+        0.413356,
+        0.348598,
+        0.652553,
+        0.250069,
+        0.392095
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 3.682832,
+      "rtf": 0.158119,
+      "e2e_rtf": 1.697094,
+      "server_finalization_latency_s": 2.165621,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 1,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008938,
+      "connect_s": 0.004085,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.077571,
+      "first_partial_audio_timeline_s": 1.254554,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.56075,
+        0.348061,
+        1.465517,
+        0.492197,
+        0.414144,
+        0.23503,
+        1.251124,
+        0.873061
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 3.671243,
+      "rtf": 0.163506,
+      "e2e_rtf": 1.69474,
+      "server_finalization_latency_s": 1.755245,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 2,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.00885,
+      "connect_s": 0.00412,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.001297,
+      "first_partial_audio_timeline_s": 1.176332,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.463884,
+        0.43291,
+        0.699696,
+        0.34704,
+        0.650486,
+        0.259922,
+        1.16775,
+        0.650938
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 2.163784,
+      "rtf": 0.166902,
+      "e2e_rtf": 1.393524,
+      "server_finalization_latency_s": 1.292391,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 3,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008772,
+      "connect_s": 0.004215,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.077155,
+      "first_partial_audio_timeline_s": 1.250147,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        2.038749,
+        0.401348,
+        0.933698,
+        0.570757,
+        0.407434,
+        0.823128,
+        0.31452,
+        1.34173
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 3.824985,
+      "rtf": 0.267358,
+      "e2e_rtf": 1.726036,
+      "server_finalization_latency_s": 0.720516,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 4,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008982,
+      "connect_s": 0.004365,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.076233,
+      "first_partial_audio_timeline_s": 1.24754,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        1.178771,
+        0.602153,
+        0.50825,
+        0.306948,
+        0.843029,
+        0.506503,
+        0.478113,
+        1.544656
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 3.637234,
+      "rtf": 0.226609,
+      "e2e_rtf": 1.688701,
+      "server_finalization_latency_s": 1.397505,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 5,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008919,
+      "connect_s": 0.004486,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 0.93862,
+      "first_partial_audio_timeline_s": 1.107981,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        1.316388,
+        0.690476,
+        0.244917,
+        0.404669,
+        1.177686,
+        0.318356,
+        0.67435,
+        0.409085
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 2.97445,
+      "rtf": 0.165246,
+      "e2e_rtf": 1.556414,
+      "server_finalization_latency_s": 1.60633,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 6,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008849,
+      "connect_s": 0.00456,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.389322,
+      "first_partial_audio_timeline_s": 1.556654,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.782216,
+        0.339153,
+        0.260042,
+        0.344322,
+        0.975869,
+        0.931965,
+        0.239113,
+        1.151995
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 3.011676,
+      "rtf": 0.156071,
+      "e2e_rtf": 1.564119,
+      "server_finalization_latency_s": 1.405573,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    },
+    {
+      "stream_index": 7,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 0.008789,
+      "connect_s": 0.004669,
+      "server_load_time_s": 0.0,
+      "ready_cached": true,
+      "first_partial_wall_s": 1.315008,
+      "first_partial_audio_timeline_s": 1.480331,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.417519,
+        1.212407,
+        0.324778,
+        1.75244,
+        0.150065,
+        0.593834,
+        0.408782,
+        0.465223
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 2.635277,
+      "rtf": 0.192553,
+      "e2e_rtf": 1.489106,
+      "server_finalization_latency_s": 0.803839,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    }
+  ],
+  "aggregates": {
+    "first_partial_wall_s": {
+      "count": 8,
+      "p50": 1.077363,
+      "p95": 1.3633121,
+      "max": 1.389322
+    },
+    "first_partial_audio_timeline_s": {
+      "count": 8,
+      "p50": 1.2523505,
+      "p95": 1.52994095,
+      "max": 1.556654
+    },
+    "update_interval_s": {
+      "count": 64,
+      "p50": 0.5345,
+      "p95": 1.5327851499999996,
+      "max": 2.038749
+    },
+    "finalization_latency_s": {
+      "count": 8,
+      "p50": 3.324455,
+      "p95": 3.7752314499999997,
+      "max": 3.824985
+    },
+    "rtf": {
+      "count": 8,
+      "p50": 0.166074,
+      "p95": 0.25309584999999996,
+      "max": 0.267358
+    },
+    "e2e_rtf": {
+      "count": 8,
+      "p50": 1.62641,
+      "p95": 1.7159062999999999,
+      "max": 1.726036
+    },
+    "ready_latency_s": {
+      "count": 8,
+      "p50": 0.0088845,
+      "p95": 0.020098299999999993,
+      "max": 0.026084
+    }
+  },
+  "error_counts": {
+    "total": 8,
+    "failed": 0,
+    "by_status": {
+      "ok": 8
+    }
+  },
+  "wall_time_s": 8.659477841109037,
+  "provenance": {
+    "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+    "system": "Linux",
+    "release": "4.18.0-477.27.1.el8_8.x86_64",
+    "machine": "x86_64",
+    "python": "3.13.12",
+    "git_head": "a01436ad4b0ba4daf8e8e3793327de86b97c1a00",
+    "git_dirty": true,
+    "device": "cuda",
+    "ready_devices": [
+      "cuda"
+    ]
+  }
+}

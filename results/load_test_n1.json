@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-17T17:51:23.804176+00:00",
+  "config": {
+    "tag": "n1",
+    "url": "ws://127.0.0.1:7860/ws/stream?model_id=ffn2bit&device=cuda&chunk_ms=320&current_s=0.5&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1",
+    "base_url": "ws://127.0.0.1:7860",
+    "model": "ffn2bit",
+    "device_query": "cuda",
+    "n_streams": 1,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "left_s": 0.8,
+    "right_s": 0.32,
+    "streaming_version": "stateful",
+    "seq_header": true,
+    "audio_seconds": 5.0,
+    "audio_source": "librispeech_dev_clean",
+    "wav": null,
+    "realtime": true,
+    "duration_s": 180.0,
+    "timeouts": {
+      "connect_s": 15.0,
+      "ready_s": 180.0,
+      "message_s": 60.0,
+      "session_s": 180.0
+    },
+    "backend": "auto",
+    "out": "results/load_test_n1.json",
+    "sample_rate": 16000
+  },
+  "audio": {
+    "source": "librispeech_dev_clean",
+    "utterance_id": "1988-24833-0026",
+    "utterance_ids": [
+      "1988-24833-0026"
+    ],
+    "sources": [
+      "librispeech_dev_clean"
+    ],
+    "audio_seconds": 5.0,
+    "sample_rate": 16000,
+    "n_samples": 80000
+  },
+  "n_streams": 1,
+  "sessions": [
+    {
+      "stream_index": 0,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 14.260637,
+      "connect_s": 0.023634,
+      "server_load_time_s": 14.166556,
+      "ready_cached": false,
+      "first_partial_wall_s": 1.295369,
+      "first_partial_audio_timeline_s": 1.471978,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.127229,
+        0.274283,
+        0.626849,
+        0.326471,
+        0.624954,
+        0.308679,
+        0.643856,
+        0.647739
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.343639,
+      "rtf": 0.271793,
+      "e2e_rtf": 1.029233,
+      "server_finalization_latency_s": 0.269354,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null
+      }
+    }
+  ],
+  "aggregates": {
+    "first_partial_wall_s": {
+      "count": 1,
+      "p50": 1.295369,
+      "p95": 1.295369,
+      "max": 1.295369
+    },
+    "first_partial_audio_timeline_s": {
+      "count": 1,
+      "p50": 1.471978,
+      "p95": 1.471978,
+      "max": 1.471978
+    },
+    "update_interval_s": {
+      "count": 8,
+      "p50": 0.4757125,
+      "p95": 0.6463799499999999,
+      "max": 0.647739
+    },
+    "finalization_latency_s": {
+      "count": 1,
+      "p50": 0.343639,
+      "p95": 0.343639,
+      "max": 0.343639
+    },
+    "rtf": {
+      "count": 1,
+      "p50": 0.271793,
+      "p95": 0.271793,
+      "max": 0.271793
+    },
+    "e2e_rtf": {
+      "count": 1,
+      "p50": 1.029233,
+      "p95": 1.029233,
+      "max": 1.029233
+    },
+    "ready_latency_s": {
+      "count": 1,
+      "p50": 14.260637,
+      "p95": 14.260637,
+      "max": 14.260637
+    }
+  },
+  "error_counts": {
+    "total": 1,
+    "failed": 0,
+    "by_status": {
+      "ok": 1
+    }
+  },
+  "wall_time_s": 19.40739163942635,
+  "provenance": {
+    "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+    "system": "Linux",
+    "release": "4.18.0-477.27.1.el8_8.x86_64",
+    "machine": "x86_64",
+    "python": "3.13.12",
+    "git_head": "a01436ad4b0ba4daf8e8e3793327de86b97c1a00",
+    "git_dirty": true,
+    "device": "cuda",
+    "ready_devices": [
+      "cuda"
+    ]
+  }
+}

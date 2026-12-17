@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N qat_robust_2bit
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=05:00:00
+#PBS -j oe
+# P2 hardening: noise/reverb-augmented fine-tune of the 2-bit FFN model.
+# Retries on OOM by re-picking the least-used GPU (co-tenants can grow).
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+unset CUDA_VISIBLE_DEVICES
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+mkdir -p logs results checkpoints
+LOG="logs/qat_robust_2bit.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+for attempt in 1 2 3; do
+  source cluster/pick_gpu.sh
+  echo "=== attempt $attempt on GPU ${CUDA_VISIBLE_DEVICES:-all} at $(date -Is) ==="
+  nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
+  .venv/bin/python scripts/train_qat.py --config configs/qat_ffn_2bit_robust.yaml \
+    --checkpoint-dir checkpoints/qat_ffn_2bit_robust \
+    --output results/qat_ffn_2bit_robust.json
+  rc=$?
+  echo "attempt $attempt exit $rc"
+  [ "$rc" -eq 0 ] && break
+  rm -rf checkpoints/qat_ffn_2bit_robust results/qat_ffn_2bit_robust.json
+  sleep 30
+done

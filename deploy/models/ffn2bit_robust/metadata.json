@@ -1,0 +1,33 @@
+{
+  "id": "ffn2bit_robust",
+  "display_name": "2-bit FFN (noise-robust fine-tune)",
+  "kind": "packed",
+  "checkpoint_sha256": "0aa0c6fc2c077082fc2c6bbf6f26b87deea25d708237a2c9c56f5210b65063ef",
+  "artifact_bytes": 1131269460,
+  "historical_artifact_bytes": 1131062436,
+  "artifact_sha256": "1704ae403b3c30433e37f79ccdebcc00866d0012b25b3c65f297f7a6fa6d43a8",
+  "full_test_wer": null,
+  "dev_wer": 0.026143790849673203,
+  "dev_wer_note": "QAT dev-256 scheduled eval at step 1500 (clean); robustness matrix in results/robustness_dev_robust.json",
+  "quantization": {
+    "bits": 2,
+    "scale": "per_tensor_mean_abs",
+    "attention_quantized": 0,
+    "attention_fp32": 96,
+    "ffn_quantized": 79,
+    "ffn_fp32": 17,
+    "bitlinear_layers": 79
+  },
+  "description": "2-bit FFN fine-tuned from qat_ffn_mixed_2bit_full with on-the-fly noise/reverb augmentation (50% clean, 20% white, 20% train babble, 10% reverb), 1500 steps, lr 1e-5.",
+  "limitations": [
+    "Packed inference expands weights to FP32; not accelerated.",
+    "Greedy CTC, no language model.",
+    "Noise-robust fine-tune; full test-clean not yet measured."
+  ],
+  "checkpoint": "checkpoints/qat_ffn_2bit_robust",
+  "artifact_v2": "checkpoints/qat_ffn_2bit_robust_packed/model_packed.safetensors",
+  "artifact_historical": null,
+  "deploy_artifact": "deploy/models/ffn2bit_robust/model_packed.safetensors",
+  "local_fallback_artifact": "checkpoints/qat_ffn_2bit_robust_packed/model_packed.safetensors",
+  "runtime": "FP32 expansion before F.linear"
+}

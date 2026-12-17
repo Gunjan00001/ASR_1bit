@@ -57,3 +57,29 @@ PYTHONPATH=src python scripts/lm_rescore.py --model ffn2bit --split dev --n 256 
   --beam-width 50 --nbest 25 --lm artifacts/lm/librispeech_train100_trigram.json \
   --out results/lm_rescore_ffn2bit_dev256_trigram.json
 ```
+
+## Follow-up: 460 h 4-gram (negative — kept the trigram)
+
+A 4-gram over **train.100 + train.360** (4.59M words, 64k vocab, 21 MB JSON,
+`artifacts/lm/librispeech_train460h_4gram.json`) beat the trigram on dev-256:
+
+| dev-256 (FFN) | greedy | trigram (100h) | 4-gram (460h) |
+|---|---:|---:|---:|
+| WER | 2.461% | 2.288% | **2.192%** (α=0.5, β=1.5) |
+
+But with those dev-selected weights frozen it did **not** transfer:
+
+| frozen weights | greedy | 4-gram test-256 | 4-gram full test-clean |
+|---|---:|---:|---:|
+| α=0.5, β=1.5 | 2.451% / 2.585% | **2.543%** (worse) | **2.518%** |
+
+The 4-gram full-split result is still slightly better than greedy (2.585% →
+2.518%) but worse than the trigram's **2.492%**, and it is worse than greedy on
+test-256. The dev-selected 4-gram weights overfit the 256-utterance dev set;
+the trigram with α=0.15, β=0.5 remains the recommended rescoring config and is
+what the opt-in session path documents. This is recorded as a negative result
+for the larger-LM follow-up.
+
+Artifacts: `results/lm_rescore_ffn2bit_dev256_4gram460h_ext.json`,
+`results/lm_rescore_ffn2bit_test256_4gram460h.json`,
+`results/lm_rescore_ffn2bit_testclean_4gram460h.json`.

@@ -1,0 +1,38 @@
+{
+  "phase": "lm rescoring of CTC n-best (N5)",
+  "timestamp_utc": "2026-12-17T04:34:31.102663+00:00",
+  "model": "ffn2bit",
+  "split": "test",
+  "n": 256,
+  "seed": 42,
+  "beam_width": 50,
+  "nbest": 25,
+  "lm": "artifacts/lm/librispeech_train460h_4gram.json",
+  "greedy": {
+    "wer": 0.024507094158835452,
+    "cer": 0.007139197267292912
+  },
+  "beam_top1": {
+    "wer": 0.024507094158835452,
+    "cer": 0.007070879590093937
+  },
+  "oracle_nbest": {
+    "wer": 0.011977151280633867
+  },
+  "grid": [
+    {
+      "alpha": 0.5,
+      "beta": 1.5,
+      "wer": 0.02542841348811498,
+      "cer": 0.007241673783091375
+    }
+  ],
+  "best": {
+    "alpha": 0.5,
+    "beta": 1.5,
+    "wer": 0.02542841348811498,
+    "cer": 0.007241673783091375
+  },
+  "tuning": "alphas/betas tuned on this split (dev only unless split=test)",
+  "seconds": 449.3
+}

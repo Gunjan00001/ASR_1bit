@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[serve]" pytest ruff
+      - name: Ruff (touched deployment/decoding modules)
+        run: |
+          ruff check src/onebit_asr/decoding/word_lm.py \
+            scripts/lm_rescore.py scripts/build_word_lm.py \
+            scripts/fetch_models.py scripts/load_test.py scripts/robustness_eval.py \
+            tests/test_stateful_streaming.py tests/test_fetch_models.py
+      - name: Tests
+        run: pytest tests/ -q

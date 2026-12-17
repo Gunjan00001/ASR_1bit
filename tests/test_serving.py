@@ -214,3 +214,16 @@ def test_stateful_websocket_sequence_and_final():
                     break
             else:
                 raise AssertionError("stateful stream did not finalize")
+
+
+def test_version_endpoint():
+    app = create_app(FakeManager())
+    with TestClient(app) as client:
+        response = client.get("/api/version")
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["name"] == "onebit-asr"
+        assert payload["two_pass_finalize"] is True
+        assert payload["current_s_default"] == 0.5
+        assert payload["cache_weights_default"] is True
+        assert "models" in payload

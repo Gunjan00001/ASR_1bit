@@ -1,0 +1,30 @@
+# Local deployment with Podman Compose or Docker Compose, from deploy/:
+#   podman compose up --build        (or: docker compose up --build)
+#
+# Weights are bind-mounted from deploy/models (run scripts/fetch_models.py
+# first) so the image stays small. GPU access uses the NVIDIA container
+# toolkit when present; remove the `deploy` block to run CPU-only.
+services:
+  asr:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: onebit-asr:local
+    ports:
+      - "7860:7860"
+    environment:
+      ONEBIT_AUDIO_DECODER: soundfile
+      # ONEBIT_RESCORE_LM: artifacts/lm/librispeech_train100_trigram.json
+      # ONEBIT_CACHE_PACKED_WEIGHTS: "0"
+    volumes:
+      - ./models:/app/deploy/models:ro
+      - ../checkpoints:/app/checkpoints:ro
+      - ../artifacts/lm:/app/artifacts/lm:ro
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped

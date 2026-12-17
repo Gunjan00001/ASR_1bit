@@ -1,0 +1,20 @@
+[Unit]
+Description=One-Bit ASR streaming service
+After=network.target
+
+[Service]
+Type=simple
+# Adjust to the checkout location.
+WorkingDirectory=/opt/onebit-asr
+ExecStart=/opt/onebit-asr/.venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
+Restart=on-failure
+RestartSec=3
+Environment=ONEBIT_AUDIO_DECODER=soundfile
+Environment=PYTHONUNBUFFERED=1
+# Opt-in LM rescoring of the final transcript (see docs/LM_RESCORING.md):
+# Environment=ONEBIT_RESCORE_LM=artifacts/lm/librispeech_train100_trigram.json
+# Disable the packed-weight cache (default on):
+# Environment=ONEBIT_CACHE_PACKED_WEIGHTS=0
+
+[Install]
+WantedBy=multi-user.target

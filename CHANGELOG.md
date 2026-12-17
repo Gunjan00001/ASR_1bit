@@ -8,6 +8,24 @@ an exact, reproducible repository state.
 
 ---
 
+## v2.0.0 — streaming release: two-pass finalize, deployable service (2026-12-17)
+
+- **Streaming final WER equals offline WER** via two-pass finalize: 6.17%/4.36%
+  -> **2.46%/2.73%** (2-bit FFN / Strategy A) on 256 dev-clean utts and
+  **2.58%/2.74%** on the full 2,620-utt test-clean split (final_wer == offline_wer).
+  Finalization 0.14 s (256) / 0.22 s (full).
+- 0.5 s current segment adopted: streamed partial WER 12.78/11.07 -> **10.94/8.48**,
+  finals unchanged. Packed-weight serving cache is **on by default** (RTF 0.069
+  cached vs 1.02-1.23 uncached).
+- Opt-in word-trigram LM rescoring of the final pass (offline/streaming):
+  full test-clean **2.49%**; a 460 h 4-gram overfit dev and was rejected.
+- Deployment: `serve` extra, `scripts/install_local.sh`, `scripts/fetch_models.py`
+  (release-asset weights with SHA-256 verification), `deploy/Dockerfile`,
+  `deploy/compose.yaml`, systemd unit, `/api/version`, CI workflow, and
+  `deploy/README.md` + `docs/REALWORLD_*` hardening docs.
+- Tests: 196 pass. Selected models unchanged: 2-bit FFN (2.58%) and Strategy A
+  (2.74%) full test-clean, fp32 reference 1.93%.
+
 ## Unreleased — architecture knowledge graph
 
 - Added a generated architecture knowledge graph over the 388-file corpus

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import subprocess
 from pathlib import Path
 
 from fastapi import (
@@ -32,6 +33,25 @@ ROOT = Path(__file__).resolve().parents[3]
 FRONTEND = ROOT / "frontend"
 
 
+def _package_version() -> str:
+    try:
+        from importlib.metadata import version
+        return version("onebit-asr")
+    except Exception:  # noqa: BLE001 - editable/uninstalled source tree
+        return "unknown"
+
+
+def _git_sha() -> str | None:
+    if os.environ.get("ONEBIT_GIT_SHA"):
+        return os.environ["ONEBIT_GIT_SHA"]
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, text=True, timeout=2
+        ).strip()
+    except Exception:  # noqa: BLE001 - containers without git metadata
+        return None
+
+
 def create_app(manager: ModelManager | None = None) -> FastAPI:
     app = FastAPI(title="One-Bit ASR Streaming Demo", version="1.0.0")
     app.state.manager = manager or ModelManager()
@@ -53,6 +73,19 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
     @app.get("/api/status")
     def status():
         return app.state.manager.status()
+
+    @app.get("/api/version")
+    def version():
+        return {
+            "name": "onebit-asr",
+            "version": _package_version(),
+            "git_sha": _git_sha(),
+            "two_pass_finalize": True,
+            "current_s_default": 0.5,
+            "cache_weights_default": True,
+            "rescore_lm": os.environ.get("ONEBIT_RESCORE_LM") or None,
+            "models": [m.get("id") for m in app.state.manager.available_models()],
+        }
 
     @app.post("/api/metrics")
     def metrics_endpoint(request: dict = Body(...)):

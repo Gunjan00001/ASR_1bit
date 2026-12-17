@@ -55,3 +55,23 @@ curl -s http://127.0.0.1:7860/api/models
 
 Both must answer before a browser session; `/api/models` lists `ffn2bit`,
 `strategy_a` and `fp32` (weights resolved from LFS or the local v2 fallback).
+
+## Installing on a local machine (GPU or CPU)
+
+See [`local_service.md`](local_service.md) for the full guide. Short version:
+
+```bash
+scripts/install_local.sh          # venv + [serve] deps + fetched, verified weights
+.venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
+curl -s http://127.0.0.1:7860/api/health
+curl -s http://127.0.0.1:7860/api/version
+```
+
+Weights are published as GitHub **release assets** (`v2.0.0`) — the packed
+artifacts are 1.13 GB and 0.99 GB, under GitHub's 2 GiB per-file limit.
+`scripts/fetch_models.py` downloads `ffn2bit_model_packed.safetensors` and
+`strategy_a_model_packed.safetensors`, verifies the SHA-256 against
+`deploy/models/<id>/SHA256SUMS`, and installs them as
+`deploy/models/<id>/model_packed.safetensors`. The fp32 reference (2.37 GB) is
+not a release asset; use a local checkpoint if needed. Container and systemd
+assets: `deploy/Dockerfile`, `deploy/compose.yaml`, `deploy/onebit-asr.service`.

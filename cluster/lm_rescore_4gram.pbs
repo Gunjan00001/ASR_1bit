@@ -1,0 +1,24 @@
+#!/bin/bash
+#PBS -N lm_rescore_4g
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=03:00:00
+#PBS -j oe
+# N5 confirmation: alpha/beta frozen from dev-256 (0.15 / 0.5); test-256.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+mkdir -p logs results
+LOG="logs/lm_rescore_4g256.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+.venv/bin/python scripts/lm_rescore.py \
+  --model ffn2bit --split dev --n 256 --seed 42 \
+  --beam-width 50 --nbest 25 \
+  --lm artifacts/lm/librispeech_train460h_4gram.json \
+  --alphas 0.05,0.1,0.15,0.2,0.3,0.4 --betas=-1.0,-0.5,0.0,0.5,1.0 \
+  --device cuda --out results/lm_rescore_ffn2bit_dev256_4gram460h.json
+echo "exit $?"

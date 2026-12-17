@@ -207,9 +207,121 @@ class WordTrigramLM:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
+
+
+class WordFourgramLM:
+    """Interpolated 4-gram, backed off 4-gram -> trigram -> bigram -> unigram."""
+
+    BOS = "<s>"
+
+    def __init__(self, unigram, bigram, trigram, fourgram, tri_contexts,
+                 four_contexts, total, alpha=10.0, beta=10.0, gamma=10.0):
+        self.unigram = unigram
+        self.bigram = bigram
+        self.trigram = trigram
+        self.fourgram = fourgram
+        self.tri_contexts = tri_contexts
+        self.four_contexts = four_contexts
+        self.total = int(total)
+        self.alpha, self.beta, self.gamma = float(alpha), float(beta), float(gamma)
+        self.vocab_size = len(unigram) + 1
+
+    @classmethod
+    def fit(cls, texts, *, min_bigram_count=2, min_trigram_count=2,
+            min_fourgram_count=2, alpha=10.0, beta=10.0, gamma=10.0):
+        uni = Counter()
+        bi: dict[str, Counter[str]] = defaultdict(Counter)
+        tri: dict[str, Counter[str]] = defaultdict(Counter)
+        four: dict[str, Counter[str]] = defaultdict(Counter)
+        total = 0
+        for text in texts:
+            words = str(text).split()
+            p3 = p2 = p1 = cls.BOS
+            for word in words:
+                uni[word] += 1
+                bi[p1][word] += 1
+                tri[f"{p2} {p1}"][word] += 1
+                four[f"{p3} {p2} {p1}"][word] += 1
+                p3, p2, p1 = p2, p1, word
+                total += 1
+
+        def prune(table, minimum):
+            out = {ctx: {w: c for w, c in counts.items() if c >= minimum}
+                   for ctx, counts in table.items()}
+            return {ctx: counts for ctx, counts in out.items() if counts}
+
+        bi_p = prune(bi, min_bigram_count)
+        tri_p = prune(tri, min_trigram_count)
+        four_p = prune(four, min_fourgram_count)
+        return cls(dict(uni), bi_p, tri_p, four_p,
+                   {c: sum(v.values()) for c, v in tri_p.items()},
+                   {c: sum(v.values()) for c, v in four_p.items()},
+                   total, alpha=alpha, beta=beta, gamma=gamma)
+
+    def _p_uni(self, w):
+        return (self.unigram.get(w, 0) + 1.0) / (self.total + self.vocab_size)
+
+    def _p_bi(self, p1, w):
+        counts = self.bigram.get(p1)
+        if not counts:
+            return self._p_uni(w)
+        return (counts.get(w, 0) + self.alpha * self._p_uni(w)) / (sum(counts.values()) + self.alpha)
+
+    def _p_tri(self, p2, p1, w):
+        ctx = f"{p2} {p1}"
+        counts = self.trigram.get(ctx)
+        p_b = self._p_bi(p1, w)
+        if not counts:
+            return p_b
+        return (counts.get(w, 0) + self.beta * p_b) / (self.tri_contexts[ctx] + self.beta)
+
+    def _p_four(self, p3, p2, p1, w):
+        ctx = f"{p3} {p2} {p1}"
+        counts = self.fourgram.get(ctx)
+        p_t = self._p_tri(p2, p1, w)
+        if not counts:
+            return p_t
+        return (counts.get(w, 0) + self.gamma * p_t) / (self.four_contexts[ctx] + self.gamma)
+
+    def logprob(self, words: list[str]) -> float:
+        total = 0.0
+        p3 = p2 = p1 = self.BOS
+        for w in words:
+            total += math.log(self._p_four(p3, p2, p1, w))
+            p3, p2, p1 = p2, p1, w
+        return total
+
+    def to_dict(self):
+        return {
+            "type": "word_fourgram_interpolated",
+            "alpha": self.alpha, "beta": self.beta, "gamma": self.gamma,
+            "total": self.total, "unigram": self.unigram, "bigram": self.bigram,
+            "trigram": self.trigram, "fourgram": self.fourgram,
+            "tri_contexts": self.tri_contexts, "four_contexts": self.four_contexts,
+        }
+
+    @classmethod
+    def from_dict(cls, p):
+        return cls(p["unigram"], p["bigram"], p["trigram"], p["fourgram"],
+                   p["tri_contexts"], p["four_contexts"], p["total"],
+                   alpha=p.get("alpha", 10.0), beta=p.get("beta", 10.0),
+                   gamma=p.get("gamma", 10.0))
+
+    def save(self, path):
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+        Path(path).write_text(json.dumps(self.to_dict(), ensure_ascii=False), encoding="utf-8")
+
+    @classmethod
+    def load(cls, path):
+        return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
+
+
 def load_lm(path: str | Path):
-    """Load either the bigram or the trigram LM from its JSON ``type``."""
+    """Load a bigram, trigram or 4-gram LM from its JSON ``type``."""
     payload = json.loads(Path(path).read_text(encoding="utf-8"))
-    if payload.get("type") == "word_trigram_interpolated":
+    kind = payload.get("type")
+    if kind == "word_fourgram_interpolated":
+        return WordFourgramLM.from_dict(payload)
+    if kind == "word_trigram_interpolated":
         return WordTrigramLM.from_dict(payload)
     return WordBigramLM.from_dict(payload)

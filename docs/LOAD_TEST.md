@@ -241,3 +241,23 @@ CPU-only unit tests for the pure harness pieces (no network/server/model):
 ```bash
 PYTHONPATH=src ~/miniconda3/bin/python -m pytest tests/test_load_test.py -q
 ```
+
+## 7. CPU path (job 20361)
+
+Server-equivalent session on CPU (`eval_stateful.py --models ffn2bit --n 2
+--device cpu --cache-weights`, 8 threads, Intel Xeon Gold 6338, 64-core workq
+node, 2026-12-17):
+
+| metric | value |
+|---|---:|
+| RTF (server processing / audio) | **0.43** |
+| first partial compute latency | 0.33 s |
+| two-pass finalization latency | 0.50 s |
+| final WER | 8.33% (n=2); equals offline WER on the same 2 utterances |
+
+So the edge/CPU path is real-time at ~2.3× audio speed with the cache on and
+8 threads, on this machine class. The earlier RTF ~16 figure was an uncached
+CPU smoke on the heavily loaded login node, not representative. A smaller
+core budget, the uncached path, or a lower-end edge CPU will be slower; measure
+on the target before committing to an SLA. `results/stateful_cpu_2.json`,
+`logs/cpu_timing.log`, `cluster/cpu_timing.pbs`.

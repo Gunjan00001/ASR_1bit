@@ -1,0 +1,20 @@
+#!/bin/bash
+#PBS -q workq
+#PBS -N cpu_timing
+#PBS -l select=1:ncpus=8:mem=32gb
+#PBS -l walltime=00:40:00
+#PBS -j oe
+# CPU-path timing for the streaming session (cached weights, two-pass finalize).
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=8 MKL_NUM_THREADS=8
+mkdir -p logs results
+LOG="logs/cpu_timing.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+lscpu | grep -E "Model name|^CPU\(s\)" | head -2
+.venv/bin/python scripts/eval_stateful.py --models ffn2bit --n 2 --seed 42 --device cpu \
+  --cache-weights --output results/stateful_cpu_2.json
+echo "exit $?"

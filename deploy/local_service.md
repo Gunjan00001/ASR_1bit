@@ -89,8 +89,11 @@ Streaming defaults (query overridable): `chunk_ms=320`, `current_s=0.5`,
 ## 6. Resource expectations (A100-SXM4-80GB, cached weights)
 
 - GPU: ~3.2 GB peak with cache; ~0.12-0.22 s finalization; cached RTF 0.069.
-- CPU: works but slow (packed runtime expands to FP32); expect far above
-  real time on a single stream. No bitwise low-bit kernel is included.
+- CPU/edge: measured real-time with cached weights on 8 threads of an Intel
+  Xeon Gold 6338 (64-core node): **RTF 0.43**, first partial 0.33 s, two-pass
+  finalization 0.50 s on 2 dev utterances (job 20361, `results/stateful_cpu_2.json`).
+  Without the cache (per-forward FP32 expansion) CPU is much slower (RTF ~16 on
+  a loaded login node in an early smoke). No bitwise low-bit kernel is included.
 - Memory grows with one accumulated audio buffer per active session
   (`full_audio_chunks`, kept for the two-pass final pass); sessions should be
   finalized/reset between utterances (the browser client does this).

@@ -104,3 +104,28 @@ Streaming defaults (query overridable): `chunk_ms=320`, `current_s=0.5`,
   container toolkit and pass the GPU device; use `--device cpu` otherwise.
 - **`/api/models` shows fp32 unavailable** → fp32 reference weights are 2.37 GB
   and are not a release asset; they need a local checkpoint.
+
+## 8. Security, limits and metrics (P6)
+
+All opt-in via environment variables (zero-config local demo unchanged):
+
+| variable | default | meaning |
+|---|---|---|
+| `ONEBIT_API_KEY` | unset | require `X-API-Key` header or `?api_key=`; `/`, `/api/health`, `/api/version`, `/metrics`, `/static/*` stay open. WebSocket closes with 4401 on mismatch. |
+| `ONEBIT_MAX_STREAMS` | 8 | maximum concurrent streaming WebSocket sessions; excess get a JSON error and close 4429. |
+| `ONEBIT_WS_IDLE_TIMEOUT` | 300 s | close a session that sends no message for this long (0 disables). |
+| `ONEBIT_MAX_WS_BYTES` | 8 MiB | reject oversized binary WebSocket frames. |
+
+`/metrics` exposes Prometheus text metrics: `onebit_http_requests_total`,
+`onebit_transcribe_seconds`, `onebit_streams_total`, `onebit_active_streams`,
+`onebit_stream_duration_seconds`, `onebit_stream_finalize_seconds`,
+`onebit_stream_errors_total`.
+
+The WebSocket query also accepts `auto_segment=1` (stateful mode): when the
+energy end-of-utterance hint fires, the server finalizes the segment (two-pass
+final), emits the `final` event, resets the session, and sends
+`{"type": "segment_reset"}`; this bounds memory on long recordings and emits a
+final per segment. Default off.
+
+Put a TLS reverse proxy in front for non-loopback exposure; the API key is
+sent in headers/query and needs TLS to be meaningful.

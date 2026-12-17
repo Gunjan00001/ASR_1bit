@@ -6,6 +6,7 @@ import asyncio
 import json
 import os
 import subprocess
+import time
 from pathlib import Path
 
 from fastapi import (
@@ -13,13 +14,15 @@ from fastapi import (
     FastAPI,
     File,
     Form,
+    Request,
     UploadFile,
     WebSocket,
     WebSocketDisconnect,
 )
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+from onebit_asr.serving import hardening
 from onebit_asr.serving.audio import prepare_audio_file
 from onebit_asr.serving.manager import ModelManager, ServingError
 from onebit_asr.serving.metrics import compute_reference_metrics
@@ -55,7 +58,24 @@ def _git_sha() -> str | None:
 def create_app(manager: ModelManager | None = None) -> FastAPI:
     app = FastAPI(title="One-Bit ASR Streaming Demo", version="1.0.0")
     app.state.manager = manager or ModelManager()
+    app.state.active_streams = 0
     app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
+
+    @app.middleware("http")
+    async def guard(request: Request, call_next):
+        path = request.url.path
+        supplied = request.headers.get("x-api-key") or request.query_params.get("api_key")
+        if not hardening.authorized(path, supplied):
+            hardening.HTTP_REQUESTS.labels(path=path, status="401").inc()
+            return JSONResponse({"error": "unauthorized"}, status_code=401)
+        response = await call_next(request)
+        hardening.HTTP_REQUESTS.labels(path=path, status=str(response.status_code)).inc()
+        return response
+
+    @app.get("/metrics")
+    def metrics():
+        payload, content_type = hardening.metrics_payload()
+        return Response(content=payload, media_type=content_type)
 
     @app.get("/")
     def index():
@@ -128,6 +148,21 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
     async def stream(websocket: WebSocket):
         await websocket.accept()
         query = websocket.query_params
+        supplied = websocket.headers.get("x-api-key") or query.get("api_key")
+        if not hardening.authorized("/ws/stream", supplied):
+            await websocket.close(code=4401)
+            return
+        if app.state.active_streams >= hardening.max_streams():
+            await websocket.send_json({
+                "type": "error",
+                "message": "server busy: too many concurrent streaming sessions",
+            })
+            await websocket.close(code=4429)
+            return
+        app.state.active_streams += 1
+        hardening.ACTIVE_STREAMS.set(app.state.active_streams)
+        hardening.STREAMS_TOTAL.inc()
+        _ws_started = time.perf_counter()
         model_id = query.get("model_id", "ffn2bit")
         device = query.get("device", "auto")
         chunk_ms = int(query.get("chunk_ms", "320"))
@@ -144,6 +179,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         sample_rate = int(query.get("sample_rate", "16000"))
         streaming_version = query.get("streaming_version", "stateful")
         seq_header = query.get("seq_header", "1") == "1"
+        auto_segment = query.get("auto_segment", "0") == "1"
         reference = ""
         try:
             await websocket.send_json({
@@ -182,6 +218,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     "left_s": left_s, "right_s": right_s,
                     "sample_rate": sample_rate, "mode": mode,
                     "rescore_lm": rescore_lm or None,
+                    "auto_segment": auto_segment,
                 }
             else:
                 session = StreamingSession(
@@ -209,11 +246,27 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                 "note": note,
             })
             while True:
-                message = await websocket.receive()
+                idle = hardening.ws_idle_timeout()
+                try:
+                    if idle:
+                        message = await asyncio.wait_for(websocket.receive(), timeout=idle)
+                    else:
+                        message = await websocket.receive()
+                except asyncio.TimeoutError:
+                    hardening.STREAM_ERRORS.labels(kind="idle_timeout").inc()
+                    await websocket.send_json({
+                        "type": "error",
+                        "message": f"idle timeout after {idle:.0f}s",
+                    })
+                    break
                 if message.get("type") == "websocket.disconnect":
                     break
                 if "bytes" in message and message["bytes"] is not None:
                     payload_bytes = message["bytes"]
+                    if len(payload_bytes) > hardening.max_ws_bytes():
+                        raise StreamingProtocolError(
+                            f"audio frame exceeds {hardening.max_ws_bytes()} bytes"
+                        )
                     sequence = None
                     if streaming_version == "stateful" and seq_header:
                         if len(payload_bytes) < 4:
@@ -229,6 +282,16 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     )
                     for event in events:
                         await websocket.send_json(event)
+                    if auto_segment and streaming_version == "stateful" and any(
+                        event.get("type") == "eou" for event in events
+                    ):
+                        _t = time.perf_counter()
+                        final = await asyncio.to_thread(session.finalize, reference)
+                        hardening.FINALIZE_SECONDS.observe(time.perf_counter() - _t)
+                        final["auto_segment"] = True
+                        await websocket.send_json(final)
+                        session.reset()
+                        await websocket.send_json({"type": "segment_reset"})
                 elif "text" in message and message["text"] is not None:
                     try:
                         payload = json.loads(message["text"])
@@ -247,7 +310,9 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                         await websocket.send_json({"type": "reset"})
                     elif kind == "stop":
                         reference = payload.get("reference", reference)
+                        _t = time.perf_counter()
                         final = await asyncio.to_thread(session.finalize, reference)
+                        hardening.FINALIZE_SECONDS.observe(time.perf_counter() - _t)
                         await websocket.send_json(final)
                         break
                     elif kind == "ping":
@@ -256,12 +321,14 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         except WebSocketDisconnect:
             return
         except (ServingError, StreamingProtocolError) as exc:
+            hardening.STREAM_ERRORS.labels(kind=type(exc).__name__).inc()
             try:
                 await websocket.send_json({"type": "error", "message": str(exc)})
                 await websocket.close()
             except Exception:  # noqa: BLE001
                 return
         except Exception as exc:  # noqa: BLE001
+            hardening.STREAM_ERRORS.labels(kind=type(exc).__name__).inc()
             try:
                 await websocket.send_json({
                     "type": "error",
@@ -270,6 +337,10 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                 await websocket.close()
             except Exception:  # noqa: BLE001
                 return
+        finally:
+            app.state.active_streams = max(0, app.state.active_streams - 1)
+            hardening.ACTIVE_STREAMS.set(app.state.active_streams)
+            hardening.STREAM_DURATION.observe(time.perf_counter() - _ws_started)
 
     return app
 

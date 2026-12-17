@@ -7,7 +7,13 @@ from pathlib import Path
 
 import pytest
 
-from scripts.fetch_models import asset_url, download, expected_sha256, is_valid, sha256_file
+from scripts.fetch_models import (
+    asset_url,
+    download,
+    expected_sha256,
+    is_valid,
+    sha256_file,
+)
 
 
 def _package(tmp_path: Path, payload: bytes) -> tuple[Path, str]:

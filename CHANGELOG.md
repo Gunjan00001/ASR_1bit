@@ -23,7 +23,7 @@ an exact, reproducible repository state.
   (release-asset weights with SHA-256 verification), `deploy/Dockerfile`,
   `deploy/compose.yaml`, systemd unit, `/api/version`, CI workflow, and
   `deploy/README.md` + `docs/REALWORLD_*` hardening docs.
-- Tests: 196 pass. Selected models unchanged: 2-bit FFN (2.58%) and Strategy A
+- Tests: 224 pass. Selected models unchanged: 2-bit FFN (2.58%) and Strategy A
   (2.74%) full test-clean, fp32 reference 1.93%.
 
 ## Unreleased — architecture knowledge graph

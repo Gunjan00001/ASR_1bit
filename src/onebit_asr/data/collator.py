@@ -21,12 +21,15 @@ class DataCollatorCTCWithPadding:
     processor: object
     padding: bool | str = True
     label_pad_token_id: int = -100
+    augment: object | None = None
 
     def __call__(self, features: list[dict]) -> dict:
-        input_features = [
-            {"input_values": np.asarray(f["input_values"], dtype=np.float32)}
-            for f in features
-        ]
+        input_features = []
+        for f in features:
+            values = np.asarray(f["input_values"], dtype=np.float32)
+            if self.augment is not None:
+                values = self.augment(values)
+            input_features.append({"input_values": values})
         label_features = [{"input_ids": list(f["labels"])} for f in features]
 
         batch = self.processor.pad(

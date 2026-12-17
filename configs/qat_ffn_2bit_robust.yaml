@@ -1,0 +1,32 @@
+# Noise/reverb-robust fine-tune of the 2-bit FFN model (accuracy winner).
+#
+# Starts from the full 2-bit FFN QAT checkpoint and fine-tunes with on-the-fly
+# waveform augmentation: 50% clean, 20% white noise, 20% train-speaker babble,
+# 10% synthetic reverb. Purpose: recover the robustness baseline
+# (clean 2.46% -> white10 11.3%, babble10 18.3%, reverb06 22.0%) without
+# regressing clean. See docs/ROBUSTNESS.md.
+extends: qat_ffn_mixed_2bit.yaml
+
+compute_profile: cloud-gpu
+
+qat:
+  init_checkpoint: checkpoints/qat_ffn_mixed_2bit_full
+  training:
+    learning_rate: 1.0e-05
+    max_steps: 1500
+    subset_size: 10000
+    fp16: true
+    save_strategy: steps
+    save_steps: 250
+    save_total_limit: 2
+    eval_every_steps: 500
+    eval_utterances: 256
+    augment:
+      clean_prob: 0.5
+      white_prob: 0.2
+      white_snr_db: [0.0, 15.0]
+      babble_prob: 0.2
+      babble_snr_db: [0.0, 15.0]
+      reverb_prob: 0.1
+      reverb_t60: [0.1, 0.6]
+      babble_utterances: 64

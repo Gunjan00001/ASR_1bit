@@ -54,6 +54,7 @@ from onebit_asr.data.collator import DataCollatorCTCWithPadding
 from onebit_asr.data.dataset import (
     build_ctc_train_dataset,
     build_ctc_train_dataset_from_plan,
+    load_train_subset,
     load_dev_subset,
 )
 from onebit_asr.evaluation.evaluate import evaluate_model, print_summary
@@ -267,7 +268,31 @@ def main() -> int:
         dev_cb.model = model
         print(f"Dev selection: {len(dev_samples)} utterances every {eval_every} steps")
 
-    collator = DataCollatorCTCWithPadding(processor=processor)
+    augmenter = None
+    augment_cfg = training.get("augment") or cfg["qat"].get("augment")
+    if augment_cfg:
+        import numpy as _np
+
+        from onebit_asr.data.augment import WaveformAugmenter
+        babble_bank = []
+        n_babble = int(augment_cfg.get("babble_utterances", 0))
+        if n_babble > 0 and float(augment_cfg.get("babble_prob", 0)) > 0:
+            bank_samples = load_train_subset(
+                subset_size=n_babble, seed=int(training["seed"]) + 17,
+                split=training["split"],
+            )
+            for item in bank_samples:
+                iv = processor(item["audio"], sampling_rate=16000).input_values
+                iv = _np.asarray(iv, dtype=_np.float32)
+                if iv.ndim > 1:
+                    iv = iv[0]
+                babble_bank.append(iv)
+        augmenter = WaveformAugmenter(
+            augment_cfg, babble_bank=babble_bank,
+            sample_rate=16000, seed=int(training["seed"]),
+        )
+        print(f"Augmentation enabled: {augmenter}", flush=True)
+    collator = DataCollatorCTCWithPadding(processor=processor, augment=augmenter)
     training_args = build_training_arguments(
         training, str(checkpoint_dir), smoke=(args.smoke or args.probe),
         train_num_samples=len(train_dataset),

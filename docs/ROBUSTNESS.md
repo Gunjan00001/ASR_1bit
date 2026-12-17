@@ -271,3 +271,48 @@ paired bootstrap), `logs/robustness_dev.log`.
 - corpus metric aggregation, per-utterance error counts, changed counts,
   paired bootstrap determinism/point estimate/CI vs clean, and condition
   parsing (clean always first).
+
+## Robust fine-tune: `ffn2bit_robust` (job 20360 train, 20367 re-eval)
+
+Started from `checkpoints/qat_ffn_mixed_2bit_full`; 1,500 steps at lr 1e-5
+with on-the-fly waveform augmentation (50% clean, 20% white 0-15 dB, 20%
+train-speaker babble 0-15 dB, 10% synthetic reverb T60 0.1-0.6 s; babble bank
+64 train utterances, seed +17). Packed and verified bit-exact (0 logit diff,
+2/2 decoded match) and registered as `deploy/models/ffn2bit_robust`.
+
+Dev-256 clean trajectory: step 500 2.83%, step 1000 2.73%, step 1500 **2.61%**
+(best state = final; the original model is 2.46%). Same 256 dev-clean
+utterances and conditions as the baseline:
+
+| condition | `ffn2bit` | `ffn2bit_robust` | delta (pp) | relative |
+|---|---:|---:|---:|---:|
+| clean | 2.46% | 2.63% | +0.17 | +7% |
+| white10 | 11.30% | **7.92%** | −3.38 | −30% |
+| white5 | 30.35% | **17.94%** | −12.42 | −41% |
+| babble10 | 18.26% | **7.61%** | −10.65 | −58% |
+| babble5 | 52.00% | **28.26%** | −23.74 | −46% |
+| babble0 | 91.96% | **71.88%** | −20.09 | −22% |
+| reverb03 | 5.79% | 5.75% | −0.04 | −1% |
+| reverb06 | 22.05% | **15.34%** | −6.71 | −30% |
+| telephone8k | 2.88% | 2.90% | +0.02 | +1% |
+
+**Gate verdict:** strict pre-set gates (10 dB ≤1.5× clean, 5 dB ≤2× clean,
+reverb03 ≤1.5× clean, clean ≤2.60%) are **not all met**: white10 is 3.0×
+clean, babble10 2.9× clean, reverb03 2.18× clean, and clean is 0.03 pp over
+2.60%. But every noise condition except telephone improves materially (up to
+−58% relative), so the model is a **useful noise-robust profile**, not a
+drop-in replacement for the accuracy winner.
+
+**Recommendation (documented, not forced):**
+- `ffn2bit` (default): accuracy winner for clean/near-field English
+  (full test-clean final 2.58%, equals offline).
+- `ffn2bit_robust`: choose when audio is noisy or reverberant (white/babble/
+  reverb gains 22-58% relative) and a +0.17 pp clean cost is acceptable. It
+  has **not** been run on full test-clean; dev-256 only.
+- Next levers if more noise robustness is needed: stronger/longer
+  augmentation, lower clean weight, or a noise-conditioned selection between
+  the two checkpoints; a neural VAD for segmentation.
+
+Artifacts: `results/qat_ffn_2bit_robust.json`, `results/robustness_dev_robust.json`,
+`results/robust_pack_size.json`, `results/robust_packed_verify.json`,
+`deploy/models/ffn2bit_robust/`.

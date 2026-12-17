@@ -21,6 +21,7 @@ import argparse
 import hashlib
 import os
 import shutil
+import time
 import urllib.request
 from pathlib import Path
 
@@ -32,6 +33,7 @@ ASSET_FILE = "model_packed.safetensors"
 RELEASE_ASSETS = {
     "ffn2bit": "ffn2bit_model_packed.safetensors",
     "strategy_a": "strategy_a_model_packed.safetensors",
+    "ffn2bit_robust": "ffn2bit_robust_model_packed.safetensors",
 }
 # fp32 is > 2 GiB and therefore not a GitHub release asset.
 UNAVAILABLE = {"fp32": "fp32 reference weights are not a release asset (2.37 GB > 2 GiB); use a local checkpoint."}
@@ -59,23 +61,50 @@ def is_valid(path: Path, expected: str) -> bool:
     return path.is_file() and sha256_file(path) == expected
 
 
-def download(url: str, dest: Path, expected: str) -> None:
-    """Stream ``url`` to ``dest`` via a .part file; verify before replacing."""
+def download(url: str, dest: Path, expected: str, attempts: int = 6) -> None:
+    """Stream ``url`` to ``dest`` via a .part file, resuming and retrying.
+
+    Long downloads from the release CDN can be reset mid-transfer. Each attempt
+    requests the remaining bytes with an HTTP Range header (when a partial
+    ``.part`` exists), so a reset costs a retry rather than the whole file. The
+    file is only moved into place after its SHA-256 matches ``expected``.
+    """
     tmp = dest.with_name(dest.name + ".part")
+    last_error: Exception | None = None
+    for attempt in range(attempts):
+        have = tmp.stat().st_size if tmp.exists() else 0
+        try:
+            request = urllib.request.Request(url)
+            if have:
+                request.add_header("Range", f"bytes={have}-")
+            with urllib.request.urlopen(request) as response, tmp.open(
+                "ab" if have and getattr(response, "status", 200) == 206 else "wb"
+            ) as handle:
+                shutil.copyfileobj(response, handle, length=8 << 20)
+            last_error = None
+        except Exception as exc:  # noqa: BLE001 - retry transient network errors
+            last_error = exc
+            if tmp.exists() and tmp.stat().st_size == 0:
+                tmp.unlink()
+        if tmp.exists() and sha256_file(tmp) == expected:
+            os.replace(tmp, dest)
+            return
+        if last_error is None:
+            # The transfer completed without a network error but the bytes are
+            # wrong; retrying the same URL will not help.
+            tmp.unlink(missing_ok=True)
+            raise ValueError(
+                f"checksum mismatch for {dest.name}: expected {expected}"
+            )
+        if attempt < attempts - 1:
+            time.sleep(min(10, 2 + 2 * attempt))
     if tmp.exists():
         tmp.unlink()
-    try:
-        with urllib.request.urlopen(url) as response, tmp.open("wb") as handle:
-            shutil.copyfileobj(response, handle, length=8 << 20)
-        actual = sha256_file(tmp)
-        if actual != expected:
-            raise ValueError(
-                f"checksum mismatch for {dest.name}: expected {expected}, got {actual}"
-            )
-        os.replace(tmp, dest)
-    finally:
-        if tmp.exists():
-            tmp.unlink()
+    if last_error is not None:
+        raise last_error
+    raise ValueError(
+        f"download incomplete or checksum mismatch for {dest.name} (expected {expected})"
+    )
 
 
 def asset_url(repo: str, release: str, asset: str, base_url: str | None = None) -> str:

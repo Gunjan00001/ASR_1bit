@@ -1,0 +1,30 @@
+#!/bin/bash
+#PBS -N lm_rescore_4g_test
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=64gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+# N5b: frozen alpha=0.5 / beta=1.5 (dev optimum) with the 460h 4-gram LM.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+mkdir -p logs results
+LOG="logs/lm_rescore_4g_frozen.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+LM=artifacts/lm/librispeech_train460h_4gram.json
+.venv/bin/python scripts/lm_rescore.py \
+  --model ffn2bit --split test --n 256 --seed 42 \
+  --beam-width 50 --nbest 25 --lm "$LM" \
+  --alphas 0.5 --betas=1.5 --device cuda \
+  --out results/lm_rescore_ffn2bit_test256_4gram460h.json
+echo "test256 exit $?"
+.venv/bin/python scripts/lm_rescore.py \
+  --model ffn2bit --split test --n 2620 --seed 42 \
+  --beam-width 50 --nbest 25 --lm "$LM" \
+  --alphas 0.5 --betas=1.5 --device cuda \
+  --out results/lm_rescore_ffn2bit_testclean_4gram460h.json
+echo "testclean exit $?"

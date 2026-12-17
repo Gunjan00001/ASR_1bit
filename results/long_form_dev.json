@@ -1,0 +1,24 @@
+{
+  "phase": "long-form streaming with EOU auto-segmentation (P5)",
+  "timestamp_utc": "2026-12-17T18:00:17.790702+00:00",
+  "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "model": "ffn2bit",
+  "split": "dev",
+  "n_utterances": 16,
+  "recording_s": 131.31,
+  "config": {
+    "gap_s": 1.0,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "eou_silence_s": 0.8
+  },
+  "segments": 20,
+  "long_form_wer": 0.03514376996805112,
+  "long_form_cer": 0.007558139534883721,
+  "per_utterance_wer": 0.03194888178913738,
+  "wer_delta_vs_per_utt": 0.003194888178913738,
+  "hypothesis": "ive decided to enlist in the army i told the bell again the keen wind thrust itself even inside the high collar of her jacket seventeen thirty four the only conflicts that occurred on irish soil with a pictish or an anglo saxon force if we except those who formed a contingent of conguells army at moirah occurred in the time of the hospitable finnacta climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slaveholders doomed to utter extermination before the semi gothic armies of bellisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to life we remained several months but soon we were on the tramp again anyhow we want to help got a job for us she made missus shmerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank after the very first vintage years have much to do with the quality of wines george saterne is a white bordeau a strong luscious wine the best known varieties being so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jim and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been then she heard him go down the stairway and unbolt the heavy doors which led into the store somehow or other cat has taught them that heis in charge here and he just chases them for fun now and again when hes not busy sleeping",
+  "reference": "ive decided to enlist in the army i tolled the bell again the keen wind thrust itself even inside the high collar of her jacket seventeen thirty four the only conflicts that occurred on irish soil with a pictish or an anglo saxon force if we except those who formed a contingent of congals army at moira occurred in the time of the hospitable finnacta climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slave holders doomed to utter extermination before the semi gothic armies of belisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to life we remained several months but soon we were on the tramp again anyhow we want to help got a job for us she made missus shimerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank after the very first vintage years have much to do with the quality of wines george sauterne is a white bordeaux a strong luscious wine the best known varieties being so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jem and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been then she heard him go down the stairway and unbolt the heavy doors which led into the store somehow or other cat has taught them that hes in charge here and he just chases them for fun now and again when hes not busy sleeping",
+  "rss_before_kb": 3225640,
+  "rss_after_kb": 3225640
+}

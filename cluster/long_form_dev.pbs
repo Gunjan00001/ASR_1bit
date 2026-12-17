@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N long_form_dev
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+# P5: long-form streaming with EOU auto-segmentation on 16 dev utterances.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+mkdir -p logs results
+LOG="logs/long_form_dev.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
+.venv/bin/python scripts/long_form_eval.py --model ffn2bit --split dev --n 16 \
+  --gap-s 1.0 --device cuda --out results/long_form_dev.json
+echo "exit $?"

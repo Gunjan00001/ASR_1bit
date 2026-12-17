@@ -190,35 +190,70 @@ the fraction of bootstrap deltas `<= 0` (small values indicate the condition
 is reliably worse than clean). Delta and CI are in percentage points; headline
 WER/CER fields are fractions (`0.0–1.0`).
 
-## Measured results (pending GPU run)
+## Measured results (job 20354, 256 dev-clean utts, seed 42)
 
-| model | condition | n | final WER | final CER | partial WER | partial CER | changed (final/partial) | ΔWER vs clean pp (95% CI) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| ffn2bit | clean | — | pending | pending | pending | pending | — | — |
-| ffn2bit | white10 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | white5 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | babble10 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | babble5 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | babble0 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | reverb03 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | reverb06 | — | pending | pending | pending | pending | — | — |
-| ffn2bit | telephone8k | — | pending | pending | pending | pending | — | — |
-| strategy_a | (all) | — | pending | pending | pending | pending | — | — |
+`ffn2bit` and `strategy_a`, production streaming session (current 0.5 s, left
+0.8 s, right 0.32 s, chunk 320 ms, cached weights, two-pass finalize). WER/CER
+in percent. `Δ` is the paired final-WER delta vs `clean`, percentage points
+with a 95% bootstrap CI (10k resamples, seed 0). A positive Δ is worse.
 
-## Gates (to be filled after measurement)
+| model | condition | n | final WER | final CER | partial WER | partial CER | changed utts | Δ final pp [95% CI] |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| ffn2bit | clean | 256 | 2.46 | 0.68 | 10.94 | 4.63 | 0 | +0.00 [0.00, 0.00] |
+| ffn2bit | white10 | 256 | 11.30 | 4.87 | 36.83 | 18.49 | 166 | +8.84 [7.37, 10.45] |
+| ffn2bit | white5 | 256 | 30.35 | 17.01 | 57.75 | 34.06 | 228 | +27.89 [24.46, 31.61] |
+| ffn2bit | babble10 | 256 | 18.26 | 10.29 | 51.25 | 30.14 | 224 | +15.80 [13.72, 18.14] |
+| ffn2bit | babble5 | 256 | 52.00 | 32.19 | 83.14 | 54.01 | 251 | +49.54 [45.43, 53.76] |
+| ffn2bit | babble0 | 256 | 91.96 | 64.45 | 109.40 | 77.37 | 255 | +89.50 [85.79, 93.20] |
+| ffn2bit | reverb03 | 256 | 5.79 | 2.23 | 32.08 | 15.27 | 125 | +3.33 [2.59, 4.17] |
+| ffn2bit | reverb06 | 256 | 22.05 | 11.04 | 62.71 | 34.99 | 232 | +19.59 [17.48, 21.92] |
+| ffn2bit | telephone8k | 256 | 2.88 | 0.86 | 13.96 | 5.95 | 37 | +0.42 [0.18, 0.69] |
+| strategy_a | clean | 256 | 2.73 | 0.77 | 8.48 | 3.54 | 0 | +0.00 [0.00, 0.00] |
+| strategy_a | white10 | 256 | 14.71 | 6.69 | 32.85 | 16.04 | 186 | +11.98 [10.33, 13.75] |
+| strategy_a | white5 | 256 | 35.12 | 19.37 | 54.63 | 31.15 | 236 | +32.39 [29.44, 35.55] |
+| strategy_a | babble10 | 256 | 32.60 | 19.93 | 51.90 | 31.63 | 243 | +29.87 [27.18, 32.80] |
+| strategy_a | babble5 | 256 | 71.36 | 45.61 | 84.06 | 54.78 | 255 | +68.63 [64.23, 73.09] |
+| strategy_a | babble0 | 256 | 102.11 | 70.86 | 108.65 | 76.36 | 256 | +99.38 [96.18, 102.83] |
+| strategy_a | reverb03 | 256 | 7.48 | 2.78 | 22.91 | 10.44 | 146 | +4.75 [3.87, 5.72] |
+| strategy_a | reverb06 | 256 | 31.81 | 16.79 | 59.02 | 32.20 | 239 | +29.08 [26.68, 31.59] |
+| strategy_a | telephone8k | 256 | 4.23 | 1.33 | 12.32 | 5.32 | 85 | +1.50 [1.03, 2.04] |
 
-Thresholds/status are intentionally left pending until the GPU measurements
-land; record pass/fail and the supporting JSON artifact for each gate here.
+### What this says
+
+- **Clean is reproduced exactly** (2.46% / 2.73%; zero changes vs itself).
+- **Noise is the dominant weakness**: at 10 dB white noise the FFN model goes
+  from 2.46% to **11.30%** (4.6×), at 10 dB babble to **18.26%** (7.4×); at
+  5 dB babble 52.0%, at 0 dB babble 92.0%. Strategy A is consistently worse
+  under noise (e.g. babble10 32.6%).
+- **Reverberation** hurts: T60 0.3 s -> 5.79%, T60 0.6 s -> 22.05% (FFN).
+- **Telephone 8 kHz is mild** for FFN (+0.42 pp, 2.88%) and larger for A
+  (+1.50 pp, 4.23%).
+- Ladders are monotonic (white10<white5, babble10<5<0, reverb03<06) for both
+  models. No rows were skipped; all n=256.
+- Partial WER degrades similarly and stays above final WER as expected.
+
+## Gates (after measurement)
 
 | gate | threshold | measured | status |
 |---|---|---|---|
-| clean final WER matches reference `eval_stateful.py` result | pending | pending | pending |
-| clean condition has zero changed utterances vs itself | 0 / 0 | pending | pending |
-| white10/white5 monotonic degradation | pending | pending | pending |
-| babble ladder (10/5/0 dB) monotonic degradation | pending | pending | pending |
-| reverb03/reverb06 monotonic degradation | pending | pending | pending |
-| telephone8k degradation bounded | pending | pending | pending |
-| no skipped/failed utterances (all `n=256` rows present) | 256/256 | pending | pending |
+| clean final WER matches reference `eval_stateful.py` (2.461 / 2.730) | exact | 2.461 / 2.730 | pass |
+| clean changed utterances vs itself | 0 | 0 / 0 | pass |
+| white10 < white5 monotonic | yes | 11.30 < 30.35 / 14.71 < 35.12 | pass |
+| babble 10 < 5 < 0 dB monotonic | yes | 18.26 < 52.00 < 91.97 / 32.60 < 71.36 < 102.12 | pass |
+| reverb 0.3 < 0.6 s monotonic | yes | 5.79 < 22.05 / 7.48 < 31.82 | pass |
+| telephone8k degradation | <= +0.5 pp (FFN) | +0.42 / +1.50 | pass (FFN), fail (A) |
+| **10 dB noise degradation** | **<= 1.5× clean** | **white10 4.6×, babble10 7.4× (FFN)** | **fail** |
+| **5 dB noise degradation** | **<= 2× clean** | **white5 12.3×, babble5 21.1× (FFN)** | **fail** |
+| reverb T60 0.3 s | <= 1.5× clean | 2.35× (FFN) | fail |
+
+**Verdict: the clean baseline fails the robustness gates.** The next step is
+noise/reverb-augmented fine-tuning of the 2-bit FFN (the accuracy winner) and
+re-running this exact matrix; promote the hardened model only if it recovers
+the noise conditions without regressing clean beyond 2.60%. Strategy A is the
+sub-1 GB variant and would need its own fine-tune if it is to ship.
+
+Artifacts: `results/robustness_dev.json` (per-utterance rows, provenance,
+paired bootstrap), `logs/robustness_dev.log`.
 
 ## Unit test coverage
 

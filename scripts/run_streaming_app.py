@@ -18,7 +18,11 @@ def main() -> int:
     parser.add_argument("--device", default=os.environ.get("ASR_DEVICE", "auto"),
                         choices=["auto", "cpu", "cuda"])
     parser.add_argument("--log-level", default="info")
-    parser.add_argument("--cache-weights", action="store_true")
+    parser.add_argument(
+        "--cache-weights", action=argparse.BooleanOptionalAction, default=None,
+        help="Expand packed weights once for serving (default: on; "
+             "--no-cache-weights disables).",
+    )
     args = parser.parse_args()
     manager = ModelManager(
         device=args.device,

@@ -18,7 +18,7 @@ jobs:
       - name: Install
         run: |
           python -m pip install --upgrade pip
-          pip install -e ".[serve]" pytest ruff
+          pip install -e ".[serve]" pytest ruff accelerate
       - name: Ruff (touched deployment/decoding modules)
         run: |
           ruff check src/onebit_asr/decoding/word_lm.py \

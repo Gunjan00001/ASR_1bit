@@ -37,7 +37,7 @@ class WordBigramLM:
         self.vocab_size = len(unigram) + 1  # + <unk>
 
     @classmethod
-    def fit(cls, texts, *, min_bigram_count: int = 2, alpha: float = 10.0) -> "WordBigramLM":
+    def fit(cls, texts, *, min_bigram_count: int = 2, alpha: float = 10.0) -> WordBigramLM:
         unigram: Counter[str] = Counter()
         bigram: dict[str, Counter[str]] = defaultdict(Counter)
         total = 0
@@ -87,7 +87,7 @@ class WordBigramLM:
         }
 
     @classmethod
-    def from_dict(cls, payload: dict) -> "WordBigramLM":
+    def from_dict(cls, payload: dict) -> WordBigramLM:
         return cls(
             payload["unigram"], payload["bigram"], payload["prev_counts"],
             payload["total"], alpha=payload.get("alpha", 10.0),
@@ -98,7 +98,7 @@ class WordBigramLM:
         Path(path).write_text(json.dumps(self.to_dict(), ensure_ascii=False), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "WordBigramLM":
+    def load(cls, path: str | Path) -> WordBigramLM:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 
@@ -129,7 +129,7 @@ class WordTrigramLM:
 
     @classmethod
     def fit(cls, texts, *, min_bigram_count: int = 2, min_trigram_count: int = 2,
-            alpha: float = 10.0, beta: float = 10.0) -> "WordTrigramLM":
+            alpha: float = 10.0, beta: float = 10.0) -> WordTrigramLM:
         unigram: Counter[str] = Counter()
         bigram: dict[str, Counter[str]] = defaultdict(Counter)
         trigram: dict[str, Counter[str]] = defaultdict(Counter)
@@ -193,7 +193,7 @@ class WordTrigramLM:
         }
 
     @classmethod
-    def from_dict(cls, payload: dict) -> "WordTrigramLM":
+    def from_dict(cls, payload: dict) -> WordTrigramLM:
         return cls(payload["unigram"], payload["bigram"], payload["trigram"],
                    payload["context_counts"], payload["total"],
                    alpha=payload.get("alpha", 10.0), beta=payload.get("beta", 10.0))
@@ -203,7 +203,7 @@ class WordTrigramLM:
         Path(path).write_text(json.dumps(self.to_dict(), ensure_ascii=False), encoding="utf-8")
 
     @classmethod
-    def load(cls, path: str | Path) -> "WordTrigramLM":
+    def load(cls, path: str | Path) -> WordTrigramLM:
         return cls.from_dict(json.loads(Path(path).read_text(encoding="utf-8")))
 
 

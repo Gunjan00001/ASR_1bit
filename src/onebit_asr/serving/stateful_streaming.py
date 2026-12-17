@@ -15,13 +15,13 @@ import numpy as np
 import torch
 
 from onebit_asr.data.text import normalize_text
+from onebit_asr.decoding.decode import prefix_beam_search
+from onebit_asr.decoding.word_lm import load_lm
 from onebit_asr.serving.audio import (
     SAMPLE_RATE,
     chunk_rms,
     prepare_pcm_f32,
 )
-from onebit_asr.decoding.decode import prefix_beam_search
-from onebit_asr.decoding.word_lm import load_lm
 from onebit_asr.serving.incremental_ctc import IncrementalCTCDecoder
 from onebit_asr.serving.metrics import compute_reference_metrics
 from onebit_asr.streaming import greedy_full_utterance

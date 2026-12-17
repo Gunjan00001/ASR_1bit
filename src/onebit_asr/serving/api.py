@@ -4,17 +4,29 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 from pathlib import Path
 
-from fastapi import Body, FastAPI, File, Form, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import (
+    Body,
+    FastAPI,
+    File,
+    Form,
+    UploadFile,
+    WebSocket,
+    WebSocketDisconnect,
+)
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from onebit_asr.serving.audio import prepare_audio_file
 from onebit_asr.serving.manager import ModelManager, ServingError
 from onebit_asr.serving.metrics import compute_reference_metrics
+from onebit_asr.serving.stateful_streaming import (
+    StatefulStreamingSession,
+    StreamingProtocolError,
+)
 from onebit_asr.serving.streaming import StreamingSession
-from onebit_asr.serving.stateful_streaming import StatefulStreamingSession, StreamingProtocolError
 
 ROOT = Path(__file__).resolve().parents[3]
 FRONTEND = ROOT / "frontend"
@@ -91,6 +103,11 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         current_s = float(query.get("current_s", "0.5"))
         left_s = float(query.get("left_s", "0.8"))
         right_s = float(query.get("right_s", "0.32"))
+        # Opt-in LM rescoring of the offline final pass. Off by default; set
+        # ONEBIT_RESCORE_LM (or pass rescore_lm=) to enable.
+        rescore_lm = query.get("rescore_lm", "") or os.environ.get("ONEBIT_RESCORE_LM", "")
+        rescore_alpha = float(query.get("rescore_alpha", os.environ.get("ONEBIT_RESCORE_ALPHA", "0.15")))
+        rescore_beta = float(query.get("rescore_beta", os.environ.get("ONEBIT_RESCORE_BETA", "0.5")))
         sample_rate = int(query.get("sample_rate", "16000"))
         streaming_version = query.get("streaming_version", "stateful")
         seq_header = query.get("seq_header", "1") == "1"
@@ -115,17 +132,23 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     left_s=left_s,
                     right_s=right_s,
                     expect_sequence=seq_header,
+                    rescore_lm_path=rescore_lm or None,
+                    rescore_alpha=rescore_alpha,
+                    rescore_beta=rescore_beta,
                 )
                 mode = "stateful-bounded-context"
                 note = (
                     "Stateful bounded-context approximation: persistent CTC state, "
                     "non-overlapping current segments, full Conformer over left/current/right "
-                    "context. Exact KV-cache equivalence is not claimed."
+                    "context. Exact KV-cache equivalence is not claimed. The final "
+                    "transcript is refined by one offline full-utterance pass "
+                    "(two-pass finalize); optional LM rescoring when configured."
                 )
                 config = {
                     "chunk_ms": chunk_ms, "current_s": current_s,
                     "left_s": left_s, "right_s": right_s,
                     "sample_rate": sample_rate, "mode": mode,
+                    "rescore_lm": rescore_lm or None,
                 }
             else:
                 session = StreamingSession(

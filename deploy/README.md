@@ -14,3 +14,44 @@ GitHub free-tier LFS capacity is 1 GB storage / 1 GB monthly bandwidth. The two
 selected artifacts total ~2.12 GB, so a paid data pack or an explicitly
 documented release-asset fallback is required for both. Do not commit partial
 weights.
+
+## Streaming behaviour and defaults (2026-12-17)
+
+The live demo is **two-pass streaming**:
+
+- **Partials** come from the incremental stateful CTC decoder over bounded
+  left/current/right context.
+- **The final transcript** is refined by one offline full-utterance decode at
+  finalize (`finalize()`), so its WER equals the model's offline WER.
+- Defaults: `current_s=0.5` s, `left_s=0.8` s, `right_s=0.32` s, `chunk_ms=320`.
+- The packed-weight cache is **on by default** (`ONEBIT_CACHE_PACKED_WEIGHTS=0`
+  disables it): identical WER, serving RTF ~0.07 vs ~1.02 uncached, ~1.3 GB
+  extra device memory.
+
+Measured (256 dev-clean utts, seed 42):
+
+| model | final WER | partial WER | finalization | RTF (cached) |
+|---|---:|---:|---:|---:|
+| ffn2bit (2-bit FFN) | 2.46% | 10.94% | 0.14 s | 0.069 |
+| strategy_a | 2.73% | 8.48% | 0.13 s | 0.068 |
+
+Full test-clean (2,620 utts): final **2.58%** (ffn2bit) / **2.74%** (strategy_a),
+equal to offline; CER 0.73% / 0.76%.
+
+### Optional LM rescoring of the final transcript
+
+Set `ONEBIT_RESCORE_LM=artifacts/lm/librispeech_train100_trigram.json` (or pass
+`rescore_lm=` to the WebSocket query) to rescore the final offline pass with
+the 100 h word-trigram LM. Full test-clean: **2.58% -> 2.49%**. Cost ~1.9 s per
+utterance (CPU beam search). Default is off. Do not use the 460 h 4-gram: it
+overfit dev and did not transfer (documented in `docs/LM_RESCORING.md`).
+
+### Smoke checks
+
+```bash
+curl -s http://127.0.0.1:7860/api/health
+curl -s http://127.0.0.1:7860/api/models
+```
+
+Both must answer before a browser session; `/api/models` lists `ffn2bit`,
+`strategy_a` and `fp32` (weights resolved from LFS or the local v2 fallback).

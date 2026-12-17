@@ -124,7 +124,7 @@ def main() -> int:
 
     payload = {
         "phase": "lm rescoring of CTC n-best (N5)",
-        "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "timestamp_utc": datetime.datetime.now(datetime.UTC).isoformat(),
         "model": args.model,
         "split": args.split,
         "n": len(samples),

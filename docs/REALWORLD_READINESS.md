@@ -1,6 +1,6 @@
 # Real-world readiness report — One-Bit ASR streaming service
 
-**Date:** 2026-12-18 · **Branch:** `main` · **Release:** `v2.0.0` (three weight assets: `ffn2bit`, `strategy_a`, `ffn2bit_robust`).
+**Date:** 2026-12-18/19 · **Branch:** `main` · **Release:** `v2.0.0` (weight assets: `ffn2bit`, `strategy_a`, `ffn2bit_robust`; new profiles `ffn2bit_robust_v2`, `strategy_a_robust`; optional word-LSTM LM).
 
 ## Verdict in one paragraph
 
@@ -13,9 +13,11 @@ accurate-partials mode and opt-in neural-LM rescoring. Noise/reverb robustness
 remains the open weakness: the clean-trained model degrades sharply in noise,
 and a noise/reverb-augmented fine-tune (`ffn2bit_robust`, full test-clean
 2.73%) recovers 22-58% relative under noise but still misses the strict pre-set
-gates and costs +0.15 pp on clean. Ship `ffn2bit` for clean audio,
-`ffn2bit_robust` for noisy audio; do not claim general far-field/noisy
-robustness yet.
+gates and costs +0.15 pp on clean. Ship `ffn2bit` for clean audio, or the large-data robust profile
+`ffn2bit_robust_v2` (20k train.360 utterances, raw K=8 babble; full test-clean
+2.45%, white10 5.50%, white5 10.00%, babble10 8.55%, babble5 21.86%, reverb03
+4.36%, reverb06 9.96%, telephone 2.58%) but do not claim the strict noise gates
+or general far-field/noisy robustness are met.
 
 ## Gate scorecard
 
@@ -23,9 +25,9 @@ robustness yet.
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49% (recommended); word-LSTM neural LM dev-256 2.31% vs greedy 2.46%, full test-clean 2.577% vs greedy 2.585% (does not beat trigram) | pass (opt-in, trigram recommended) |
-| accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
-| distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min; optional `word_lstm_lm_460h.pt` LM asset via `--lm`); local install script; `/api/version` | **pass** |
-| CI | tests + lint on push | 250 tests locally; CI green (pytest + ruff) | **pass** |
+| accuracy (robust profile) | full test-clean final = offline | v1 `ffn2bit_robust` 2.73% / 0.78% CER; **`ffn2bit_robust_v2` 2.45% / 0.68% CER** (fast batched offline; streaming full-split in progress); robust Strategy A full test-clean 2.80% / 0.78% | measured |
+| distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified; added `ffn2bit_robust_v2_model_packed.safetensors`, `strategy_a_robust_model_packed.safetensors`, optional `word_lstm_lm_460h.pt` (`--lm`); local install script; `/api/version` | **pass** |
+| CI | tests + lint on push | 263 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | **pass**: image builds with rootless podman (2.82 GB, all 16 steps); full container smoke passed on this login node with static **crun 1.32** and models on local disk (`/` xfs): `/api/health` 200, `/app` 200, `/api/version`, `/api/models`, and `POST /api/transcribe` 200 with mounted `ffn2bit` packed weights. Default `runc` stalls on kernel 4.18 and beegfs bind mounts hang under crun; use crun + local-disk weights on this login node, normal docker/podman elsewhere |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
 | capacity | >=4 concurrent real-time streams per A100 | n=4 batched: wall 5.4 s for 5 s audio, finalize p95 0.39 s, 0 errors | **pass** |
@@ -35,9 +37,11 @@ robustness yet.
 | partials | opt-in accurate partials | `partial_mode=full` dev-256: partial WER 10.94% -> **7.80%**, final unchanged 2.46%, RTF 0.149 | measured |
 | VAD | neural VAD available/default | Silero VAD v6 (`vad=auto`, JIT or ONNX backend), energy fallback; clean control identical; noise gaps detected | **pass** |
 | robustness (clean model) | 10 dB <=1.5x clean, 5 dB <=2x clean, reverb03 <=1.5x | white10 4.6x, babble10 7.4x, babble5 21x, reverb03 2.35x | **fail** |
-| robustness (fine-tuned) | same gates + clean <=2.60% | white10 3.0x, babble10 2.9x, reverb03 2.18x, clean 2.63% | **fail (much better, not all gates)** |
+| robustness (fine-tuned v1) | same gates + clean <=2.60% | clean 2.63%, white10 3.0x, babble10 2.9x, reverb03 2.18x | **fail** |
+| robustness (`ffn2bit_robust_v2`, fast dev-256) | same gates + clean <=2.60% | clean **2.44% pass**; white10 5.50% (2.25x), babble10 8.55% (3.50x), white5 10.00% (4.10x), babble5 21.86% (8.96x), reverb03 4.36% (1.79x), telephone 2.58% (+0.14 pp pass) | **fail (large gains, noise gates still not met)** |
+| robust Strategy A (`strategy_a_robust`, fast dev-256) | available variant, telephone gate | clean 2.94%; white10 7.55%, white5 16.01%, babble10 11.34%, babble5 34.60%, reverb03 5.65%, telephone 3.36% (+0.42 pp pass); full test-clean 2.80% | **measured; noise/clean gates fail** |
 | security/ops | opt-in auth, limits, metrics, timeouts | `ONEBIT_API_KEY`, `ONEBIT_MAX_STREAMS`, idle timeout, frame limit, `/metrics`, `auto_segment` | **pass** |
-| test suite | all green | **250 passed** | **pass** |
+| test suite | all green | **263 passed** | **pass** |
 
 ## What was added in the hardening pass
 
@@ -82,18 +86,22 @@ robustness yet.
 | neural VAD noise check | 10 dB noise: energy 0 EOU/1 segment, Silero 4 EOU/4 segments | `results/long_form_noise10_{energy,silero}.json` |
 | container smoke | static crun 1.32, local-disk models, CPU: health/app/version/models 200, transcribe 200 (ffn2bit packed) | `logs` container run log (this pass) |
 | neural LM rescoring | dev-256 2.307% vs greedy 2.461%; full test-clean 2.577% vs greedy 2.585% (trigram 2.492%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`, `results/lm_rescore_ffn2bit_testclean_neural_lstm.json` |
+| robust v2 large-data (dev-256 fast) | clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58; full test-clean 2.45% / 0.68% CER | `results/fast_robustness_dev_robust_big.json`, `results/fast_testclean_robust_big.json`, `docs/ROBUSTNESS.md` |
+| robust Strategy A (dev-256 fast) | clean 2.94, white10 7.55, white5 16.01, babble10 11.34, babble5 34.60, reverb03 5.65, telephone 3.36; full test-clean 2.80% | `results/fast_robustness_dev_strategy_a_robust.json`, `results/fast_testclean_strategy_a_robust.json` |
+| P3 block-causal fine-tune attempt | dev clean 4.13% chunkwise / 2.63% bidirectional (canonical 2.46); partial 7.54% vs 7.80% full-mode canonical; not promoted | `results/qat_ffn_2bit_causal.json`, `results/partial_qat_causal_full_dev256.json`, `docs/STREAMING_CONTEXT_SWEEP.md` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |
 
 ## Known gaps / not done
 
-1. **Robustness gates** are still not met even after one fine-tune; the robust
-   profile is a trade-off (clean +0.15 pp full test-clean) and has now been
-   evaluated on full test-clean (2.73%). Strategy A has no robust variant.
-   Telephone 8 kHz is mild for FFN (+0.42 pp) but +1.5 pp for Strategy A.
-   Meeting 10 dB ≤1.5× clean / 5 dB ≤2× clean needs more than one 1,500-step
-   fine-tune (next levers: stronger/longer augmentation, noise-conditioned
-   selection or distillation).
+1. **Strict robustness gates are still not met** even after the large-data
+   `ffn2bit_robust_v2` continuation: clean and telephone pass, but white10 2.25x,
+   babble10 3.50x, white5 4.10x, babble5 8.96x, reverb03 1.79x clean exceed the
+   1.5x/2x thresholds. Robust Strategy A now exists (huge relative gains over
+   canonical A, telephone gate passes, clean +0.21 pp dev / +0.06 pp full
+   test-clean) but clean and noise gates fail too. Meeting all strict gates
+   likely needs more data/steps (big2 40k, big_low 0–10 dB, big_gate 0/5/10 dB
+   grids were launched) or a different model/teacher approach.
 2. **Batching** now covers concurrent sessions grouped by exact `(model_id,
    audio length)`; there is no priority/eviction scheduler, no FP16/quantized
    kernel, and sessions with different window lengths do not share a batch.
@@ -112,10 +120,16 @@ robustness yet.
    greedy and behind the trigram). The 460 h 4-gram also did not transfer.
    The trigram stays the recommended rescoring config; a stronger neural LM or
    n-gram+LSTM interpolation is the remaining lever.
-7. **P3 chunkwise-causal fine-tune** was not launched (research; ~6 h GPU and
-   new attention recipe). The measured serving-side alternative is
-   `partial_mode=full`: partial WER 10.94% → 7.80% on dev-256 with final
-   unchanged, at 2.2× encoder cost. Live partials are still provisional.
+7. **P3 chunkwise-causal fine-tune attempted and negative/neutral:** block-causal
+   attention (16-frame / 0.32 s chunks; causal/chunk-local conv variants were
+   rejected because the 31-frame kernel cannot be clipped to a 0.32 s chunk
+   without breaking filters) fine-tuned 2000 steps: dev offline 4.13% under the
+   mask (2.63% bidirectional same weights vs 2.46% canonical), streamed partial
+   WER 7.54% vs 7.80% canonical full-prefix — only −0.26 pp for a second model
+   and degraded final. Not promoted. Practical partial quality remains
+   `partial_mode=full` (10.94% → 7.80%) on the canonical model; the auxiliary
+   `partial_model`/`PartialModelProxy` path is implemented and tested if a
+   future checkpoint merits it.
 8. **Language/domain:** English LibriSpeech read speech; no low-resource
    languages, accents, custom vocabulary or speaker diarization.
 

@@ -34,6 +34,7 @@ RELEASE_ASSETS = {
     "ffn2bit": "ffn2bit_model_packed.safetensors",
     "strategy_a": "strategy_a_model_packed.safetensors",
     "ffn2bit_robust": "ffn2bit_robust_model_packed.safetensors",
+    "ffn2bit_robust_v2": "ffn2bit_robust_v2_model_packed.safetensors",
     "strategy_a_robust": "strategy_a_robust_model_packed.safetensors",
 }
 # fp32 is > 2 GiB and therefore not a GitHub release asset.

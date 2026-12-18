@@ -329,3 +329,65 @@ Artifacts: `results/qat_ffn_2bit_robust.json`, `results/robustness_dev_robust.js
 **+0.15 pp** (2.58% -> 2.73%), consistent with the dev-256 delta (+0.17 pp).
 Artifacts: `results/stateful_gpu_testclean_robust.json`,
 `logs/eval_stateful_testclean_robust.log`.
+
+## Large-data robust push (2026-12-18/19): `ffn2bit_robust_v2`
+
+A second push changed the augmentation to match the evaluation noise exactly
+(raw train-utterance babble bank mixed from K=8 distinct utterances, plus
+optional discrete SNR grids) and scaled the data to train.360. Runs are
+compared on the pinned dev-256 conditions with the fast offline-batched
+screening harness (`scripts/fast_robustness_eval.py`), which was validated
+against the authoritative streaming harness on `ffn2bit_robust` to within
+0.31 pp (clean identical; all final outputs are the same offline decode).
+
+| run | data / steps | clean | white10 | white5 | babble10 | babble5 | babble0 | reverb03 | reverb06 | telephone |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| clean canonical `ffn2bit` | — | 2.46 | 11.30 | 30.35 | 18.26 | 52.00 | 91.96 | 5.79 | 22.05 | 2.88 |
+| `ffn2bit_robust` (v1) | 10k/1500 | 2.63 | 7.92 | 17.94 | 7.61 | 28.26 | 71.88 | 5.75 | 15.34 | 2.90 |
+| `robust_v2` | 10k/3000 | 2.58 | 6.23 | 11.92 | 10.94 | 26.34 | 73.14 | 5.00 | 11.11 | 2.90 |
+| `robust_v2b` (raw babble refresh) | 10k/1500 | 2.50 | 6.09 | 11.19 | 9.63 | 24.20 | 69.65 | 4.56 | 10.61 | 2.83 |
+| `robust_v4` | 10k/5000 | 2.52 | 6.00 | 11.46 | 8.96 | 24.03 | 68.99 | 4.54 | 10.09 | 2.67 |
+| `robust_v3` (raw from v1) | 10k/3000 | 2.85 | 7.23 | 15.90 | — | — | — | — | — | 3.21 |
+| **`ffn2bit_robust_v2` (`big`)** | **20k train.360 / 4000 (best step 3000)** | **2.44** | **5.50** | **10.00** | **8.55** | **21.86** | **66.36** | **4.36** | **9.96** | **2.58** |
+| `big` + canonical soup (70/30) | no training | 2.36 | 6.09 | 12.09 | 10.38 | 27.89 | 75.24 | 4.46 | — | — |
+| soup big step3000+4000 (80/20) | no training | 2.44 | 5.52 | 10.13 | 8.42 | 21.91 | 66.63 | 4.34 | 10.00 | 2.56 |
+
+Reading:
+
+- **Clean gate passes** for `ffn2bit_robust_v2`: 2.44% dev fast / 2.36% dev
+  single-utterance QAT eval; full test-clean **2.45% WER / 0.68% CER** (fast
+  batched offline; streaming sign-off in the full-split artifact), i.e. also
+  better than canonical `ffn2bit` (2.58%) on clean.
+- **Noise/reverb are roughly 2x better than v1** under white noise and reverb
+  (white5 17.9 → 10.0%, reverb06 15.3 → 9.96%, white10 7.9 → 5.5%) and babble
+  also improves substantially over v1 on 5 dB (28.3 → 21.9%) and 0 dB
+  (71.9 → 66.4%), while 10 dB babble is slightly worse than v1 (8.55 vs 7.61)
+  but better than v2/v2b/v4 (8.96-10.94).
+- **Strict gates still fail** for the promoted model: white10 2.25x clean
+  (gate 1.5x), babble10 3.50x (1.5x), white5 4.10x (2.0x), babble5 8.96x
+  (2.0x), reverb03 1.79x (1.5x); clean <=2.60% passes and telephone +0.14 pp
+  passes (+0.5 pp gate). No gate was relaxed or forced.
+- The v1 `ffn2bit_robust` asset/checksum is preserved unchanged. `big` is
+  published as the new optional profile `ffn2bit_robust_v2`
+  (`ffn2bit_robust_v2_model_packed.safetensors`, SHA-256
+  `d7d4ff732c77f3b8b69339d42d90a04355ac33395a2d47a5c1c49a463d52d15b`),
+  packed from the checkpoint and verified (argmax agreement 1.000, decoded
+  matches 2/2; max logit diff 4.2e-3).
+- Model soups of step3000+4000 and big+clean were mixed-to-worse on the noise
+  conditions and are not promoted (artifacts in `results/fast_robustness_dev_soup_*`).
+- Robust **Strategy A** (`strategy_a_robust`) was also produced: 3000 steps
+  lr 1e-5 from `attn_2bit_on_2bitffn_A_full`, raw K=8 babble + telephone
+  augmentation. Dev-256 baseline A → robust A: clean 2.73 → 2.94, white10
+  14.71 → 7.55, white5 35.12 → 16.01, babble10 32.60 → 11.34, babble5 71.36 →
+  34.60, reverb03 7.48 → 5.65, reverb06 31.81 → 13.32, telephone 4.23 → 3.36
+  (+0.42 pp delta, passes the telephone gate). Full test-clean clean 2.80%
+  (+0.06 pp vs A 2.74%). Packed/verified (989,716,588 B, SHA-256
+  `fc78be1436173ae2bd71f1220d6d2281bc4666741d1031bc29a3945f939def94`).
+
+Artifacts: `results/fast_robustness_dev_robust_{v2,v2b,v3,v4,big}.json`,
+`results/qat_ffn_2bit_robust_{v2,v2_babble,v3,v4,big}.json`,
+`results/fast_testclean_robust_big.json`,
+`results/fast_robustness_dev_strategy_a_robust.json`,
+`results/fast_testclean_strategy_a_robust.json`,
+`results/ffn2bit_robust_big_packed_verify.json`,
+`results/strategy_a_robust_packed_verify.json`.

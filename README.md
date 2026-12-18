@@ -49,7 +49,10 @@ Serving additions (all opt-in except the neural VAD default and batching):
 - **Accurate partials** (`partial_mode=full`, `/app` checkbox): re-encodes the
   received prefix at each update. On 256 dev utterances partial WER drops
   10.94% → **7.80%** (final unchanged 2.46%) at RTF 0.149 vs 0.069; opt-in
-  because work grows with utterance length.
+  because work grows with utterance length. A P3 block-causal fine-tune attempt
+  (2000 steps) gave only 7.54% partial / 4.13% causal offline (2.63%
+  bidirectional) and is not promoted; an auxiliary `partial_model` routing
+  proxy is implemented for future partial-quality models.
 - **Request micro-batching** (`ONEBIT_MAX_BATCH_SIZE`, default 8): concurrent
   sessions with the same model and input length share one encoder forward;
   per-item rotary offsets are preserved. See [`docs/LOAD_TEST.md`](docs/LOAD_TEST.md).
@@ -59,9 +62,14 @@ Serving additions (all opt-in except the neural VAD default and batching):
   test-clean 2.577% vs greedy 2.585% — behind the trigram's 2.492%, so the
   trigram remains the recommended rescoring config; see
   [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md).
-- **Noise-robust profile**: `ffn2bit_robust` full test-clean **2.73%** WER /
-  0.78% CER, equals its offline WER (+0.15 pp vs `ffn2bit`). Strict noise gates
-  still not all met; see [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).
+- **Noise-robust profiles**: `ffn2bit_robust` (v1) and the large-data
+  **`ffn2bit_robust_v2`**: dev clean 2.44% / full test-clean **2.45%** / 0.68%
+  CER, white10 5.50%, white5 10.0%, babble10 8.55%, babble5 21.9%, reverb03
+  4.36%, reverb06 9.96%, telephone 2.58% — roughly halves white/reverb error vs
+  v1 and beats canonical clean accuracy, but strict noise gates still fail.
+  `strategy_a_robust` (sub-1 GB) adds a robust A profile (full test-clean 2.80%,
+  telephone 3.36%, telephone gate passes). See
+  [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).
 
 In the research demo, select a selected model, click **Start recording**,
 allow microphone access, and speak. Finalized words are dark; provisional words

@@ -153,19 +153,27 @@ sent in headers/query and needs TLS to be meaningful.
 
 ## 9. Model profiles: clean vs noisy audio
 
-`deploy/models/` ships two 2-bit FFN profiles (same 1.13 GB size, both load as
-`model_id` on `/ws/stream` and `/api/transcribe`):
+`deploy/models/` ships clean and noise-robust profiles (all load as `model_id`
+on `/ws/stream` and `/api/transcribe`):
 
 | model id | clean dev-256 WER | noise / babble / reverb | use when |
 |---|---:|---|---|
-| `ffn2bit` (default) | **2.46%** (full test-clean 2.58%) | white10 11.3%, babble10 18.3%, reverb06 22.0% | clean or near-field speech |
-| `ffn2bit_robust` | 2.63% (full test-clean **2.73%**) | white10 **7.9%**, babble10 **7.6%**, reverb06 **15.3%** | noisy / reverberant environments |
+| `ffn2bit` (default) | **2.46%** (full test-clean 2.58%) | white10 11.3%, white5 30.4%, babble10 18.3%, babble5 52.0%, reverb03 5.79%, reverb06 22.0% | clean or near-field speech |
+| `ffn2bit_robust` (v1) | 2.63% (full test-clean 2.73%) | white10 7.9%, white5 17.9%, babble10 7.6%, babble5 28.3%, reverb03 5.75%, reverb06 15.3% | noisy audio, small fine-tune |
+| **`ffn2bit_robust_v2`** (large-data, recommended for noise) | **2.44%** fast / 2.36% QAT (full test-clean **2.45%** / 0.68% CER) | white10 **5.50%**, white5 **10.0%**, babble10 **8.55%**, babble5 **21.9%**, reverb03 **4.36%**, reverb06 **9.96%**, telephone 2.58% | noisy/reverberant audio; also slightly better clean than canonical |
+| `strategy_a` (sub-1 GB) | 2.73% (full test-clean 2.74%) | white10 14.7%, white5 35.1%, babble10 32.6%, reverb06 31.8%, telephone 4.23% | smallest clean profile |
+| `strategy_a_robust` (sub-1 GB) | 2.94% (full test-clean **2.80%** / 0.78% CER) | white10 **7.55%**, white5 **16.0%**, babble10 **11.3%**, babble5 **34.6%**, reverb03 **5.65%**, reverb06 **13.3%**, telephone **3.36%** | noisy audio with the sub-1 GB profile |
 
-`ffn2bit_robust` was fine-tuned with 50% clean + noise/reverb augmentation
-(1,500 steps, lr 1e-5); it trades +0.17 pp clean WER for 22-58% relative
-reductions under noise. Full details and gates: `docs/ROBUSTNESS.md`. Full test-clean for the robust profile: 2.73% WER / 0.78% CER (equals its offline WER).
+Robust v2 was fine-tuned on 20k train.360 utterances for 4,000 steps (best
+state step 3,000) with matched raw K=8 train babble, white noise, synthetic
+reverb and telephone augmentation; it roughly halves white/reverb error vs v1
+and improves clean over canonical `ffn2bit`. Strict noise gates still fail
+(clean and telephone pass; see `docs/ROBUSTNESS.md`). Strategy A robust applies
+the same recipe to the 115-layer 2-bit A model (clean +0.21 pp dev / +0.06 pp
+full test-clean; telephone gate passes) while preserving canonical A.
 
-Fetch the robust profile with `python scripts/fetch_models.py --models
-ffn2bit_robust` (release asset `ffn2bit_robust_model_packed.safetensors` in
-`v2.0.0`; SHA-256 `1704ae40…a6d43a8`). Its clean dev-256 WER is 2.63% and it has
-not been evaluated on the full test-clean split.
+Fetch profiles with `python scripts/fetch_models.py --models ffn2bit,ffn2bit_robust_v2`
+(or `strategy_a_robust`); assets in `v2.0.0`:
+`ffn2bit_robust_v2_model_packed.safetensors` (SHA-256 `d7d4ff73…d52d15b`),
+`strategy_a_robust_model_packed.safetensors` (SHA-256 `fc78be14…39def94`),
+`ffn2bit_robust_model_packed.safetensors` (SHA-256 `1704ae40…a6d43a8`).

@@ -1,0 +1,33 @@
+{
+  "id": "ffn2bit_robust_v2",
+  "display_name": "2-bit FFN (noise-robust v2, large-data)",
+  "kind": "packed",
+  "checkpoint_sha256": "ccde99c18e29ac143a7bf695f88be433c5ec150097d3244cfed4e3ab9475a21d",
+  "artifact_bytes": 1131269460,
+  "historical_artifact_bytes": null,
+  "artifact_sha256": "d7d4ff732c77f3b8b69339d42d90a04355ac33395a2d47a5c1c49a463d52d15b",
+  "full_test_wer": 0.024516889835666463,
+  "dev_wer": 0.02364475201845444,
+  "dev_wer_note": "QAT dev-256 single-utterance eval 2.36%; fast robustness dev-256: clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58 (percent). Full test-clean 2.45% / 0.68% CER (fast batched offline; final streaming==offline).",
+  "quantization": {
+    "bits": 2,
+    "scale": "per_tensor_mean_abs",
+    "attention_quantized": 0,
+    "attention_fp32": 96,
+    "ffn_quantized": 79,
+    "ffn_fp32": 17,
+    "bitlinear_layers": 79
+  },
+  "description": "2-bit FFN robust fine-tune from qat_ffn_mixed_2bit_full on 20k train.360 utterances (seed 123), 4000 steps lr 2e-5 cosine; raw K=8 train babble + white noise + synthetic reverb + telephone augmentation. Best state step 3000. Dev-256 clean 2.36% / 2.44% fast; massively better noise/reverb than the clean model.",
+  "limitations": [
+    "Packed inference expands weights to FP32; not accelerated.",
+    "Greedy CTC, no language model.",
+    "Strict noise gates are still only partially met (white10 2.25x, white5 4.10x, babble10 3.50x, babble5 8.96x, reverb03 1.79x clean); telephone +0.14 pp passes."
+  ],
+  "checkpoint": "checkpoints/qat_ffn_2bit_robust_big",
+  "artifact_v2": "checkpoints/ffn2bit_robust_big_packed/model_packed.safetensors",
+  "artifact_historical": null,
+  "deploy_artifact": "deploy/models/ffn2bit_robust_v2/model_packed.safetensors",
+  "local_fallback_artifact": "checkpoints/ffn2bit_robust_big_packed/model_packed.safetensors",
+  "runtime": "FP32 expansion before F.linear"
+}

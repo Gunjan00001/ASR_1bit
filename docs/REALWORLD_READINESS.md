@@ -19,7 +19,7 @@ audio; do not claim general far-field/noisy robustness yet.
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | full test-clean 2.58% -> 2.49% | pass (opt-in) |
-| accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73& / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
+| accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 232 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **container build not verifiable on this login node** (no docker; rootless podman lacks a subuid range: `lchown /etc/gshadow: invalid argument`) |

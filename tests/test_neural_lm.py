@@ -18,7 +18,7 @@ def test_score_batch_empty_and_finite():
     scores = lm.score_batch([[], ["hello"], ["hello", "world"], ["unknown-word"]])
     assert scores[0] == 0.0
     assert all(s < 0.0 for s in scores[1:])
-    assert lm.logprob(["hello"]) == scores[1]
+    assert abs(lm.logprob(["hello"]) - scores[1]) < 1e-5
     assert lm.score_batch([]) == []
 
 

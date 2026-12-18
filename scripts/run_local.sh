@@ -39,5 +39,12 @@ if [ "$NEED_FETCH" -eq 1 ]; then
   .venv/bin/python scripts/fetch_models.py --all
 fi
 
-echo "Open http://127.0.0.1:7860/app (or / for the research demo). Ctrl-C to stop."
+PORT="${ASR_PORT:-7860}"
+_prev=""
+for _arg in "$@"; do
+  if [ "$_prev" = "--port" ]; then PORT="$_arg"; fi
+  case "$_arg" in --port=*) PORT="${_arg#--port=}" ;; esac
+  _prev="$_arg"
+done
+echo "Open http://127.0.0.1:${PORT}/app (or / for the research demo). Ctrl-C to stop."
 exec .venv/bin/python scripts/run_streaming_app.py "$@"

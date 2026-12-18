@@ -1,0 +1,32 @@
+#!/bin/bash
+#PBS -N qat_robust_suite1
+#PBS -q gpu
+#PBS -l select=1:ncpus=2:ngpus=1:mem=64gb
+#PBS -l walltime=12:00:00
+#PBS -j oe
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p logs results
+LOG="logs/qat_robust_suite1.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== qat_robust_suite1 $PBS_JOBID on $(hostname) at $(date -Is) ==="
+run_variant() {
+  local name="$1" cfg="$2" ckpt="$3" out="$4"
+  (
+    set -uo pipefail
+    cd "$REPO" || exit 1
+    source cluster/pick_gpu.sh
+    echo "=== $name start on GPU ${CUDA_VISIBLE_DEVICES:-?} at $(date -Is) ==="
+    .venv/bin/python scripts/train_qat.py --config "configs/$cfg" \
+      --checkpoint-dir "$ckpt" --output "$out"
+    echo "=== $name exit $? at $(date -Is) ==="
+  ) > "logs/$name.log" 2>&1 &
+}
+run_variant qat_ffn_robust_v2 qat_ffn_2bit_robust_v2.yaml checkpoints/qat_ffn_2bit_robust_v2 results/qat_ffn_2bit_robust_v2.json
+run_variant qat_strategy_a_robust qat_strategy_a_robust.yaml checkpoints/qat_strategy_a_robust results/qat_strategy_a_robust.json
+wait
+echo "=== all variants finished at $(date -Is) ==="

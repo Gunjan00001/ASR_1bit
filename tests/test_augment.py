@@ -10,6 +10,7 @@ from onebit_asr.data.augment import (
     apply_reverb,
     make_rir,
     mix_at_snr,
+    telephone_roundtrip,
 )
 from onebit_asr.data.collator import DataCollatorCTCWithPadding
 
@@ -95,3 +96,31 @@ def test_collator_applies_augment_hook():
     assert len(calls) == 2
     assert out["input_values"].shape == (2, 4)
     assert float(out["input_values"][0, 0]) == 2.0
+
+
+def test_babble_mix_k_matches_multispeaker_shape():
+    rng = np.random.default_rng(0)
+    bank = [rng.standard_normal(8000).astype(np.float32) for _ in range(10)]
+    x = _tone(4000)
+    cfg = {"clean_prob": 0.0, "babble_prob": 1.0, "babble_snr_db": [5.0, 5.0],
+           "babble_mix_k": 8}
+    a = WaveformAugmenter(cfg, babble_bank=bank, seed=11)
+    y = a(x)
+    added = y - x
+    measured = 10 * np.log10(np.mean(x ** 2) / np.mean(added ** 2))
+    assert abs(measured - 5.0) < 0.1
+    assert np.isfinite(y).all()
+
+
+def test_telephone_augmentation_preserves_length_and_is_deterministic():
+    x = _tone(16001)
+    y1 = telephone_roundtrip(x, 16000, 8000)
+    assert y1.shape == x.shape and np.isfinite(y1).all()
+    cfg = {"clean_prob": 0.0, "telephone_prob": 1.0, "telephone_rate": 8000}
+    a1 = WaveformAugmenter(cfg, seed=5)
+    a2 = WaveformAugmenter(cfg, seed=5)
+    out1 = a1(x)
+    out2 = a2(x)
+    assert out1.shape == x.shape
+    assert np.array_equal(out1, out2)
+    assert not np.array_equal(out1, x)

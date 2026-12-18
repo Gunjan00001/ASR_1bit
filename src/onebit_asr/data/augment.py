@@ -11,10 +11,12 @@ Config keys::
     white_prob: 0.2      white_snr_db: [0.0, 15.0]
     babble_prob: 0.2     babble_snr_db: [0.0, 15.0]
     reverb_prob: 0.1     reverb_t60: [0.1, 0.6]
+    telephone_prob: 0.0  telephone_rate: 8000
     babble_utterances: 64
+    babble_mix_k: 1      # >1 mixes K distinct bank utterances (eval babble uses 8)
 
 ``clean_prob`` is used first; the remaining probabilities are normalized over
-the three augmentation families. ``babble_bank`` is a list of normalized speech
+the augmentation families. ``babble_bank`` is a list of normalized speech
 waveforms from the *training* split (never evaluation audio).
 """
 
@@ -42,7 +44,7 @@ def mix_at_snr(signal: np.ndarray, noise: np.ndarray, snr_db: float) -> np.ndarr
 
 def make_rir(sample_rate: int, t60: float, rng: np.random.Generator) -> np.ndarray:
     """Unit-energy synthetic room impulse response with the given T60."""
-    n = max(2, int(round(sample_rate * float(t60))))
+    n = max(2, round(sample_rate * float(t60)))
     t = np.arange(n, dtype=np.float64) / sample_rate
     decay = np.exp(-6.9078 * t / max(float(t60), 1e-3))
     rir = rng.standard_normal(n).astype(np.float32) * decay.astype(np.float32)
@@ -58,6 +60,22 @@ def apply_reverb(signal: np.ndarray, rir: np.ndarray) -> np.ndarray:
     return out
 
 
+def telephone_roundtrip(signal: np.ndarray, sample_rate: int = 16000,
+                        narrow_rate: int = 8000) -> np.ndarray:
+    """Narrow-band telephone simulation matching robustness eval (torchaudio)."""
+    import torch
+    import torchaudio
+
+    x = np.asarray(signal, dtype=np.float32)
+    wave = torch.from_numpy(np.array(x, copy=True)).unsqueeze(0)
+    down = torchaudio.functional.resample(wave, sample_rate, int(narrow_rate))
+    up = torchaudio.functional.resample(down, int(narrow_rate), sample_rate)
+    y = up.squeeze(0).numpy().astype(np.float32)
+    if len(y) < len(x):
+        y = np.pad(y, (0, len(x) - len(y)))
+    return np.ascontiguousarray(y[: len(x)], dtype=np.float32)
+
+
 class WaveformAugmenter:
     """Random clean / white-noise / babble / reverb augmentation per example."""
 
@@ -71,10 +89,13 @@ class WaveformAugmenter:
                        tuple(cfg.get("babble_snr_db", (0.0, 15.0)))),
             "reverb": (float(cfg.get("reverb_prob", 0.0)),
                        tuple(cfg.get("reverb_t60", (0.1, 0.6)))),
+            "telephone": (float(cfg.get("telephone_prob", 0.0)),
+                          (int(cfg.get("telephone_rate", 8000)),)),
         }
         self.babble_bank = [np.asarray(b, dtype=np.float32) for b in (babble_bank or [])]
         if self.families["babble"][0] > 0 and not self.babble_bank:
             raise ValueError("babble augmentation requires a non-empty babble_bank")
+        self.babble_mix_k = max(1, int(cfg.get("babble_mix_k", 1) or 1))
         self.sample_rate = int(sample_rate)
         self.rng = np.random.default_rng(int(seed))
 
@@ -94,12 +115,29 @@ class WaveformAugmenter:
             return mix_at_snr(x, noise, snr)
         if kind == "babble":
             snr = float(self.rng.uniform(params[0], params[1]))
-            idx = int(self.rng.integers(len(self.babble_bank)))
-            return mix_at_snr(x, self.babble_bank[idx], snr)
+            k = min(self.babble_mix_k, len(self.babble_bank))
+            if k <= 1:
+                idx = int(self.rng.integers(len(self.babble_bank)))
+                noise = self.babble_bank[idx]
+            else:
+                indices = self.rng.choice(len(self.babble_bank), size=k, replace=False)
+                length = len(x)
+                mix = np.zeros(length, dtype=np.float64)
+                for j in indices:
+                    src = self.babble_bank[int(j)]
+                    if len(src) < length:
+                        src = np.tile(src, int(np.ceil(length / max(1, len(src)))))
+                    max_start = len(src) - length
+                    start = int(self.rng.integers(0, max_start + 1)) if max_start > 0 else 0
+                    mix += src[start:start + length]
+                noise = (mix / float(k)).astype(np.float32)
+            return mix_at_snr(x, noise, snr)
+        if kind == "telephone":
+            return telephone_roundtrip(x, self.sample_rate, int(params[0]))
         t60 = float(self.rng.uniform(params[0], params[1]))
         return apply_reverb(x, make_rir(self.sample_rate, t60, self.rng))
 
-    def __repr__(self) -> str:  # noqa: D105
+    def __repr__(self) -> str:
         return (
             f"WaveformAugmenter(clean_prob={self.clean_prob}, families={self.families}, "
             f"babble_bank={len(self.babble_bank)})"

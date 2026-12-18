@@ -1,0 +1,28 @@
+#!/bin/bash
+#PBS -N qat_ffn_causal
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=32gb
+#PBS -l walltime=10:00:00
+#PBS -j oe
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p logs results
+LOG="logs/qat_ffn_causal.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+for attempt in 1 2 3; do
+  source cluster/pick_gpu.sh
+  echo "=== attempt $attempt on GPU ${CUDA_VISIBLE_DEVICES:-all} at $(date -Is) ==="
+  .venv/bin/python scripts/train_qat.py --config "configs/qat_ffn_2bit_causal.yaml" \
+    --checkpoint-dir "checkpoints/qat_ffn_2bit_causal" --output "results/qat_ffn_2bit_causal.json"
+  rc=$?
+  echo "attempt $attempt exit $rc"
+  [ "$rc" -eq 0 ] && break
+  rm -rf "checkpoints/qat_ffn_2bit_causal" "results/qat_ffn_2bit_causal.json"
+  sleep 30
+done
+echo "=== finished at $(date -Is) rc=${rc:-1} ==="

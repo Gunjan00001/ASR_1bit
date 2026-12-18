@@ -148,6 +148,7 @@ class ModelManager:
                 "runtime",
                 "FP32 expansion before F.linear" if meta["kind"] == "packed" else "FP32",
             ),
+            "chunkwise": meta.get("chunkwise"),
             "checkpoint_sha256": meta.get("checkpoint_sha256"),
             "artifact_sha256": meta.get("artifact_sha256"),
         }
@@ -232,6 +233,17 @@ class ModelManager:
                         cache_weights=self.cache_packed_weights,
                     )
                     info["kind"] = "packed"
+                chunkwise_cfg = meta.get("chunkwise")
+                env_frames = os.environ.get("ONEBIT_CHUNKWISE_FRAMES", "").strip()
+                if not chunkwise_cfg and env_frames:
+                    chunkwise_cfg = {"chunk_frames": int(env_frames), "causal_conv": True}
+                if chunkwise_cfg:
+                    from onebit_asr.models.chunkwise import enable_chunkwise_causal
+                    enable_chunkwise_causal(
+                        model,
+                        chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
+                        causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+                    )
                 model.to(self.device).eval()
                 self._model = model
                 self._processor = processor

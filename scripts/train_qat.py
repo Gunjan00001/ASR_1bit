@@ -208,6 +208,17 @@ def main() -> int:
     )
     print(report_replacement(replacement))
 
+    chunkwise_cfg = cfg["qat"].get("chunkwise") or None
+    chunkwise_info = None
+    if chunkwise_cfg:
+        from onebit_asr.models.chunkwise import enable_chunkwise_causal
+        chunkwise_info = enable_chunkwise_causal(
+            model,
+            chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
+            causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+        )
+        print(f"Chunkwise-causal enabled: {chunkwise_info}", flush=True)
+
     if cfg["qat"].get("freeze_feature_extractor", True):
         frozen = freeze_feature_extractor(model)
         print(f"Froze CNN feature extractor: {frozen:,} params")
@@ -480,6 +491,13 @@ def main() -> int:
     )
     device = next(model.parameters()).device
     reloaded = reloaded.to(device)
+    if chunkwise_cfg:
+        from onebit_asr.models.chunkwise import enable_chunkwise_causal
+        enable_chunkwise_causal(
+            reloaded,
+            chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
+            causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+        )
     reloaded.eval()
     inp = processor(dev_samples[0]["audio"], sampling_rate=16_000,
                     return_tensors="pt").input_values.to(device)
@@ -551,6 +569,7 @@ def main() -> int:
             "retained_categories": sorted({e["category"] for e in replacement["retained"]}),
         },
         "freeze": freeze,
+        "chunkwise": chunkwise_info,
         "sampling": sampling,
         "training": {
             "dataset": training["dataset"],

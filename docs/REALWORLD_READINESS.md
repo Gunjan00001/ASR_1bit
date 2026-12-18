@@ -21,7 +21,7 @@ audio; do not claim general far-field/noisy robustness yet.
 | accuracy (final pass) | opt-in LM rescoring | full test-clean 2.58% -> 2.49% | pass (opt-in) |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 232 tests locally; CI green (pytest + ruff) | **pass** |
-| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass (container build not executed here: no docker; podman present) |
+| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **container build not verifiable on this login node** (no docker; rootless podman lacks a subuid range: `lchown /etc/gshadow: invalid argument`) |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | n=1 session RTF 0.27 (load-test), finalize 0.34 s | pass |
 | capacity | >=4 concurrent real-time streams per A100 | n=4: wall 5.8 s for 5 s audio, finalize p95 0.96 s, 0 errors | **pass** |
 | capacity | n=8/n=16 graceful | 0 errors; finalize p95 3.8 s / 10.6 s; not real-time overall at n>=8 | partial |

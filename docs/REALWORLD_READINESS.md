@@ -25,7 +25,7 @@ robustness yet.
 | accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49%; word-LSTM neural LM dev-256 2.31% vs greedy 2.46% (trigram 2.29%); full test-clean neural run in progress | pass (opt-in) |
 | accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min; optional `word_lstm_lm_460h.pt` LM asset via `--lm`); local install script; `/api/version` | **pass** |
-| CI | tests + lint on push | 248 tests locally; CI green (pytest + ruff) | **pass** |
+| CI | tests + lint on push | 250 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **image builds cleanly with rootless podman** (overlay + `ignore_chown_errors=true` on `/tmp`, 2.82 GB, all 16 steps); **container run on this login node blocked** by user namespace (`runc create` stalls; `/etc/subuid` maps only `cmsupport`, not this user) — smoke on a host with docker/subuid still recommended |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
 | capacity | >=4 concurrent real-time streams per A100 | n=4 batched: wall 5.4 s for 5 s audio, finalize p95 0.39 s, 0 errors | **pass** |
@@ -33,11 +33,11 @@ robustness yet.
 | CPU/edge | real-time on 8 threads | RTF 0.43, first partial 0.33 s, finalize 0.50 s (Xeon Gold 6338) | **pass** |
 | long-form | split without unbounded memory, WER +<=0.5 pp | 131 s -> 20 auto-segments, WER 3.51% vs 3.19% (+0.32 pp), RSS flat; Silero VAD recovers 4/4 segments at 10 dB noise where energy fires 0 (1 segment) | **pass** |
 | partials | opt-in accurate partials | `partial_mode=full` dev-256: partial WER 10.94% -> **7.80%**, final unchanged 2.46%, RTF 0.149 | measured |
-| VAD | neural VAD available/default | Silero VAD v6 (`vad=auto`), energy fallback; clean control identical; noise gaps detected | **pass** |
+| VAD | neural VAD available/default | Silero VAD v6 (`vad=auto`, JIT or ONNX backend), energy fallback; clean control identical; noise gaps detected | **pass** |
 | robustness (clean model) | 10 dB <=1.5x clean, 5 dB <=2x clean, reverb03 <=1.5x | white10 4.6x, babble10 7.4x, babble5 21x, reverb03 2.35x | **fail** |
 | robustness (fine-tuned) | same gates + clean <=2.60% | white10 3.0x, babble10 2.9x, reverb03 2.18x, clean 2.63% | **fail (much better, not all gates)** |
 | security/ops | opt-in auth, limits, metrics, timeouts | `ONEBIT_API_KEY`, `ONEBIT_MAX_STREAMS`, idle timeout, frame limit, `/metrics`, `auto_segment` | **pass** |
-| test suite | all green | **248 passed** | **pass** |
+| test suite | all green | **250 passed** | **pass** |
 
 ## What was added in the hardening pass
 

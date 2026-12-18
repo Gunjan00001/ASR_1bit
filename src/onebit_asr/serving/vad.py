@@ -3,10 +3,12 @@
 Two backends:
 
 - ``energy``: chunk RMS above ``speech_rms`` (the original cheap hint).
-- ``silero``: Silero VAD v6 (small neural JIT model shipped in the
-  ``silero-vad`` package, CPU/GPU, 512-sample frames at 16 kHz/8 kHz).
-  Scores every 512-sample frame in a chunk and flags speech when the maximum
-  frame probability reaches ``threshold``.
+- ``silero``: Silero VAD v6 (small neural JIT or ONNX model shipped in the
+  ``silero-vad`` package, CPU, 512-sample frames at 16 kHz/8 kHz). It tries the
+  JIT model first and falls back to ONNX + onnxruntime (needed on newer torch
+  releases where ``torch.jit.load`` is unavailable). Scores every 512-sample
+  frame in a chunk and flags speech when the maximum frame probability reaches
+  ``threshold``.
 
 ``auto`` selects Silero when installed and falls back to energy otherwise.
 The VAD only drives the end-of-utterance hint / long-form auto-segmentation;
@@ -43,7 +45,8 @@ class EnergyVad:
 class SileroVad:
     name = "silero"
 
-    def __init__(self, threshold: float = 0.5, sample_rate: int = 16000) -> None:
+    def __init__(self, threshold: float = 0.5, sample_rate: int = 16000,
+                 backend: str = "auto") -> None:
         if int(sample_rate) not in (8000, 16000):
             raise ValueError("Silero VAD supports 8000 or 16000 Hz only")
         try:
@@ -52,8 +55,25 @@ class SileroVad:
         except Exception as exc:
             raise RuntimeError(f"silero-vad is not available: {exc}") from exc
         self._torch = torch
-        self.model = load_silero_vad()
         self.sample_rate = int(sample_rate)
+        mode = (backend or "auto").strip().lower()
+        if mode not in {"auto", "jit", "onnx"}:
+            raise ValueError(f"Unknown Silero backend {backend!r}; use auto, jit, or onnx.")
+        order = ["jit", "onnx"] if mode == "auto" else [mode]
+        errors: list[str] = []
+        model = None
+        resolved = None
+        for candidate in order:
+            try:
+                model = load_silero_vad(onnx=(candidate == "onnx"))
+                resolved = candidate
+                break
+            except Exception as exc:  # noqa: BLE001 - try the other backend
+                errors.append(f"{candidate}: {exc}")
+        if model is None:
+            raise RuntimeError("silero-vad unavailable (" + "; ".join(errors) + ")")
+        self.model = model
+        self.backend = resolved
         self.threshold = float(threshold)
         self.frame_size = SILERO_FRAME if self.sample_rate == 16000 else 256
         self._remainder = np.empty(0, dtype=np.float32)

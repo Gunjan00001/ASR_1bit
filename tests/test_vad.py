@@ -49,11 +49,20 @@ def test_silero_vad_scores_silence_low():
         vad = SileroVad(threshold=0.5)
     except RuntimeError as exc:
         pytest.skip(f"silero backend unavailable in this environment: {exc}")
+    assert vad.backend in {"jit", "onnx"}
     prob = vad.probability(np.zeros(5120, dtype=np.float32))
     assert 0.0 <= prob < 0.5
     assert not vad.is_speech(np.zeros(5120, dtype=np.float32))
     vad.reset()
     assert vad._remainder.size == 0
+
+
+def test_silero_vad_onnx_backend_when_available():
+    pytest.importorskip("silero_vad")
+    pytest.importorskip("onnxruntime")
+    vad = SileroVad(threshold=0.5, backend="onnx")
+    assert vad.backend == "onnx"
+    assert not vad.is_speech(np.zeros(5120, dtype=np.float32))
 
 
 def test_stateful_energy_eou_has_vad_metadata():
@@ -87,3 +96,21 @@ def test_stateful_silero_auto_available():
     assert not any(e["type"] == "eou" for e in events)  # no speech seen yet
     session.reset()
     assert session.vad_name in {"silero", "energy"}
+
+
+def test_silero_vad_auto_falls_back_to_onnx(monkeypatch):
+    pytest.importorskip("silero_vad")
+    pytest.importorskip("onnxruntime")
+    import silero_vad
+
+    real_load = silero_vad.load_silero_vad
+
+    def fake_load(onnx=False, **kwargs):
+        if not onnx:
+            raise AttributeError("module 'torch.jit' has no attribute 'load'")
+        return real_load(onnx=True, **kwargs)
+
+    monkeypatch.setattr(silero_vad, "load_silero_vad", fake_load)
+    vad = SileroVad(threshold=0.5)
+    assert vad.backend == "onnx"
+    assert not vad.is_speech(np.zeros(5120, dtype=np.float32))

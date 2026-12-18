@@ -48,8 +48,10 @@ is reset after every segment.
 model shipped in the `silero-vad` package; CPU/GPU, 32 ms frames) alongside the
 original energy cue:
 
-- `vad=auto` (server default, `ONEBIT_VAD`) uses Silero when installed and
-  falls back to energy otherwise; `vad=silero` / `vad=energy` pin the backend.
+- `vad=auto` (server default, `ONEBIT_VAD`) uses Silero when installed (JIT
+  model, falling back to the ONNX model + `onnxruntime` on newer torch
+  releases where `torch.jit.load` is unavailable) and falls back to energy
+  otherwise; `vad=silero` / `vad=energy` pin the backend.
 - The `eou` event now carries `vad` and `vad_probability`; the protocol and the
   final transcript are unchanged. The `/app` Options panel exposes the choice.
 - A 320 ms chunk is scored over its ten 512-sample frames; speech is flagged

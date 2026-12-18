@@ -42,7 +42,8 @@ choice and an "Accurate partials" toggle).
 Serving additions (all opt-in except the neural VAD default and batching):
 
 - **Neural VAD** (`vad=auto`, `ONEBIT_VAD`): Silero VAD v6 when `silero-vad`
-  is installed, energy fallback otherwise. In 10 dB white noise the energy cue
+  is installed (JIT model, ONNX fallback on newer torch), energy fallback
+  otherwise. In 10 dB white noise the energy cue
   never fires (1 segment for a 4-utterance recording); Silero recovers all 4
   segments. Clean control identical.
 - **Accurate partials** (`partial_mode=full`, `/app` checkbox): re-encodes the

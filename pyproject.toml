@@ -35,9 +35,11 @@ serve = [
   "psutil>=5.9",
   "prometheus_client>=0.20",
   "silero-vad>=6.0",
+  "onnxruntime>=1.17",
 ]
 vad = [
   "silero-vad>=6.0",
+  "onnxruntime>=1.17",
 ]
 
 [tool.pytest.ini_options]

@@ -316,3 +316,15 @@ drop-in replacement for the accuracy winner.
 Artifacts: `results/qat_ffn_2bit_robust.json`, `results/robustness_dev_robust.json`,
 `results/robust_pack_size.json`, `results/robust_packed_verify.json`,
 `deploy/models/ffn2bit_robust/`.
+
+## Full test-clean check of `ffn2bit_robust` (job 20458, 2,620 utts)
+
+| model | full test-clean final WER | CER | partial WER | offline WER |
+|---|---:|---:|---:|---:|
+| `ffn2bit` | 2.58% | 0.73% | 13.15% | 2.58% |
+| `ffn2bit_robust` | **2.73%** | 0.78% | 12.69% | 2.73% |
+
+`final == offline` again. The full-split clean cost of the robust fine-tune is
+**+0.15 pp** (2.58% -> 2.73%), consistent with the dev-256 delta (+0.17 pp).
+Artifacts: `results/stateful_gpu_testclean_robust.json`,
+`logs/eval_stateful_testclean_robust.log`.

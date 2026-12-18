@@ -19,6 +19,7 @@ audio; do not claim general far-field/noisy robustness yet.
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | full test-clean 2.58% -> 2.49% | pass (opt-in) |
+| accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73& / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 232 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **container build not verifiable on this login node** (no docker; rootless podman lacks a subuid range: `lchown /etc/gshadow: invalid argument`) |
@@ -60,7 +61,7 @@ audio; do not claim general far-field/noisy robustness yet.
 | clean streaming final (full test-clean) | 2.58% FFN / 2.74% A, equals offline | `results/stateful_gpu_testclean_twopass.json` |
 | partials @0.5 s | 10.94% / 8.48% | `results/stateful_gpu_256_current050.json` |
 | clean model robustness (9 conditions) | fails noise gates | `results/robustness_dev.json`, `docs/ROBUSTNESS.md` |
-| robust profile (9 conditions) | noise −22…−58% relative, clean +0.17 pp, strict gates still fail | `results/robustness_dev_robust.json` |
+| robust profile (9 conditions) | noise −22…−58% relative, clean +0.17 pp (full test-clean 2.73%), strict gates still fail | `results/robustness_dev_robust.json`, `results/stateful_gpu_testclean_robust.json` |
 | load 1/4/8/16 streams (A100) | 0 errors; ~4 real-time streams; finalize p95 0.34/0.96/3.78/10.6 s | `results/load_test_n*.json`, `docs/LOAD_TEST.md` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |

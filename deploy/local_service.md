@@ -145,12 +145,11 @@ sent in headers/query and needs TLS to be meaningful.
 | model id | clean dev-256 WER | noise / babble / reverb | use when |
 |---|---:|---|---|
 | `ffn2bit` (default) | **2.46%** (full test-clean 2.58%) | white10 11.3%, babble10 18.3%, reverb06 22.0% | clean or near-field speech |
-| `ffn2bit_robust` | 2.63% | white10 **7.9%**, babble10 **7.6%**, reverb06 **15.3%** | noisy / reverberant environments |
+| `ffn2bit_robust` | 2.63% (full test-clean **2.73%**) | white10 **7.9%**, babble10 **7.6%**, reverb06 **15.3%** | noisy / reverberant environments |
 
 `ffn2bit_robust` was fine-tuned with 50% clean + noise/reverb augmentation
 (1,500 steps, lr 1e-5); it trades +0.17 pp clean WER for 22-58% relative
-reductions under noise. Full details and gates: `docs/ROBUSTNESS.md`. The
-robust profile has not been evaluated on the full test-clean split.
+reductions under noise. Full details and gates: `docs/ROBUSTNESS.md`. Full test-clean for the robust profile: 2.73% WER / 0.78% CER (equals its offline WER).
 
 Fetch the robust profile with `python scripts/fetch_models.py --models
 ffn2bit_robust` (release asset `ffn2bit_robust_model_packed.safetensors` in

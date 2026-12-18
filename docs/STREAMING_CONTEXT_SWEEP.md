@@ -41,3 +41,15 @@ The improvement replicates (−1.84 / −2.59 pp), finals are unchanged, and the
 cached serving path stays far below real time. Adopted: default `current_s`
 0.5 s in the session, the API, and the browser control; right context stays
 0.32 s. Artifact: `results/stateful_gpu_256_current050.json`.
+
+## 0.32 s check (job 20459, n=256, ffn2bit)
+
+| current segment | final WER | partial WER | RTF (cached) |
+|---|---:|---:|---:|
+| 1.0 s | 2.46% | 12.78% | 0.038 |
+| **0.5 s (adopted)** | 2.46% | **10.94%** | 0.069 |
+| 0.32 s | 2.46% | 11.96% | 0.065 |
+
+0.32 s is **worse than 0.5 s** on partials (11.96% vs 10.94%) — segments shorter
+than ~0.5 s lose too much context. Keep `current_s=0.5`. Artifact:
+`results/stateful_gpu_256_current032.json`.

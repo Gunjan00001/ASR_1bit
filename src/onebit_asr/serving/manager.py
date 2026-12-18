@@ -127,11 +127,44 @@ class ModelManager:
         ids += [x for x in self._metadata if x not in ids]
         return [self.public_metadata(x) for x in ids]
 
+    @staticmethod
+    def _fp32_local_dir(meta: dict) -> Path | None:
+        """Return a local FP32 checkpoint directory if weights are present.
+
+        The FP32 reference is >2 GiB and is not distributed with the repo or
+        release assets; without local weights ``from_pretrained`` would silently
+        try to download it from Hugging Face. Mark it unavailable in that case
+        so local-only / offline UIs do not offer an unusable profile.
+        """
+        weight_names = (
+            "model.safetensors",
+            "pytorch_model.bin",
+            "model.safetensors.index.json",
+            "pytorch_model.bin.index.json",
+        )
+        package = Path(meta["package_dir"])
+        if any((package / name).is_file() for name in weight_names):
+            return package
+        checkpoint = meta.get("checkpoint")
+        if checkpoint:
+            candidate = Path(checkpoint)
+            if not candidate.is_absolute():
+                candidate = ROOT / candidate
+            if candidate.is_dir() and any(
+                (candidate / name).is_file() for name in weight_names
+            ):
+                return candidate
+        return None
+
     def public_metadata(self, model_id: str) -> dict:
         if model_id not in self._metadata:
             raise ServingError(f"Unknown model {model_id!r}.")
         meta = self._metadata[model_id]
         artifact = self._resolve_artifact_path(meta)
+        if meta["kind"] == "fp32":
+            available = self._fp32_local_dir(meta) is not None
+        else:
+            available = artifact is not None
         return {
             "id": meta["id"],
             "display_name": meta.get("display_name", meta["id"]),
@@ -139,7 +172,7 @@ class ModelManager:
             "kind": meta["kind"],
             "artifact_bytes": meta.get("artifact_bytes"),
             "historical_artifact_bytes": meta.get("historical_artifact_bytes"),
-            "artifact_available": True if meta["kind"] == "fp32" else artifact is not None,
+            "artifact_available": available,
             "quantization": meta.get("quantization"),
             "full_test_wer": meta.get("full_test_wer"),
             "dev_wer": meta.get("dev_wer"),
@@ -216,7 +249,11 @@ class ModelManager:
                     if not model_id_hf:
                         raise ServingError("FP32 model id missing.")
                     processor = Wav2Vec2Processor.from_pretrained(model_dir)
-                    model = Wav2Vec2ConformerForCTC.from_pretrained(model_id_hf)
+                    fp32_dir = self._fp32_local_dir(meta)
+                    if fp32_dir is not None:
+                        model = Wav2Vec2ConformerForCTC.from_pretrained(str(fp32_dir))
+                    else:
+                        model = Wav2Vec2ConformerForCTC.from_pretrained(model_id_hf)
                     info = {
                         "artifact": None,
                         "artifact_bytes": meta.get("artifact_bytes"),

@@ -64,3 +64,17 @@ def test_model_manager_metadata_and_unknown_model():
         pass
     else:
         raise AssertionError("unknown model should raise")
+
+
+def test_fp32_marked_unavailable_without_local_weights(tmp_path):
+    package = tmp_path / "fp32"
+    package.mkdir()
+    (package / "metadata.json").write_text(json.dumps({
+        "id": "fp32", "kind": "fp32", "model_id": "example/fp32",
+        "display_name": "FP32 reference", "artifact_bytes": 123,
+    }))
+    manager = ModelManager(deploy_root=tmp_path, device="cpu")
+    assert manager.public_metadata("fp32")["artifact_available"] is False
+    (package / "model.safetensors").write_bytes(b"weights")
+    manager = ModelManager(deploy_root=tmp_path, device="cpu")
+    assert manager.public_metadata("fp32")["artifact_available"] is True

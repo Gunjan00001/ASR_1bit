@@ -73,3 +73,47 @@ Runtime details (every request, decode fallback, error with traceback) are writt
 - **Deployment note:** no manual FFmpeg setup is required for M4A/AAC anymore;
   `scripts/setup_windows_ffmpeg.ps1` is only needed if you additionally want
   `torchcodec` (e.g. `datasets` audio streaming without `ONEBIT_AUDIO_DECODER=soundfile`).
+
+
+## 2026-12-19 05:22 — clean-clone / clean-install verification of the real-world fix
+
+- **Environment:** fresh shallow clone of release tag `v2.1.0` (all six LFS
+  weights + word LM present with verified sizes), no pre-existing `.venv`, no
+  `torchcodec`, no system `ffmpeg`/`ffprobe` on PATH. Launcher invoked with
+  Python 3.13 (`PYTHON=$HOME/miniconda3/bin/python ./start.sh --host 127.0.0.1
+  --port 7869 --device cpu`); the login node's default `python3` is 3.8 and was
+  correctly rejected with the clear "Python >= 3.11 is required" message.
+- **Fresh install:** `start.py` created `.venv`, installed `.[serve]` from the
+  clone (`av 19.1.0`, `soundfile 0.14.0`, `torch 2.16.0+cu132`,
+  `fastapi 0.168.3`, `onebit-asr 2.1.0`) and started the server. `import
+  torchcodec` raised `ModuleNotFoundError` — proving decoding used the bundled
+  PyAV fallback, not torchcodec/system FFmpeg.
+- **Additional bug found while testing PyAV:** packed/interleaved frames
+  (e.g. PCM WAV/FLAC via PyAV) arrive as `[1, samples * channels]` rather than
+  `[channels, samples]`; the first implementation could turn stereo into double
+  length mono. Fixed by reshaping packed frames using the frame channel count,
+  and handling unsigned `u8` PCM centering/scale. Covered by
+  `tests/test_serving.py::test_pyav_direct_packed_stereo_and_unsigned`.
+- **Live checks (final code, clean install, CPU):**
+  - `GET /app` -> HTTP 200 (17,064 bytes); `GET /api/version` -> `2.1.0`.
+  - `POST /api/transcribe` on real 48 kHz stereo AAC/M4A (`Recording.m4a`,
+    43,088 B, 2.595 s) -> HTTP 200, transcript
+    `ive decided to enlist in the army` (exact reference). Same exact
+    transcript for the same speech transcoded to WebM/Opus, MP3, and FLAC.
+  - Corrupt `.m4a` -> HTTP 400 with combined soundfile/torchcodec/pyav reasons.
+  - `logs/app.log` records request metadata, `Decoded with pyav fallback after
+    soundfile error: ... Format not recognised`, successful transcript, and
+    the failure traceback for corrupt input.
+  - `/app` model list shows all six packaged profiles available; the external
+    FP32 reference is now reported unavailable unless a local checkpoint is
+    present (no accidental 2.37 GB Hugging Face download from the UI).
+- **Cross-platform launcher:** `start.py` works on Linux/macOS/Windows and
+  repairs missing `serve` imports in an existing `.venv`; `start.ps1` provides
+  a PowerShell entry point using the Windows `py -3` launcher. It only fetches
+  weights when no usable profile is present, so `--minimal` installs are not
+  silently expanded. Tests for port parsing, pointer-file detection, help and
+  PowerShell script presence are in `tests/test_launcher.py`.
+- **Test suite:** `pytest tests/ -q` -> **275 passed**; new coverage includes
+  M4A/AAC upload bytes, packed/unsigned PyAV frames, common upload formats
+  (M4A/MP4/ALAC/3GP/WebM/Opus/MP3/FLAC/OGG), launcher helpers, and FP32
+  availability gating.

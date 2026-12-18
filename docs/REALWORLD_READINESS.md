@@ -27,8 +27,9 @@ far-field/noisy robustness are met.
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49% (recommended); word-LSTM neural LM dev-256 2.31% vs greedy 2.46%, full test-clean 2.577% vs greedy 2.585% (does not beat trigram) | pass (opt-in, trigram recommended) |
 | accuracy (robust profile) | full test-clean final = offline | v1 `ffn2bit_robust` 2.73% / 0.78% CER; `ffn2bit_robust_v2` 2.43% / 0.68% CER; **`ffn2bit_robust_v3` 2.423% / 0.670% CER** (streaming two-pass on all 2,620; final==offline); robust Strategy A fast full test-clean 2.80% / 0.78% | **pass** |
-| distribution | fresh checkout -> weights -> run | release `v2.1.0` assets fetched + SHA verified; added `ffn2bit_robust_v2/v3_model_packed.safetensors`, `strategy_a_robust_model_packed.safetensors`, optional `word_lstm_lm_460h.pt` (`--lm`); local install script; `/api/version` | **pass** |
-| CI | tests + lint on push | 263 tests locally; CI green (pytest + ruff) | **pass** |
+| distribution | fresh checkout -> weights -> run | release `v2.1.0` assets fetched + SHA verified (all six packed weights + optional word-LSTM LM) and also in Git LFS; **fresh shallow clone + no `.venv` verified**: `./start.sh` (or Windows `start.ps1`/`start.py`) creates `.venv`, installs `.[serve]`, verifies weights and launches; `--minimal` respected | **pass** |
+| CI | tests + lint on push | 275 tests locally; CI green on push (pytest + ruff) | **pass** |
+| real-world audio uploads | M4A/AAC on a clean install without torchcodec/system FFmpeg | fresh clone `v2.1.0`: M4A/AAC, WebM/Opus, MP3, FLAC all exact transcript (`ive decided to enlist in the army`); corrupt M4A -> logged 400; packed stereo/unsigned pyav frames tested | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | **pass**: image builds with rootless podman (2.82 GB, all 16 steps); full container smoke passed on this login node with static **crun 1.32** and models on local disk (`/` xfs): `/api/health` 200, `/app` 200, `/api/version`, `/api/models`, and `POST /api/transcribe` 200 with mounted `ffn2bit` packed weights. Default `runc` stalls on kernel 4.18 and beegfs bind mounts hang under crun; use crun + local-disk weights on this login node, normal docker/podman elsewhere |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
 | capacity | >=4 concurrent real-time streams per A100 | n=4 batched: wall 5.4 s for 5 s audio, finalize p95 0.39 s, 0 errors | **pass** |
@@ -43,16 +44,23 @@ far-field/noisy robustness are met.
 | robustness (`ffn2bit_robust_v3`, streaming dev-256) | same gates + clean <=2.60% | clean **2.345% pass**; white10 5.402% (2.30x), babble10 7.920% (3.38x), white5 9.919% (4.23x), babble5 21.223% (9.05x), reverb03 4.133% (1.76x), telephone 2.441% (+0.096 pp pass) | **fail (gates not met; improved)** |
 | robust Strategy A (`strategy_a_robust`, authoritative streaming dev-256) | available variant, telephone gate | clean 2.94%; white10 7.63% (2.59x), white5 16.01% (5.44x), babble10 11.19% (3.80x), babble5 34.01% (11.56x), reverb03 5.59% (1.90x), telephone 3.31% (+0.37 pp pass); full test-clean fast 2.80% | **measured; noise/clean gates fail** |
 | security/ops | opt-in auth, limits, metrics, timeouts | `ONEBIT_API_KEY`, `ONEBIT_MAX_STREAMS`, idle timeout, frame limit, `/metrics`, `auto_segment` | **pass** |
-| test suite | all green | **263 passed** | **pass** |
+| test suite | all green | **275 passed** | **pass** |
 
 ## What was added in the hardening pass
 
-- **P1 packaging/distribution:** GitHub release `v2.1.0` with both weight assets
-  (1.13 GB + 0.99 GB, under the 2 GiB asset limit), `scripts/fetch_models.py`
-  (download + SHA-256 verify; verified end-to-end from the real URLs),
-  `scripts/install_local.sh`, `serve` extra, `deploy/Dockerfile`,
-  `deploy/compose.yaml`, `deploy/onebit-asr.service`, `deploy/local_service.md`,
-  `/api/version`, GitHub Actions CI (`pytest` + scoped `ruff`).
+- **P1 packaging/distribution:** GitHub release `v2.1.0` with all six packed
+  weight assets (four × 1.13 GB + two × 0.99 GB) and optional `word_lstm_lm_460h.pt`
+  (76.7 MB), plus Git LFS; `scripts/fetch_models.py` (download + SHA-256 verify),
+  `scripts/install_local.sh`, cross-platform `start.py` / `start.ps1` / `start.sh`,
+  `serve` extra, `deploy/Dockerfile`, `deploy/compose.yaml`,
+  `deploy/onebit-asr.service`, `deploy/local_service.md`, `/api/version`, GitHub
+  Actions CI (`pytest` + scoped `ruff`).
+- **Real-world audio fix (2026-12-19):** M4A/AAC and voice-recorder/browser
+  formats decode via bundled-FFmpeg PyAV (`av>=12`) after the `soundfile` fast
+  path (optional `torchcodec` fallback preserved); requests/decode fallbacks/
+  errors logged to `logs/app.log`; `ERRORS.md` tracks incidents. PyAV packed and
+  unsigned integer frame handling was fixed and regression-tested; FP32 is only
+  advertised when a local checkpoint exists.
 - **P2 robustness:** `scripts/robustness_eval.py` (9 conditions x 2 models,
   deterministic synthesis, paired bootstrap, leakage-guarded babble bank) and
   `docs/ROBUSTNESS.md`; noise/reverb-augmented fine-tune (`WaveformAugmenter`,

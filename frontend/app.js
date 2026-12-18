@@ -145,7 +145,9 @@ async function loadModels() {
       ...state.models.map((m) => {
         const option = document.createElement("option");
         option.value = m.id;
-        option.textContent = m.display_name;
+        option.disabled = m.artifact_available === false;
+        option.textContent = m.display_name +
+          (option.disabled ? " (weights not installed)" : "");
         return option;
       })
     );

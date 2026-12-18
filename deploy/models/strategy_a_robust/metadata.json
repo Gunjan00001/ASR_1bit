@@ -8,7 +8,7 @@
   "artifact_sha256": "fc78be1436173ae2bd71f1220d6d2281bc4666741d1031bc29a3945f939def94",
   "full_test_wer": 0.02797854534388314,
   "dev_wer": 0.029411764705882353,
-  "dev_wer_note": "2-bit attention+FFN robust fine-tune (3000 steps from attn_2bit_on_2bitffn_A_full, lr 1e-5 cosine, raw K=8 train babble + white + reverb + telephone aug); dev-256 robustness matrix in results/fast_robustness_dev_strategy_a_robust.json; full test-clean 2.80% / 0.78% CER (fast batched offline)",
+  "dev_wer_note": "Authoritative streaming dev-256 (job 20611): clean 2.941, white10 7.632, white5 16.013, babble10 11.188, babble5 34.006, babble0 77.701, reverb03 5.594, reverb06 13.206, telephone 3.306 (+0.365 pp; telephone gate passes). Full test-clean streaming? fast batched 2.80% / 0.78% CER.",
   "quantization": {
     "bits": 2,
     "scale": "per_tensor_mean_abs",

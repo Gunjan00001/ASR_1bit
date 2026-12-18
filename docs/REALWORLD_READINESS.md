@@ -39,7 +39,7 @@ or general far-field/noisy robustness are met.
 | robustness (clean model) | 10 dB <=1.5x clean, 5 dB <=2x clean, reverb03 <=1.5x | white10 4.6x, babble10 7.4x, babble5 21x, reverb03 2.35x | **fail** |
 | robustness (fine-tuned v1) | same gates + clean <=2.60% | clean 2.63%, white10 3.0x, babble10 2.9x, reverb03 2.18x | **fail** |
 | robustness (`ffn2bit_robust_v2`, authoritative streaming dev-256) | same gates + clean <=2.60% | clean **2.364% pass**; white10 5.575% (2.36x), babble10 7.978% (3.37x), white5 9.996% (4.23x), babble5 21.684% (9.17x), reverb03 4.306% (1.82x), telephone 2.499% (+0.135 pp pass) | **fail (large gains, noise gates still not met)** |
-| robust Strategy A (`strategy_a_robust`, fast dev-256) | available variant, telephone gate | clean 2.94%; white10 7.55%, white5 16.01%, babble10 11.34%, babble5 34.60%, reverb03 5.65%, telephone 3.36% (+0.42 pp pass); full test-clean 2.80% | **measured; noise/clean gates fail** |
+| robust Strategy A (`strategy_a_robust`, authoritative streaming dev-256) | available variant, telephone gate | clean 2.94%; white10 7.63% (2.59x), white5 16.01% (5.44x), babble10 11.19% (3.80x), babble5 34.01% (11.56x), reverb03 5.59% (1.90x), telephone 3.31% (+0.37 pp pass); full test-clean fast 2.80% | **measured; noise/clean gates fail** |
 | security/ops | opt-in auth, limits, metrics, timeouts | `ONEBIT_API_KEY`, `ONEBIT_MAX_STREAMS`, idle timeout, frame limit, `/metrics`, `auto_segment` | **pass** |
 | test suite | all green | **263 passed** | **pass** |
 
@@ -87,7 +87,7 @@ or general far-field/noisy robustness are met.
 | container smoke | static crun 1.32, local-disk models, CPU: health/app/version/models 200, transcribe 200 (ffn2bit packed) | `logs` container run log (this pass) |
 | neural LM rescoring | dev-256 2.307% vs greedy 2.461%; full test-clean 2.577% vs greedy 2.585% (trigram 2.492%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`, `results/lm_rescore_ffn2bit_testclean_neural_lstm.json` |
 | robust v2 large-data (streaming dev-256 + full test-clean) | clean 2.364, white10 5.575, white5 9.996, babble10 7.978, babble5 21.684, babble0 65.917, reverb03 4.306, reverb06 9.650, telephone 2.499; full test-clean streaming 2.43% / 0.68% CER == offline 2.43% (partial 11.50%, RTF 0.080) | `results/robustness_dev_robust_v2.json`, `results/stateful_gpu_testclean_robust_v2.json`, `docs/ROBUSTNESS.md` |
-| robust Strategy A (dev-256 fast) | clean 2.94, white10 7.55, white5 16.01, babble10 11.34, babble5 34.60, reverb03 5.65, telephone 3.36; full test-clean 2.80% | `results/fast_robustness_dev_strategy_a_robust.json`, `results/fast_testclean_strategy_a_robust.json` |
+| robust Strategy A (streaming dev-256) | clean 2.941, white10 7.632, white5 16.013, babble10 11.188, babble5 34.006, babble0 77.701, reverb03 5.594, reverb06 13.206, telephone 3.306; full test-clean fast 2.80% | `results/robustness_dev_strategy_a_robust.json`, `results/fast_testclean_strategy_a_robust.json` |
 | P3 block-causal fine-tune attempt | dev clean 4.13% chunkwise / 2.63% bidirectional (canonical 2.46); partial 7.54% vs 7.80% full-mode canonical; not promoted | `results/qat_ffn_2bit_causal.json`, `results/partial_qat_causal_full_dev256.json`, `docs/STREAMING_CONTEXT_SWEEP.md` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |
@@ -97,9 +97,10 @@ or general far-field/noisy robustness are met.
 1. **Strict robustness gates are still not met** even after the large-data
    `ffn2bit_robust_v2` continuation: clean and telephone pass, but white10 2.36x,
    babble10 3.37x, white5 4.23x, babble5 9.17x, reverb03 1.82x clean exceed the
-   1.5x/2x thresholds. Robust Strategy A now exists (huge relative gains over
-   canonical A, telephone gate passes, clean +0.21 pp dev / +0.06 pp full
-   test-clean) but clean and noise gates fail too. Meeting all strict gates
+   1.5x/2x thresholds. Robust Strategy A now exists (streaming dev clean 2.94%, telephone +0.37 pp
+   passes; huge relative gains over canonical A, but clean and noise gates
+   fail too: white10 2.59x, babble10 3.80x, white5 5.44x, babble5 11.56x,
+   reverb03 1.90x). Meeting all strict gates
    likely needs more data/steps (big2 40k, big_low 0–10 dB, big_gate 0/5/10 dB
    grids were launched) or a different model/teacher approach.
 2. **Batching** now covers concurrent sessions grouped by exact `(model_id,

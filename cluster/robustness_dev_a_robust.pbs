@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N robustness_Arob
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=32gb
+#PBS -l walltime=04:00:00
+#PBS -j oe
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+mkdir -p logs results
+LOG="logs/robustness_dev_strategy_a_robust.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+.venv/bin/python scripts/robustness_eval.py --model strategy_a_robust \
+  --split dev --n 256 --seed 42 --device cuda --cache-weights \
+  --conditions clean,white10,white5,babble10,babble5,babble0,reverb03,reverb06,telephone8k \
+  --out results/robustness_dev_strategy_a_robust.json
+echo "exit $?"

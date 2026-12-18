@@ -387,10 +387,13 @@ Reading:
   conditions and are not promoted (artifacts in `results/fast_robustness_dev_soup_*`).
 - Robust **Strategy A** (`strategy_a_robust`) was also produced: 3000 steps
   lr 1e-5 from `attn_2bit_on_2bitffn_A_full`, raw K=8 babble + telephone
-  augmentation. Dev-256 baseline A → robust A: clean 2.73 → 2.94, white10
-  14.71 → 7.55, white5 35.12 → 16.01, babble10 32.60 → 11.34, babble5 71.36 →
-  34.60, reverb03 7.48 → 5.65, reverb06 31.81 → 13.32, telephone 4.23 → 3.36
-  (+0.42 pp delta, passes the telephone gate). Full test-clean clean 2.80%
+  augmentation. Dev-256 baseline A → robust A (fast, then authoritative streaming in
+  parentheses): clean 2.73 → 2.94, white10 14.71 → 7.55 (7.63), white5 35.12 →
+  16.01 (16.01), babble10 32.60 → 11.34 (11.19), babble5 71.36 → 34.60 (34.01),
+  reverb03 7.48 → 5.65 (5.59), reverb06 31.81 → 13.32 (13.21), telephone 4.23 →
+  3.36 (3.31; +0.365 pp delta, passes the telephone gate). Ratios vs clean:
+  white10 2.59x, babble10 3.80x, white5 5.44x, babble5 11.56x, reverb03 1.90x —
+  clean and noise gates fail. Artifact: `results/robustness_dev_strategy_a_robust.json`. Full test-clean clean 2.80%
   (+0.06 pp vs A 2.74%). Packed/verified (989,716,588 B, SHA-256
   `fc78be1436173ae2bd71f1220d6d2281bc4666741d1031bc29a3945f939def94`).
 

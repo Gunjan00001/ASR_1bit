@@ -67,8 +67,8 @@ Serving additions (all opt-in except the neural VAD default and batching):
   CER, white10 5.58%, white5 10.0%, babble10 7.98%, babble5 21.7%, reverb03
   4.31%, reverb06 9.65%, telephone 2.50% — roughly halves white/reverb error vs
   v1 and beats canonical clean accuracy, but strict noise gates still fail.
-  `strategy_a_robust` (sub-1 GB) adds a robust A profile (full test-clean 2.80%,
-  telephone 3.36%, telephone gate passes). See
+  `strategy_a_robust` (sub-1 GB) adds a robust A profile (full test-clean fast
+  2.80%, telephone 3.31%, telephone gate passes). See
   [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).
 
 In the research demo, select a selected model, click **Start recording**,

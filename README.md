@@ -6,7 +6,7 @@ Requires Python ≥3.11 and [Git LFS](https://git-lfs.com/) if you want the weig
 delivered by Git. All six deployable weight packs (~6.5 GB) and the optional
 word-LSTM rescoring checkpoint (~76 MB) are stored in Git LFS under
 `deploy/models/*/model_packed.safetensors` and `artifacts/lm/*.pt`; the same
-files are also mirrored as GitHub release `v2.0.0` assets, so either path works.
+files are also mirrored as GitHub release `v2.1.0` assets, so either path works.
 
 ```bash
 git lfs install
@@ -45,7 +45,7 @@ Model IDs on `/ws/stream` and `/api/transcribe`:
 The `/app` page picks up every profile automatically. All weights are verified
 by SHA-256 against each package's `SHA256SUMS`; clone with Git LFS gets them
 via `git-lfs`, or `scripts/fetch_models.py` downloads missing files from the
-`v2.0.0` release. See `docs/ROBUSTNESS.md` for the full robustness matrix and
+`v2.1.0` release. See `docs/ROBUSTNESS.md` for the full robustness matrix and
 known gate failures (strict 5 dB/10 dB noise gates are **not** all met).
 
 ## Final research status (2026-11-01)
@@ -464,7 +464,9 @@ torchcodec==0.16.0
 
 `torchcodec` is required for `datasets` audio decoding and needs FFmpeg
 **shared** libraries on Windows — run `scripts/setup_windows_ffmpeg.ps1` once
-after creating `.venv` (see §28).
+after creating `.venv` (see §28). File uploads do **not** need torchcodec or
+system FFmpeg: the `serve` extra installs PyAV (`av`, bundled FFmpeg) which
+decodes M4A/AAC/MP4/3GP/WebM/WMA automatically after the `soundfile` fast path.
 
 ## 7. Phases 0–3 accomplishments
 
@@ -1086,7 +1088,7 @@ python -m venv .venv
 pip install -r requirements.txt
 pip install -e .
 .venv\Scripts\python.exe scripts\check_env.py          # Phase 0 -> PASS
-.\scripts\setup_windows_ffmpeg.ps1                     # Windows audio decoding
+.\scripts\setup_windows_ffmpeg.ps1                     # optional: torchcodec/FFmpeg for datasets (uploads use bundled PyAV)
 .venv\Scripts\python.exe -m pytest tests/ -q           # 146 passed
 .venv\Scripts\python.exe scripts\inspect_model.py      # Phase 1 (read-only)
 .venv\Scripts\python.exe scripts\infer.py --demo       # Phase 2 smoke test

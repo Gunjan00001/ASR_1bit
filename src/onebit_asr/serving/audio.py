@@ -15,7 +15,10 @@ SAMPLE_RATE = 16_000
 MAX_FILE_BYTES = 30 * 1024 * 1024
 MAX_DURATION_S = 120.0
 MIN_DURATION_S = 0.20
-SUPPORTED_SUFFIXES = {".wav", ".flac", ".ogg", ".oga", ".mp3", ".m4a"}
+SUPPORTED_SUFFIXES = {
+    ".wav", ".flac", ".ogg", ".oga", ".opus", ".mp3",
+    ".m4a", ".m4b", ".mp4", ".aac", ".3gp", ".webm", ".wma",
+}
 
 logger = logging.getLogger(__name__)
 
@@ -25,7 +28,7 @@ class AudioValidationError(ValueError):
 
 
 def _decode_torchcodec(source: str | Path | bytes) -> tuple[np.ndarray, int]:
-    """Decode containers libsndfile cannot read (e.g. M4A/AAC) via FFmpeg."""
+    """Decode containers libsndfile cannot read (e.g. M4A/AAC) via torchcodec."""
     from torchcodec.decoders import AudioDecoder
 
     decoder = AudioDecoder(source)
@@ -35,6 +38,50 @@ def _decode_torchcodec(source: str | Path | bytes) -> tuple[np.ndarray, int]:
         data = data[:, None]
     audio = np.ascontiguousarray(np.asarray(data.T, dtype=np.float32))
     return audio, int(samples.sample_rate)
+
+
+def _decode_pyav(source: str | Path | bytes) -> tuple[np.ndarray, int]:
+    """FFmpeg fallback via PyAV (wheels bundle their FFmpeg libraries).
+
+    Handles M4A/AAC and other phone/browser recordings without requiring system
+    FFmpeg shared DLLs or torchcodec. Returns ``[samples, channels]`` float32.
+    """
+    import av
+
+    handle = (
+        av.open(str(source))
+        if isinstance(source, Path)
+        else av.open(io.BytesIO(source))
+    )
+    try:
+        if not handle.streams.audio:
+            raise ValueError("no audio stream in container")
+        stream = handle.streams.audio[0]
+        sample_rate = int(stream.codec_context.sample_rate or 0)
+        parts: list[np.ndarray] = []
+        for frame in handle.decode(stream):
+            arr = frame.to_ndarray()
+            if arr.ndim == 1:
+                arr = arr[None, :]
+            if arr.dtype.kind in "iu":
+                info = np.iinfo(arr.dtype)
+                scale = float(max(abs(info.min), info.max))
+                arr = arr.astype(np.float32) / scale
+            else:
+                arr = arr.astype(np.float32, copy=False)
+            parts.append(arr.T)  # [samples, channels]
+            if not sample_rate:
+                sample_rate = int(frame.sample_rate or 0)
+        if not parts:
+            raise ValueError("no audio frames decoded")
+        audio = np.ascontiguousarray(np.concatenate(parts, axis=0), dtype=np.float32)
+        if audio.ndim == 1:
+            audio = audio[:, None]
+        if not sample_rate:
+            raise ValueError("could not determine sample rate")
+        return audio, sample_rate
+    finally:
+        handle.close()
 
 
 def _decode(path_or_bytes: str | Path | bytes) -> tuple[np.ndarray, int]:
@@ -51,7 +98,7 @@ def _decode(path_or_bytes: str | Path | bytes) -> tuple[np.ndarray, int]:
         if suffix not in SUPPORTED_SUFFIXES:
             raise AudioValidationError(
                 f"Unsupported extension {suffix or '(none)'}. "
-                "Use WAV, FLAC, OGG, MP3, or M4A (M4A/AAC requires FFmpeg)."
+                "Use WAV, FLAC, OGG/Opus, MP3, M4A/MP4/AAC, WebM, 3GP, or WMA."
             )
         source: str | Path | bytes = path
     else:
@@ -66,17 +113,32 @@ def _decode(path_or_bytes: str | Path | bytes) -> tuple[np.ndarray, int]:
         else:
             audio, sr = sf.read(io.BytesIO(source), dtype="float32",
                                 always_2d=True)
-    except Exception as sf_exc:  # noqa: BLE001 - try FFmpeg fallback
-        try:
-            audio, sr = _decode_torchcodec(source)
-        except Exception as tc_exc:  # noqa: BLE001 - surface codec details to the UI
-            logger.exception("Audio decode failed with soundfile and torchcodec")
+    except Exception as sf_exc:
+        errors = [f"soundfile: {sf_exc}"]
+        decoded: tuple[np.ndarray, int] | None = None
+        for name, decoder in (
+            ("torchcodec", _decode_torchcodec),
+            ("pyav", _decode_pyav),
+        ):
+            try:
+                decoded = decoder(source)
+            except Exception as fallback_exc:  # noqa: BLE001
+                errors.append(f"{name}: {fallback_exc}")
+                continue
+            logger.warning(
+                "Decoded with %s fallback after soundfile error: %s",
+                name, sf_exc,
+            )
+            break
+        if decoded is None:
+            logger.exception(
+                "Audio decode failed with all decoders; source=%s",
+                "path" if isinstance(source, Path) else "upload",
+            )
             raise AudioValidationError(
-                f"Could not decode audio: {sf_exc} (fallback decoder: {tc_exc})"
-            ) from tc_exc
-        logger.warning(
-            "Decoded with torchcodec fallback after soundfile error: %s", sf_exc
-        )
+                "Could not decode audio: " + "; ".join(errors)
+            )
+        audio, sr = decoded
     if audio.size == 0:
         raise AudioValidationError("The audio file is empty.")
     return np.asarray(audio, dtype=np.float32), int(sr)

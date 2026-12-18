@@ -12,7 +12,7 @@ Usage::
     python scripts/fetch_models.py                  # ffn2bit + strategy_a
     python scripts/fetch_models.py --all            # all six profiles + word LM
     python scripts/fetch_models.py --models ffn2bit_robust_v3
-    python scripts/fetch_models.py --release v2.0.0
+    python scripts/fetch_models.py --release v2.1.0
     python scripts/fetch_models.py --dest /opt/onebit/models
 
 The same six packed weights and the optional word-LSTM checkpoint are also
@@ -33,7 +33,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_REPO = "Gunjan00001/ASR_1bit"
-DEFAULT_RELEASE = "v2.0.0"
+DEFAULT_RELEASE = "v2.1.0"
 ASSET_FILE = "model_packed.safetensors"
 # model id -> release asset name
 RELEASE_ASSETS = {

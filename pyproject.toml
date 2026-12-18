@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "onebit-asr"
-version = "2.0.0"
+version = "2.1.0"
 description = "One-bit Wav2Vec2-Conformer ASR experiments"
 requires-python = ">=3.11"
 
@@ -18,6 +18,7 @@ demo = [
   "websockets>=12,<16",
   "python-multipart>=0.0.9",
   "soundfile>=0.12",
+  "av>=12",
   "torchaudio>=2.0",
   "jiwer>=3.0",
 ]
@@ -27,6 +28,7 @@ serve = [
   "transformers>=4.45,<5",
   "datasets>=3.0",
   "soundfile>=0.12",
+  "av>=12",
   "fastapi>=0.115",
   "uvicorn>=0.30",
   "websockets>=12,<16",

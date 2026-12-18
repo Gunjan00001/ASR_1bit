@@ -123,8 +123,8 @@ silently substitutes a different model.
 
 - `GET /api/models`
 - `GET /api/health`, `GET /api/status`
-- `POST /api/transcribe` (optional file check; WAV/FLAC/OGG/MP3; M4A/AAC is
-  decoded via the torchcodec + FFmpeg fallback when installed)
+- `POST /api/transcribe` (WAV/FLAC/OGG/Opus/MP3/M4A/M4B/MP4/AAC/3GP/WebM/WMA;
+  M4A/AAC decodes via the PyAV `av` fallback installed with `serve`)
 - `POST /api/metrics`
 - `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1`
 
@@ -200,11 +200,10 @@ with tracebacks too. Documented incidents are kept in
   the backend will not substitute another model.
 - **Very slow live updates:** CPU fallback; packed weights expand to FP32. CUDA
   helps but measured RTF is still 1.02–1.23 on an A100, so it is not real-time.
-- **M4A file rejected:** the soundfile path cannot read M4A/AAC; ensure
-  `torchcodec` and FFmpeg shared DLLs are installed
-  (`scripts/setup_windows_ffmpeg.ps1` on Windows) so the fallback decoder can
-  handle it, otherwise convert to WAV/FLAC/OGG/MP3. Check `logs/app.log` for
-  the underlying decoder error.
+- **M4A file rejected:** the soundfile path cannot read M4A/AAC, but PyAV
+  (`av`, in the `serve` extra) bundles FFmpeg and decodes it automatically.
+  Ensure `pip install -e ".[serve]"` completed; check `logs/app.log` for the
+  soundfile/torchcodec/pyav reasons, or convert to WAV/FLAC/OGG/MP3.
 - **Final text differs from provisional:** expected; the incremental decoder
   commits only delimited words and flushes the final word at stop.
 - **LFS download fails:** the selected pair is ~2.12 GB, above GitHub's free 1 GB

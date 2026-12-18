@@ -1,6 +1,6 @@
 # Real-world readiness report — One-Bit ASR streaming service
 
-**Date:** 2026-12-18/19 · **Branch:** `main` · **Release:** `v2.0.0` (weight assets: `ffn2bit`, `strategy_a`, `ffn2bit_robust`; new profiles `ffn2bit_robust_v2`, `strategy_a_robust`; optional word-LSTM LM).
+**Date:** 2026-12-18/19 · **Branch:** `main` · **Release:** `v2.1.0` (weight assets: `ffn2bit`, `strategy_a`, `ffn2bit_robust`; new profiles `ffn2bit_robust_v2`, `strategy_a_robust`; optional word-LSTM LM).
 
 ## Verdict in one paragraph
 
@@ -27,7 +27,7 @@ far-field/noisy robustness are met.
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49% (recommended); word-LSTM neural LM dev-256 2.31% vs greedy 2.46%, full test-clean 2.577% vs greedy 2.585% (does not beat trigram) | pass (opt-in, trigram recommended) |
 | accuracy (robust profile) | full test-clean final = offline | v1 `ffn2bit_robust` 2.73% / 0.78% CER; `ffn2bit_robust_v2` 2.43% / 0.68% CER; **`ffn2bit_robust_v3` 2.423% / 0.670% CER** (streaming two-pass on all 2,620; final==offline); robust Strategy A fast full test-clean 2.80% / 0.78% | **pass** |
-| distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified; added `ffn2bit_robust_v2/v3_model_packed.safetensors`, `strategy_a_robust_model_packed.safetensors`, optional `word_lstm_lm_460h.pt` (`--lm`); local install script; `/api/version` | **pass** |
+| distribution | fresh checkout -> weights -> run | release `v2.1.0` assets fetched + SHA verified; added `ffn2bit_robust_v2/v3_model_packed.safetensors`, `strategy_a_robust_model_packed.safetensors`, optional `word_lstm_lm_460h.pt` (`--lm`); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 263 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | **pass**: image builds with rootless podman (2.82 GB, all 16 steps); full container smoke passed on this login node with static **crun 1.32** and models on local disk (`/` xfs): `/api/health` 200, `/app` 200, `/api/version`, `/api/models`, and `POST /api/transcribe` 200 with mounted `ffn2bit` packed weights. Default `runc` stalls on kernel 4.18 and beegfs bind mounts hang under crun; use crun + local-disk weights on this login node, normal docker/podman elsewhere |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
@@ -47,7 +47,7 @@ far-field/noisy robustness are met.
 
 ## What was added in the hardening pass
 
-- **P1 packaging/distribution:** GitHub release `v2.0.0` with both weight assets
+- **P1 packaging/distribution:** GitHub release `v2.1.0` with both weight assets
   (1.13 GB + 0.99 GB, under the 2 GiB asset limit), `scripts/fetch_models.py`
   (download + SHA-256 verify; verified end-to-end from the real URLs),
   `scripts/install_local.sh`, `serve` extra, `deploy/Dockerfile`,
@@ -143,7 +143,7 @@ far-field/noisy robustness are met.
 ```bash
 git clone https://github.com/Gunjan00001/ASR_1bit.git /opt/onebit-asr
 cd /opt/onebit-asr
-scripts/install_local.sh                 # venv + deps + fetch/verify v2.0.0 weights
+scripts/install_local.sh                 # venv + deps + fetch/verify v2.1.0 weights
 .venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
 curl -s http://127.0.0.1:7860/api/health
 curl -s http://127.0.0.1:7860/api/version

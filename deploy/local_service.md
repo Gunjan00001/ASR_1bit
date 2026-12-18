@@ -18,13 +18,13 @@ scripts/install_local.sh --no-models  # skip weight download for now
 Weights are stored in **Git LFS** at `deploy/models/<id>/model_packed.safetensors`
 (and `artifacts/lm/word_lstm_lm_460h.pt`), so a clone made with Git LFS already
 has every profile. If the clone omitted LFS objects, `install_local.sh` (or
-`python scripts/fetch_models.py --all`) downloads them from the `v2.0.0` release
+`python scripts/fetch_models.py --all`) downloads them from the `v2.1.0` release
 and verifies every SHA-256. After the first install, use `./start.sh` to start
 the server; it creates `.venv`/fetches missing weights if needed.
 
 `install_local.sh` requires Python >= 3.11 (3.12/3.13 tested), then
 `.venv/bin/python scripts/fetch_models.py` downloads the two packed weight
-assets from the GitHub release (`v2.0.0`) and verifies the SHA-256 from
+assets from the GitHub release (`v2.1.0`) and verifies the SHA-256 from
 `deploy/models/<id>/SHA256SUMS`.
 
 Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
@@ -46,8 +46,9 @@ Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
 - Runtime logs (requests, decode fallback warnings, transcripts, errors with
   tracebacks, and Uvicorn output) are written to `logs/app.log`. Documented
   incidents are in [`../ERRORS.md`](../ERRORS.md).
-- File uploads: WAV, FLAC, OGG/oga, MP3, and M4A. M4A/AAC needs `torchcodec`
-  plus FFmpeg shared DLLs in the venv for the fallback decoder.
+- File uploads: WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC, 3GP, WebM, WMA.
+  M4A/AAC uses the PyAV (`av`) fallback installed with the `serve` extra
+  (bundled FFmpeg); torchcodec/system FFmpeg are optional extras.
 
 Checks:
 
@@ -133,11 +134,11 @@ under **Options**.
 - **`model_packed.safetensors` missing** → run `scripts/fetch_models.py`; the
   manager falls back to `checkpoints/` when present locally.
 - **`torchcodec` ImportError on audio load** → `ONEBIT_AUDIO_DECODER=soundfile`
-  for dataset loading; for serving uploads install the FFmpeg shared DLLs
-  (`scripts/setup_windows_ffmpeg.ps1` on Windows) so M4A/AAC can decode.
-- **M4A/AAC upload fails to decode** → install `torchcodec` and FFmpeg shared
-  DLLs, then check `logs/app.log` for the soundfile and torchcodec errors;
-  otherwise convert to WAV/FLAC/OGG/MP3.
+  for dataset loading; serving uploads no longer need torchcodec (the `av`
+  PyAV fallback is installed with `serve` and bundles FFmpeg).
+- **M4A/AAC upload fails to decode** → ensure `av` is installed
+  (`pip install -e ".[serve]"`); check `logs/app.log` for the
+  soundfile/torchcodec/pyav reasons, or convert to WAV/FLAC/OGG/MP3.
 - **CUDA not available inside a container** → install/configure the NVIDIA
   container toolkit and pass the GPU device; use `--device cpu` otherwise.
 - **`/api/models` shows fp32 unavailable** → fp32 reference weights are 2.37 GB
@@ -192,7 +193,7 @@ the same recipe to the 115-layer 2-bit A model (clean +0.21 pp dev / +0.06 pp
 full test-clean; telephone gate passes) while preserving canonical A.
 
 Fetch profiles with `python scripts/fetch_models.py --models ffn2bit,ffn2bit_robust_v3`
-(or `ffn2bit_robust_v2`, `strategy_a_robust`); assets in `v2.0.0`:
+(or `ffn2bit_robust_v2`, `strategy_a_robust`); assets in `v2.1.0`:
 `ffn2bit_robust_v3_model_packed.safetensors` (SHA-256 `137f82a3…0af6a`),
 `ffn2bit_robust_v2_model_packed.safetensors` (SHA-256 `d7d4ff73…d52d15b`),
 `strategy_a_robust_model_packed.safetensors` (SHA-256 `fc78be14…39def94`),

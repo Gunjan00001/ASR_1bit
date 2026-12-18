@@ -6,3 +6,4 @@ python-multipart>=0.0.9
 soundfile>=0.12
 torchaudio>=2.0
 jiwer>=3.0
+av>=12

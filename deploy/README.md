@@ -59,9 +59,11 @@ Both must answer before a browser session; `/api/models` lists `ffn2bit`,
 ### Runtime logs and errors
 
 `scripts/run_streaming_app.py` writes application and Uvicorn logs to
-`logs/app.log`. File uploads accept WAV, FLAC, OGG/oga, MP3, and M4A (M4A/AAC
-uses the torchcodec + FFmpeg fallback; install FFmpeg shared DLLs, e.g.
-`scripts/setup_windows_ffmpeg.ps1` on Windows). Transcription requests,
+`logs/app.log`. File uploads accept WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC,
+3GP, WebM, and WMA. M4A/AAC decodes on a fresh install via the bundled-FFmpeg
+PyAV (`av`) fallback; torchcodec + FFmpeg DLLs and
+`scripts/setup_windows_ffmpeg.ps1` are optional extras for datasets/torchcodec
+streaming. Transcription requests,
 decode fallback warnings, transcripts, and failures with tracebacks are logged
 there. Documented incidents live in [`../ERRORS.md`](../ERRORS.md).
 
@@ -76,7 +78,7 @@ curl -s http://127.0.0.1:7860/api/health
 curl -s http://127.0.0.1:7860/api/version
 ```
 
-Weights are published as GitHub **release assets** (`v2.0.0`) — the packed
+Weights are published as GitHub **release assets** (`v2.1.0`) — the packed
 artifacts are 1.13 GB and 0.99 GB, under GitHub's 2 GiB per-file limit.
 `scripts/fetch_models.py` downloads `ffn2bit_model_packed.safetensors` and
 `strategy_a_model_packed.safetensors`, verifies the SHA-256 against

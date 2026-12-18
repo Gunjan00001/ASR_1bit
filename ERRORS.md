@@ -37,3 +37,38 @@ Runtime details (every request, decode fallback, error with traceback) are writt
     warning, and the successful transcript.
 - **Deployment note:** M4A/AAC decoding needs `torchcodec` plus FFmpeg shared
   DLLs in the venv (`scripts/setup_windows_ffmpeg.ps1` on Windows).
+
+
+## 2026-12-19 04:49 — fresh-install M4A still failed (missing torchcodec/system FFmpeg)
+
+- **Environment:** clean Linux venv installed from `pip install -e ".[serve]"` (no
+  `torchcodec`, no system FFmpeg/`ffmpeg` binary). `tests/test_serving.py::test_decode_falls_back_to_torchcodec`
+  failed with `ModuleNotFoundError: No module named 'torchcodec'`; a real M4A
+  upload still returned HTTP 400 because the fallback introduced in `33fce40`
+  imported `torchcodec` unconditionally.
+- **Root cause:** `torchcodec` is not in the `serve` extra and requires external
+  FFmpeg shared libraries on some platforms. The first fix only worked where
+  the user's existing Windows venv already had both.
+- **Fix (fresh-clone path):**
+  - Added **PyAV** (`av`) as a second FFmpeg fallback in
+    `serving/audio.py` after `soundfile` → `torchcodec` → `pyav`. PyAV wheels
+    bundle FFmpeg libraries, so M4A/AAC decodes on a clean install without
+    `torchcodec` or system FFmpeg.
+  - Added `av>=12` to the `serve`/`demo` extras, `requirements-demo.txt`, and
+    `requirements.txt`.
+  - Expanded accepted suffixes and both upload pickers to WAV, FLAC, OGG/Opus,
+    MP3, M4A/M4B/MP4/AAC, 3GP, WebM, WMA.
+  - Every decoder failure is logged; a bad file now returns 400 with the
+    soundfile/torchcodec/pyav reason and is recorded in `logs/app.log`.
+- **Verification (2026-12-19 04:49, this machine, CPU):**
+  - `pytest tests/test_serving.py -q` → 13 passed (incl. real AAC/M4A paths: file
+    and upload bytes, 48 kHz stereo → 16 kHz mono; forced torchcodec-missing).
+  - Live `/api/transcribe` on a real 48 kHz stereo AAC/M4A of dev utterance
+    `1988-24833-0026` → HTTP 200 in 9.2 s:
+    `ive decided to enlist in the army` (exact reference); `logs/app.log`:
+    `Transcribed request ... Recording.m4a`, `Decoded with pyav fallback after
+    soundfile error`, `Transcribe ok ... transcript='ive decided to enlist in the army'`.
+  - Corrupt `.m4a` → HTTP 400, logged with soundfile/torchcodec/pyav reasons.
+- **Deployment note:** no manual FFmpeg setup is required for M4A/AAC anymore;
+  `scripts/setup_windows_ffmpeg.ps1` is only needed if you additionally want
+  `torchcodec` (e.g. `datasets` audio streaming without `ONEBIT_AUDIO_DECODER=soundfile`).

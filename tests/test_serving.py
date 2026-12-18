@@ -1,5 +1,3 @@
-import io
-import json
 from pathlib import Path
 
 import numpy as np
@@ -187,7 +185,7 @@ class FakeStatefulManager(FakeManager):
         return max(0, int(samples) // 320)
 
     def feat_frames(self, samples):
-        return max(0, int(round(samples / 320)))
+        return max(0, round(samples / 320))
 
     def logits_array(self, audio, model_id, sample_rate=16000, position_offset=0):
         import numpy as np
@@ -201,35 +199,34 @@ class FakeStatefulManager(FakeManager):
 
 def test_stateful_websocket_sequence_and_final():
     app = create_app(FakeStatefulManager())
-    with TestClient(app) as client:
-        with client.websocket_connect(
-            "/ws/stream?model_id=fake&streaming_version=stateful&seq_header=1"
-            "&current_s=0.2&left_s=0&right_s=0&vad=energy&partial_mode=full"
-        ) as ws:
-            assert ws.receive_json()["type"] == "status"
-            ready = ws.receive_json()
-            assert ready["type"] == "ready"
-            assert ready["config"]["mode"] == "stateful-bounded-context"
-            assert ready["config"]["vad"] == "energy"
-            assert ready["config"]["partial_mode"] == "full"
-            pcm = np.zeros(int(16000 * 0.2), dtype="<f4").tobytes()
-            ws.send_bytes((0).to_bytes(4, "little") + pcm)
-            seen = False
-            for _ in range(8):
-                event = ws.receive_json()
-                if event["type"] == "partial":
-                    seen = True
-                    break
-            assert seen
-            ws.send_json({"type": "stop", "reference": "a"})
-            for _ in range(8):
-                event = ws.receive_json()
-                if event["type"] == "final":
-                    assert event["mode"] == "stateful-bounded-context"
-                    assert event["metrics"]["wer"] == 0.0
-                    break
-            else:
-                raise AssertionError("stateful stream did not finalize")
+    with TestClient(app) as client, client.websocket_connect(
+        "/ws/stream?model_id=fake&streaming_version=stateful&seq_header=1"
+        "&current_s=0.2&left_s=0&right_s=0&vad=energy&partial_mode=full"
+    ) as ws:
+        assert ws.receive_json()["type"] == "status"
+        ready = ws.receive_json()
+        assert ready["type"] == "ready"
+        assert ready["config"]["mode"] == "stateful-bounded-context"
+        assert ready["config"]["vad"] == "energy"
+        assert ready["config"]["partial_mode"] == "full"
+        pcm = np.zeros(int(16000 * 0.2), dtype="<f4").tobytes()
+        ws.send_bytes((0).to_bytes(4, "little") + pcm)
+        seen = False
+        for _ in range(8):
+            event = ws.receive_json()
+            if event["type"] == "partial":
+                seen = True
+                break
+        assert seen
+        ws.send_json({"type": "stop", "reference": "a"})
+        for _ in range(8):
+            event = ws.receive_json()
+            if event["type"] == "final":
+                assert event["mode"] == "stateful-bounded-context"
+                assert event["metrics"]["wer"] == 0.0
+                break
+        else:
+            raise AssertionError("stateful stream did not finalize")
 
 
 def test_version_endpoint():
@@ -243,3 +240,52 @@ def test_version_endpoint():
         assert payload["current_s_default"] == 0.5
         assert payload["cache_weights_default"] is True
         assert "models" in payload
+
+
+def _write_m4a(path: Path, seconds: float = 1.0) -> None:
+    """Create a real AAC/M4A file (48 kHz stereo) via PyAV."""
+    import av
+
+    wav_path = path.with_suffix(".wav")
+    t = np.arange(int(seconds * 48000), dtype=np.float32) / 48000
+    stereo = np.stack([0.2 * np.sin(2 * np.pi * 440 * t)] * 2, axis=1)
+    sf.write(wav_path, stereo, 48000, subtype="PCM_16")
+    with av.open(str(wav_path)) as source, av.open(str(path), mode="w", format="ipod") as out:
+        stream = out.add_stream("aac", rate=48000)
+        stream.layout = "stereo"
+        for frame in source.decode(audio=0):
+            for packet in stream.encode(frame):
+                out.mux(packet)
+        for packet in stream.encode():
+            out.mux(packet)
+    wav_path.unlink()
+
+
+def test_prepare_m4a_aac_path_and_upload_bytes(tmp_path):
+    import pytest
+
+    pytest.importorskip("av")
+    path = tmp_path / "Recorder.m4a"
+    _write_m4a(path, seconds=1.0)
+    for source in (path, path.read_bytes()):
+        prepared = prepare_audio_file(source)
+        assert prepared["sample_rate"] == 16000
+        assert prepared["original_sample_rate"] == 48000
+        assert prepared["channels"] == 2
+        assert abs(prepared["duration_s"] - 1.0) < 0.05
+        assert np.isfinite(prepared["audio"]).all()
+
+
+def test_pyav_used_when_torchcodec_missing(tmp_path, monkeypatch):
+    import onebit_asr.serving.audio as audio_mod
+
+    path = tmp_path / "phone.m4a"
+    _write_m4a(path, seconds=1.0)
+
+    def no_torchcodec(*args, **kwargs):
+        raise ImportError("torchcodec unavailable")
+
+    monkeypatch.setattr(audio_mod, "_decode_torchcodec", no_torchcodec)
+    prepared = prepare_audio_file(path)
+    assert prepared["sample_rate"] == 16000
+    assert abs(prepared["duration_s"] - 1.0) < 0.05

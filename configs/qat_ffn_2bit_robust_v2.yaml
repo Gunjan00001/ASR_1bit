@@ -27,3 +27,4 @@ qat:
       telephone_rate: 8000
       babble_utterances: 256
       babble_mix_k: 8
+      babble_raw: true

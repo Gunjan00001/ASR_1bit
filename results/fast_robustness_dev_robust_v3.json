@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "phase": "fast robustness screening (offline batched; final-equivalent)",
+  "timestamp_utc": "2026-12-18T17:22:00.554732+00:00",
+  "split": "dev",
+  "n": 256,
+  "seed": 42,
+  "device": "cuda",
+  "model_ids": [
+    "ffn2bit_robust_v3"
+  ],
+  "conditions": [
+    "clean",
+    "white10",
+    "white5",
+    "babble10",
+    "babble5",
+    "babble0",
+    "reverb03",
+    "reverb06",
+    "telephone8k"
+  ],
+  "config": {
+    "batch_size": 8,
+    "cache_packed_weights": false,
+    "streaming_session": null,
+    "two_pass_finalize": true,
+    "decoder": "offline_batched_greedy",
+    "babble": {
+      "k": 8,
+      "pool_size": 32,
+      "source_split": "train.100",
+      "excludes_eval_ids": true,
+      "seed": 42
+    }
+  },
+  "models": {
+    "ffn2bit_robust_v3": {
+      "conditions": {
+        "clean": {
+          "n": 256,
+          "final_wer": 0.028450595924644367,
+          "final_cer": 0.007850480751917606,
+          "partial_wer": 0.028450595924644367,
+          "partial_cer": 0.007850480751917606,
+          "changed_final_vs_clean": 0,
+          "changed_partial_vs_clean": 0
+        },
+        "white10": {
+          "n": 256,
+          "final_wer": 0.0722798923490965,
+          "final_cer": 0.029097194713529475,
+          "partial_wer": 0.0722798923490965,
+          "partial_cer": 0.029097194713529475,
+          "changed_final_vs_clean": 134,
+          "changed_partial_vs_clean": 134
+        },
+        "white5": {
+          "n": 256,
+          "final_wer": 0.15897731641676277,
+          "final_cer": 0.07587597680867154,
+          "partial_wer": 0.15897731641676277,
+          "partial_cer": 0.07587597680867154,
+          "changed_final_vs_clean": 194,
+          "changed_partial_vs_clean": 194
+        },
+        "babble10": {
+          "n": 256,
+          "final_wer": 0.09284890426758939,
+          "final_cer": 0.045194281392920164,
+          "partial_wer": 0.09284890426758939,
+          "partial_cer": 0.045194281392920164,
+          "changed_final_vs_clean": 168,
+          "changed_partial_vs_clean": 168
+        },
+        "babble5": {
+          "n": 256,
+          "final_wer": 0.2777777777777778,
+          "final_cer": 0.15236414707047427,
+          "partial_wer": 0.2777777777777778,
+          "partial_cer": 0.15236414707047427,
+          "changed_final_vs_clean": 234,
+          "changed_partial_vs_clean": 234
+        },
+        "babble0": {
+          "n": 256,
+          "final_wer": 0.7429834678969627,
+          "final_cer": 0.4647268536857647,
+          "partial_wer": 0.7429834678969627,
+          "partial_cer": 0.4647268536857647,
+          "changed_final_vs_clean": 252,
+          "changed_partial_vs_clean": 252
+        },
+        "reverb03": {
+          "n": 256,
+          "final_wer": 0.05613225682429835,
+          "final_cer": 0.020994634304440204,
+          "partial_wer": 0.05613225682429835,
+          "partial_cer": 0.020994634304440204,
+          "changed_final_vs_clean": 123,
+          "changed_partial_vs_clean": 123
+        },
+        "reverb06": {
+          "n": 256,
+          "final_wer": 0.1432141484044598,
+          "final_cer": 0.06543267672584537,
+          "partial_wer": 0.1432141484044598,
+          "partial_cer": 0.06543267672584537,
+          "changed_final_vs_clean": 214,
+          "changed_partial_vs_clean": 214
+        },
+        "telephone8k": {
+          "n": 256,
+          "final_wer": 0.032103037293348714,
+          "final_cer": 0.009218913176563794,
+          "partial_wer": 0.032103037293348714,
+          "partial_cer": 0.009218913176563794,
+          "changed_final_vs_clean": 48,
+          "changed_partial_vs_clean": 48
+        }
+      }
+    }
+  },
+  "elapsed_s": 162.3
+}

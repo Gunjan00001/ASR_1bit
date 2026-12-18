@@ -25,7 +25,13 @@ jobs:
             src/onebit_asr/decoding/neural_lm.py \
             scripts/lm_rescore.py scripts/build_word_lm.py scripts/train_word_lm.py \
             src/onebit_asr/serving/vad.py src/onebit_asr/serving/batching.py \
+            src/onebit_asr/models/chunkwise.py src/onebit_asr/data/augment.py \
+            scripts/fast_robustness_eval.py scripts/robustness_gates.py \
+            scripts/soup_qat_checkpoints.py scripts/eval_partial_qat.py \
             scripts/fetch_models.py tests/test_fetch_models.py \
-            tests/test_vad.py tests/test_batching.py tests/test_neural_lm.py
+            tests/test_vad.py tests/test_batching.py tests/test_neural_lm.py \
+            tests/test_chunkwise.py tests/test_augment.py \
+            tests/test_partial_proxy.py tests/test_soup.py \
+            tests/test_robustness_gates.py
       - name: Tests
         run: pytest tests/ -q

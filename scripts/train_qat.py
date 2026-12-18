@@ -215,7 +215,8 @@ def main() -> int:
         chunkwise_info = enable_chunkwise_causal(
             model,
             chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
-            causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+            causal_conv=bool(chunkwise_cfg.get("causal_conv", False)),
+            chunk_conv=bool(chunkwise_cfg.get("chunk_conv", False)),
         )
         print(f"Chunkwise-causal enabled: {chunkwise_info}", flush=True)
 
@@ -292,9 +293,15 @@ def main() -> int:
                 subset_size=n_babble, seed=int(training["seed"]) + 17,
                 split=training["split"],
             )
+            babble_raw = bool(augment_cfg.get("babble_raw", False))
             for item in bank_samples:
-                iv = processor(item["audio"], sampling_rate=16000).input_values
-                iv = _np.asarray(iv, dtype=_np.float32)
+                if babble_raw:
+                    # Keep raw relative levels/silences so a K-way mixture has
+                    # the same statistics as the evaluation babble bank.
+                    iv = _np.asarray(item["audio"], dtype=_np.float32)
+                else:
+                    iv = processor(item["audio"], sampling_rate=16000).input_values
+                    iv = _np.asarray(iv, dtype=_np.float32)
                 if iv.ndim > 1:
                     iv = iv[0]
                 babble_bank.append(iv)
@@ -496,7 +503,8 @@ def main() -> int:
         enable_chunkwise_causal(
             reloaded,
             chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
-            causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+            causal_conv=bool(chunkwise_cfg.get("causal_conv", False)),
+            chunk_conv=bool(chunkwise_cfg.get("chunk_conv", False)),
         )
     reloaded.eval()
     inp = processor(dev_samples[0]["audio"], sampling_rate=16_000,

@@ -75,7 +75,11 @@ podman run --rm --device nvidia.com/gpu=all -p 7860:7860 \
 ```
 
 `deploy/compose.yaml` wires the same mounts for `podman compose` / `docker
-compose`. Weight blobs are never baked into the image.
+compose`. Weight blobs are never baked into the image. On older kernels
+(e.g. 4.18) where podman's default `runc` stalls in rootless mode, a static
+`crun` binary passed as `--runtime /path/to/crun` works; if the checkout lives
+on a network filesystem that cannot be bind-mounted in the user namespace,
+copy `deploy/models` to local disk first (verified with podman 4.4 + crun 1.32).
 
 ## 5. Configuration (environment / WebSocket query)
 
@@ -89,6 +93,8 @@ compose`. Weight blobs are never baked into the image.
 | `ONEBIT_VAD` | `auto` | end-of-utterance/pause detector: `auto` (Silero neural JIT/ONNX if installed, else energy), `silero`, `energy` |
 | `ONEBIT_VAD_THRESHOLD` | 0.5 | Silero speech probability threshold |
 | `ONEBIT_PARTIAL_MODE` | `incremental` | `full` refreshes partials from the whole received prefix (more accurate partials, slower for long audio) |
+| `ONEBIT_PARTIAL_MODEL` | unset | optional auxiliary model id whose logits drive live partials while the primary/canonical model still performs the final offline pass (e.g. `ffn2bit_causal`; doubles loaded model memory) |
+| `ONEBIT_CHUNKWISE_FRAMES` | unset | optional override to enable block-causal attention on any loaded model (research/tests; normally set by model metadata `chunkwise`) |
 | `ONEBIT_MAX_BATCH_SIZE` | 8 | concurrent sessions batched per encoder forward (`1` disables batching) |
 | `ONEBIT_BATCH_WAIT_MS` | 2.0 | microbatch collection window |
 | `ONEBIT_GIT_SHA` | git rev-parse | shown by `/api/version` in containers |

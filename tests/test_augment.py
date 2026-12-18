@@ -124,3 +124,18 @@ def test_telephone_augmentation_preserves_length_and_is_deterministic():
     assert out1.shape == x.shape
     assert np.array_equal(out1, out2)
     assert not np.array_equal(out1, x)
+
+
+def test_discrete_snr_grid_used_for_white_and_babble():
+    x = _tone(16000)
+    bank = [np.random.default_rng(2).standard_normal(16000).astype(np.float32)]
+    cfg = {"clean_prob": 0.0, "white_prob": 1.0, "babble_prob": 0.0,
+           "white_snr_values": [5.0], "babble_snr_values": [10.0]}
+    y = WaveformAugmenter(cfg, seed=0)(x)
+    measured = 10 * np.log10(np.mean(x ** 2) / np.mean((y - x) ** 2))
+    assert abs(measured - 5.0) < 0.05
+    cfg2 = {"clean_prob": 0.0, "white_prob": 0.0, "babble_prob": 1.0,
+            "white_snr_values": [5.0], "babble_snr_values": [10.0]}
+    y2 = WaveformAugmenter(cfg2, babble_bank=bank, seed=0)(x)
+    measured2 = 10 * np.log10(np.mean(x ** 2) / np.mean((y2 - x) ** 2))
+    assert abs(measured2 - 10.0) < 0.05

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import json
+import os
 import threading
 import time
 
@@ -236,13 +237,14 @@ class ModelManager:
                 chunkwise_cfg = meta.get("chunkwise")
                 env_frames = os.environ.get("ONEBIT_CHUNKWISE_FRAMES", "").strip()
                 if not chunkwise_cfg and env_frames:
-                    chunkwise_cfg = {"chunk_frames": int(env_frames), "causal_conv": True}
+                    chunkwise_cfg = {"chunk_frames": int(env_frames), "chunk_conv": True}
                 if chunkwise_cfg:
                     from onebit_asr.models.chunkwise import enable_chunkwise_causal
                     enable_chunkwise_causal(
                         model,
                         chunk_frames=int(chunkwise_cfg.get("chunk_frames", 16)),
-                        causal_conv=bool(chunkwise_cfg.get("causal_conv", True)),
+                        causal_conv=bool(chunkwise_cfg.get("causal_conv", False)),
+                        chunk_conv=bool(chunkwise_cfg.get("chunk_conv", False)),
                     )
                 model.to(self.device).eval()
                 self._model = model
@@ -573,3 +575,46 @@ class ModelManager:
                 "models": self.available_models(),
                 "batching": self.batch_stats(),
             }
+
+
+class PartialModelProxy:
+    """Route streaming partial encoder calls to a second model manager.
+
+    The final offline decode (``model`` / ``processor`` / ``device``) stays on
+    the primary manager (the canonical model), while bounded-context window
+    logits are produced by the auxiliary partial model (e.g. the chunkwise-
+    causal fine-tune). Tokenization is shared from the primary model.
+    """
+
+    def __init__(self, primary, partial, partial_model_id: str) -> None:
+        self.primary = primary
+        self.partial = partial
+        self.partial_model_id = str(partial_model_id)
+
+    def tokenizer(self):
+        return self.primary.tokenizer()
+
+    def feature_frame_index(self, samples: int) -> int:
+        return self.partial.feature_frame_index(samples)
+
+    def feat_frames(self, samples: int) -> int:
+        return self.partial.feat_frames(samples)
+
+    def logits_array(self, audio, model_id: str, sample_rate: int = SAMPLE_RATE,
+                     position_offset: int = 0) -> dict:
+        return self.partial.logits_array(
+            audio, self.partial_model_id, sample_rate=sample_rate,
+            position_offset=position_offset,
+        )
+
+    @property
+    def model(self):
+        return self.primary.model
+
+    @property
+    def processor(self):
+        return self.primary.processor
+
+    @property
+    def device(self):
+        return self.primary.device

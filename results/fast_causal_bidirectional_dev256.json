@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "phase": "fast robustness screening (offline batched; final-equivalent)",
+  "timestamp_utc": "2026-12-18T16:14:46.181126+00:00",
+  "split": "dev",
+  "n": 256,
+  "seed": 42,
+  "device": "cuda",
+  "model_ids": [
+    "ffn2bit_causal"
+  ],
+  "conditions": [
+    "clean"
+  ],
+  "config": {
+    "batch_size": 8,
+    "cache_packed_weights": false,
+    "streaming_session": null,
+    "two_pass_finalize": true,
+    "decoder": "offline_batched_greedy",
+    "babble": {
+      "k": 8,
+      "pool_size": 32,
+      "source_split": "train.100",
+      "excludes_eval_ids": true,
+      "seed": 42
+    }
+  },
+  "models": {
+    "ffn2bit_causal": {
+      "conditions": {
+        "clean": {
+          "n": 256,
+          "final_wer": 0.0263360246059208,
+          "final_cer": 0.007310310057978321,
+          "partial_wer": 0.0263360246059208,
+          "partial_cer": 0.007310310057978321,
+          "changed_final_vs_clean": 0,
+          "changed_partial_vs_clean": 0
+        }
+      }
+    }
+  },
+  "elapsed_s": 24.4
+}

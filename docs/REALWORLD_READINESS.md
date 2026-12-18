@@ -26,7 +26,7 @@ robustness yet.
 | accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min; optional `word_lstm_lm_460h.pt` LM asset via `--lm`); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 250 tests locally; CI green (pytest + ruff) | **pass** |
-| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **image builds cleanly with rootless podman** (overlay + `ignore_chown_errors=true` on `/tmp`, 2.82 GB, all 16 steps); **container run on this login node blocked** by user namespace (`runc create` stalls; `/etc/subuid` maps only `cmsupport`, not this user) — smoke on a host with docker/subuid still recommended |
+| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | **pass**: image builds with rootless podman (2.82 GB, all 16 steps); full container smoke passed on this login node with static **crun 1.32** and models on local disk (`/` xfs): `/api/health` 200, `/app` 200, `/api/version`, `/api/models`, and `POST /api/transcribe` 200 with mounted `ffn2bit` packed weights. Default `runc` stalls on kernel 4.18 and beegfs bind mounts hang under crun; use crun + local-disk weights on this login node, normal docker/podman elsewhere |
 | latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
 | capacity | >=4 concurrent real-time streams per A100 | n=4 batched: wall 5.4 s for 5 s audio, finalize p95 0.39 s, 0 errors | **pass** |
 | capacity | n=8/n=16 graceful | **batched**: n=8 wall 5.9 s, e2e RTF 1.06, finalize p95 0.62 s; n=16 0 errors, wall 7.0 s, finalize p95 1.57 s (was 3.8/10.6 s serialized) | **pass (improved)** |
@@ -80,6 +80,7 @@ robustness yet.
 | load 1/4/8/16 streams (A100, batched) | 0 errors; ≥8 real-time streams; finalize p95 0.19/0.39/0.62/1.57 s | `results/load_test_batched_n*.json`, `docs/LOAD_TEST.md` |
 | accurate partials dev-256 | partial WER 7.80% (vs 10.94%), final 2.46%, RTF 0.149 | `results/stateful_gpu_256_partial_full.json` |
 | neural VAD noise check | 10 dB noise: energy 0 EOU/1 segment, Silero 4 EOU/4 segments | `results/long_form_noise10_{energy,silero}.json` |
+| container smoke | static crun 1.32, local-disk models, CPU: health/app/version/models 200, transcribe 200 (ffn2bit packed) | `logs` container run log (this pass) |
 | neural LM rescoring | dev-256 2.307% vs greedy 2.461%; full test-clean 2.577% vs greedy 2.585% (trigram 2.492%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`, `results/lm_rescore_ffn2bit_testclean_neural_lstm.json` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |
@@ -100,11 +101,11 @@ robustness yet.
 3. **VAD** defaults to Silero when installed (energy fallback). Segmentation
    works in noise now; recognition WER in noise is still bounded by the
    acoustic model, and the fine-grained EOU threshold was not tuned per domain.
-4. **Container run** could not be smoke-tested on this login node: the image
-   builds (verified with rootless podman + overlay on `/tmp`), but `runc
-   create` stalls because this user has no `/etc/subuid` mapping. Run
-   `podman run ...` on a host with docker or configured subuid and repeat the
-   `/api/health` + `/api/transcribe` check.
+4. **Container runtime on this login node** required a static `crun` binary
+   (podman 4.4's `runc` stalls on kernel 4.18) and weights copied off beegfs
+   (bind-mounting `/home` hangs in crun); with those, health/app/version/
+   models/transcribe all returned 200 on CPU. Standard Docker / newer rootless
+   podman on a normal host does not need the workaround.
 5. **Punctuation/casing:** output is normalized lowercase English (by design).
 6. **LM rescoring** is opt-in (trigram 2.49% full test-clean, ~1.9 s/utt;
    neural word-LSTM dev-256 2.307%, full test-clean 2.577% — only −0.008 pp vs

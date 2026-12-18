@@ -72,6 +72,37 @@ def _causal_conv_forward(module, hidden_states):
     return hidden_states.transpose(1, 2)
 
 
+def _chunkwise_conv_forward(module, hidden_states):
+    if not getattr(module, "_onebit_causal_conv_active", True):
+        return module._onebit_original_forward(hidden_states)
+    hidden_states = module.layer_norm(hidden_states)
+    hidden_states = hidden_states.transpose(1, 2)
+    hidden_states = module.pointwise_conv1(hidden_states)
+    hidden_states = module.glu(hidden_states)
+    batch, channels, length = hidden_states.shape
+    chunk = max(1, int(module._onebit_chunk_frames))
+    pad_len = (chunk - length % chunk) % chunk
+    if pad_len:
+        hidden_states = F.pad(hidden_states, (0, pad_len))
+    n_chunks = (length + pad_len) // chunk
+    hidden_states = hidden_states.reshape(batch, channels, n_chunks, chunk)
+    hidden_states = hidden_states.permute(0, 2, 1, 3).reshape(
+        batch * n_chunks, channels, chunk
+    )
+    hidden_states = module.depthwise_conv(hidden_states)
+    hidden_states = hidden_states.reshape(batch, n_chunks, channels, chunk)
+    hidden_states = hidden_states.permute(0, 2, 1, 3).reshape(
+        batch, channels, length + pad_len
+    )
+    if pad_len:
+        hidden_states = hidden_states[:, :, :length]
+    hidden_states = module.batch_norm(hidden_states)
+    hidden_states = module.activation(hidden_states)
+    hidden_states = module.pointwise_conv2(hidden_states)
+    hidden_states = module.dropout(hidden_states)
+    return hidden_states.transpose(1, 2)
+
+
 def _chunkwise_encoder_forward(encoder, hidden_states, attention_mask=None,
                                output_attentions=False, output_hidden_states=False,
                                return_dict=True):
@@ -145,32 +176,46 @@ def _encoder_and_convs(model):
 
 
 def enable_chunkwise_causal(model, chunk_frames: int = 16,
-                            causal_conv: bool = True) -> dict:
-    """Patch ``model`` in place; idempotent; returns a small summary."""
+                            causal_conv: bool = False,
+                            chunk_conv: bool = False) -> dict:
+    """Patch ``model`` in place; idempotent; returns a small summary.
+
+    ``causal_conv`` applies a left-only cropping convolution (phase shift; kept
+    for the prototype tests). ``chunk_conv`` is the P3 mode: same-padded
+    convolution *inside each chunk* with zeros at chunk boundaries, preserving
+    filter alignment while preventing cross-chunk future leak.
+    """
     chunk_frames = int(chunk_frames)
     if chunk_frames < 1:
         raise ValueError("chunk_frames must be >= 1")
+    if causal_conv and chunk_conv:
+        raise ValueError("choose either causal_conv or chunk_conv, not both")
     encoder, convs = _encoder_and_convs(model)
     if not getattr(encoder, "_onebit_chunkwise_patched", False):
         encoder._onebit_original_forward = encoder.forward
         encoder._onebit_chunkwise_patched = True
     encoder._chunkwise_chunk_frames = chunk_frames
     encoder._onebit_chunkwise_enabled = True
-    encoder._onebit_causal_conv_supported = bool(causal_conv)
     encoder.forward = types.MethodType(_chunkwise_encoder_forward, encoder)
     patched_convs = 0
-    if causal_conv:
+    mode = "chunk" if chunk_conv else ("causal" if causal_conv else "none")
+    encoder._onebit_conv_mode = mode
+    if mode != "none":
+        fn = _chunkwise_conv_forward if chunk_conv else _causal_conv_forward
         for conv in convs:
             if not getattr(conv, "_onebit_causal_conv_patched", False):
                 conv._onebit_original_forward = conv.forward
                 conv._onebit_causal_conv_patched = True
             conv._onebit_causal_conv_active = True
-            conv.forward = types.MethodType(_causal_conv_forward, conv)
+            conv._onebit_chunk_frames = chunk_frames
+            conv.forward = types.MethodType(fn, conv)
             patched_convs += 1
     return {
         "chunk_frames": chunk_frames,
         "chunk_seconds_at_20ms": chunk_frames * 0.02,
         "causal_conv": bool(causal_conv),
+        "chunk_conv": bool(chunk_conv),
+        "conv_mode": mode,
         "conv_modules_patched": patched_convs,
         "encoder": type(encoder).__name__,
     }

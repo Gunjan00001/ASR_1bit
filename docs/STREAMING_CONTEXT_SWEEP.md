@@ -84,3 +84,39 @@ transcript is still the unchanged two-pass offline refinement.
   alternative that improves live partial quality without changing the model or
   the final output. Artifact:
   `results/stateful_gpu_256_partial_full.json`.
+
+
+## P3 chunkwise-causal fine-tune attempt (done; negative/neutral, not promoted)
+
+`src/onebit_asr/models/chunkwise.py` implements block-causal Conformer
+attention: query frames attend all past chunks and their own 16-frame / 0.32 s
+chunk (matching the streaming `right_s=0.32`), never future chunks. A clean
+FFN 2-bit checkpoint was fine-tuned for 2,000 steps (lr 1e-5 cosine, train.100)
+with this mask (`configs/qat_ffn_2bit_causal.yaml`, job `20570`;
+`results/qat_ffn_2bit_causal.json`).
+
+Two variants of causal convolution were tested and rejected first: left-only
+causal convolution introduces a 15-frame phase shift in every layer and drove a
+clean dev transcript to gibberish; chunk-local same-padding convolution zeroes
+the boundaries every 16 frames, but the pretrained Conformer kernel is 31
+frames (0.62 s), so it also destroyed features. Block-causal attention with
+the original convolution preserves the transcript exactly at equal weights and
+was the variant trained.
+
+| dev-256 (FFN, causal fine-tune) | canonical `ffn2bit` | causal fine-tune |
+|---|---:|---:|
+| offline / final WER under block-causal mask | — | 4.13% (from 2.46% at init) |
+| same fine-tuned weights, bidirectional decode | 2.46% | 2.63% |
+| streamed partial WER (`partial_mode=full`, right 0.32 s) | **7.80%** | 7.54% |
+| streaming partial CER | 3.46% | 3.40% |
+
+The fine-tune improves partial WER by only 0.26 pp while degrading offline
+final WER to 4.13% (4.46% streaming incremental) and requiring a second model
+if final quality is preserved with canonical `ffn2bit` (the `partial_model`
+routing proxy is implemented and tested, but this checkpoint is not
+promoted). The residual partial errors are dominated by the last-boundary
+trailing audio and bidirectional future context, which a chunk attention mask
+alone does not remove. Practical partial quality therefore remains
+`partial_mode=full` (10.94% → 7.80%) on the canonical model. Artifacts:
+`results/partial_qat_causal_full_dev256.json`,
+`results/fast_causal_bidirectional_dev256.json`.

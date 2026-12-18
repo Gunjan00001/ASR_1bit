@@ -113,6 +113,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             "max_batch_size": int(os.environ.get("ONEBIT_MAX_BATCH_SIZE", "8")),
             "rescore_lm": os.environ.get("ONEBIT_RESCORE_LM") or None,
             "rescore_neural_lm": os.environ.get("ONEBIT_RESCORE_NEURAL_LM") or None,
+            "partial_model_default": os.environ.get("ONEBIT_PARTIAL_MODEL") or None,
             "models": [m.get("id") for m in app.state.manager.available_models()],
         }
 
@@ -195,6 +196,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         auto_segment = query.get("auto_segment", "0") == "1"
         vad = query.get("vad", "") or os.environ.get("ONEBIT_VAD", "auto")
         partial_mode = query.get("partial_mode", "") or os.environ.get("ONEBIT_PARTIAL_MODE", "incremental")
+        partial_model_id = query.get("partial_model", "") or os.environ.get("ONEBIT_PARTIAL_MODEL", "")
         vad_threshold = float(query.get("vad_threshold", os.environ.get("ONEBIT_VAD_THRESHOLD", "0.5")))
         reference = ""
         try:
@@ -207,8 +209,30 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             load_info = await asyncio.to_thread(app.state.manager.load, model_id)
             model_meta = app.state.manager.public_metadata(model_id)
             if streaming_version == "stateful":
+                session_manager = app.state.manager
+                if partial_model_id and partial_model_id != model_id:
+                    from onebit_asr.serving.manager import (
+                        ModelManager,
+                        PartialModelProxy,
+                    )
+                    aux = getattr(app.state, "partial_manager", None)
+                    if aux is None:
+                        aux = ModelManager(
+                            deploy_root=getattr(app.state.manager, "deploy_root", None),
+                            device=device,
+                            cache_packed_weights=getattr(
+                                app.state.manager, "cache_packed_weights", None
+                            ),
+                        )
+                        app.state.partial_manager = aux
+                    else:
+                        aux.set_device(device)
+                    aux.load(partial_model_id)
+                    session_manager = PartialModelProxy(
+                        app.state.manager, aux, partial_model_id
+                    )
                 session = StatefulStreamingSession(
-                    app.state.manager,
+                    session_manager,
                     model_id,
                     app.state.manager.tokenizer(),
                     sample_rate=sample_rate,
@@ -244,6 +268,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     "vad_requested": session.vad_requested,
                     "vad_fallback": session.vad_fallback,
                     "partial_mode": session.partial_mode,
+                    "partial_model": partial_model_id or None,
                 }
             else:
                 session = StreamingSession(

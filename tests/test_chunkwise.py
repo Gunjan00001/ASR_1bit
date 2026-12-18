@@ -117,3 +117,27 @@ def test_chunkwise_context_manager_toggles_and_gradients_flow():
     assert x.grad is not None and torch.isfinite(x.grad).all()
     grads = [p.grad for p in model.parameters() if p.requires_grad and p.grad is not None]
     assert grads and all(torch.isfinite(g).all() for g in grads)
+
+
+def test_chunk_conv_matches_original_within_one_chunk_and_isolates_chunks():
+    model = _tiny_model()
+    enc = model.encoder
+    x = torch.randn(1, 4, 16)
+    with torch.no_grad():
+        ref = enc(x).last_hidden_state
+    info = enable_chunkwise_causal(model, chunk_frames=4, chunk_conv=True)
+    assert info["conv_mode"] == "chunk" and info["conv_modules_patched"] == 2
+    with torch.no_grad():
+        padded = enc(torch.cat([x, torch.zeros(1, 4, 16)], dim=1)).last_hidden_state
+        same = enc(x).last_hidden_state
+    # Within the first (only) chunk, chunk-local conv matches original conv
+    # semantics (right zero padding is identical to same-padded boundary).
+    torch.testing.assert_close(padded[:, :4], same, atol=1e-5, rtol=1e-4)
+    torch.testing.assert_close(same, ref, atol=1e-5, rtol=1e-4)
+    x2 = torch.randn(1, 8, 16)
+    x2b = x2.clone()
+    x2b[:, 4:] = torch.randn_like(x2b[:, 4:])
+    with torch.no_grad():
+        a = enc(x2).last_hidden_state
+        b = enc(x2b).last_hidden_state
+    torch.testing.assert_close(a[:, :4], b[:, :4], atol=1e-5, rtol=1e-4)

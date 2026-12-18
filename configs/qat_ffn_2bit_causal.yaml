@@ -1,17 +1,22 @@
 # P3 chunkwise-causal fine-tune (auxiliary partial-quality model).
 #
 # Starts from the full 2-bit FFN checkpoint and adapts it to block-causal
-# attention (past + current 16-frame / 0.32 s chunk) with causal Conformer
-# convolutions (see src/onebit_asr/models/chunkwise.py). Matches the streaming
-# right-context bound; final transcripts remain the canonical model's offline
-# pass in the default profile.
+# attention (past + current 16-frame / 0.32 s chunk; see
+# src/onebit_asr/models/chunkwise.py). The Conformer convolution modules stay
+# unchanged: their 31-frame kernel (0.62 s) cannot be cropped to a 0.32 s chunk
+# without destroying filter alignment/context (verified: causal-left conv and
+# 16-frame chunk-local conv both degrade a clean dev utterance to gibberish,
+# while block-causal attention alone preserves the exact transcript).
+# Final transcripts remain the canonical model's offline pass in the default
+# profile; this is the auxiliary partial-quality model.
 extends: qat_ffn_mixed_2bit.yaml
 compute_profile: cloud-gpu
 qat:
   init_checkpoint: checkpoints/qat_ffn_mixed_2bit_full
   chunkwise:
     chunk_frames: 16
-    causal_conv: true
+    causal_conv: false
+    chunk_conv: false
   training:
     learning_rate: 1.0e-05
     lr_scheduler: cosine

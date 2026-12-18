@@ -1,0 +1,32 @@
+# Large-data robust fine-tune on train.360 (raw K=8 babble).
+extends: qat_ffn_mixed_2bit.yaml
+compute_profile: cloud-gpu
+qat:
+  init_checkpoint: checkpoints/qat_ffn_2bit_robust_big
+  training:
+    split: train.360
+    seed: 123
+    subset_size: 20000
+    learning_rate: 1.5e-06
+    lr_scheduler: cosine
+    warmup_ratio: 0.05
+    max_steps: 4000
+    fp16: true
+    save_strategy: steps
+    save_steps: 1000
+    save_total_limit: 4
+    eval_every_steps: 1000
+    eval_utterances: 256
+    augment:
+      clean_prob: 0.3
+      white_prob: 0.25
+      white_snr_db: [0.0, 10]
+      babble_prob: 0.25
+      babble_snr_db: [0.0, 10]
+      reverb_prob: 0.15
+      reverb_t60: [0.1, 0.7]
+      telephone_prob: 0.05
+      telephone_rate: 8000
+      babble_utterances: 256
+      babble_mix_k: 8
+      babble_raw: true

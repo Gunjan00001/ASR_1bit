@@ -1,0 +1,33 @@
+{
+  "id": "strategy_a_robust",
+  "display_name": "Strategy A (sub-1 GB, noise-robust fine-tune)",
+  "kind": "packed",
+  "checkpoint_sha256": "4f7dcf79eb37735937527b7e0d6582d39b9aff06ef9af5f4a9ddaab206f40e4c",
+  "artifact_bytes": 989716588,
+  "historical_artifact_bytes": null,
+  "artifact_sha256": "fc78be1436173ae2bd71f1220d6d2281bc4666741d1031bc29a3945f939def94",
+  "full_test_wer": null,
+  "dev_wer": 0.029411764705882353,
+  "dev_wer_note": "2-bit attention+FFN robust fine-tune (3000 steps from attn_2bit_on_2bitffn_A_full, lr 1e-5 cosine, raw K=8 train babble + white + reverb + telephone aug); dev-256 robustness matrix in results/fast_robustness_dev_strategy_a_robust.json",
+  "quantization": {
+    "bits": 2,
+    "scale": "per_tensor_mean_abs",
+    "attention_quantized": 36,
+    "attention_fp32": 60,
+    "ffn_quantized": 79,
+    "ffn_fp32": 17,
+    "bitlinear_layers": 115
+  },
+  "description": "Strategy A (sub-1 GB, 36 attention + 79 FFN 2-bit layers) fine-tuned for noise/reverb/telephone robustness. Dev-256: clean 2.94%, white10 7.55%, babble10 11.34%, reverb06 13.32%, telephone 3.36% (vs baseline A 2.73/14.71/32.6/31.81/4.23).",
+  "limitations": [
+    "Packed inference expands weights to FP32; not accelerated.",
+    "Clean dev WER +0.21 pp vs canonical strategy_a; strict noise gates not met.",
+    "Greedy CTC, no language model."
+  ],
+  "checkpoint": "checkpoints/qat_strategy_a_robust",
+  "artifact_v2": "checkpoints/strategy_a_robust_packed/model_packed.safetensors",
+  "artifact_historical": null,
+  "deploy_artifact": "deploy/models/strategy_a_robust/model_packed.safetensors",
+  "local_fallback_artifact": "checkpoints/strategy_a_robust_packed/model_packed.safetensors",
+  "runtime": "FP32 expansion before F.linear"
+}

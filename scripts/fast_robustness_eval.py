@@ -159,8 +159,11 @@ def main() -> int:
         cw_cfg = cfg["qat"].get("chunkwise")
         if cw_cfg or args.chunkwise != "auto":
             frames = int((cw_cfg or {}).get("chunk_frames", 16))
-            causal_conv = bool((cw_cfg or {}).get("causal_conv", True))
-            enable_chunkwise_causal(direct_model, chunk_frames=frames, causal_conv=causal_conv)
+            enable_chunkwise_causal(
+                direct_model, chunk_frames=frames,
+                causal_conv=bool((cw_cfg or {}).get("causal_conv", False)),
+                chunk_conv=bool((cw_cfg or {}).get("chunk_conv", False)),
+            )
             direct_chunkwise = True
     else:
         manager = ModelManager(

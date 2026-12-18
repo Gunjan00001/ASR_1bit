@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "phase": "fast robustness screening (offline batched; final-equivalent)",
+  "timestamp_utc": "2026-12-18T14:29:51.763156+00:00",
+  "split": "dev",
+  "n": 64,
+  "seed": 42,
+  "device": "cpu",
+  "model_ids": [
+    "ffn2bit_robust_v2_ckpt1000"
+  ],
+  "conditions": [
+    "clean",
+    "white10",
+    "white5",
+    "babble10",
+    "babble5",
+    "reverb03"
+  ],
+  "config": {
+    "batch_size": 8,
+    "cache_packed_weights": false,
+    "streaming_session": null,
+    "two_pass_finalize": true,
+    "decoder": "offline_batched_greedy",
+    "babble": {
+      "k": 8,
+      "pool_size": 32,
+      "source_split": "train.100",
+      "excludes_eval_ids": true,
+      "seed": 42
+    }
+  },
+  "models": {
+    "ffn2bit_robust_v2_ckpt1000": {
+      "conditions": {
+        "clean": {
+          "n": 64,
+          "final_wer": 0.03106060606060606,
+          "final_cer": 0.00908445706174592,
+          "partial_wer": 0.03106060606060606,
+          "partial_cer": 0.00908445706174592,
+          "changed_final_vs_clean": 0,
+          "changed_partial_vs_clean": 0
+        },
+        "white10": {
+          "n": 64,
+          "final_wer": 0.06287878787878788,
+          "final_cer": 0.0220014194464159,
+          "partial_wer": 0.06287878787878788,
+          "partial_cer": 0.0220014194464159,
+          "changed_final_vs_clean": 32,
+          "changed_partial_vs_clean": 32
+        },
+        "white5": {
+          "n": 64,
+          "final_wer": 0.14166666666666666,
+          "final_cer": 0.06756564939673528,
+          "partial_wer": 0.14166666666666666,
+          "partial_cer": 0.06756564939673528,
+          "changed_final_vs_clean": 50,
+          "changed_partial_vs_clean": 50
+        },
+        "babble10": {
+          "n": 64,
+          "final_wer": 0.11060606060606061,
+          "final_cer": 0.05833924769339957,
+          "partial_wer": 0.11060606060606061,
+          "partial_cer": 0.05833924769339957,
+          "changed_final_vs_clean": 49,
+          "changed_partial_vs_clean": 49
+        },
+        "babble5": {
+          "n": 64,
+          "final_wer": 0.3037878787878788,
+          "final_cer": 0.17785663591199433,
+          "partial_wer": 0.3037878787878788,
+          "partial_cer": 0.17785663591199433,
+          "changed_final_vs_clean": 61,
+          "changed_partial_vs_clean": 61
+        },
+        "reverb03": {
+          "n": 64,
+          "final_wer": 0.04924242424242424,
+          "final_cer": 0.01760113555713272,
+          "partial_wer": 0.04924242424242424,
+          "partial_cer": 0.01760113555713272,
+          "changed_final_vs_clean": 29,
+          "changed_partial_vs_clean": 29
+        }
+      }
+    }
+  },
+  "elapsed_s": 698.3
+}

@@ -1,0 +1,2589 @@
+{
+  "phase": "P3 chunkwise-causal partial evaluation (QAT checkpoint direct)",
+  "timestamp_utc": "2026-12-18T16:14:23.041522+00:00",
+  "checkpoint": "checkpoints/qat_ffn_2bit_causal",
+  "config": "configs/qat_ffn_2bit_causal.yaml",
+  "split": "dev",
+  "n": 256,
+  "seed": 42,
+  "partial_mode": "full",
+  "chunkwise_requested": "on",
+  "chunkwise_used": true,
+  "chunkwise_config": {
+    "chunk_frames": 16,
+    "causal_conv": false,
+    "chunk_conv": false
+  },
+  "current_s": 0.5,
+  "left_s": 0.8,
+  "right_s": 0.32,
+  "partial_wer": 0.07535563244905806,
+  "partial_cer": 0.03395873095898304,
+  "final_wer": 0.041330257593233374,
+  "final_cer": 0.013648312866865929,
+  "streaming_wer": 0.04632833525567089,
+  "rtf_mean": 0.217090722204748,
+  "elapsed_s": 517.2,
+  "rows": [
+    {
+      "id": "1988-24833-0026",
+      "reference": "ive decided to enlist in the army",
+      "last_partial": "ive decided to enlist in the army",
+      "final": "ive decided to enlist in the army",
+      "streaming_text": "ive decided to enlist in the army",
+      "partial_updates": 4,
+      "rtf": 0.45798707588329934,
+      "finalization_latency_s": 0.26877825148403645
+    },
+    {
+      "id": "2428-83699-0039",
+      "reference": "i tolled the bell again",
+      "last_partial": "i told the bell aga",
+      "final": "i told the bell again",
+      "streaming_text": "i told the bell again",
+      "partial_updates": 3,
+      "rtf": 0.1625803035843854,
+      "finalization_latency_s": 0.20088471099734306
+    },
+    {
+      "id": "6345-93302-0010",
+      "reference": "the keen wind thrust itself even inside the high collar of her jacket",
+      "last_partial": "the keen wind thrust itself even inside the high collar of her ja",
+      "final": "the keen wind thrust itself even inside the high collar of her jacket",
+      "streaming_text": "the keen wind thrust itself even inside the high collar of her jacket",
+      "partial_updates": 8,
+      "rtf": 0.23462828541739603,
+      "finalization_latency_s": 0.25323803909122944
+    },
+    {
+      "id": "2078-142845-0048",
+      "reference": "seventeen thirty four",
+      "last_partial": "seventeen thirty",
+      "final": "seventeen thirty four",
+      "streaming_text": "seventeen thirty four",
+      "partial_updates": 3,
+      "rtf": 0.18467454155060375,
+      "finalization_latency_s": 0.2867556493729353
+    },
+    {
+      "id": "2035-152373-0007",
+      "reference": "the only conflicts that occurred on irish soil with a pictish or an anglo saxon force if we except those who formed a contingent of congals army at moira occurred in the time of the hospitable finnacta",
+      "last_partial": "the only conflicts that occurred in irish soil with a pictish or an anglo saxon force if we accept those who formed a contingent of conguells army at moyrah occurred in the time of the hospitable finacta",
+      "final": "the only conflicts that occurred in irish soil with a pictish or an anglo saxon force if we accept those who formed a contingent of conguells army at moyrah occurred in the time of the hospitable finnacta",
+      "streaming_text": "the only conflicts that occurred in irish soil with a pictish or an anglo saxon force if we accept those who formed a contingent of conguells army at moyrah occurred in the time of the hospitable finacta",
+      "partial_updates": 25,
+      "rtf": 0.293782395433053,
+      "finalization_latency_s": 0.3988693244755268
+    },
+    {
+      "id": "2902-9006-0017",
+      "reference": "climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slave holders doomed to utter extermination before the semi gothic armies of belisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to life",
+      "last_partial": "climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slaveholders doomed to utter extermination before the semigothic armies of belisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to li",
+      "final": "climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slaveholders doomed to utter extermination before the semigothic armies of belisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to life",
+      "streaming_text": "climate bad example and the luxury of power degraded them in one century into a race of helpless and debauched slaveholders doomed to utter extermination before the semigothic armies of belisarius and with them vanished the last chance that the gothic races would exercise on the eastern world the same stern yet wholesome discipline under which the western had been restored to life",
+      "partial_updates": 46,
+      "rtf": 0.40769387108684585,
+      "finalization_latency_s": 1.0381599385291338
+    },
+    {
+      "id": "5694-64029-0000",
+      "reference": "we remained several months but soon we were on the tramp again",
+      "last_partial": "we remained several months but soon we were on the tramp again",
+      "final": "we remained several months but soon we were on the tramp again",
+      "streaming_text": "we remained several months but soon we were on the tramp again",
+      "partial_updates": 7,
+      "rtf": 0.19291357024480937,
+      "finalization_latency_s": 0.25950819067656994
+    },
+    {
+      "id": "251-137823-0017",
+      "reference": "anyhow we want to help got a job for us",
+      "last_partial": "anyhow we want to help got a job for us",
+      "final": "anyhow we want to help got a job for us",
+      "streaming_text": "anyhow we want to help got a job for us",
+      "partial_updates": 7,
+      "rtf": 0.17759208404368465,
+      "finalization_latency_s": 0.18974144011735916
+    },
+    {
+      "id": "1988-147956-0008",
+      "reference": "she made missus shimerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank",
+      "last_partial": "she made missus shamerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank",
+      "final": "she made missus shamerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank",
+      "streaming_text": "she made missus shamerda understand the friendly intention of our visit and the bohemian woman handled the loaves of bread and even smelled them and examined the pies with lively curiosity exclaiming much good much thank",
+      "partial_updates": 29,
+      "rtf": 0.28033718908700006,
+      "finalization_latency_s": 0.40459728986024857
+    },
+    {
+      "id": "1462-170142-0024",
+      "reference": "after the very first",
+      "last_partial": "after the very fir",
+      "final": "after the very first",
+      "streaming_text": "after the very first",
+      "partial_updates": 3,
+      "rtf": 0.15636705501726775,
+      "finalization_latency_s": 0.16162444837391376
+    },
+    {
+      "id": "652-130737-0011",
+      "reference": "vintage years have much to do with the quality of wines",
+      "last_partial": "vintage years have much to do with the quality of wines",
+      "final": "vintage years have much to do with the quality of wines",
+      "streaming_text": "vintage years have much to do with the quality of wines",
+      "partial_updates": 7,
+      "rtf": 0.17872063717881187,
+      "finalization_latency_s": 0.2164642196148634
+    },
+    {
+      "id": "3081-166546-0008",
+      "reference": "george",
+      "last_partial": "george",
+      "final": "george",
+      "streaming_text": "george",
+      "partial_updates": 2,
+      "rtf": 0.17051146928705063,
+      "finalization_latency_s": 0.21718612499535084
+    },
+    {
+      "id": "652-130737-0010",
+      "reference": "sauterne is a white bordeaux a strong luscious wine the best known varieties being",
+      "last_partial": "sopern is a white bordeaux a strong luscious wine the best known varieties bei",
+      "final": "sopern is a white bordeaux a strong luscious wine the best known varieties being",
+      "streaming_text": "sopern is a white bordeaux a strong luscious wine the best known varieties being",
+      "partial_updates": 13,
+      "rtf": 0.20747282229605996,
+      "finalization_latency_s": 0.24888606742024422
+    },
+    {
+      "id": "1993-147149-0022",
+      "reference": "so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jem and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been",
+      "last_partial": "so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jem and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been",
+      "final": "so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jem and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been",
+      "streaming_text": "so leaving kind messages to george and jane wilson and hesitating whether she might dare to send a few kind words to jem and deciding that she had better not she stepped out into the bright morning light so fresh a contrast to the darkened room where death had been",
+      "partial_updates": 32,
+      "rtf": 0.2969316398317249,
+      "finalization_latency_s": 0.462840773165226
+    },
+    {
+      "id": "7976-110124-0015",
+      "reference": "then she heard him go down the stairway and unbolt the heavy doors which led into the store",
+      "last_partial": "then she heard him go down the stairway and unbolt the heavy doors which led into the store",
+      "final": "then she heard him go down the stairway and unbolt the heavy doors which led into the store",
+      "streaming_text": "then she heard him go down the stairway and unbolt the heavy doors which led into the store",
+      "partial_updates": 10,
+      "rtf": 0.1974860728483334,
+      "finalization_latency_s": 0.23072086833417416
+    },
+    {
+      "id": "1988-24833-0001",
+      "reference": "somehow or other cat has taught them that hes in charge here and he just chases them for fun now and again when hes not busy sleeping",
+      "last_partial": "somehow or other cat has taught them that heis in charge here and he just chases them for fun now and again when hes not busy sleeping",
+      "final": "somehow or other cat has taught them that hes in charge here and he just chases them for fun now and again when hes not busy sleeping",
+      "streaming_text": "somehow or other cat has taught them that heis in charge here and he just chases them for fun now and again when hes not busy sleeping",
+      "partial_updates": 15,
+      "rtf": 0.22031905022205017,
+      "finalization_latency_s": 0.27607900090515614
+    },
+    {
+      "id": "5536-43363-0010",
+      "reference": "no doubt many predictions have been colored to suit the new age and unquestionably false prophets fakirs and conjurers have become the pest of the tribes during the transition period",
+      "last_partial": "no doubt many predictions have been coloured to suit the new age and unquestionably false prophets fakers and conjureors have become the pest of the tribes during the transition p",
+      "final": "no doubt many predictions have been coloured to suit the new age and unquestionably false prophets fakers and conjurers have become the pest of the tribes during the transition period",
+      "streaming_text": "no doubt many predictions have been coloured to suit the new age and unquestionably false prophets fakers and conjureors have become the pest of the tribes during the transition period",
+      "partial_updates": 19,
+      "rtf": 0.245282858552059,
+      "finalization_latency_s": 0.49997977539896965
+    },
+    {
+      "id": "1462-170145-0006",
+      "reference": "if youd sent me a note or telephoned me or anything",
+      "last_partial": "if hed sent me a note or telephoned to me or anyth",
+      "final": "if hed sent me a note or telephoned to me or anything",
+      "streaming_text": "if hed sent me a note or telephoned to me or anything",
+      "partial_updates": 6,
+      "rtf": 0.17129678569863296,
+      "finalization_latency_s": 0.18705597519874573
+    },
+    {
+      "id": "7850-281318-0005",
+      "reference": "she was indeed a clever bird",
+      "last_partial": "she was indeed a cle",
+      "final": "she was indeed a clever bird",
+      "streaming_text": "she was indeed a clever bird",
+      "partial_updates": 3,
+      "rtf": 0.17772108595408007,
+      "finalization_latency_s": 0.26123571023344994
+    },
+    {
+      "id": "7976-110124-0023",
+      "reference": "the cries and curses of the robbers filled the air",
+      "last_partial": "the cries and curses of the robbers filled the ai",
+      "final": "the cries and curses of the robbers filled the air",
+      "streaming_text": "the cries and curses of the robbers filled the air",
+      "partial_updates": 6,
+      "rtf": 0.1757548066116003,
+      "finalization_latency_s": 0.18313752487301826
+    },
+    {
+      "id": "1462-170138-0001",
+      "reference": "hughs written a delightful part for her and shes quite inexpressible",
+      "last_partial": "he has written a delightful part for her and shes quite inexpressib",
+      "final": "he has written a delightful part for her and shes quite inexpressible",
+      "streaming_text": "he has written a delightful part for her and shes quite inexpressible",
+      "partial_updates": 7,
+      "rtf": 0.18793870385273487,
+      "finalization_latency_s": 0.20484794862568378
+    },
+    {
+      "id": "6345-64257-0004",
+      "reference": "this was her dream as nearly as she could recall it when she came to herself after waking from it with a cry",
+      "last_partial": "this was her dream as nearly as she could recall it when she came to herself after waking from it with a cry",
+      "final": "this was her dream as nearly as she could recall it when she came to herself after waking from it with a cry",
+      "streaming_text": "this was her dream as nearly as she could recall it when she came to herself after waking from it with a cry",
+      "partial_updates": 11,
+      "rtf": 0.17859108807626836,
+      "finalization_latency_s": 0.20734381675720215
+    },
+    {
+      "id": "5338-284437-0015",
+      "reference": "perhaps you are trying to ridicule me she continued regarding the sailors face closely",
+      "last_partial": "perhaps you are trying to ridicule me she continued regarding the sailors face closely",
+      "final": "perhaps you are trying to ridicule me she continued regarding the sailors face closely",
+      "streaming_text": "perhaps you are trying to ridicule me she continued regarding the sailors face closely",
+      "partial_updates": 10,
+      "rtf": 0.18546959423716922,
+      "finalization_latency_s": 0.23312117904424667
+    },
+    {
+      "id": "5694-64038-0010",
+      "reference": "right before me i saw the long dry grass all bending toward a common center and i knew that it was an old well and that my comrade had fallen in it",
+      "last_partial": "rite before me i saw the long dry grass all bending toward a common centre and i knew that it was an old well and that my comrade had fallen in it",
+      "final": "right before me i saw the long dry grass all bending toward a common centre and i knew that it was an old well and that my comrade had fallen in it",
+      "streaming_text": "rite before me i saw the long dry grass all bending toward a common centre and i knew that it was an old well and that my comrade had fallen in it",
+      "partial_updates": 18,
+      "rtf": 0.1405747071194496,
+      "finalization_latency_s": 0.14486921578645706
+    },
+    {
+      "id": "2277-149897-0010",
+      "reference": "he was beaten for to night and he might just as well make the best of it",
+      "last_partial": "he was beaten for to night and he might just as well make the be",
+      "final": "he was beaten for to night and he might just as well make the best of it",
+      "streaming_text": "he was beaten for to night and he might just as well make the best of it",
+      "partial_updates": 6,
+      "rtf": 0.1314352036550127,
+      "finalization_latency_s": 0.1909350249916315
+    },
+    {
+      "id": "2277-149897-0012",
+      "reference": "if he only had that letter back he wouldnt send it",
+      "last_partial": "if he only had that letter back he wouldnt se",
+      "final": "if he only had that letter back he wouldnt send it",
+      "streaming_text": "if he only had that letter back he wouldnt send it",
+      "partial_updates": 5,
+      "rtf": 0.1644425130295522,
+      "finalization_latency_s": 0.1996242292225361
+    },
+    {
+      "id": "7850-281318-0010",
+      "reference": "o wise mother magpie dear mother magpie they cried teach us how to build our nests like yours for it is growing night and we are tired and sleepy",
+      "last_partial": "oh wise mother magpie dear mother magpie they cried teach us how to build our nests like yours for it is growing night and we are tired and sleepy",
+      "final": "oh wise mother magpie dear mother magpie they cried teach us how to build our nests like yours for it is growing night and we are tired and sleepy",
+      "streaming_text": "oh wise mother magpie dear mother magpie they cried teach us how to build our nests like yours for it is growing night and we are tired and sleepy",
+      "partial_updates": 23,
+      "rtf": 0.25087550860114555,
+      "finalization_latency_s": 0.3646956477314234
+    },
+    {
+      "id": "6241-66616-0009",
+      "reference": "wabi on the other hand was an indian in appearance from his moccasins to the crown of his head swarthy sinewy as agile as a lynx and with every instinct in him crying for the life of the wild",
+      "last_partial": "wabby on the other hand was an indian in appearance from his moccasins to the crown of his head swarthy sinewy and agile as a lynx and with every instinct in him crying for the life of th",
+      "final": "wabby on the other hand was an indian in appearance from his moccasins to the crown of his head swarthy sinewy and agile as a lynx and with every instinct in him crying for the life of the wild",
+      "streaming_text": "wabby on the other hand was an indian in appearance from his moccasins to the crown of his head swarthy sinewy and agile as a lynx and with every instinct in him crying for the life of the wild",
+      "partial_updates": 21,
+      "rtf": 0.24893954997909823,
+      "finalization_latency_s": 0.37387484312057495
+    },
+    {
+      "id": "2277-149897-0035",
+      "reference": "very truly yours et cetera compromise",
+      "last_partial": "very truly yours et cetera comprom",
+      "final": "very truly yours et cetera compromise",
+      "streaming_text": "very truly yours et cetera compromise",
+      "partial_updates": 6,
+      "rtf": 0.17200497667426648,
+      "finalization_latency_s": 0.21815733425319195
+    },
+    {
+      "id": "2412-153948-0003",
+      "reference": "i reached my destination in one of the last months of eighteen sixty eight but i dare not mention the season lest the reader should gather in which hemisphere i was",
+      "last_partial": "i reached my destination in one of the last months of the eighteen sixty eight but i dare not mention the season lest the reader should gather in which hemisphere i was",
+      "final": "i reached my destination in one of the last months of the eighteen sixty eight but i dare not mention the season lest the reader should gather in which hemisphere i was",
+      "streaming_text": "i reached my destination in one of the last months of the eighteen sixty eight but i dare not mention the season lest the reader should gather in which hemisphere i was",
+      "partial_updates": 16,
+      "rtf": 0.22143762333387496,
+      "finalization_latency_s": 0.2797772139310837
+    },
+    {
+      "id": "2078-142845-0010",
+      "reference": "italian millet or great indian millet is cultivated in egypt and nubia where it is called dhourra and is used as human food as well as for the fermentation of beer",
+      "last_partial": "italian millet or great indian millet is cultivated in egypt and nubia where it is called dura and is used as human food as well as for the fermentation of beer",
+      "final": "italian millet or great indian millet is cultivated in egypt and nubia where it is called dura and is used as human food as well as for the fermentation of beer",
+      "streaming_text": "italian millet or great indian millet is cultivated in egypt and nubia where it is called dura and is used as human food as well as for the fermentation of beer",
+      "partial_updates": 28,
+      "rtf": 0.27898036713901286,
+      "finalization_latency_s": 0.385808739811182
+    },
+    {
+      "id": "6345-93306-0006",
+      "reference": "then she turned towards the quarter indicated and disappeared round the laurel bushes",
+      "last_partial": "then she turned towards the quarter indicated and disappeared round the laurel bushes",
+      "final": "then she turned towards the quarter indicated and disappeared round the laurel bushes",
+      "streaming_text": "then she turned towards the quarter indicated and disappeared round the laurel bushes",
+      "partial_updates": 8,
+      "rtf": 0.18231948594684189,
+      "finalization_latency_s": 0.25202869437634945
+    },
+    {
+      "id": "2902-9006-0001",
+      "reference": "in the present case that disadvantage is doubled for while the sins of the church however heinous were still such as admit of being expressed in words the sins of the heathen world against which she fought were utterly indescribable and the christian apologist is thus compelled for the sake of decency to state the churchs case far more weakly than the facts deserve",
+      "last_partial": "in the present case that disadvantage is doubled for while the sins of the church however henous were still such as admit of being expressed in words the sins of the heathen world against which she fought were utterly indescribable and the christian apologist is thus compelled for the sake of decency to state the churchs case far more weakly than the facts deserve",
+      "final": "in the present case that disadvantage is doubled for while the sins of the church however henous were still such as admit of being expressed in words the sins of the heathen world against which she fought were utterly indescribable and the christian apologist is thus compelled for the sake of decency to state the churchs case far more weakly than the facts deserve",
+      "streaming_text": "in the present case that disadvantage is doubled for while the sins of the church however henous were still such as admit of being expressed in words the sins of the heathen world against which she fought were utterly indescribable and the christian apologist is thus compelled for the sake of decency to state the churchs case far more weakly than the facts deserve",
+      "partial_updates": 45,
+      "rtf": 0.3836428153957957,
+      "finalization_latency_s": 0.6919969525188208
+    },
+    {
+      "id": "1919-142785-0008",
+      "reference": "put the sugar with one quarter pint of water in a saucepan over the fire remove the scum as it rises and add the lemon peel and ginger with the outside scraped off when the syrup is tolerably thick take it off the fire and when cold wipe the cucumbers dry and put them in",
+      "last_partial": "put the sugar with one quarter pint of water in a saucepan over the fire remove the scum as it rises and add the lemon peel and ginger with the outside scraped off when the syrup is tolerably thick take it off the fire and when cold wipe the cucumbers dry and put",
+      "final": "put the sugar with one quarter pint of water in a saucepan over the fire remove the scum as it rises and add the lemon peel and ginger with the outside scraped off when the syrup is tolerably thick take it off the fire and when cold wipe the cucumbers dry and put them in",
+      "streaming_text": "put the sugar with one quarter pint of water in a saucepan over the fire remove the scum as it rises and add the lemon peel and ginger with the outside scraped off when the syrup is tolerably thick take it off the fire and when cold wipe the cucumbers dry and put them in",
+      "partial_updates": 39,
+      "rtf": 0.3301440274661064,
+      "finalization_latency_s": 0.758434284478426
+    },
+    {
+      "id": "1919-142785-0015",
+      "reference": "when it is sufficiently thick take it off as it should not boil",
+      "last_partial": "when it is sufficiently thick take it off as it should no",
+      "final": "when it is sufficiently thick take it off as it should not boil",
+      "streaming_text": "when it is sufficiently thick take it off as it should not boil",
+      "partial_updates": 7,
+      "rtf": 0.18588607449145306,
+      "finalization_latency_s": 0.34357462264597416
+    },
+    {
+      "id": "174-168635-0007",
+      "reference": "the man no longer produced on her the effect of being old or poor she thought jean valjean handsome just as she thought the hovel pretty",
+      "last_partial": "some man no longer produced on her the effect of being old or poor she thought jeahn valjean handsome just as she thought the hovel prett",
+      "final": "som man no longer produced on her the effect of being old or poor she thought jeahn valjen handsome just as she thought the hovel pretty",
+      "streaming_text": "some man no longer produced on her the effect of being old or poor she thought jeahn valjean handsome just as she thought the hovel pretty",
+      "partial_updates": 19,
+      "rtf": 0.2304963342458681,
+      "finalization_latency_s": 0.48148478008806705
+    },
+    {
+      "id": "652-129742-0009",
+      "reference": "celery and nut salad cut enough celery fine to measure two cups add one cup of finely shredded or shaved cabbage and one and one half cups of walnut meats broken in small pieces but not chopped",
+      "last_partial": "celery and nut salad cut enough celery fine to measure two cups and one cup of finely shredded or shaved cabbage and one in one half cups of walnut meats broken in small pieces but not chop",
+      "final": "celery and nut salad cut enough celery fine to measure two cups and one cup of finely shredded or shaved cabbage and one in one half cups of walnut meats broken in small pieces but not chopped",
+      "streaming_text": "celery and nut salad cut enough celery fine to measure two cups and one cup of finely shredded or shaved cabbage and one in one half cups of walnut meats broken in small pieces but not chopped",
+      "partial_updates": 27,
+      "rtf": 0.261400331214401,
+      "finalization_latency_s": 0.41761423274874687
+    },
+    {
+      "id": "6313-76958-0003",
+      "reference": "a loud laugh followed at chunkys expense",
+      "last_partial": "alloud laugh followedt chunkys expens",
+      "final": "a loud laugh followed t chunkys expense",
+      "streaming_text": "alloud laugh followedt chunkys expense",
+      "partial_updates": 5,
+      "rtf": 0.15731447258917222,
+      "finalization_latency_s": 0.20603190176188946
+    },
+    {
+      "id": "652-130737-0000",
+      "reference": "never drink any hard liquors such as whisky brandy gin or cocktails with oysters or clams as it is liable to upset you for the rest of the evening",
+      "last_partial": "never drink any hard liquors such as whiskey brandy gin or cocktails with oysters or clams as it is liable to upset you for the rest of the evening",
+      "final": "never drink any hard liquors such as whiskey brandy gin or cocktails with oysters or clams as it is liable to upset you for the rest of the evening",
+      "streaming_text": "never drink any hard liquors such as whiskey brandy gin or cocktails with oysters or clams as it is liable to upset you for the rest of the evening",
+      "partial_updates": 19,
+      "rtf": 0.22662884730088698,
+      "finalization_latency_s": 0.3448387607932091
+    },
+    {
+      "id": "6295-64301-0025",
+      "reference": "a sob like a bird new born burst from marys bosom",
+      "last_partial": "a sob like a bird new born burst from marys bo",
+      "final": "a sob like a bird new born burst from marys bosom",
+      "streaming_text": "a sob like a bird new born burst from marys bosom",
+      "partial_updates": 10,
+      "rtf": 0.19829250728478043,
+      "finalization_latency_s": 0.3428158648312092
+    },
+    {
+      "id": "1993-147964-0002",
+      "reference": "i had wanted to get some picture books for yulka and antonia even yulka was able to read a little now",
+      "last_partial": "i had wanted to get some picture books for yulgu and antonia even yulka was able to read a little now",
+      "final": "i had wanted to get some picture books for yulga and antonia even yulka was able to read a little now",
+      "streaming_text": "i had wanted to get some picture books for yulgu and antonia even yulka was able to read a little now",
+      "partial_updates": 12,
+      "rtf": 0.19975213030879907,
+      "finalization_latency_s": 0.2598948869854212
+    },
+    {
+      "id": "1462-170145-0001",
+      "reference": "over the fireplace there was a large old fashioned gilt mirror",
+      "last_partial": "over the fireplace there was a large old fashioned guilt mirror",
+      "final": "over the fireplace there was a large old fashioned guilt mirror",
+      "streaming_text": "over the fireplace there was a large old fashioned guilt mirror",
+      "partial_updates": 9,
+      "rtf": 0.1836150664202057,
+      "finalization_latency_s": 0.2243097424507141
+    },
+    {
+      "id": "7850-281318-0008",
+      "reference": "then all the other birds chirped eagerly yes yes let us ask her to teach us",
+      "last_partial": "then all the other birds chirped eagerly yes yes let us ask her to teach",
+      "final": "then all the other birds chirped eagerly yes yes let us ask her to teach us",
+      "streaming_text": "then all the other birds chirped eagerly yes yes let us ask her to teach us",
+      "partial_updates": 11,
+      "rtf": 0.18725059804569094,
+      "finalization_latency_s": 0.22633828036487103
+    },
+    {
+      "id": "8297-275155-0001",
+      "reference": "the new number of a popular weekly journal had that day been published randal bought it",
+      "last_partial": "the new number of a popular weekly journal head that day been published randal bought it",
+      "final": "s the new number of a popular weekly journal had that day been published randal bought it",
+      "streaming_text": "the new number of a popular weekly journal head that day been published randal bought it",
+      "partial_updates": 12,
+      "rtf": 0.19418677884452748,
+      "finalization_latency_s": 0.24309822358191013
+    },
+    {
+      "id": "1272-141231-0008",
+      "reference": "he was in reverie sliding along the borders of consciousness",
+      "last_partial": "she was in reverie sliding along the borders of consciousnes",
+      "final": "she was in reverie sliding along the borders of consciousness",
+      "streaming_text": "she was in reverie sliding along the borders of consciousness",
+      "partial_updates": 8,
+      "rtf": 0.18146090468916723,
+      "finalization_latency_s": 0.23842147924005985
+    },
+    {
+      "id": "3853-163249-0048",
+      "reference": "the roses are for they remind me of poor helen and the first work i did with david was arranging flowers like these for a dead babys little coffin",
+      "last_partial": "the roses are for they remind me of poor helen and the first work i did with david was arranging flowers like these for a dead babys little coffin",
+      "final": "the roses are for they remind me of poor helen and the first work i did with david was arranging flowers like these for a dead babys little coffin",
+      "streaming_text": "the roses are for they remind me of poor helen and the first work i did with david was arranging flowers like these for a dead babys little coffin",
+      "partial_updates": 16,
+      "rtf": 0.2037402816547404,
+      "finalization_latency_s": 0.273193821310997
+    },
+    {
+      "id": "2277-149874-0007",
+      "reference": "the floors were covered with matting and the hall laid with a thin rag carpet",
+      "last_partial": "the floors were covered with matting and the hall laid with a thin rag carpet",
+      "final": "the floors were covered with matting and the hall laid with a thin rag carpet",
+      "streaming_text": "the floors were covered with matting and the hall laid with a thin rag carpet",
+      "partial_updates": 8,
+      "rtf": 0.1890866411849856,
+      "finalization_latency_s": 0.22365585528314114
+    },
+    {
+      "id": "2078-142845-0013",
+      "reference": "a yellow variety called golden millet is sold in the grocers shops for making puddings and is very delicate and wholesome",
+      "last_partial": "a yellow variety called golden millet is sold in the grocers shops for making puddings and is very delicate and wholesome",
+      "final": "a yellow variety called golden millet is sold in the grocers shops for making puddings and is very delicate and wholesome",
+      "streaming_text": "a yellow variety called golden millet is sold in the grocers shops for making puddings and is very delicate and wholesome",
+      "partial_updates": 19,
+      "rtf": 0.22696499282306126,
+      "finalization_latency_s": 0.32941230200231075
+    },
+    {
+      "id": "3752-4943-0014",
+      "reference": "you can guess what that unhappy boy has suffered",
+      "last_partial": "you can guess what that unhappy boy has su",
+      "final": "you can guess what that unhappy boy has suffered",
+      "streaming_text": "you can guess what that unhappy boy has suffered",
+      "partial_updates": 5,
+      "rtf": 0.1587794296269034,
+      "finalization_latency_s": 0.2163335718214512
+    },
+    {
+      "id": "5338-284437-0006",
+      "reference": "they seem very ignorant poor things said another in reply",
+      "last_partial": "they seem very ignorant poor things said another in reply",
+      "final": "they seem very ignorant poor things said another in reply",
+      "streaming_text": "they seem very ignorant poor things said another in reply",
+      "partial_updates": 9,
+      "rtf": 0.18325686553005757,
+      "finalization_latency_s": 0.22386046685278416
+    },
+    {
+      "id": "2078-142845-0026",
+      "reference": "to make dry toast",
+      "last_partial": "to make dry toast",
+      "final": "to make dry toast",
+      "streaming_text": "to make dry toast",
+      "partial_updates": 4,
+      "rtf": 0.16520597868495518,
+      "finalization_latency_s": 0.2091917172074318
+    },
+    {
+      "id": "6319-275224-0002",
+      "reference": "your cousin the wild convolvulus whom i left in the fields this morning does no such thing i assure you",
+      "last_partial": "your cousin the wwild convulvulist whom i left in the fields this morning does no such thing i assure yo",
+      "final": "your cousin the wild convulvulist whom i left in the fields this morning does no such thing i assure you",
+      "streaming_text": "your cousin the wwild convulvulist whom i left in the fields this morning does no such thing i assure you",
+      "partial_updates": 14,
+      "rtf": 0.2012608444167015,
+      "finalization_latency_s": 0.24835597537457943
+    },
+    {
+      "id": "6345-93302-0016",
+      "reference": "what opinion would he form of the purity of her mind the innocence of her soul if an incident like this failed to shock her deeply",
+      "last_partial": "what opinion would he form of the purity of her mind the innocence of her soul if an incident like this failed to shock her d",
+      "final": "what opinion would he form of the purity of her mind the innocence of her soul if an incident like this failed to shock her deeply",
+      "streaming_text": "what opinion would he form of the purity of her mind the innocence of her soul if an incident like this failed to shock her deeply",
+      "partial_updates": 12,
+      "rtf": 0.21326509387498457,
+      "finalization_latency_s": 0.3694370351731777
+    },
+    {
+      "id": "1673-143396-0011",
+      "reference": "a foetus that could increase from an invisible point to its full maturity a child that could attain the stature of perfect manhood without deriving any nourishment from the ordinary sources might continue to exist without repairing a daily waste by a daily supply of external matter",
+      "last_partial": "a phetus that could increase from an invisible point to its full maturity a child that could attain the stature of perfect manhood without deriving any nourishment from the ordinary sources might continue to exist without repairing a daily waste by a daily supply of external matter",
+      "final": "a phetus that could increase from an invisible point to its full maturity a child that could attain the stature of perfect manhood without deriving any nourishment from the ordinary sources might continue to exist without repairing a daily waste by a daily supply of external matter",
+      "streaming_text": "a phetus that could increase from an invisible point to its full maturity a child that could attain the stature of perfect manhood without deriving any nourishment from the ordinary sources might continue to exist without repairing a daily waste by a daily supply of external matter",
+      "partial_updates": 32,
+      "rtf": 0.29480851110963974,
+      "finalization_latency_s": 0.4584998395293951
+    },
+    {
+      "id": "2803-161169-0015",
+      "reference": "it was only a trouble to the gas makers who had no use for it and even threw it away until some one more thoughtful than the others found out that water would not pass through it",
+      "last_partial": "it was only a trouble to the gas makers who had no use for it and even threw it away until someone more thoughtful than the others found out that water would not pass",
+      "final": "it was only a trouble to the gas makers who had no use for it and even threw it away until someone more thoughtful than the others found out that water would not pass through it",
+      "streaming_text": "it was only a trouble to the gas makers who had no use for it and even threw it away until someone more thoughtful than the others found out that water would not pass through it",
+      "partial_updates": 25,
+      "rtf": 0.2598422816292366,
+      "finalization_latency_s": 0.4148787297308445
+    },
+    {
+      "id": "3576-138058-0031",
+      "reference": "what are you talking about man",
+      "last_partial": "what are you talking ab",
+      "final": "what are you talking about man",
+      "streaming_text": "what are you talking about man",
+      "partial_updates": 4,
+      "rtf": 0.182364562860049,
+      "finalization_latency_s": 0.2966878041625023
+    },
+    {
+      "id": "3752-4944-0050",
+      "reference": "youre a dismissed officer of the government sir",
+      "last_partial": "your dismissed officer of the governm",
+      "final": "your dismissed officer of the government sir",
+      "streaming_text": "your dismissed officer of the government sir",
+      "partial_updates": 4,
+      "rtf": 0.1833112848758259,
+      "finalization_latency_s": 0.26824801415205
+    },
+    {
+      "id": "3536-23268-0001",
+      "reference": "every time he beheld the object of his passion for he still continued his visits though not so frequently as heretofore he pleaded his cause with such ardour that miss woodley who was sometimes present and ever compassionate could not resist wishing him success",
+      "last_partial": "every time he beheld the object of his passion for he still continued his visits though not so frequently as heretofore he pleaded his cause with such ardour that miss woodley who was sometimes present and ever compassionate could not resist wishing him success",
+      "final": "every time he beheld the object of his passion for he still continued his visits though not so frequently as heretofore he pleaded his cause with such ardour that miss woodley who was sometimes present and ever compassionate could not resist wishing him success",
+      "streaming_text": "every time he beheld the object of his passion for he still continued his visits though not so frequently as heretofore he pleaded his cause with such ardour that miss woodley who was sometimes present and ever compassionate could not resist wishing him success",
+      "partial_updates": 31,
+      "rtf": 0.2975623234895669,
+      "finalization_latency_s": 0.46772683411836624
+    },
+    {
+      "id": "2902-9008-0016",
+      "reference": "and why should that disturb me let him enter",
+      "last_partial": "and why should that disturb me let him enter",
+      "final": "and why should that disturb me let him enter",
+      "streaming_text": "and why should that disturb me let him enter",
+      "partial_updates": 6,
+      "rtf": 0.17928361759851802,
+      "finalization_latency_s": 0.18625264428555965
+    },
+    {
+      "id": "5895-34615-0002",
+      "reference": "had gwynplaine when a child been so worthy of attention that his face had been subjected to transmutation why not",
+      "last_partial": "had gwynplain when a child been so worthy of attention that his face had been subjected to transmutation why no",
+      "final": "had gwynplain when a child been so worthy of attention that his face had been subjected to transmutation why not",
+      "streaming_text": "had gwynplain when a child been so worthy of attention that his face had been subjected to transmutation why not",
+      "partial_updates": 16,
+      "rtf": 0.23119677400124714,
+      "finalization_latency_s": 0.4487455729395151
+    },
+    {
+      "id": "7976-110523-0002",
+      "reference": "oh you simpleton said she then we must all four die of hunger you had better plane the coffins for us",
+      "last_partial": "eh you simpleton said she them you must all fore die of hunger you had better plan the coffins for u",
+      "final": "oh you simpleton said she them you must all fore die of hunger you had better plan the coffins for us",
+      "streaming_text": "eh you simpleton said she them you must all fore die of hunger you had better plan the coffins for us",
+      "partial_updates": 13,
+      "rtf": 0.20266163262297932,
+      "finalization_latency_s": 0.2926437556743622
+    },
+    {
+      "id": "84-121123-0004",
+      "reference": "davrigny rushed towards the old man and made him inhale a powerful restorative",
+      "last_partial": "severni rushed towards the old man and made him an hale a powerful restorative",
+      "final": "devene rushed towards the old man and made him inhale a powerful restorative",
+      "streaming_text": "severni rushed towards the old man and made him an hale a powerful restorative",
+      "partial_updates": 8,
+      "rtf": 0.18683854363520036,
+      "finalization_latency_s": 0.23896101862192154
+    },
+    {
+      "id": "1919-142785-0049",
+      "reference": "it will be well to state in the beginning of this recipe that french forcemeat or quenelles consist of the blending of three separate processes namely panada udder and whatever meat you intend using panada",
+      "last_partial": "it will be well to state in the beginning of this recipe that french force meat or connels consist of the blending of three separate processes namely panada utter and whatever meat you intend using panada",
+      "final": "it will be well to state in the beginning of this recipe that french force meat or connels consist of the blending of three separate processes namely panada utter and whatever meat you intend using panada",
+      "streaming_text": "it will be well to state in the beginning of this recipe that french force meat or connels consist of the blending of three separate processes namely panada utter and whatever meat you intend using panada",
+      "partial_updates": 31,
+      "rtf": 0.3044657022193813,
+      "finalization_latency_s": 0.47183886729180813
+    },
+    {
+      "id": "1462-170145-0021",
+      "reference": "alexander flushed angrily",
+      "last_partial": "alexander flushed angr",
+      "final": "alexander flushed angrily",
+      "streaming_text": "alexander flushed angrily",
+      "partial_updates": 4,
+      "rtf": 0.15788915878755938,
+      "finalization_latency_s": 0.15983702428638935
+    },
+    {
+      "id": "1272-135031-0012",
+      "reference": "where is my brother now",
+      "last_partial": "where is my brother k",
+      "final": "where is my brother know",
+      "streaming_text": "where is my brother know",
+      "partial_updates": 3,
+      "rtf": 0.16609742762703522,
+      "finalization_latency_s": 0.16171957179903984
+    },
+    {
+      "id": "2428-83705-0007",
+      "reference": "the girl is fretting but you dont seem to notice it",
+      "last_partial": "the girl is fretting but you dont seem to notice i",
+      "final": "the girl is fretting but you dont seem to notice it",
+      "streaming_text": "the girl is fretting but you dont seem to notice it",
+      "partial_updates": 6,
+      "rtf": 0.18314396845059353,
+      "finalization_latency_s": 0.21764516830444336
+    },
+    {
+      "id": "1462-170142-0037",
+      "reference": "i will ask the least imaginable but i must have something",
+      "last_partial": "i will ask the least imaginable but i must have something",
+      "final": "i will ask the least imaginable but i must have something",
+      "streaming_text": "i will ask the least imaginable but i must have something",
+      "partial_updates": 8,
+      "rtf": 0.19386594006091873,
+      "finalization_latency_s": 0.23172681033611298
+    },
+    {
+      "id": "251-136532-0005",
+      "reference": "the daily newscasts from terra showed a corresponding shift in interest at home",
+      "last_partial": "the daily news cast from terra showed a corresponding shift in interest at",
+      "final": "the daily news cast from terra showed a corresponding shift in interest at home",
+      "streaming_text": "the daily news cast from terra showed a corresponding shift in interest at home",
+      "partial_updates": 10,
+      "rtf": 0.21105748605303512,
+      "finalization_latency_s": 0.380782937631011
+    },
+    {
+      "id": "3081-166546-0063",
+      "reference": "no doubt",
+      "last_partial": "no",
+      "final": "no doubt",
+      "streaming_text": "no doubt",
+      "partial_updates": 2,
+      "rtf": 0.18574776898684173,
+      "finalization_latency_s": 0.2295078281313181
+    },
+    {
+      "id": "6319-57405-0011",
+      "reference": "surely i do not know said deucalion",
+      "last_partial": "ad surely i do not know said eucali",
+      "final": "as surely i do not know said eucalion",
+      "streaming_text": "ad surely i do not know said eucalion",
+      "partial_updates": 6,
+      "rtf": 0.19127457098899825,
+      "finalization_latency_s": 0.2760712970048189
+    },
+    {
+      "id": "3752-4943-0021",
+      "reference": "he had hardly uttered the words when the boy flung himself beneath the log",
+      "last_partial": "he had hardly uttered the words when the boy flung himself beneath the lo",
+      "final": "he had hardly uttered the words when the boy flung himself beneath the log",
+      "streaming_text": "he had hardly uttered the words when the boy flung himself beneath the log",
+      "partial_updates": 8,
+      "rtf": 0.1919065669162461,
+      "finalization_latency_s": 0.23505176603794098
+    },
+    {
+      "id": "1462-170138-0014",
+      "reference": "he nodded curtly and made for the door dodging acquaintances as he went",
+      "last_partial": "he nodded curtly and made for the door dodging acquaintances as he went",
+      "final": "he nodded curtly and made for the door dodging acquaintances as he went",
+      "streaming_text": "he nodded curtly and made for the door dodging acquaintances as he went",
+      "partial_updates": 9,
+      "rtf": 0.19022621123529063,
+      "finalization_latency_s": 0.25852554850280285
+    },
+    {
+      "id": "2277-149896-0017",
+      "reference": "at one thirty he went to rectors for lunch and when he returned a messenger was waiting for him",
+      "last_partial": "at one thirty he went to rectors for lunch and when he returned a messenger was waiting fo",
+      "final": "at one thirty he went to rectors for lunch and when he returned a messenger was waiting for him",
+      "streaming_text": "at one thirty he went to rectors for lunch and when he returned a messenger was waiting for him",
+      "partial_updates": 9,
+      "rtf": 0.18965085088429504,
+      "finalization_latency_s": 0.25610628351569176
+    },
+    {
+      "id": "251-137823-0025",
+      "reference": "male or female human or animal",
+      "last_partial": "mayle or female human or anima",
+      "final": "male or female human or animal",
+      "streaming_text": "mayle or female human or animal",
+      "partial_updates": 6,
+      "rtf": 0.17096112975901592,
+      "finalization_latency_s": 0.1946257334202528
+    },
+    {
+      "id": "6345-93302-0021",
+      "reference": "do you think im not sorry now",
+      "last_partial": "do you think im not sorry n",
+      "final": "do you think im not sorry now",
+      "streaming_text": "do you think im not sorry now",
+      "partial_updates": 3,
+      "rtf": 0.15559326728276787,
+      "finalization_latency_s": 0.1737352441996336
+    },
+    {
+      "id": "3853-163249-0022",
+      "reference": "you will let me do it and in return i will marry you whenever you ask me answered christie sealing the promise with a kiss that silenced him",
+      "last_partial": "if he will let me do it and in return i will marry you whenever you ask me answered christie sealing the promise with a kiss that silenced him",
+      "final": "if he will let me do it and in return i will marry you whenever you ask me answered christie sealing the promise with a kiss that silenced him",
+      "streaming_text": "if he will let me do it and in return i will marry you whenever you ask me answered christie sealing the promise with a kiss that silenced him",
+      "partial_updates": 16,
+      "rtf": 0.22216266801888487,
+      "finalization_latency_s": 0.2760512102395296
+    },
+    {
+      "id": "6313-66125-0022",
+      "reference": "lige leaning over the brink was able to follow the boys movements by the aid of the thin arc of light made by the torch in tads hand",
+      "last_partial": "lrge laning over the brink was able to follow the boys movements by the aid of the thin ark of light made by the torch in ta",
+      "final": "lige leaning over the brink was able to follow the boys movements by the aid of the thin ark of light made by the torch in tads hand",
+      "streaming_text": "lrge laning over the brink was able to follow the boys movements by the aid of the thin ark of light made by the torch in tads hand",
+      "partial_updates": 14,
+      "rtf": 0.2229298776192806,
+      "finalization_latency_s": 0.41187954135239124
+    },
+    {
+      "id": "8297-275155-0011",
+      "reference": "but if these newspaper people waited to find out whether a report is true or false how much gossip would society get in its favorite newspapers",
+      "last_partial": "but if these newspaper people waited to find out whether report is true or false how much gossip would society get in its favourite newspapers",
+      "final": "but if these newspaper people waited to find out whether report is true or false how much gossip would society get in its favourite newspapers",
+      "streaming_text": "but if these newspaper people waited to find out whether report is true or false how much gossip would society get in its favourite newspapers",
+      "partial_updates": 18,
+      "rtf": 0.23726087806213322,
+      "finalization_latency_s": 0.3731558080762625
+    },
+    {
+      "id": "174-168635-0010",
+      "reference": "when these two souls perceived each other they recognized each other as necessary to each other and embraced each other closely",
+      "last_partial": "when these two souls perceived each other they recognized each other as necessary to each other and embraced each other closely",
+      "final": "when these two souls perceived each other they recognized each other as necessary to each other and embraced each other closely",
+      "streaming_text": "when these two souls perceived each other they recognized each other as necessary to each other and embraced each other closely",
+      "partial_updates": 19,
+      "rtf": 0.2333498374738584,
+      "finalization_latency_s": 0.3316413648426533
+    },
+    {
+      "id": "6345-93306-0015",
+      "reference": "well then i went into lodgings that wicked woman had left me one street suit and to day they turned me out because my money was all gone",
+      "last_partial": "well then i went into lodgings that wicked woman had left me one street suit and today they turned me out because my money was all gone",
+      "final": "well then i went into lodgings that wicked woman had left me one street suit and today they turned me out because my money was all gone",
+      "streaming_text": "well then i went into lodgings that wicked woman had left me one street suit and today they turned me out because my money was all gone",
+      "partial_updates": 16,
+      "rtf": 0.22856072531654856,
+      "finalization_latency_s": 0.2925176341086626
+    },
+    {
+      "id": "8297-275154-0025",
+      "reference": "she shall have your message all that i can do to persuade her shall be done",
+      "last_partial": "she shall have your message all that i can do to persuade her shall be done",
+      "final": "she shall have your message all that i can do to persuade her shall be done",
+      "streaming_text": "she shall have your message all that i can do to persuade her shall be done",
+      "partial_updates": 9,
+      "rtf": 0.1950229640256186,
+      "finalization_latency_s": 0.2731494102627039
+    },
+    {
+      "id": "174-50561-0018",
+      "reference": "bed time children",
+      "last_partial": "bedtime children",
+      "final": "bedtime children",
+      "streaming_text": "bedtime children",
+      "partial_updates": 3,
+      "rtf": 0.1425238651276197,
+      "finalization_latency_s": 0.20718342997133732
+    },
+    {
+      "id": "1988-148538-0012",
+      "reference": "they therefore entertain a calm sense of their superiority they do not dream of vaunting privileges which everyone perceives and no one contests and these things are not sufficiently new to them to be made topics of conversation",
+      "last_partial": "they therefore entertain a calm sense of their superiority they do not dream o vaunting privileges which everyone perceives and no one contests and these things are not sufficiently new to them to be made topics of conversa",
+      "final": "they therefore entertain a calm sense of their superiority they do not dream a vaunting privileges which everyone perceives and no one contests and these things are not sufficiently new to them to be made topics of conversation",
+      "streaming_text": "they therefore entertain a calm sense of their superiority they do not dream o vaunting privileges which everyone perceives and no one contests and these things are not sufficiently new to them to be made topics of conversation",
+      "partial_updates": 26,
+      "rtf": 0.2742028547944014,
+      "finalization_latency_s": 0.40014532394707203
+    },
+    {
+      "id": "3536-23268-0007",
+      "reference": "missus horton rose from her seat moved the decanters and fruit round the table stirred the fire and came back to her seat again before another word was uttered",
+      "last_partial": "missus horton rose from her seat moved the decanters and fruit round the table stirred the fire and came back to her seat again before another word w",
+      "final": "missus horton rose from her seat moved the decanters and fruit round the table stirred the fire and came back to her seat again before another word was uttered",
+      "streaming_text": "missus horton rose from her seat moved the decanters and fruit round the table stirred the fire and came back to her seat again before another word was uttered",
+      "partial_updates": 17,
+      "rtf": 0.23870265250873873,
+      "finalization_latency_s": 0.47930473275482655
+    },
+    {
+      "id": "6345-93302-0006",
+      "reference": "the setting of the scene seemed to her all important",
+      "last_partial": "the setting of the scene seemed to her all impor",
+      "final": "the setting of the scene seemed to her all important",
+      "streaming_text": "the setting of the scene seemed to her all important",
+      "partial_updates": 5,
+      "rtf": 0.16391236717899316,
+      "finalization_latency_s": 0.18637703359127045
+    },
+    {
+      "id": "84-121123-0017",
+      "reference": "my father has revealed the culprits name my father thirsts for revenge as much as you do yet even he conjures you as i do to keep this secret do you not father",
+      "last_partial": "my father has revealed the culprits name my father thirsts for revenge as much as you do he had even he conjures you as i do to keep thi secret do you not father",
+      "final": "my father has revealed the culprits name my father thirsts for revenge as much as you do yet even he conjures you as i do to keep thi secret do you not father",
+      "streaming_text": "my father has revealed the culprits name my father thirsts for revenge as much as you do he had even he conjures you as i do to keep thi secret do you not father",
+      "partial_updates": 18,
+      "rtf": 0.2472428031762441,
+      "finalization_latency_s": 0.3381064347922802
+    },
+    {
+      "id": "6319-57405-0003",
+      "reference": "but men kept on fighting and robbing even while the rain was pouring down and the sea was coming up over the land",
+      "last_partial": "but men kept on fighting and robbing even while the rain was pouring down and the sea was coming up over the land",
+      "final": "but men kept on fighting and robbing even while the rain was pouring down and the sea was coming up over the land",
+      "streaming_text": "but men kept on fighting and robbing even while the rain was pouring down and the sea was coming up over the land",
+      "partial_updates": 16,
+      "rtf": 0.233123037995261,
+      "finalization_latency_s": 0.2854835521429777
+    },
+    {
+      "id": "174-168635-0019",
+      "reference": "who knows whether jean valjean had not been on the eve of growing discouraged and of falling once more",
+      "last_partial": "who knows whether jean valjean had not been on the eve of growing discouraged and of falling once more",
+      "final": "who knows whether jean valjean had not been on the eve of growing discouraged and of falling once more",
+      "streaming_text": "who knows whether jean valjean had not been on the eve of growing discouraged and of falling once more",
+      "partial_updates": 15,
+      "rtf": 0.21919355262070894,
+      "finalization_latency_s": 0.2901280615478754
+    },
+    {
+      "id": "2086-149220-0046",
+      "reference": "pray go to bed for i am sure you must need rest",
+      "last_partial": "pray go to bed for i am sure you must need rest",
+      "final": "pray go to bed for i am sure you must need rest",
+      "streaming_text": "pray go to bed for i am sure you must need rest",
+      "partial_updates": 6,
+      "rtf": 0.18703487932158425,
+      "finalization_latency_s": 0.22347421199083328
+    },
+    {
+      "id": "1993-147964-0004",
+      "reference": "on the white pages i grouped sunday school cards and advertising cards which i had brought from my old country",
+      "last_partial": "on the white pages i grouped sunday school cards and advertising cards which i had brought from my old co",
+      "final": "on the white pages i grouped sunday school cards and advertising cards which i had brought from my old country",
+      "streaming_text": "on the white pages i grouped sunday school cards and advertising cards which i had brought from my old country",
+      "partial_updates": 13,
+      "rtf": 0.22959210106158912,
+      "finalization_latency_s": 0.41480468586087227
+    },
+    {
+      "id": "3576-138058-0005",
+      "reference": "seeing this sancho got up and grappling with his master he gripped him with all his might in his arms giving him a trip with the heel stretched him on the ground on his back and pressing his right knee on his chest held his hands in his own so that he could neither move nor breathe",
+      "last_partial": "seeing this sancho bodup and grappling with his master he gripped him with all his might in his arms giving him a trip with the heel stretched him on the ground on his back and pressing his right knee on his chest held his hands in his own so that he could neither move nor bre",
+      "final": "seeing this sancho bodap and grappling with his master he gripped him with all his might in his arms giving him a trip with the heel stretched him on the ground on his back and pressing his right knee on his chest held his hands in his own so that he could neither move nor breathe",
+      "streaming_text": "seeing this sancho bodup and grappling with his master he gripped him with all his might in his arms giving him a trip with the heel stretched him on the ground on his back and pressing his right knee on his chest held his hands in his own so that he could neither move nor breathe",
+      "partial_updates": 32,
+      "rtf": 0.30914352688389257,
+      "finalization_latency_s": 0.49176767468452454
+    },
+    {
+      "id": "5338-24615-0010",
+      "reference": "stables and other offices occupied another side of the square",
+      "last_partial": "stables and other offices occupied another side of the square",
+      "final": "stables and other offices occupied another side of the square",
+      "streaming_text": "stables and other offices occupied another side of the square",
+      "partial_updates": 7,
+      "rtf": 0.18973804119696652,
+      "finalization_latency_s": 0.2450305987149477
+    },
+    {
+      "id": "2035-147961-0016",
+      "reference": "without a word peter got up and lit his lantern",
+      "last_partial": "without a word peter got up and lit his",
+      "final": "without a word peter got up and lit his lantern",
+      "streaming_text": "without a word peter got up and lit his lantern",
+      "partial_updates": 5,
+      "rtf": 0.18501936145708717,
+      "finalization_latency_s": 0.2984953634440899
+    },
+    {
+      "id": "777-126732-0035",
+      "reference": "his vision of truth had grown so intense that the sound of a strange voice failed to rout it this time",
+      "last_partial": "his vision of truth had grown so intense that the sound of a strange voice failed to rad it this t",
+      "final": "his vision of truth had grown so intense that the sound of a strange voice failed to rad it this time",
+      "streaming_text": "his vision of truth had grown so intense that the sound of a strange voice failed to rad it this time",
+      "partial_updates": 10,
+      "rtf": 0.1954542754773274,
+      "finalization_latency_s": 0.21462032198905945
+    },
+    {
+      "id": "3752-4943-0023",
+      "reference": "but kirkland kept steadily on for the river",
+      "last_partial": "but kurklin kept steadily on for the",
+      "final": "but kurklin kept steadily on for the river",
+      "streaming_text": "but kurklin kept steadily on for the river",
+      "partial_updates": 5,
+      "rtf": 0.17816516252176656,
+      "finalization_latency_s": 0.1780517976731062
+    },
+    {
+      "id": "84-121550-0027",
+      "reference": "look at me well in sooth im beatrice",
+      "last_partial": "look at me well in sooth im beatrice",
+      "final": "look at me well in sooth im beatrice",
+      "streaming_text": "look at me well in sooth im beatrice",
+      "partial_updates": 7,
+      "rtf": 0.18772332648162698,
+      "finalization_latency_s": 0.21200408600270748
+    },
+    {
+      "id": "3853-163249-0054",
+      "reference": "all watched with quickened breath and proud souls that living wave blue below and bright with a steely glitter above as it flowed down the street and away to join the sea of dauntless hearts that for months had rolled up against the south and ebbed back reddened with the blood of men like these",
+      "last_partial": "and matched with quickened breath and proud souls that living waves blue below and bright with a steely glitter above as it flowed down the street ind away to join the sea of dauntless hearts that for months had rolled up against the south and ebbed back reddened with blood of men like these",
+      "final": "and matched with quickened breath and proud souls shat living waves blue below and bright with a steely glitter above as it flowed down the street and away to join the sea of dauntless hearts that for months had rolled up against the south and ebbed back reddened with blood of men like these",
+      "streaming_text": "and matched with quickened breath and proud souls that living waves blue below and bright with a steely glitter above as it flowed down the street ind away to join the sea of dauntless hearts that for months had rolled up against the south and ebbed back reddened with blood of men like these",
+      "partial_updates": 36,
+      "rtf": 0.3353857051681746,
+      "finalization_latency_s": 0.5629026126116514
+    },
+    {
+      "id": "3853-163249-0004",
+      "reference": "i feel like a boy out of school or rather a man out of prison and must enjoy my liberty in some way",
+      "last_partial": "i feel like a boy out of school or rather a man out of prison and must enjoy my liberty in some wa",
+      "final": "i feel like a boy out of school or rather a man out of prison and must enjoy my liberty in some way",
+      "streaming_text": "i feel like a boy out of school or rather a man out of prison and must enjoy my liberty in some way",
+      "partial_updates": 11,
+      "rtf": 0.21480289980387077,
+      "finalization_latency_s": 0.24797157756984234
+    },
+    {
+      "id": "6345-93306-0000",
+      "reference": "the last strains of the ill treated ill fated intermezzo had died away and after them had died away also the rumbling of the wheels of the murderous barrel organ that had so gaily executed that along with the nine other tunes of its repertory to the admiration of the housemaid at the window of the house opposite and the crowing delight of the two babies next door",
+      "last_partial": "the last strains of the ill treated ill fated antormezo had died away and after them had died away also the rumbling of the wheels of the murderous barrel organ that had so gaiyly executed that along with the nine other tunes of its repertory to the admiration of the housemade at the window of the house opposite and the crowing delight of the two babies next door",
+      "final": "the last strains of the ill treated ill fated intormezo had died away and after them had died away also the rumbling of the wheels of the murderous barrel organ that had so gayly executed that along with the nine other tunes of its repertory to the admiration of the housemade at the window of the house opposite and the crowing delight of the two babies next door",
+      "streaming_text": "the last strains of the ill treated ill fated antormezo had died away and after them had died away also the rumbling of the wheels of the murderous barrel organ that had so gaiyly executed that along with the nine other tunes of its repertory to the admiration of the housemade at the window of the house opposite and the crowing delight of the two babies next door",
+      "partial_updates": 41,
+      "rtf": 0.3640438724334934,
+      "finalization_latency_s": 0.5796600878238678
+    },
+    {
+      "id": "3752-4943-0025",
+      "reference": "kirkland jumped for the jetty missed his footing and fell into the arms of the chaplain",
+      "last_partial": "crooklin jumped for the jetty missed his footing and fell into the arms of the",
+      "final": "crooklin jumped for the jetty missed his footing and fell into the arms of the chaplain",
+      "streaming_text": "crooklin jumped for the jetty missed his footing and fell into the arms of the chaplain",
+      "partial_updates": 9,
+      "rtf": 0.20984546188176303,
+      "finalization_latency_s": 0.3881710674613714
+    },
+    {
+      "id": "2078-142845-0019",
+      "reference": "some of the preparations of maize flour are very good and when partaken in moderation suitable food for almost everybody",
+      "last_partial": "some of the preparations of maize flour are very good and when partaken in moderation suitable food for almost everybody",
+      "final": "some of the preparations of maize flour are very good and when partaken in moderation suitable food for almost everybody",
+      "streaming_text": "some of the preparations of maize flour are very good and when partaken in moderation suitable food for almost everybody",
+      "partial_updates": 18,
+      "rtf": 0.24108179824615908,
+      "finalization_latency_s": 0.35680416226387024
+    },
+    {
+      "id": "1673-143397-0004",
+      "reference": "orestes complained but his just complaints were too quickly forgotten by the ministers of theodosius and too deeply remembered by a priest who affected to pardon and continued to hate the praefect of egypt",
+      "last_partial": "arestes complained but his just complaints were too quickly forgotten by the ministers of theodosius and too deeply remembered by a priest who affected to pardon and continued to hate the prefect of egypt",
+      "final": "orestes complained but his just complaints were too quickly forgotten by the ministers of theodosius and too deeply remembered by a priest who affected to pardon and continued to hate the prefect of egypt",
+      "streaming_text": "arestes complained but his just complaints were too quickly forgotten by the ministers of theodosius and too deeply remembered by a priest who affected to pardon and continued to hate the prefect of egypt",
+      "partial_updates": 23,
+      "rtf": 0.2632343045928899,
+      "finalization_latency_s": 0.3846132252365351
+    },
+    {
+      "id": "3536-8226-0001",
+      "reference": "and now it had come to pass that his sole remaining ally mister samuel bozzle the ex policeman was becoming weary of his service",
+      "last_partial": "and now it had come to pass that his soule remaining ally mister samuel bozzle the ex policeman was becoming weary of his service",
+      "final": "and now it had come to pass that his soule remaining ally mister samuel bozzle the ex policeman was becoming weary of his service",
+      "streaming_text": "and now it had come to pass that his soule remaining ally mister samuel bozzle the ex policeman was becoming weary of his service",
+      "partial_updates": 17,
+      "rtf": 0.23796471024890065,
+      "finalization_latency_s": 0.3249921649694443
+    },
+    {
+      "id": "3752-4944-0025",
+      "reference": "but macklewain was tired and wanted to get home",
+      "last_partial": "but macklwain was tired and wanted to get",
+      "final": "but mackelwain was tired and wanted to get home",
+      "streaming_text": "but macklwain was tired and wanted to get home",
+      "partial_updates": 6,
+      "rtf": 0.2001417459174492,
+      "finalization_latency_s": 0.2794058080762625
+    },
+    {
+      "id": "174-50561-0007",
+      "reference": "she would not speak though we danced a week with her thoughts a thousand leagues over the water singer singer wandering singer o my honey sweet singer",
+      "last_partial": "she would not speak though we danced a week with her thoughts a thousand leagues over the water singer singer wandering singer oh my honey sweet singer",
+      "final": "she would not speak though we danced a week with her thoughts a thousand leagues over the water singer singer wandering singer oh my honey sweet singer",
+      "streaming_text": "she would not speak though we danced a week with her thoughts a thousand leagues over the water singer singer wandering singer oh my honey sweet singer",
+      "partial_updates": 21,
+      "rtf": 0.24405442288069062,
+      "finalization_latency_s": 0.3230107668787241
+    },
+    {
+      "id": "652-129742-0016",
+      "reference": "tomato baskets tomato baskets are charming accessories for holding vegetable salad chicken shrimps cold beans asparagus tips shredded celery cucumbers cut in cubes and minced peppers",
+      "last_partial": "tomato baskets tomato baskets are charming accessories for holding vegetable salad chicken shrimps cold beans asparagus tips shredded celery cucumbers cut in cubes and minced peppers",
+      "final": "tomato baskets tomato baskets are charming accessories for holding vegetable salad chicken shrimps cold beans asparagus tips shredded celery cucumbers cut in cubes and minced peppers",
+      "streaming_text": "tomato baskets tomato baskets are charming accessories for holding vegetable salad chicken shrimps cold beans asparagus tips shredded celery cucumbers cut in cubes and minced peppers",
+      "partial_updates": 31,
+      "rtf": 0.29418488196781684,
+      "finalization_latency_s": 0.4639028385281563
+    },
+    {
+      "id": "6295-244435-0013",
+      "reference": "an extraordinary wave of emotion swept over the south carrying everybody with it",
+      "last_partial": "an extraordinary wave of emotion swept over the south carrying everybody with",
+      "final": "an extraordinary wave of emotion swept over the south carrying everybody with it",
+      "streaming_text": "an extraordinary wave of emotion swept over the south carrying everybody with it",
+      "partial_updates": 12,
+      "rtf": 0.2137855033982884,
+      "finalization_latency_s": 0.3987589627504349
+    },
+    {
+      "id": "3170-137482-0044",
+      "reference": "besides i found it very flattering to my vanity to become the subject of the speculative chattering of empty fools who having nothing else to do are always trying to find out the cause of every moral phenomenon they meet with which their narrow intellect cannot understand",
+      "last_partial": "besides i found it very flattering to my vanity to become the subject of the speculative chattering of empty fools who having nothing else to do and always trying to find out the cause of every moral phenomenan they meet with which their narrow intellect cannot understan",
+      "final": "besides i found it very flattering to my vanity to become the subject of the speculative chattering of empty fools who having nothing else to do and always trying to find out the cause of every moral phenomenon they meet with which their narrow intellect cannot understand",
+      "streaming_text": "besides i found it very flattering to my vanity to become the subject of the speculative chattering of empty fools who having nothing else to do and always trying to find out the cause of every moral phenomenan they meet with which their narrow intellect cannot understand",
+      "partial_updates": 32,
+      "rtf": 0.3080453298845466,
+      "finalization_latency_s": 0.6789108160883188
+    },
+    {
+      "id": "2803-154328-0009",
+      "reference": "my lord whichever of us survives the other will fulfill the wish of lady helena and mary grant",
+      "last_partial": "my lord whichever of us survives the other will fulfill the wish of lady helena and mary gra",
+      "final": "my lord whichever of us survives the other will fulfill the wish of lady helena and mary grant",
+      "streaming_text": "my lord whichever of us survives the other will fulfill the wish of lady helena and mary grant",
+      "partial_updates": 15,
+      "rtf": 0.22230843530900504,
+      "finalization_latency_s": 0.4226318746805191
+    },
+    {
+      "id": "652-129742-0003",
+      "reference": "cabbage salad chop or shave fine half a medium size head of cabbage that has been left in cold water until crisp then drain",
+      "last_partial": "cabbage salad chop or shave fine half a mediumsize head of cabbage that has been left in cold water until crisp then d",
+      "final": "cabbage salad chop or shave fine half a mediumsize head of cabbage that has been left in cold water until crisp then drain",
+      "streaming_text": "cabbage salad chop or shave fine half a mediumsize head of cabbage that has been left in cold water until crisp then drain",
+      "partial_updates": 17,
+      "rtf": 0.21729460046961419,
+      "finalization_latency_s": 0.34337926283478737
+    },
+    {
+      "id": "3170-137482-0040",
+      "reference": "but although believing fully in my oracles they were too kind hearted to think them the work of the devil and it suited their natural goodness better to believe my answers inspired by some heavenly spirit",
+      "last_partial": "but although believing fully in my oracles they were too kind hearted to think them the work of the devil and it suited their natural goodness better to believe my answers inspired by some heavenly spir",
+      "final": "but although believing fully in my oracles they were too kind hearted to think them the work of the devil and it suited their natural goodness better to believe my answers inspired by some heavenly spirit",
+      "streaming_text": "but although believing fully in my oracles they were too kind hearted to think them the work of the devil and it suited their natural goodness better to believe my answers inspired by some heavenly spirit",
+      "partial_updates": 25,
+      "rtf": 0.27996166958781016,
+      "finalization_latency_s": 0.605584042146802
+    },
+    {
+      "id": "2035-147961-0001",
+      "reference": "peter could give no very clear account of his transactions with cutter",
+      "last_partial": "peter could give no very clear account of his transactions with cutter",
+      "final": "peter could give no very clear account of his transactions with cutter",
+      "streaming_text": "peter could give no very clear account of his transactions with cutter",
+      "partial_updates": 8,
+      "rtf": 0.18951600356320697,
+      "finalization_latency_s": 0.21327782794833183
+    },
+    {
+      "id": "652-130737-0001",
+      "reference": "with soup and fish serve white wines such as rhein wine sauterne or white burgundy",
+      "last_partial": "with soup and fish serve white wines such as wrine wine soterne or white burgun",
+      "final": "with soup and fish serve white wines such as rine wine soterne or white burgundy",
+      "streaming_text": "with soup and fish serve white wines such as wrine wine soterne or white burgundy",
+      "partial_updates": 11,
+      "rtf": 0.2167123226592174,
+      "finalization_latency_s": 0.375154759734869
+    },
+    {
+      "id": "5338-24615-0009",
+      "reference": "neither did the front indicate absolute security from danger",
+      "last_partial": "neither did the front indicate absolute security from",
+      "final": "neither did the front indicate absolute security from danger",
+      "streaming_text": "neither did the front indicate absolute security from danger",
+      "partial_updates": 7,
+      "rtf": 0.18712789406857677,
+      "finalization_latency_s": 0.3390878550708294
+    },
+    {
+      "id": "3853-163249-0053",
+      "reference": "a very simple little marriage feast but more love good will and tender wishes adorned the plain table than is often found at wedding breakfasts and better than any speech or song was lettys broken whisper as she folded her arms round davids empty chair when no one saw her heaven bless and keep and bring him back to us",
+      "last_partial": "a very simple little marriage feast but more lovfs good will and tender wishes adorned the plain table than is often found at wedding breakfasts and better than any speech or song was lettys broken whisper as she folded her arms round davids empty chair when no one saw her heaven bless and keep them bring him back to us",
+      "final": "a very simple little marriage feast but more lovefs good will and tender wishes adorned the plain table than is often found at wedding breakfasts and better than any speech or song was lettys broken whisper as she folded her arms round davids empty chair when no one saw her heaven bless and keep them bring him back to us",
+      "streaming_text": "a very simple little marriage feast but more lovfs good will and tender wishes adorned the plain table than is often found at wedding breakfasts and better than any speech or song was lettys broken whisper as she folded her arms round davids empty chair when no one saw her heaven bless and keep them bring him back to us",
+      "partial_updates": 40,
+      "rtf": 0.3517876119287901,
+      "finalization_latency_s": 0.592536935582757
+    },
+    {
+      "id": "6295-64301-0028",
+      "reference": "how it happened he never could tell but he brought down his violin with a crash against the piano then somehow stumbled and all but fell",
+      "last_partial": "how it happened he never could tell but he brought down his violin with a crash against the piano that then somehow stumbled and all but fel",
+      "final": "how it happened he never could tell but he brought down his violin with a crash against the piano that then somehow stumbled and all but fell",
+      "streaming_text": "how it happened he never could tell but he brought down his violin with a crash against the piano that then somehow stumbled and all but fell",
+      "partial_updates": 20,
+      "rtf": 0.24511819241892002,
+      "finalization_latency_s": 0.35531632974743843
+    },
+    {
+      "id": "6295-64301-0027",
+      "reference": "he started to conscious confusion only neither knowing where he was nor what he did",
+      "last_partial": "he started to conscious confusion only neither knowing where he was nor what he did",
+      "final": "he started to conscious confusion only neither knowing where he was nor what he did",
+      "streaming_text": "he started to conscious confusion only neither knowing where he was nor what he did",
+      "partial_updates": 12,
+      "rtf": 0.20944426476489753,
+      "finalization_latency_s": 0.2570255510509014
+    },
+    {
+      "id": "5694-64025-0010",
+      "reference": "i had heard and read of battlefields seen pictures of battlefields of horses and men of cannon and wagons all jumbled together while the ground was strewn with dead and dying and wounded but i must confess that i never realized the pomp and circumstance of the thing called glorious war until i saw this",
+      "last_partial": "i had heard and read of battlefields seen pictures of battlefields of horses and men of cannon and wagons all jumbled together while the ground was strewn with dead and dying and wounded but i must confess that i never realized the pomp and circumstance of the thing called glorious war until i saw this",
+      "final": "i had heard and read of battlefields seen pictures of battlefields of horses and men of cannon and wagons all jumbled together while the ground was strewn with dead and dying and wounded but i must confess that i never realized the pomp and circumstance of the thing called glorious war until i saw this",
+      "streaming_text": "i had heard and read of battlefields seen pictures of battlefields of horses and men of cannon and wagons all jumbled together while the ground was strewn with dead and dying and wounded but i must confess that i never realized the pomp and circumstance of the thing called glorious war until i saw this",
+      "partial_updates": 42,
+      "rtf": 0.3507340551766668,
+      "finalization_latency_s": 0.5837129112333059
+    },
+    {
+      "id": "2277-149896-0028",
+      "reference": "he put on his hat and looked around for his umbrella",
+      "last_partial": "he put on his hat and looked around for his umbrel",
+      "final": "he put on his hat and looked around for his umbrella",
+      "streaming_text": "he put on his hat and looked around for his umbrella",
+      "partial_updates": 5,
+      "rtf": 0.16319947445700908,
+      "finalization_latency_s": 0.20423870906233788
+    },
+    {
+      "id": "5338-284437-0007",
+      "reference": "the people must wait outside for there is no room for them in the palace",
+      "last_partial": "the people must wait outside for there is no room for them in the pala",
+      "final": "the people must wait outside for there is no room for them in the palace",
+      "streaming_text": "the people must wait outside for there is no room for them in the palace",
+      "partial_updates": 6,
+      "rtf": 0.17884058626116933,
+      "finalization_latency_s": 0.3027356043457985
+    },
+    {
+      "id": "8297-275155-0028",
+      "reference": "not at the hotel just now",
+      "last_partial": "not at the hotel just now",
+      "final": "not at the hotel just now",
+      "streaming_text": "not at the hotel just now",
+      "partial_updates": 6,
+      "rtf": 0.15888156343812812,
+      "finalization_latency_s": 0.2211314421147108
+    },
+    {
+      "id": "8842-302196-0002",
+      "reference": "the life blood of rhythmical translation is this commandment that a good poem shall not be turned into a bad one",
+      "last_partial": "the lice glod of rhythmical translation is this commandment that a good poem shall not be turned into a b",
+      "final": "the lice glod of rhythmical translation is this commandment that a good poem shall not be turned into a bad one",
+      "streaming_text": "the lice glod of rhythmical translation is this commandment that a good poem shall not be turned into a bad one",
+      "partial_updates": 12,
+      "rtf": 0.19186475390469016,
+      "finalization_latency_s": 0.27994955889880657
+    },
+    {
+      "id": "3536-8226-0014",
+      "reference": "but as for this here child b",
+      "last_partial": "but as for this here child",
+      "final": "but as for this here child be",
+      "streaming_text": "but as for this here child be",
+      "partial_updates": 3,
+      "rtf": 0.16736038816920462,
+      "finalization_latency_s": 0.23004120774567127
+    },
+    {
+      "id": "6313-76958-0002",
+      "reference": "not on the range why not demanded the boy",
+      "last_partial": "now about the range why not demanded the bo",
+      "final": "not a bout the range why not demanded the boy",
+      "streaming_text": "now about the range why not demanded the boy",
+      "partial_updates": 5,
+      "rtf": 0.16349403004777213,
+      "finalization_latency_s": 0.21401087939739227
+    },
+    {
+      "id": "3000-15664-0010",
+      "reference": "every crystal dances responsive to the touches of the sun and currents of sap in the growing cells of all the vegetation are ever in a vital whirl and rush and though many feet and wings are folded how many are astir",
+      "last_partial": "every crystal dances responsive to the touches of the sun and the currents of sap in the growing cells of all the vegetation are ever in a vital whirl and rush and though many feet in wings are folded how many are astir",
+      "final": "every crystal dances responsive to the touches of the sun and the currents of sap in the growing cells of all the vegetation are ever in a vital whirl and rush and though many feet in wings are folded how many are astir",
+      "streaming_text": "every crystal dances responsive to the touches of the sun and the currents of sap in the growing cells of all the vegetation are ever in a vital whirl and rush and though many feet in wings are folded how many are astir",
+      "partial_updates": 30,
+      "rtf": 0.27989144216840695,
+      "finalization_latency_s": 0.41591863706707954
+    },
+    {
+      "id": "7976-110124-0010",
+      "reference": "however in spite of all she could say the elder sisters opened the door and admitted the beggar",
+      "last_partial": "however in spite of all she could say the elder sisters opened the door and admitted the be",
+      "final": "however in spite of all she could say the elder sisters opened the door and admitted the beggar",
+      "streaming_text": "however in spite of all she could say the elder sisters opened the door and admitted the beggar",
+      "partial_updates": 12,
+      "rtf": 0.19550811099212576,
+      "finalization_latency_s": 0.25050294399261475
+    },
+    {
+      "id": "84-121123-0021",
+      "reference": "but he stopped on the landing he had not the courage to again visit the death chamber",
+      "last_partial": "but he stopped on the landing he had not the courage to again visit the deat",
+      "final": "but he stopped on the landing he had not the courage to again visit the death chamber",
+      "streaming_text": "but he stopped on the landing he had not the courage to again visit the death chamber",
+      "partial_updates": 8,
+      "rtf": 0.18940487661837044,
+      "finalization_latency_s": 0.3456373009830713
+    },
+    {
+      "id": "84-121123-0025",
+      "reference": "the nearest said the district doctor is a good italian abbe who lives next door to you shall i call on him as i pass",
+      "last_partial": "the nearest said the district doctor is a good italian abbe who lives next door to you shall i call on him as i p",
+      "final": "the nearest said the district doctor is a good italian abbe who lives next door to you shall i call on him as i pass",
+      "streaming_text": "the nearest said the district doctor is a good italian abbe who lives next door to you shall i call on him as i pass",
+      "partial_updates": 11,
+      "rtf": 0.20222095437615895,
+      "finalization_latency_s": 0.3329722173511982
+    },
+    {
+      "id": "251-118436-0008",
+      "reference": "with a long stained fingernail he mapped the constellations on the marble tiled floor",
+      "last_partial": "with a long stained finger nail he mapped the constellations on the marble tiled floo",
+      "final": "with a long stained finger nail he mapped the constellations on the marble tiled floor",
+      "streaming_text": "with a long stained finger nail he mapped the constellations on the marble tiled floor",
+      "partial_updates": 11,
+      "rtf": 0.20606013023882003,
+      "finalization_latency_s": 0.3738339841365814
+    },
+    {
+      "id": "1988-147956-0014",
+      "reference": "ambrosch he make good farmer",
+      "last_partial": "ambroch he may good f",
+      "final": "ambroch he may good farmer",
+      "streaming_text": "ambroch he may good farmer",
+      "partial_updates": 3,
+      "rtf": 0.13974671266990069,
+      "finalization_latency_s": 0.17132870852947235
+    },
+    {
+      "id": "7976-105575-0004",
+      "reference": "not balaklava nor the alma saw such fighting it was a duel to the death",
+      "last_partial": "not balaclava nor the alma saw such fighting it was the duel to the dea",
+      "final": "not balaclava nor the alma saw such fighting it was the duel to the death",
+      "streaming_text": "not balaclava nor the alma saw such fighting it was the duel to the death",
+      "partial_updates": 11,
+      "rtf": 0.20118522320750945,
+      "finalization_latency_s": 0.22204463556408882
+    },
+    {
+      "id": "5895-34622-0003",
+      "reference": "from sixteen eighty to seventeen o four a great change had taken place",
+      "last_partial": "from sixteen eighty to seventeen o four a great change had taken place",
+      "final": "from sixteen eighty to seventeen o four a great change had taken place",
+      "streaming_text": "from sixteen eighty to seventeen o four a great change had taken place",
+      "partial_updates": 9,
+      "rtf": 0.17788154183058288,
+      "finalization_latency_s": 0.21488258801400661
+    },
+    {
+      "id": "3170-137482-0028",
+      "reference": "delighted with such a fortunate result we lay down again",
+      "last_partial": "thelighted with such a fortunate result we lay down again",
+      "final": "delighted with such a fortunate result we lay down again",
+      "streaming_text": "thelighted with such a fortunate result we lay down again",
+      "partial_updates": 7,
+      "rtf": 0.1811067334925517,
+      "finalization_latency_s": 0.2519560307264328
+    },
+    {
+      "id": "1462-170145-0014",
+      "reference": "but when i came i thought i had been mistaken",
+      "last_partial": "thouth when i came i thought i had been mistaken",
+      "final": "thouth when i came i thought i had been mistaken",
+      "streaming_text": "thouth when i came i thought i had been mistaken",
+      "partial_updates": 5,
+      "rtf": 0.15828009531754836,
+      "finalization_latency_s": 0.20446043089032173
+    },
+    {
+      "id": "2428-83705-0029",
+      "reference": "i notice that they are generally persons who have already tendered their offerings",
+      "last_partial": "i noticed that they are generally persons who have already tendered their offerings",
+      "final": "i noticed that they are generally persons who have already tendered their offerings",
+      "streaming_text": "i noticed that they are generally persons who have already tendered their offerings",
+      "partial_updates": 11,
+      "rtf": 0.19647711073248095,
+      "finalization_latency_s": 0.22772457636892796
+    },
+    {
+      "id": "251-118436-0012",
+      "reference": "but at the urgent entreaty of the princess of khosala who loved bhunda chand vainly he gave her a lock of his long black hair as a token of remembrance",
+      "last_partial": "much at the urgent entreaty of the princess of cosala who loved bunda chand vainly he gave her a lock of his long black hair as a token of remembran",
+      "final": "much at the urgent entreaty of the princess of cosala who loved bunda chand vainly he gave her a lock of his long black hair as a token of remembrance",
+      "streaming_text": "much at the urgent entreaty of the princess of cosala who loved bunda chand vainly he gave her a lock of his long black hair as a token of remembrance",
+      "partial_updates": 21,
+      "rtf": 0.24010485615992214,
+      "finalization_latency_s": 0.3164611514657736
+    },
+    {
+      "id": "174-50561-0004",
+      "reference": "the emperors daughter",
+      "last_partial": "the emperors daughter",
+      "final": "the emperors daughter",
+      "streaming_text": "the emperors daughter",
+      "partial_updates": 3,
+      "rtf": 0.15463441682672038,
+      "finalization_latency_s": 0.16905492916703224
+    },
+    {
+      "id": "2035-152373-0011",
+      "reference": "the barren rock about three miles in length was covered with monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+      "last_partial": "the barron rock about three miles in length was covered with a monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+      "final": "the baron roch about three miles in length was covered with a monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+      "streaming_text": "the barron rock about three miles in length was covered with a monastic buildings and its cemetery was already adorned with the tombs of saints and kings",
+      "partial_updates": 20,
+      "rtf": 0.24123521236016657,
+      "finalization_latency_s": 0.34494865499436855
+    },
+    {
+      "id": "1462-170142-0039",
+      "reference": "you see loving some one as i love you makes the whole world different",
+      "last_partial": "you see loving some one as i love you makes the whole world d",
+      "final": "you see loving some one as i love you makes the whole world different",
+      "streaming_text": "you see loving some one as i love you makes the whole world different",
+      "partial_updates": 8,
+      "rtf": 0.20867664473623132,
+      "finalization_latency_s": 0.36613196320831776
+    },
+    {
+      "id": "2035-147961-0026",
+      "reference": "they were within a few miles of their village now",
+      "last_partial": "they were within a few miles of their village now",
+      "final": "they were within a few miles of their village now",
+      "streaming_text": "they were within a few miles of their village now",
+      "partial_updates": 5,
+      "rtf": 0.18676010422084643,
+      "finalization_latency_s": 0.19131524674594402
+    },
+    {
+      "id": "1462-170145-0012",
+      "reference": "he bent his face over her hair",
+      "last_partial": "he bent his face over her hair",
+      "final": "he bent his face over her hair",
+      "streaming_text": "he bent his face over her hair",
+      "partial_updates": 4,
+      "rtf": 0.19039135426282883,
+      "finalization_latency_s": 0.2935127913951874
+    },
+    {
+      "id": "6319-275224-0020",
+      "reference": "i am not thinking about the garden mamma replied the young girl without lifting up her face we can plant new flowers and tie up even some of these afresh",
+      "last_partial": "i am not sinking about the garden mamma replied the young girl without lifting up her face we can plant new flowers and tie up even some of these afresh",
+      "final": "he am not sinking about the garden mamma replied the young girl without lifting up her face we can plant new flowers and tie up even some of these afresh",
+      "streaming_text": "i am not sinking about the garden mamma replied the young girl without lifting up her face we can plant new flowers and tie up even some of these afresh",
+      "partial_updates": 23,
+      "rtf": 0.25805247810293286,
+      "finalization_latency_s": 0.3648556750267744
+    },
+    {
+      "id": "1462-170145-0016",
+      "reference": "then when your manager added two more weeks i was already committed",
+      "last_partial": "then when your manager added two mar weeks i was already committ",
+      "final": "then when your manager added two more weeks i was already committed",
+      "streaming_text": "then when your manager added two mar weeks i was already committed",
+      "partial_updates": 7,
+      "rtf": 0.17719721499674335,
+      "finalization_latency_s": 0.24228957667946815
+    },
+    {
+      "id": "6313-76958-0007",
+      "reference": "weve got a hard drive before us and every man must be fit as a fiddle",
+      "last_partial": "weve got a hard drive before us and every man must be fit",
+      "final": "weve got a hard drive before us and every man must be fit as a fiddle",
+      "streaming_text": "weve got a hard drive before us and every man must be fit as a fiddle",
+      "partial_updates": 6,
+      "rtf": 0.1807477999780629,
+      "finalization_latency_s": 0.3144810926169157
+    },
+    {
+      "id": "5895-34629-0010",
+      "reference": "they began their performances",
+      "last_partial": "they began their performa",
+      "final": "they began their performances",
+      "streaming_text": "they began their performances",
+      "partial_updates": 3,
+      "rtf": 0.14674615288196607,
+      "finalization_latency_s": 0.21748748794198036
+    },
+    {
+      "id": "7850-111771-0006",
+      "reference": "the capture of lee was a far more difficult undertaking",
+      "last_partial": "the capture of lee was a far more difficult undertaking",
+      "final": "the capture of lee was a far more difficult undertaking",
+      "streaming_text": "the capture of lee was a far more difficult undertaking",
+      "partial_updates": 7,
+      "rtf": 0.18561515499966574,
+      "finalization_latency_s": 0.18859916739165783
+    },
+    {
+      "id": "2277-149896-0008",
+      "reference": "for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed",
+      "last_partial": "for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious notice",
+      "final": "for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed",
+      "streaming_text": "for some reason he felt as if something might come that way and was relieved when all the envelopes had been scanned and nothing suspicious noticed",
+      "partial_updates": 13,
+      "rtf": 0.20640051496947875,
+      "finalization_latency_s": 0.27775194123387337
+    },
+    {
+      "id": "6313-66125-0024",
+      "reference": "mebby you think hes having some sort of a picnic down there eh glared lige",
+      "last_partial": "maybe you think hes hevy some sort of a pichnic down there eh blared li",
+      "final": "maybe you think hes hevy some sort of a pichnic down there eh blared lige",
+      "streaming_text": "maybe you think hes hevy some sort of a pichnic down there eh blared lige",
+      "partial_updates": 8,
+      "rtf": 0.1983472122863577,
+      "finalization_latency_s": 0.2641629073768854
+    },
+    {
+      "id": "5338-284437-0033",
+      "reference": "ill look in the great book first",
+      "last_partial": "ill look in the great book fi",
+      "final": "ill look in the great book first",
+      "streaming_text": "ill look in the great book first",
+      "partial_updates": 3,
+      "rtf": 0.1536977874586381,
+      "finalization_latency_s": 0.1663815025240183
+    },
+    {
+      "id": "6313-66129-0028",
+      "reference": "tad is an experienced rider",
+      "last_partial": "ted is an experienced writer",
+      "final": "ted is an experienced writer",
+      "streaming_text": "ted is an experienced writer",
+      "partial_updates": 4,
+      "rtf": 0.18534336544187932,
+      "finalization_latency_s": 0.1901449505239725
+    },
+    {
+      "id": "6241-61946-0004",
+      "reference": "we took our way through poor and sparse meadows which made a desperate effort every year to show a little green",
+      "last_partial": "we took our way through poor and sparse meadows which made a desperate effort every year to show a little",
+      "final": "we took our way through poor and sparse meadows which made a desperate effort every year to show a little green",
+      "streaming_text": "we took our way through poor and sparse meadows which made a desperate effort every year to show a little green",
+      "partial_updates": 10,
+      "rtf": 0.19529275359722667,
+      "finalization_latency_s": 0.2632345426827669
+    },
+    {
+      "id": "8297-275155-0017",
+      "reference": "when he and i happened to be left together he naturally wondered after having seen the beautiful wife where the lucky husband might be",
+      "last_partial": "when he and i happen to be left together he naturally wondered after having seen the beautiful wife where the lucky husband might be",
+      "final": "when he and i happen to be left together he naturally wondered after having seen the beautiful wife where the lucky husband might be",
+      "streaming_text": "when he and i happen to be left together he naturally wondered after having seen the beautiful wife where the lucky husband might be",
+      "partial_updates": 17,
+      "rtf": 0.22976149216411357,
+      "finalization_latency_s": 0.28959430754184723
+    },
+    {
+      "id": "6345-93302-0023",
+      "reference": "i didnt think a decent man could do such things she was pulling on her gloves go home and gloat over it all",
+      "last_partial": "i didnt think a decent man could do such things she was pulling on her gloves go home and gloat over",
+      "final": "i didnt think a decent man could do such things she was pulling on her gloves go home and gloat over it all",
+      "streaming_text": "i didnt think a decent man could do such things she was pulling on her gloves go home and gloat over it all",
+      "partial_updates": 10,
+      "rtf": 0.20469488545740275,
+      "finalization_latency_s": 0.23540114425122738
+    },
+    {
+      "id": "84-121550-0020",
+      "reference": "and when the car was opposite to me thunder was heard and all that folk august seemed to have further progress interdicted",
+      "last_partial": "than when the car was opposite to me thunder was heard and all that folk august seemed to have further progress interdi",
+      "final": "than when the car was opposite to me thunder was heard and all that folk august seemed to have further progress interdicted",
+      "streaming_text": "than when the car was opposite to me thunder was heard and all that folk august seemed to have further progress interdicted",
+      "partial_updates": 16,
+      "rtf": 0.22489934720107851,
+      "finalization_latency_s": 0.3024378754198551
+    },
+    {
+      "id": "5895-34629-0023",
+      "reference": "at every performance the yard of the inn transformed into a pit was filled with a ragged and enthusiastic audience",
+      "last_partial": "at every performance the yard of the inn transformed into a pit was filled with a ragged and enthusiastic audience",
+      "final": "at every performance the yard of the inn transformed into a pit was filled with a ragged and enthusiastic audience",
+      "streaming_text": "at every performance the yard of the inn transformed into a pit was filled with a ragged and enthusiastic audience",
+      "partial_updates": 15,
+      "rtf": 0.2189814794320257,
+      "finalization_latency_s": 0.29306067153811455
+    },
+    {
+      "id": "2412-153954-0006",
+      "reference": "their expression was divine and as they glanced at me timidly but with parted lips in great bewilderment i forgot all thoughts of their conversion in feelings that were far more earthly",
+      "last_partial": "their expression was divine and as they glanced at me timidly but with parted lips and great bewilderment i forgot all thoughts of their conversion and feelings that were far more earth",
+      "final": "their expression was divine and as they glanced at me timidly but with parted lips and great bewilderment i forgot all thoughts of their conversion and feelings that were far more earthly",
+      "streaming_text": "their expression was divine and as they glanced at me timidly but with parted lips and great bewilderment i forgot all thoughts of their conversion and feelings that were far more earthly",
+      "partial_updates": 19,
+      "rtf": 0.2525552697188117,
+      "finalization_latency_s": 0.5000221636146307
+    },
+    {
+      "id": "2428-83699-0004",
+      "reference": "the whole thing was a trifle odd",
+      "last_partial": "the whole thing was a trifle o",
+      "final": "the whole thing was a trifle odd",
+      "streaming_text": "the whole thing was a trifle odd",
+      "partial_updates": 3,
+      "rtf": 0.16473462864598062,
+      "finalization_latency_s": 0.14521064423024654
+    },
+    {
+      "id": "3536-23268-0016",
+      "reference": "miss woodley obediently sat down and though her thoughts and heart were in the chamber of her friend she never marked by one impertinent word or by one line of her face the restraint she suffered",
+      "last_partial": "miss woodley obediently sat down and though her thoughts and heart were in the chamber of her friend she never marked by one impertinent word or by one line of her face the restraint she suffered",
+      "final": "miss woodley obediently sat down and though her thoughts and heart were in the chamber of her friend she never marked by one impertinent word or by one line of her face the restraint she suffered",
+      "streaming_text": "miss woodley obediently sat down and though her thoughts and heart were in the chamber of her friend she never marked by one impertinent word or by one line of her face the restraint she suffered",
+      "partial_updates": 22,
+      "rtf": 0.2651996620973513,
+      "finalization_latency_s": 0.36644957587122917
+    },
+    {
+      "id": "2086-149214-0003",
+      "reference": "if permitted by the historical connection which though slight was essential to his plan the author would very willingly have avoided anything of this nature",
+      "last_partial": "if permitted by the historical connection which though slight was essential to his plan the author would very willingly have avoided anything of this nature",
+      "final": "if permitted by the historical connection which though slight was essential to his plan the author would very willingly have avoided anything of this nature",
+      "streaming_text": "if permitted by the historical connection which though slight was essential to his plan the author would very willingly have avoided anything of this nature",
+      "partial_updates": 17,
+      "rtf": 0.23401488263445056,
+      "finalization_latency_s": 0.3639785759150982
+    },
+    {
+      "id": "777-126732-0038",
+      "reference": "he paused then added with modest firmness",
+      "last_partial": "he paused and added with a modest firmnes",
+      "final": "he paused and added with a modest firmness",
+      "streaming_text": "he paused and added with a modest firmness",
+      "partial_updates": 5,
+      "rtf": 0.15964677136751912,
+      "finalization_latency_s": 0.21580152772367
+    },
+    {
+      "id": "2803-154328-0021",
+      "reference": "watch the savages outside said robert",
+      "last_partial": "watch the savages outside said r",
+      "final": "watch the savages outside said robert",
+      "streaming_text": "watch the savages outside said robert",
+      "partial_updates": 5,
+      "rtf": 0.1775792332701996,
+      "finalization_latency_s": 0.1902778521180153
+    },
+    {
+      "id": "6295-244435-0015",
+      "reference": "colonel kenton writes wisely",
+      "last_partial": "colonel kenton writes wi",
+      "final": "colonel kenton writes wisely",
+      "streaming_text": "colonel kenton writes wisely",
+      "partial_updates": 3,
+      "rtf": 0.195360366230043,
+      "finalization_latency_s": 0.28343738056719303
+    },
+    {
+      "id": "5694-64029-0022",
+      "reference": "the leaden hail storm swept them off the field they fell back and re formed",
+      "last_partial": "the leaden hail storm swept them off the field they fell back ind refor",
+      "final": "the leaden hail storm swept them off the field they fell back and reformed",
+      "streaming_text": "the leaden hail storm swept them off the field they fell back ind reformed",
+      "partial_updates": 9,
+      "rtf": 0.1973275254879679,
+      "finalization_latency_s": 0.21689656004309654
+    },
+    {
+      "id": "1993-147149-0000",
+      "reference": "how infinite the wealth of love and hope garnered in these same tiny treasure houses and oh",
+      "last_partial": "how infinite the wealth of love and hope garnered in these same tiny treasure houses and",
+      "final": "how infinite the wealth of love and hope garnered in these same tiny treasure houses and oh",
+      "streaming_text": "how infinite the wealth of love and hope garnered in these same tiny treasure houses and oh",
+      "partial_updates": 12,
+      "rtf": 0.22163027072254615,
+      "finalization_latency_s": 0.3979840688407421
+    },
+    {
+      "id": "5895-34622-0000",
+      "reference": "what true things are told in stories",
+      "last_partial": "what true things are told in stories",
+      "final": "what true things are told in stories",
+      "streaming_text": "what true things are told in stories",
+      "partial_updates": 6,
+      "rtf": 0.18664132527321664,
+      "finalization_latency_s": 0.21891921944916248
+    },
+    {
+      "id": "3081-166546-0019",
+      "reference": "i asked as soon as george had returned to my side",
+      "last_partial": "i asked as soon as george had returned to my side",
+      "final": "i asked as soon as george had returned to my side",
+      "streaming_text": "i asked as soon as george had returned to my side",
+      "partial_updates": 7,
+      "rtf": 0.19598536623212007,
+      "finalization_latency_s": 0.22328702919185162
+    },
+    {
+      "id": "174-84280-0015",
+      "reference": "she was destroyed not merely by the unconsidered undisciplined passions of her husband and her lover but by the vast tradition that sustains and enforces the subjugation of her sex",
+      "last_partial": "she was destroyed not merely by the unconsidered undisciplined passions of her husband and her lover but by the vast tradition that sustains and enforces the subjugation of her sex",
+      "final": "she was destroyed not merely by the unconsidered undisciplined passions of her husband and her lover but by the vast tradition that sustains and enforces the subjugation of her sex",
+      "streaming_text": "she was destroyed not merely by the unconsidered undisciplined passions of her husband and her lover but by the vast tradition that sustains and enforces the subjugation of her sex",
+      "partial_updates": 26,
+      "rtf": 0.28826440687888916,
+      "finalization_latency_s": 0.6468213796615601
+    },
+    {
+      "id": "174-84280-0004",
+      "reference": "and already this astounding blow begins to take its place among other events as a thing strange and terrible indeed but related to all the strangeness and mystery of life part of the universal mysteries of despair and futility and death that have troubled my consciousness since childhood",
+      "last_partial": "and already this astounding blow begins to take its place among other events as a thing strange and terrible indeed but related to all the strangeness and mystery of life part of the universal mysteries of despair and futility and death that have troubled my consciousness since chchildhood",
+      "final": "and already this astounding blow begins to take its place among other events as a thing strange and terrible indeed but related to all the strangeness and mystery of life part of the universal mysteries of despair and futility and death that have troubled my consciousness since childhood",
+      "streaming_text": "and already this astounding blow begins to take its place among other events as a thing strange and terrible indeed but related to all the strangeness and mystery of life part of the universal mysteries of despair and futility and death that have troubled my consciousness since chchildhood",
+      "partial_updates": 40,
+      "rtf": 0.3575930460793938,
+      "finalization_latency_s": 0.6425660215318203
+    },
+    {
+      "id": "777-126732-0001",
+      "reference": "then why indulge in prophetic phantasies",
+      "last_partial": "and wy indulge in prophetic",
+      "final": "and why indulge in prophetic fantacies",
+      "streaming_text": "and wy indulge in prophetic fantacies",
+      "partial_updates": 3,
+      "rtf": 0.17838111795161082,
+      "finalization_latency_s": 0.25519285909831524
+    },
+    {
+      "id": "1462-170145-0015",
+      "reference": "ive been up in canada with my bridge and i arranged not to come to new york until after you had gone",
+      "last_partial": "ive been up in canada with my bridge and i arranged not to come to new york until after you had g",
+      "final": "ive been up in canada with my bridge and i arranged not to come to new york until after you had gone",
+      "streaming_text": "ive been up in canada with my bridge and i arranged not to come to new york until after you had gone",
+      "partial_updates": 11,
+      "rtf": 0.19990872656334344,
+      "finalization_latency_s": 0.22525652684271336
+    },
+    {
+      "id": "5536-43363-0013",
+      "reference": "another famous medicine man was born on the rum river about one hundred and fifty years ago and lived to be over a century old",
+      "last_partial": "another famous medicine man was born on the rum river about one hundredan fifty years ago and lived to be over a century old",
+      "final": "another famous medicine man was born on the rum river about one hundredan fifty years ago and lived to be over a century old",
+      "streaming_text": "another famous medicine man was born on the rum river about one hundredan fifty years ago and lived to be over a century old",
+      "partial_updates": 14,
+      "rtf": 0.2158318700814488,
+      "finalization_latency_s": 0.2941355537623167
+    },
+    {
+      "id": "6295-64301-0032",
+      "reference": "its just like him he murmured",
+      "last_partial": "its dis like him he",
+      "final": "its jis like him he murmured",
+      "streaming_text": "its dis like him he murmured",
+      "partial_updates": 4,
+      "rtf": 0.15773071860714769,
+      "finalization_latency_s": 0.20498417504131794
+    },
+    {
+      "id": "2412-153948-0002",
+      "reference": "no one who is himself honest will doubt my being so",
+      "last_partial": "no one who is himself honest will doubt my being s",
+      "final": "no one who is himself honest will doubt my being so",
+      "streaming_text": "no one who is himself honest will doubt my being so",
+      "partial_updates": 6,
+      "rtf": 0.1973984963310662,
+      "finalization_latency_s": 0.3134875576943159
+    },
+    {
+      "id": "3536-23268-0010",
+      "reference": "and he walked immediately out of the apartment by another door",
+      "last_partial": "and he walked immediately out of the apartment by another door",
+      "final": "and he walked immediately out of the apartment by another door",
+      "streaming_text": "and he walked immediately out of the apartment by another door",
+      "partial_updates": 7,
+      "rtf": 0.1931353521064668,
+      "finalization_latency_s": 0.2442169450223446
+    },
+    {
+      "id": "5536-43358-0010",
+      "reference": "it was not then wholly from ignorance or improvidence that he failed to establish permanent towns and to develop a material civilization",
+      "last_partial": "it was not then wholly from ignorance or improvidence that he failed to establish permanent towns and to develop a material civiliz",
+      "final": "it was not then wholly from ignorance or improvidence that he failed to establish permanent towns and to develop a material civilization",
+      "streaming_text": "it was not then wholly from ignorance or improvidence that he failed to establish permanent towns and to develop a material civilization",
+      "partial_updates": 15,
+      "rtf": 0.2149286354990351,
+      "finalization_latency_s": 0.2900410611182451
+    },
+    {
+      "id": "3576-138058-0037",
+      "reference": "the captains showed plainly the concern they felt the regents lady was downcast and the pilgrims did not at all enjoy seeing their property confiscated",
+      "last_partial": "the captain showed plainly the concern they felt the regents lady was downcast and the pilgrims did not at all enjoy seeing their property confiscated",
+      "final": "the captain showed plainly the concern they felt the regents lady was downcast and the pilgrims did not at all enjoy seeing their property confiscated",
+      "streaming_text": "the captain showed plainly the concern they felt the regents lady was downcast and the pilgrims did not at all enjoy seeing their property confiscated",
+      "partial_updates": 20,
+      "rtf": 0.2588588284134405,
+      "finalization_latency_s": 0.3844986129552126
+    },
+    {
+      "id": "174-84280-0006",
+      "reference": "it was that idea of waste that dominated my mind in a strange interview i had with justin",
+      "last_partial": "it was that idea of waste the dominated my mind in a strange interview i had with justin",
+      "final": "it was that idea of waste that dominated my mind in a strange interview i had with justin",
+      "streaming_text": "it was that idea of waste the dominated my mind in a strange interview i had with justin",
+      "partial_updates": 13,
+      "rtf": 0.21309709603001348,
+      "finalization_latency_s": 0.2976080123335123
+    },
+    {
+      "id": "6313-76958-0020",
+      "reference": "where are they asked the boy",
+      "last_partial": "where are they asked",
+      "final": "where are they asked the boy",
+      "streaming_text": "where are they asked the boy",
+      "partial_updates": 3,
+      "rtf": 0.17592492503301113,
+      "finalization_latency_s": 0.2532978318631649
+    },
+    {
+      "id": "777-126732-0081",
+      "reference": "comfortable dear",
+      "last_partial": "comfortabl",
+      "final": "comfortable dear",
+      "streaming_text": "comfortable dear",
+      "partial_updates": 2,
+      "rtf": 0.17415056271212442,
+      "finalization_latency_s": 0.15454090759158134
+    },
+    {
+      "id": "6345-93302-0012",
+      "reference": "she would have shared his sorrow and shown herself half wife half angel from heaven in this dark hour",
+      "last_partial": "she would have shared his sorrow and shown herself half wife half angel from heaven in this dark hour",
+      "final": "she would have shared his sorrow and shown herself half wife half angel from heaven in this dark hour",
+      "streaming_text": "she would have shared his sorrow and shown herself half wife half angel from heaven in this dark hour",
+      "partial_updates": 11,
+      "rtf": 0.20539715225938002,
+      "finalization_latency_s": 0.24729339219629765
+    },
+    {
+      "id": "2035-152373-0001",
+      "reference": "the ancestors of the present pretender congal surnamed the squint eyed had twice received and cherished the licentious bards when under the ban of tara and his popularity with that still powerful order was one prop of his ambition",
+      "last_partial": "the ancestors of the present pretender congo surnamed the squint eyed had twice received and cherished the licentious bards when under the ban of tarra and his popularity with that still powerful order was one prop of his ambition",
+      "final": "the ancestors of the present pretender congo surnamed the squint eyed had twice received and cherished the licentious bards when under the ban of tara and his popularity with that still powerful order was one prop of his ambition",
+      "streaming_text": "the ancestors of the present pretender congo surnamed the squint eyed had twice received and cherished the licentious bards when under the ban of tarra and his popularity with that still powerful order was one prop of his ambition",
+      "partial_updates": 32,
+      "rtf": 0.3131377410722408,
+      "finalization_latency_s": 0.46559777297079563
+    },
+    {
+      "id": "6295-244435-0008",
+      "reference": "the great state of virginia mother of presidents went out of the union at last and north carolina tennessee and arkansas followed her but maryland kentucky and missouri still hung in the balance",
+      "last_partial": "the great state of virginia mother of presidents went out of the union at last and north carolina tennessee and arkansas followed her but maryland kentucky and missouri still hung in the balance",
+      "final": "the great state of virginia mother of presidents went out of the union at last and north carolina tennessee and arkansas followed her but maryland kentucky and missouri still hung in the balance",
+      "streaming_text": "the great state of virginia mother of presidents went out of the union at last and north carolina tennessee and arkansas followed her but maryland kentucky and missouri still hung in the balance",
+      "partial_updates": 26,
+      "rtf": 0.2906257938593626,
+      "finalization_latency_s": 0.42446819692850113
+    },
+    {
+      "id": "777-126732-0049",
+      "reference": "this survey was unfavourable",
+      "last_partial": "the servay was unfavor",
+      "final": "the servay was unfavorable",
+      "streaming_text": "the servay was unfavorable",
+      "partial_updates": 3,
+      "rtf": 0.1888180896639824,
+      "finalization_latency_s": 0.2859750874340534
+    },
+    {
+      "id": "2902-9008-0014",
+      "reference": "and her voice took a tone which made it somewhat uncertain whether in spite of all the lofty impassibility which she felt bound to possess she did not hate pelagia with a most human and mundane hatred",
+      "last_partial": "and her voice took a tone which made it somewhat uncertain whether in spite of all the lofty impassibility which she felt bound to possess she did not hate palagia with a most human and mundane hatred",
+      "final": "and her voice took a tone which made it somewhat uncertain whether in spite of all the lofty impassibility which she felt bound to possess she did not hate polagia with a most human and mundane hatred",
+      "streaming_text": "and her voice took a tone which made it somewhat uncertain whether in spite of all the lofty impassibility which she felt bound to possess she did not hate palagia with a most human and mundane hatred",
+      "partial_updates": 26,
+      "rtf": 0.28536111886873344,
+      "finalization_latency_s": 0.41251998767256737
+    },
+    {
+      "id": "1919-142785-0022",
+      "reference": "seasonable this should be made about easter as at this time eggs are plentiful and cheap",
+      "last_partial": "seasonable this should be made about easter as at this time eggs are plentiful an",
+      "final": "seasonable this should be made about easter as at this time eggs are plentiful and cheap",
+      "streaming_text": "seasonable this should be made about easter as at this time eggs are plentiful and cheap",
+      "partial_updates": 12,
+      "rtf": 0.21627561837170642,
+      "finalization_latency_s": 0.396214434877038
+    },
+    {
+      "id": "3752-4943-0029",
+      "reference": "i wont have my men knocked up with flogging these rascals",
+      "last_partial": "i wont have my men knocked up with flogginese rascals",
+      "final": "i wont have my men knocked up with floginese rascals",
+      "streaming_text": "i wont have my men knocked up with flogginese rascals",
+      "partial_updates": 7,
+      "rtf": 0.18410025725464155,
+      "finalization_latency_s": 0.1949126161634922
+    },
+    {
+      "id": "2035-147961-0037",
+      "reference": "every one said peter kissed the cow before she was led away by her new owner",
+      "last_partial": "every one said peter kissed the cow before she was led away by her new owner",
+      "final": "every one said peter kissed the cow before she was led away by her new owner",
+      "streaming_text": "every one said peter kissed the cow before she was led away by her new owner",
+      "partial_updates": 9,
+      "rtf": 0.1946876362936943,
+      "finalization_latency_s": 0.2205719817429781
+    },
+    {
+      "id": "2428-83705-0026",
+      "reference": "of course there are some people with whom you cant be perfectly plain but i shall be as plain as i can theres a way and a manner of doing that kind of thing",
+      "last_partial": "of course there are some people with whom you cant be perfectly plain but i shall be as plain as i can theres a way and a manner of doing that",
+      "final": "of course there are some people with whom you cant be perfectly plain but i shall be as plain as i can theres a way and a manner of doing that kind of thing",
+      "streaming_text": "of course there are some people with whom you cant be perfectly plain but i shall be as plain as i can theres a way and a manner of doing that kind of thing",
+      "partial_updates": 19,
+      "rtf": 0.2469660669550599,
+      "finalization_latency_s": 0.508778790012002
+    },
+    {
+      "id": "174-50561-0009",
+      "reference": "the wandering singer",
+      "last_partial": "so wandering singer",
+      "final": "so wandering singer",
+      "streaming_text": "so wandering singer",
+      "partial_updates": 3,
+      "rtf": 0.1613738225298185,
+      "finalization_latency_s": 0.16721123829483986
+    },
+    {
+      "id": "1993-147965-0005",
+      "reference": "at about four oclock a visitor appeared mister shimerda wearing his rabbit skin cap and collar and new mittens his wife had knitted",
+      "last_partial": "at about four oclock a visitor appeared mister shimerda wearing his rabbitskin cap and collar and newmittens his wife had knit",
+      "final": "at about four oclock a visitor appeared mister shimerda wearing his rabbitskin cap and collar and newmittens his wife had knitted",
+      "streaming_text": "at about four oclock a visitor appeared mister shimerda wearing his rabbitskin cap and collar and newmittens his wife had knitted",
+      "partial_updates": 16,
+      "rtf": 0.21399303788951582,
+      "finalization_latency_s": 0.27372985146939754
+    },
+    {
+      "id": "2902-9006-0015",
+      "reference": "the countless treasures which five centuries of rapine had accumulated round the capitol had become the prey of men clothed in sheepskins and horse hide and the sister of an emperor had found her beauty virtue and pride of race worthily matched by those of the hard handed northern hero who led her away from italy as his captive and his bride to found new kingdoms in south france and spain and to drive the newly arrived vandals across the straits of gibraltar into the then blooming coast land of northern africa",
+      "last_partial": "the countless treasures which five centuries of rapin had accumulated around the capital had become the prey of men clothed in sheepskins and horsehide and the sister of an emperor had found her beauty virtue and pride of race worthily matched by those of the hard handed northern hero who led her away from italy as his captive and his bride to found new kingdoms in south france and spain and to drive the newly arrived vandals across the straits of gibraltar into the then blooming coastland of northern africa",
+      "final": "the countless treasures which five centuries of rapin had accumulated around the capital had become the prey of men clothed in sheepskins and horsehide and the sister of an emperor had found her beauty virtue and pride of race worthily matched by those of the hard handed northern hero who led her away from italy as his captive and his bride to found new kingdoms in south france and spain and to drive the newly arrived vandals across the straits of gibraltar into the then blooming coastland of northern africa",
+      "streaming_text": "the countless treasures which five centuries of rapin had accumulated around the capital had become the prey of men clothed in sheepskins and horsehide and the sister of an emperor had found her beauty virtue and pride of race worthily matched by those of the hard handed northern hero who led her away from italy as his captive and his bride to found new kingdoms in south france and spain and to drive the newly arrived vandals across the straits of gibraltar into the then blooming coastland of northern africa",
+      "partial_updates": 64,
+      "rtf": 0.4959420079549716,
+      "finalization_latency_s": 0.8402223456650972
+    },
+    {
+      "id": "3000-15664-0004",
+      "reference": "but it is far better to go afoot",
+      "last_partial": "but it is far better to go afoot",
+      "final": "but it is far better to go afoot",
+      "streaming_text": "but it is far better to go afoot",
+      "partial_updates": 5,
+      "rtf": 0.17155126331170678,
+      "finalization_latency_s": 0.18286375515162945
+    },
+    {
+      "id": "3536-23268-0012",
+      "reference": "it was not from any real cause of grief that she wept but there was a magnetic quality in tears which always attracted hers",
+      "last_partial": "it was not from any real cause of grief that she wept but there was a magnetic quality in tears which always attracted",
+      "final": "it was not from any real cause of grief that she wept but there was a magnetic quality in tears which always attracted hers",
+      "streaming_text": "it was not from any real cause of grief that she wept but there was a magnetic quality in tears which always attracted hers",
+      "partial_updates": 13,
+      "rtf": 0.2174399359258268,
+      "finalization_latency_s": 0.40093698911368847
+    },
+    {
+      "id": "7850-281318-0015",
+      "reference": "i thought that was the way to begin",
+      "last_partial": "high thought that was the way to begin",
+      "final": "i thought that was the way to begin",
+      "streaming_text": "high thought that was the way to begin",
+      "partial_updates": 5,
+      "rtf": 0.17813643531149462,
+      "finalization_latency_s": 0.19002858735620975
+    },
+    {
+      "id": "3081-166546-0037",
+      "reference": "the old mans eyes shot fire and unconsciously one foot slipped to the floor",
+      "last_partial": "the old mans eyes shot fire and unconsciously one foot slipped to the floor",
+      "final": "the old mans eyes shot fire and unconsciously one foot slipped to the floor",
+      "streaming_text": "the old mans eyes shot fire and unconsciously one foot slipped to the floor",
+      "partial_updates": 12,
+      "rtf": 0.20326011789931273,
+      "finalization_latency_s": 0.24466703087091446
+    },
+    {
+      "id": "1919-142785-0029",
+      "reference": "lemon juice may be added at pleasure",
+      "last_partial": "lemon juice may be added at ple",
+      "final": "lemon juice may be added at pleasure",
+      "streaming_text": "lemon juice may be added at pleasure",
+      "partial_updates": 4,
+      "rtf": 0.15303317989621842,
+      "finalization_latency_s": 0.20892192050814629
+    },
+    {
+      "id": "8842-304647-0001",
+      "reference": "quinci impara a stupirti",
+      "last_partial": "quinchi ampada stupi",
+      "final": "queen she umpada stupirty",
+      "streaming_text": "quinchi ampada stupirty",
+      "partial_updates": 4,
+      "rtf": 0.19174285095047067,
+      "finalization_latency_s": 0.2898916155099869
+    },
+    {
+      "id": "3081-166546-0045",
+      "reference": "this sweetwater as they called him was i have since understood one of his proteges and more or less of a favourite",
+      "last_partial": "this sweet water as they called him was i have since understood one of his proteges and more or less of a favourite",
+      "final": "this sweet water as they called him was i have since understood one of his proteges and more or less of a favourite",
+      "streaming_text": "this sweet water as they called him was i have since understood one of his proteges and more or less of a favourite",
+      "partial_updates": 18,
+      "rtf": 0.22404932730689325,
+      "finalization_latency_s": 0.3014917206019163
+    },
+    {
+      "id": "777-126732-0028",
+      "reference": "you dont understand he began disdainfully but stopped short intimidated by the dead blackness of the cavernous eyes in the face turned slowly towards him with a blind stare as if guided only by the sound",
+      "last_partial": "you dont understand he began tosdainfully but stopped short intimidated by the dead blackness of the cavernous eyes in the face turned slowly towards him with the blind stare as if guided only by the sou",
+      "final": "you dont understand he began disdainfully but stopped short intimidated by the dead blackness of the cavernous eyes in the face turned slowly towards him with the blind stare as if guided only by the sound",
+      "streaming_text": "you dont understand he began tosdainfully but stopped short intimidated by the dead blackness of the cavernous eyes in the face turned slowly towards him with the blind stare as if guided only by the sound",
+      "partial_updates": 24,
+      "rtf": 0.27649481733422215,
+      "finalization_latency_s": 0.6206869073212147
+    },
+    {
+      "id": "1272-135031-0018",
+      "reference": "oh no im quite sure he didnt",
+      "last_partial": "on non cratur he didn",
+      "final": "on on cratur he didnt",
+      "streaming_text": "on non cratur he didnt",
+      "partial_updates": 4,
+      "rtf": 0.16661160925133786,
+      "finalization_latency_s": 0.20939094945788383
+    },
+    {
+      "id": "7850-281318-0020",
+      "reference": "much luck may you have",
+      "last_partial": "much luck may you",
+      "final": "much luck may you have",
+      "streaming_text": "much luck may you have",
+      "partial_updates": 3,
+      "rtf": 0.15811223439633967,
+      "finalization_latency_s": 0.18610618822276592
+    },
+    {
+      "id": "3853-163249-0042",
+      "reference": "as a married woman you will get on better as my wife you will be allowed to come to me if i need you and as my he stopped there for he could not add as my widow you will have my pension to support you",
+      "last_partial": "as a married woman you will get on better as my wife you will be allowed to come to me if i need you and as my he stopped here for he could not add as my widow you will have my pension to support",
+      "final": "as a married woman you will get on better as my wife you will be allowed to come to me if i need you and as my he stopped here for he could not add as my widow you will have my pension to support you",
+      "streaming_text": "as a married woman you will get on better as my wife you will be allowed to come to me if i need you and as my he stopped here for he could not add as my widow you will have my pension to support you",
+      "partial_updates": 25,
+      "rtf": 0.2601748649532432,
+      "finalization_latency_s": 0.4247417226433754
+    },
+    {
+      "id": "1673-143396-0009",
+      "reference": "he first appeared on the banks of the jordan in the form of perfect manhood but it was a form only and not a substance a human figure created by the hand of omnipotence to imitate the faculties and actions of a man and to impose a perpetual illusion on the senses of his friends and enemies",
+      "last_partial": "he first appeared on the banks of the jordan in the form of perfect manhood but it was a form only and not a substance a human figure created by the hand of omnipotence to imitate the faculties and actions of man and to impose a perpetual illusion on the senses of his friends and enemies",
+      "final": "he first appeared on the banks of the jordan in the form of perfect manhood but it was a form only and not a substance a human figure created by the hand of omnipotence to imitate the faculties and actions of man and to impose a perpetual illusion on the senses of his friends and enemies",
+      "streaming_text": "he first appeared on the banks of the jordan in the form of perfect manhood but it was a form only and not a substance a human figure created by the hand of omnipotence to imitate the faculties and actions of man and to impose a perpetual illusion on the senses of his friends and enemies",
+      "partial_updates": 32,
+      "rtf": 0.3050161935253247,
+      "finalization_latency_s": 0.44659285247325897
+    },
+    {
+      "id": "1462-170145-0010",
+      "reference": "alexander slipped his arm about her",
+      "last_partial": "alexander slipped his arm about her",
+      "final": "alexander slipped his arm about her",
+      "streaming_text": "alexander slipped his arm about her",
+      "partial_updates": 5,
+      "rtf": 0.17525045760924626,
+      "finalization_latency_s": 0.18336320109665394
+    },
+    {
+      "id": "8842-302196-0008",
+      "reference": "my notes which you have taken the trouble of revising are of course quite paltry and useless",
+      "last_partial": "my notes which you have taken the trouble revising are of course quite paltry and u",
+      "final": "my notes which you have taken the trouble of revising are of course quite paltry and useless",
+      "streaming_text": "my notes which you have taken the trouble revising are of course quite paltry and useless",
+      "partial_updates": 9,
+      "rtf": 0.20740683350129765,
+      "finalization_latency_s": 0.3642729725688696
+    },
+    {
+      "id": "7850-286674-0011",
+      "reference": "but sometimes he straightens the joint and holds his lip out before him and then its pincers catch hold of things he does this when he is hungry",
+      "last_partial": "but sometimes he straightens the joint and holds his lip out before him and then its pincers catch hold of things he does this when he is hungry",
+      "final": "but sometimes he straightens the joint and holds his lip out before him and then its pincers catch hold of things he does this when he is hungry",
+      "streaming_text": "but sometimes he straightens the joint and holds his lip out before him and then its pincers catch hold of things he does this when he is hungry",
+      "partial_updates": 17,
+      "rtf": 0.22503975982385904,
+      "finalization_latency_s": 0.31824993900954723
+    },
+    {
+      "id": "777-126732-0025",
+      "reference": "michaelis the ticket of leave apostle smiled vaguely with his glued lips his pasty moon face drooped under the weight of melancholy assent",
+      "last_partial": "nichellus the ticket ove leave apostle smiled vaguely with his glued lips his pasty moon face drooped under the weight of melancholy a",
+      "final": "nichellus the tiketive leave apostle smiled vaguely with his glued lips his pasty moon face drooped under the weight of melancholy ascent",
+      "streaming_text": "nichellus the ticket ove leave apostle smiled vaguely with his glued lips his pasty moon face drooped under the weight of melancholy ascent",
+      "partial_updates": 17,
+      "rtf": 0.22488323046393643,
+      "finalization_latency_s": 0.2943264786154032
+    },
+    {
+      "id": "3576-138058-0035",
+      "reference": "and if you have any desire to shorten the journey and put yourself easily in the way of salvation come with me and i will show you how to become a knight errant a calling wherein so many hardships and mishaps are encountered that if they be taken as penances they will lodge you in heaven in a trice",
+      "last_partial": "and if you have any desire to shorten the journey and put yourself easily in the way of salvation come with me and i will show you how to become a knight errant a calling wherein so many hardships and mishaps are encountered that if they be taken as penances they will lodge you in heaven in a tri",
+      "final": "and if you have any desire to shorten the journey and put yourself easily in the way of salvation come with me and i will show you how to become a knight errant a calling wherein so many hardships and mishaps are encountered that if they be taken as penances they will lodge you in heaven in a trice",
+      "streaming_text": "and if you have any desire to shorten the journey and put yourself easily in the way of salvation come with me and i will show you how to become a knight errant a calling wherein so many hardships and mishaps are encountered that if they be taken as penances they will lodge you in heaven in a trice",
+      "partial_updates": 40,
+      "rtf": 0.3650686784733909,
+      "finalization_latency_s": 0.8735447227954865
+    },
+    {
+      "id": "7850-286674-0006",
+      "reference": "both lips asked the larvae",
+      "last_partial": "bot slips asked the",
+      "final": "bo slips asked the larvey",
+      "streaming_text": "bot slips asked the larvey",
+      "partial_updates": 5,
+      "rtf": 0.1905492851228425,
+      "finalization_latency_s": 0.31262405030429363
+    },
+    {
+      "id": "1919-142785-0013",
+      "reference": "beat the eggs stir to them the milk and pounded sugar and put the mixture into a jug",
+      "last_partial": "bead the eggs stir to them the milk and pounded sugar and put the mixture into a jug",
+      "final": "tbead the eggs stir to them the milk and pounded sugar and put the mixture into a jug",
+      "streaming_text": "bead the eggs stir to them the milk and pounded sugar and put the mixture into a jug",
+      "partial_updates": 11,
+      "rtf": 0.19267632125469294,
+      "finalization_latency_s": 0.2720721550285816
+    },
+    {
+      "id": "1272-128104-0000",
+      "reference": "mister quilter is the apostle of the middle classes and we are glad to welcome his gospel",
+      "last_partial": "mister quilder is the apostle of the middle classes and we are glad to welcome his gospel",
+      "final": "mister quilder is the apostle of the middle classes and we are glad to welcome his gospel",
+      "streaming_text": "mister quilder is the apostle of the middle classes and we are glad to welcome his gospel",
+      "partial_updates": 11,
+      "rtf": 0.1986924161216726,
+      "finalization_latency_s": 0.21992632374167442
+    },
+    {
+      "id": "6295-64301-0014",
+      "reference": "they sat down and listened in silence",
+      "last_partial": "they sat down and listened in silence",
+      "final": "they sat down and listened in silence",
+      "streaming_text": "they sat down and listened in silence",
+      "partial_updates": 8,
+      "rtf": 0.18595461723449713,
+      "finalization_latency_s": 0.25295295752584934
+    },
+    {
+      "id": "2086-149220-0015",
+      "reference": "they have known me much longer but never honor me with any familiarity though hardly a day passes without my bringing them food",
+      "last_partial": "they have known me much longer but never honour me with any familiarity though hardly a day passes without my bringing them foo",
+      "final": "they have known me much longer but never honour me with any familiarity though hardly a day passes without my bringing them food",
+      "streaming_text": "they have known me much longer but never honour me with any familiarity though hardly a day passes without my bringing them food",
+      "partial_updates": 15,
+      "rtf": 0.2082745714047162,
+      "finalization_latency_s": 0.2625997122377157
+    },
+    {
+      "id": "422-122949-0033",
+      "reference": "i do not know he said hesitatingly perhaps the harpies have flown over my table",
+      "last_partial": "i do not know he said hesitatingly perhaps the harpees have flown over my tabl",
+      "final": "i do not know he said hesitatingly perhaps the harpees have flown over my table",
+      "streaming_text": "i do not know he said hesitatingly perhaps the harpees have flown over my table",
+      "partial_updates": 10,
+      "rtf": 0.18974021412465725,
+      "finalization_latency_s": 0.2592769134789705
+    },
+    {
+      "id": "84-121550-0028",
+      "reference": "ye keep your watch in the eternal day so that nor night nor sleep can steal from you one step the ages make upon their path",
+      "last_partial": "ye keep your watch in the eternal day so that nor night nor sleep can steal from you one step the ages make upon their",
+      "final": "ye keep your watch in the eternal day so that nor night nor sleep can steal from you one step the ages make upon their path",
+      "streaming_text": "ye keep your watch in the eternal day so that nor night nor sleep can steal from you one step the ages make upon their path",
+      "partial_updates": 14,
+      "rtf": 0.20266105542788332,
+      "finalization_latency_s": 0.25376608967781067
+    },
+    {
+      "id": "6313-66125-0003",
+      "reference": "dont move around lie perfectly still warned the guide are you hurt",
+      "last_partial": "dont live around like perfectly still warns the guide are you hu",
+      "final": "dont live around like perfectly still warns the guide are you hurt",
+      "streaming_text": "dont live around like perfectly still warns the guide are you hurt",
+      "partial_updates": 8,
+      "rtf": 0.1754932886388104,
+      "finalization_latency_s": 0.24560590833425522
+    },
+    {
+      "id": "2428-83705-0013",
+      "reference": "it is from her action in that matter that my suspicion springs",
+      "last_partial": "it is from her action in that matter that my suspicion springs",
+      "final": "it is from her action in that matter that my suspicion springs",
+      "streaming_text": "it is from her action in that matter that my suspicion springs",
+      "partial_updates": 9,
+      "rtf": 0.1950731154623603,
+      "finalization_latency_s": 0.23428712785243988
+    },
+    {
+      "id": "1272-128104-0013",
+      "reference": "mister quilter has missed his chance for he has failed even to make himself the tupper of painting",
+      "last_partial": "mister quilter has missed his chance for he has failed even to make himself the tupper of painting",
+      "final": "mister quilter has missed his chance for he has failed even to make himself the tupper of painting",
+      "streaming_text": "mister quilter has missed his chance for he has failed even to make himself the tupper of painting",
+      "partial_updates": 13,
+      "rtf": 0.20310917108411522,
+      "finalization_latency_s": 0.2486574836075306
+    },
+    {
+      "id": "3081-166546-0023",
+      "reference": "he gave up work some time ago i have been told my husband went on but evidently a great case still has its allurement for him",
+      "last_partial": "he gave up work some time ago i have been told my husband went on but evidently a great case still has its allurement",
+      "final": "he gave up work some time ago i have been told my husband went on but evidently a great case still has its allurement for him",
+      "streaming_text": "he gave up work some time ago i have been told my husband went on but evidently a great case still has its allurement for him",
+      "partial_updates": 19,
+      "rtf": 0.24523032221564633,
+      "finalization_latency_s": 0.49806410260498524
+    },
+    {
+      "id": "3170-137482-0000",
+      "reference": "with an education which ought to have ensured me an honourable standing in the world with some intelligence wit good literary and scientific knowledge and endowed with those accidental physical qualities which are such a good passport into society i found myself at the age of twenty the mean follower of a sublime art in which if great talent is rightly admired mediocrity is as rightly despised",
+      "last_partial": "with an education which ought to have ensured me an honourable standing in the world with some intelligence wit good literary and scientific knowledge and endowed with those accidental physical qualities which are such a good passport into society i found myself at the age of twenty the mean follower of a sublime art in which if great talent is rightly admired mediocrity is as rightly despised",
+      "final": "with an education which ought to have ensured me an honourable standing in the world with some intelligence wit good literary and scientific knowledge and endowed with those accidental physical qualities which are such a good passport into society i found myself at the age of twenty the mean follower of a sublime art in which if great talent is rightly admired mediocrity is as rightly despised",
+      "streaming_text": "with an education which ought to have ensured me an honourable standing in the world with some intelligence wit good literary and scientific knowledge and endowed with those accidental physical qualities which are such a good passport into society i found myself at the age of twenty the mean follower of a sublime art in which if great talent is rightly admired mediocrity is as rightly despised",
+      "partial_updates": 55,
+      "rtf": 0.44078940898978575,
+      "finalization_latency_s": 0.7820381876081228
+    },
+    {
+      "id": "5536-43358-0019",
+      "reference": "the historians of the white race admit that the indian was never the first to repudiate his oath",
+      "last_partial": "te historians of the white race admit that the indian was never the first to repudiate",
+      "final": "the historians of the white race admit that the indian was never the first to repudiate his oath",
+      "streaming_text": "te historians of the white race admit that the indian was never the first to repudiate his oath",
+      "partial_updates": 9,
+      "rtf": 0.21155827002380284,
+      "finalization_latency_s": 0.36724016442894936
+    },
+    {
+      "id": "2086-149220-0037",
+      "reference": "since you are a friend of my cousin hepzibahs you should ask her to show you the picture",
+      "last_partial": "since you are a friend of my cousin hepsebas you should ask her to show you the picture",
+      "final": "since you are a friend of my cousin hepsebas you should ask her to show you the picture",
+      "streaming_text": "since you are a friend of my cousin hepsebas you should ask her to show you the picture",
+      "partial_updates": 9,
+      "rtf": 0.19586965125805342,
+      "finalization_latency_s": 0.2568343486636877
+    },
+    {
+      "id": "652-129742-0019",
+      "reference": "when thickened strain and cool",
+      "last_partial": "when thickened strain and co",
+      "final": "when thickened strain and cool",
+      "streaming_text": "when thickened strain and cool",
+      "partial_updates": 4,
+      "rtf": 0.18205051201678263,
+      "finalization_latency_s": 0.29991837218403816
+    },
+    {
+      "id": "6241-61943-0000",
+      "reference": "on the second of the month at two in the morning our precious cargo of luggage was taken on board the good ship valkyrie",
+      "last_partial": "on the second of the month at two in the morning our precious cargo of luggage was taken on board the good ship vulgary",
+      "final": "on the second of the month at two in the morning our precious cargo of luggage was taken on board the good ship vulgary",
+      "streaming_text": "on the second of the month at two in the morning our precious cargo of luggage was taken on board the good ship vulgary",
+      "partial_updates": 13,
+      "rtf": 0.21625098403838042,
+      "finalization_latency_s": 0.2519929427653551
+    },
+    {
+      "id": "1462-170138-0013",
+      "reference": "the playwright gave mainhall a curious look out of his deep set faded eyes and made a wry face",
+      "last_partial": "the playwright gave main hall a curious look out of his deep set faded eyes and made a wry face",
+      "final": "the playwright gave main hall a curious look out of his deep set faded eyes and made a wry face",
+      "streaming_text": "the playwright gave main hall a curious look out of his deep set faded eyes and made a wry face",
+      "partial_updates": 13,
+      "rtf": 0.20457874543094567,
+      "finalization_latency_s": 0.299185274168849
+    },
+    {
+      "id": "84-121550-0004",
+      "reference": "ye are new comers and because i smile began she peradventure in this place elect to human nature for its nest",
+      "last_partial": "ye i knew comers and because i smile began she peradventure in this place elect to human nature for its",
+      "final": "be i new comers and because i smile began she peradventure in this place elect to human nature for its nest",
+      "streaming_text": "ye i knew comers and because i smile began she peradventure in this place elect to human nature for its nest",
+      "partial_updates": 15,
+      "rtf": 0.2195414370867118,
+      "finalization_latency_s": 0.3276148233562708
+    },
+    {
+      "id": "3536-23268-0015",
+      "reference": "niece i command you not to stir out of this room this evening",
+      "last_partial": "niece i command you not to stir out of the room this evening",
+      "final": "niece i command you not to stir out of the room this evening",
+      "streaming_text": "niece i command you not to stir out of the room this evening",
+      "partial_updates": 7,
+      "rtf": 0.18793422398687917,
+      "finalization_latency_s": 0.21349111571907997
+    },
+    {
+      "id": "3853-163249-0021",
+      "reference": "i knew you would go i saw you getting ready and i made up my mind to follow",
+      "last_partial": "i knew you would go i saw you getting ready and i made up my mind to fo",
+      "final": "i knew you would go i saw you getting ready and i made up my mind to follow",
+      "streaming_text": "i knew you would go i saw you getting ready and i made up my mind to follow",
+      "partial_updates": 8,
+      "rtf": 0.19449679305156073,
+      "finalization_latency_s": 0.21877888776361942
+    },
+    {
+      "id": "2803-161169-0000",
+      "reference": "once there was a father who thought he would build for his children a beautiful home putting into it every thing they could need or desire throughout their lives",
+      "last_partial": "onec tor with a father who thought he would build for his children a beautiful home putting into it everything they could need or desire throughout their lives",
+      "final": "onc ther wash a father who thought he would build for his children a beautiful home putting into it everything they could need or desire throughout their lives",
+      "streaming_text": "onec tor with a father who thought he would build for his children a beautiful home putting into it everything they could need or desire throughout their lives",
+      "partial_updates": 22,
+      "rtf": 0.2636329568604119,
+      "finalization_latency_s": 0.5767526943236589
+    },
+    {
+      "id": "422-122949-0007",
+      "reference": "according to slave morality therefore the evil man arouses fear according to master morality it is precisely the good man who arouses fear and seeks to arouse it while the bad man is regarded as the despicable being",
+      "last_partial": "according to slave morality therefore the evil man arouses fear according to master morality it is precisely the good man who arouses fear and seeks to arouse it while the bad man is regarded as the despiccable being",
+      "final": "according to slave morality therefore the evil man arouses fear according to master morality it is precisely the good man who arouses fear and seeks to arouse it while the bad man is regarded as the despiccable being",
+      "streaming_text": "according to slave morality therefore the evil man arouses fear according to master morality it is precisely the good man who arouses fear and seeks to arouse it while the bad man is regarded as the despiccable being",
+      "partial_updates": 29,
+      "rtf": 0.2910655252610527,
+      "finalization_latency_s": 0.4269067570567131
+    },
+    {
+      "id": "3752-4943-0028",
+      "reference": "that last fellow you had ought to have been tied up himself",
+      "last_partial": "at last fellow you had ought to have been tied up him",
+      "final": "that last fellow you had ought to have been tied up himself",
+      "streaming_text": "at last fellow you had ought to have been tied up himself",
+      "partial_updates": 6,
+      "rtf": 0.19750389111961458,
+      "finalization_latency_s": 0.2788129858672619
+    },
+    {
+      "id": "3081-166546-0009",
+      "reference": "have you ever thought that she might have been a suicide",
+      "last_partial": "have you ever thought that she might have been a sui",
+      "final": "have you ever thought that she might have been a suicide",
+      "streaming_text": "have you ever thought that she might have been a suicide",
+      "partial_updates": 6,
+      "rtf": 0.18883017557007928,
+      "finalization_latency_s": 0.268700048327446
+    },
+    {
+      "id": "3000-15664-0041",
+      "reference": "tracing the mc cloud to its highest springs and over the divide to the fountains of fall river near fort crook thence down that river to its confluence with the pitt on from there to the volcanic region about lassens butte through the big meadows among the sources of the feather river and down through forests of sugar pine to the fertile plains of chico this is a glorious saunter and imposes no hardship",
+      "last_partial": "tracing them ma cloud to its highest springs and over the divide to the fountains of fall river near fort crook thence down that river to its confluence with the pit on from there to the volcanic region about lassans bute through the big meadows among the sources of the feather river and down through forests of sugar pine to the fertile plains of chiko this is a glorious saunter and imposes no hardsh",
+      "final": "tracing them a cloud to its highest springs and over the divide to the fountains of fall river near fort crook thence down that river to its confluence with the pit on from there to the volcanic region about lassans bute through the big meadows among the sources of the feather river and down through forests of sugar pine to the fertile plains of chiko this is a glorious saunter and imposes no hardship",
+      "streaming_text": "tracing them ma cloud to its highest springs and over the divide to the fountains of fall river near fort crook thence down that river to its confluence with the pit on from there to the volcanic region about lassans bute through the big meadows among the sources of the feather river and down through forests of sugar pine to the fertile plains of chiko this is a glorious saunter and imposes no hardship",
+      "partial_updates": 56,
+      "rtf": 0.4486187354987177,
+      "finalization_latency_s": 0.8034344110637903
+    },
+    {
+      "id": "3170-137482-0033",
+      "reference": "the three friends were astounded",
+      "last_partial": "the three friends were astounde",
+      "final": "the three friends were astounded",
+      "streaming_text": "the three friends were astounded",
+      "partial_updates": 4,
+      "rtf": 0.18731359067480657,
+      "finalization_latency_s": 0.19354229234158993
+    },
+    {
+      "id": "2086-149220-0009",
+      "reference": "these feathered people had existed too long in their distinct variety a fact of which the present representatives judging by their lugubrious deportment seemed to be aware",
+      "last_partial": "these feathered people had existed too long in their distinct variety a fact of which the present representatives judging by the lugubrious deportment seemed to be awar",
+      "final": "these feathered people had existed too long in their distinct variety a fact of which the present representatives judging by the lugubrious deportment seemed to be aware",
+      "streaming_text": "these feathered people had existed too long in their distinct variety a fact of which the present representatives judging by the lugubrious deportment seemed to be aware",
+      "partial_updates": 20,
+      "rtf": 0.2425218501813569,
+      "finalization_latency_s": 0.37516719102859497
+    },
+    {
+      "id": "3000-15664-0037",
+      "reference": "the vivid green of the boulders beneath the water is very striking and colors the entire stream with the exception of the portions broken into foam",
+      "last_partial": "the vivid green of the boulders beneath the water is very striking and colours the entire stream with the exception of the portions broken into foa",
+      "final": "the vivid green of the boulders beneath the water is very striking and colours the entire stream with the exception of the portions broken into foam",
+      "streaming_text": "the vivid green of the boulders beneath the water is very striking and colours the entire stream with the exception of the portions broken into foam",
+      "partial_updates": 19,
+      "rtf": 0.2330316654235391,
+      "finalization_latency_s": 0.3464043568819761
+    },
+    {
+      "id": "5536-43363-0014",
+      "reference": "at the age of about seventy five years he saved his band from utter destruction at the hands of their ancestral enemies by suddenly giving warning received in a dream of the approach of a large war party",
+      "last_partial": "at the age of about seventy five years he saved his band from utter destruction at the hands of their ancestral enemies by suddenly giving warning received in a dream of the approach of a large war party",
+      "final": "at the age of about seventy five years he saved his band from utter destruction at the hands of their ancestral enemies by suddenly giving warning received in a dream of the approach of a large war party",
+      "streaming_text": "at the age of about seventy five years he saved his band from utter destruction at the hands of their ancestral enemies by suddenly giving warning received in a dream of the approach of a large war party",
+      "partial_updates": 22,
+      "rtf": 0.25474279002504446,
+      "finalization_latency_s": 0.38067227229475975
+    },
+    {
+      "id": "777-126732-0012",
+      "reference": "struggle warfare was the condition of private ownership it was fatal",
+      "last_partial": "struggle warfare was the condition of private ownership it was fatal",
+      "final": "struggle warfare was the condition of private ownership it was fatal",
+      "streaming_text": "struggle warfare was the condition of private ownership it was fatal",
+      "partial_updates": 9,
+      "rtf": 0.19017704093160404,
+      "finalization_latency_s": 0.20761384814977646
+    },
+    {
+      "id": "251-136532-0000",
+      "reference": "they also found a martian calendar the year had been divided into ten more or less equal months and one of them had been doma",
+      "last_partial": "they also found a martian calendar the year had been divided into ten more or less equal months and one of them had been",
+      "final": "they also found a martian calendar the year had been divided into ten more or less equal months and one of them had been doma",
+      "streaming_text": "they also found a martian calendar the year had been divided into ten more or less equal months and one of them had been doma",
+      "partial_updates": 18,
+      "rtf": 0.2418914724380598,
+      "finalization_latency_s": 0.5204437486827374
+    },
+    {
+      "id": "3170-137482-0035",
+      "reference": "he wrote the question and gave it to me i read it i could not understand either the subject or the meaning of the words but it did not matter i had to give an answer",
+      "last_partial": "he wrote the question and gave it to me i read it i could not understand either the subject or the meaning of the words but it did not matter i had to give an answer",
+      "final": "he wrote the question and gave it to me i read it i could not understand either the subject or the meaning of the words but it did not matter i had to give an answer",
+      "streaming_text": "he wrote the question and gave it to me i read it i could not understand either the subject or the meaning of the words but it did not matter i had to give an answer",
+      "partial_updates": 19,
+      "rtf": 0.2387057752771811,
+      "finalization_latency_s": 0.3335521090775728
+    },
+    {
+      "id": "2803-154328-0020",
+      "reference": "but softly as the name was breathed mary grant already awakened by the sounds in the hut slipped over toward glenarvan and seizing the hand all stained with earth she covered it with kisses",
+      "last_partial": "but softly as a name was breathed mary grant already awakened by the sounds in the hut slipped over toward glenarvan and seizing the hand all stained with earth she covered it with kisses",
+      "final": "but softly as a name was breathed mary grant already awakened by the sounds in the hut slipped over toward glenarvan and seizing the hand all stained with earth she covered it with kisses",
+      "streaming_text": "but softly as a name was breathed mary grant already awakened by the sounds in the hut slipped over toward glenarvan and seizing the hand all stained with earth she covered it with kisses",
+      "partial_updates": 27,
+      "rtf": 0.28378575031335157,
+      "finalization_latency_s": 0.4262143485248089
+    },
+    {
+      "id": "84-121550-0019",
+      "reference": "in rear of all the group here treated of two old men i beheld unlike in habit but like in gait each dignified and grave",
+      "last_partial": "in rear of all the group here treated of two old men i beheld unlike in habit but like in gait each dignified and g",
+      "final": "in rear of all the group here treated of two old men i beheld unlike in habit but like in gait each dignified and grave",
+      "streaming_text": "in rear of all the group here treated of two old men i beheld unlike in habit but like in gait each dignified and grave",
+      "partial_updates": 17,
+      "rtf": 0.23657656981104447,
+      "finalization_latency_s": 0.49756588228046894
+    },
+    {
+      "id": "1673-143396-0017",
+      "reference": "yet as the profound doctor had been terrified at his own rashness apollinaris was heard to mutter some faint accents of excuse and explanation",
+      "last_partial": "yet as the profound doctor had been terrified if his own rashness apolynarus was heard to mutter some faint accents of excuse and explanation",
+      "final": "yet as the profound doctor had been terrified of his own rashness apolynarus was heard to mutter some faint accents of excuse and explanation",
+      "streaming_text": "yet as the profound doctor had been terrified if his own rashness apolynarus was heard to mutter some faint accents of excuse and explanation",
+      "partial_updates": 16,
+      "rtf": 0.22423313963773836,
+      "finalization_latency_s": 0.28046736493706703
+    },
+    {
+      "id": "7850-281318-0019",
+      "reference": "you say you know all about it then go on and finish your nests by yourselves",
+      "last_partial": "you say you know all about it then go on and finish your nests by yourselve",
+      "final": "you say you know all about it then go on and finish your nests by yourselves",
+      "streaming_text": "you say you know all about it then go on and finish your nests by yourselves",
+      "partial_updates": 10,
+      "rtf": 0.1992758068042988,
+      "finalization_latency_s": 0.26134579442441463
+    },
+    {
+      "id": "1462-170138-0003",
+      "reference": "alexander exclaimed mildly",
+      "last_partial": "alexander exclaimed mildl",
+      "final": "alexander exclaimed mildly",
+      "streaming_text": "alexander exclaimed mildly",
+      "partial_updates": 4,
+      "rtf": 0.16197275274015707,
+      "finalization_latency_s": 0.2047482170164585
+    },
+    {
+      "id": "2277-149874-0005",
+      "reference": "she had some slight gift of observation and that sense so rich in every woman intuition",
+      "last_partial": "she had some slight gift of observation and that sense so rich in every woman intuition",
+      "final": "she had some slight gift of observation and that sense so rich in every woman intuition",
+      "streaming_text": "she had some slight gift of observation and that sense so rich in every woman intuition",
+      "partial_updates": 12,
+      "rtf": 0.20783712306707583,
+      "finalization_latency_s": 0.2827957645058632
+    },
+    {
+      "id": "3000-15664-0045",
+      "reference": "the great wilds of our country once held to be boundless and inexhaustible are being rapidly invaded and overrun in every direction and everything destructible in them is being destroyed",
+      "last_partial": "the great wilds of our country once held to be boundless and inexhaustible are being rapidly invaded and overrun in every direction in everything destructible in them is being destroyed",
+      "final": "the great wilds of our country once held to be boundless and inexhaustible are being rapidly invaded and overrun in every direction in everything destructible in them is being destroyed",
+      "streaming_text": "the great wilds of our country once held to be boundless and inexhaustible are being rapidly invaded and overrun in every direction in everything destructible in them is being destroyed",
+      "partial_updates": 25,
+      "rtf": 0.26642143410105384,
+      "finalization_latency_s": 0.4239124283194542
+    },
+    {
+      "id": "6313-66129-0004",
+      "reference": "and weve got a surprise for you announced stacy swelling with pride",
+      "last_partial": "and wev got a surprise for you annout stacey swelling with prid",
+      "final": "and wed got a surprise for you annout stacey swelling with pride",
+      "streaming_text": "and wev got a surprise for you annout stacey swelling with pride",
+      "partial_updates": 7,
+      "rtf": 0.18043280077668336,
+      "finalization_latency_s": 0.2254888005554676
+    },
+    {
+      "id": "5536-43358-0016",
+      "reference": "who may condemn his superstition",
+      "last_partial": "who may condemn his superstit",
+      "final": "who may condemn his superstition",
+      "streaming_text": "who may condemn his superstition",
+      "partial_updates": 4,
+      "rtf": 0.1711637803266958,
+      "finalization_latency_s": 0.20582040213048458
+    },
+    {
+      "id": "6241-66616-0005",
+      "reference": "from that hour dated one of the most sanguinary feuds in the history of the great trading company a feud which as we shall see was destined to live even unto the second generation",
+      "last_partial": "from that hour dated one of the most sanguinary feuds in the history of the great trading company a feud which as we shall see was destined to live even unto the second gene",
+      "final": "from that hour dated one of the most sanguinary feuds in the history of the great trading company a feud which as we shall see was destined to live even unto the second generation",
+      "streaming_text": "from that hour dated one of the most sanguinary feuds in the history of the great trading company a feud which as we shall see was destined to live even unto the second generation",
+      "partial_updates": 20,
+      "rtf": 0.2540547635051302,
+      "finalization_latency_s": 0.5429197195917368
+    },
+    {
+      "id": "2902-9008-0007",
+      "reference": "i to believe against the authority of porphyry himself too in evil eyes and magic",
+      "last_partial": "i to believe against the authority of porfery himself too in evil eyes and magic",
+      "final": "i to believe against the authority of porfery himself too in evil eyes and magic",
+      "streaming_text": "i to believe against the authority of porfery himself too in evil eyes and magic",
+      "partial_updates": 11,
+      "rtf": 0.1975756341363717,
+      "finalization_latency_s": 0.2597579825669527
+    },
+    {
+      "id": "251-137823-0018",
+      "reference": "within minutes tom was in charge of clearing away rubble and extricating anyone who might be trapped inside the buildings",
+      "last_partial": "within minutes tom was in charge of clearing away rubble and extricating any one who might be trapped inside the buildings",
+      "final": "within minutes tom was in charge of clearing away rubble and extricating any one who might be trapped inside the buildings",
+      "streaming_text": "within minutes tom was in charge of clearing away rubble and extricating any one who might be trapped inside the buildings",
+      "partial_updates": 14,
+      "rtf": 0.21267985201612621,
+      "finalization_latency_s": 0.2785233408212662
+    },
+    {
+      "id": "2035-152373-0018",
+      "reference": "nothing could be more natural than such an assembly in such a place at such a period",
+      "last_partial": "nothing could be more natural than such an assembly in such a place at such a period",
+      "final": "nothing could be more natural than such an assembly in such a place at such a period",
+      "streaming_text": "nothing could be more natural than such an assembly in such a place at such a period",
+      "partial_updates": 11,
+      "rtf": 0.2048635463588751,
+      "finalization_latency_s": 0.2520058900117874
+    },
+    {
+      "id": "777-126732-0005",
+      "reference": "with his elbow presenting no appearance of a joint but more like a bend in a dummys limb thrown over the back of a chair he leaned forward slightly over his short and enormous thighs to spit into the grate",
+      "last_partial": "with his elbow presenting no appearance of a joint but more like a bend than a dummys limb thrown over the back of a chair he leaned forward slightly over his short and enormous thighs to spit into the grate",
+      "final": "with his elbow presenting no appearance of a joint but more like a bend than a dummys limb thrown over the back of a chair he leaned forward slightly over his short and enormous thighs to spit into the grate",
+      "streaming_text": "with his elbow presenting no appearance of a joint but more like a bend than a dummys limb thrown over the back of a chair he leaned forward slightly over his short and enormous thighs to spit into the grate",
+      "partial_updates": 21,
+      "rtf": 0.2482695558624302,
+      "finalization_latency_s": 0.37518687173724174
+    },
+    {
+      "id": "5694-64038-0021",
+      "reference": "you see jim knowed the law",
+      "last_partial": "you see jim knowed the law",
+      "final": "you see jim knowed the law",
+      "streaming_text": "you see jim knowed the law",
+      "partial_updates": 6,
+      "rtf": 0.1728483926023807,
+      "finalization_latency_s": 0.21456309221684933
+    },
+    {
+      "id": "5895-34629-0001",
+      "reference": "the dome of saint pauls was a delight to ursus",
+      "last_partial": "the dumb of saint pauls was a delight to",
+      "final": "the dumb of saint pauls was a delight to ursus",
+      "streaming_text": "the dumb of saint pauls was a delight to ursus",
+      "partial_updates": 5,
+      "rtf": 0.1987829734571278,
+      "finalization_latency_s": 0.30572733096778393
+    }
+  ]
+}

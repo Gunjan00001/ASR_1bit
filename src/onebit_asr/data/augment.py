@@ -96,6 +96,11 @@ class WaveformAugmenter:
         if self.families["babble"][0] > 0 and not self.babble_bank:
             raise ValueError("babble augmentation requires a non-empty babble_bank")
         self.babble_mix_k = max(1, int(cfg.get("babble_mix_k", 1) or 1))
+        # Optional discrete SNR grids (e.g. [0, 5, 10] dB) instead of uniform.
+        self.snr_values = {
+            "white": [float(x) for x in cfg.get("white_snr_values", []) or []],
+            "babble": [float(x) for x in cfg.get("babble_snr_values", []) or []],
+        }
         self.sample_rate = int(sample_rate)
         self.rng = np.random.default_rng(int(seed))
 
@@ -110,11 +115,15 @@ class WaveformAugmenter:
         kind = list(self.families)[int(self.rng.choice(len(weights), p=weights / total))]
         _, params = self.families[kind]
         if kind == "white":
-            snr = float(self.rng.uniform(params[0], params[1]))
+            grid = self.snr_values["white"]
+            snr = (float(grid[int(self.rng.integers(len(grid)))]) if grid
+                   else float(self.rng.uniform(params[0], params[1])))
             noise = self.rng.standard_normal(len(x)).astype(np.float32)
             return mix_at_snr(x, noise, snr)
         if kind == "babble":
-            snr = float(self.rng.uniform(params[0], params[1]))
+            grid = self.snr_values["babble"]
+            snr = (float(grid[int(self.rng.integers(len(grid)))]) if grid
+                   else float(self.rng.uniform(params[0], params[1])))
             k = min(self.babble_mix_k, len(self.babble_bank))
             if k <= 1:
                 idx = int(self.rng.integers(len(self.babble_bank)))

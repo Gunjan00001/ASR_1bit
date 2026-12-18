@@ -373,6 +373,16 @@ Reading:
   `d7d4ff732c77f3b8b69339d42d90a04355ac33395a2d47a5c1c49a463d52d15b`),
   packed from the checkpoint and verified (argmax agreement 1.000, decoded
   matches 2/2; max logit diff 4.2e-3).
+- **Authoritative streaming dev-256 sign-off (job 20606):** clean **2.364%**
+  (QAT eval), white10 **5.575%**, white5 **9.996%**, babble10 **7.978%**,
+  babble5 **21.684%**, babble0 **65.917%**, reverb03 **4.306%**, reverb06
+  **9.650%**, telephone **2.499%** (+0.135 pp). Ratios: white10 2.36x,
+  babble10 3.37x, white5 4.23x, babble5 9.17x, reverb03 1.82x; clean and
+  telephone gates pass, noise gates fail. The fast screening differed by up to
+  0.57 pp (babble10) on this profile; the streaming artifact
+  `results/robustness_dev_robust_v2.json` is authoritative. Partial WER:
+  clean 10.65%, white10 25.38%, white5 39.93%, babble10 41.66%, babble5 69.13%,
+  reverb03 26.49% (partials still provisional; final unchanged).
 - Model soups of step3000+4000 and big+clean were mixed-to-worse on the noise
   conditions and are not promoted (artifacts in `results/fast_robustness_dev_soup_*`).
 - Robust **Strategy A** (`strategy_a_robust`) was also produced: 3000 steps

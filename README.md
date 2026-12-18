@@ -63,9 +63,9 @@ Serving additions (all opt-in except the neural VAD default and batching):
   trigram remains the recommended rescoring config; see
   [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md).
 - **Noise-robust profiles**: `ffn2bit_robust` (v1) and the large-data
-  **`ffn2bit_robust_v2`**: dev clean 2.44% / full test-clean streaming **2.43%** / 0.68%
-  CER, white10 5.50%, white5 10.0%, babble10 8.55%, babble5 21.9%, reverb03
-  4.36%, reverb06 9.96%, telephone 2.58% — roughly halves white/reverb error vs
+  **`ffn2bit_robust_v2`**: dev clean 2.36% / full test-clean streaming **2.43%** / 0.68%
+  CER, white10 5.58%, white5 10.0%, babble10 7.98%, babble5 21.7%, reverb03
+  4.31%, reverb06 9.65%, telephone 2.50% — roughly halves white/reverb error vs
   v1 and beats canonical clean accuracy, but strict noise gates still fail.
   `strategy_a_robust` (sub-1 GB) adds a robust A profile (full test-clean 2.80%,
   telephone 3.36%, telephone gate passes). See

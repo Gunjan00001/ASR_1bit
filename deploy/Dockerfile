@@ -23,6 +23,9 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends libsndfile1 git curl \
     && rm -rf /var/lib/apt/lists/*
 
+ARG PIP_EXTRA_INDEX_URL=
+ENV PIP_EXTRA_INDEX_URL=${PIP_EXTRA_INDEX_URL}
+
 WORKDIR /app
 
 # Copy metadata first for layer caching, then source.

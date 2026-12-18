@@ -61,6 +61,8 @@ non-loopback exposure; the demo has no built-in authentication.
 ## 4. Containers (optional)
 
 ```bash
+# CPU-only torch (much smaller download): add
+#   --build-arg PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
 podman build -f deploy/Dockerfile -t onebit-asr:local .
 # weights bind-mounted, CPU run:
 podman run --rm -p 7860:7860 \

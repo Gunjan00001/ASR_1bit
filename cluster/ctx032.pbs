@@ -1,0 +1,21 @@
+#!/bin/bash
+#PBS -N ctx032
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=01:00:00
+#PBS -j oe
+# Partial-quality check: current_s=0.32 at n=256 on ffn2bit (vs 0.5 -> 10.94%).
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+mkdir -p logs results
+LOG="logs/ctx032.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+.venv/bin/python scripts/eval_stateful.py --models ffn2bit --n 256 --seed 42 \
+  --version stateful --current-s 0.32 --cache-weights \
+  --output results/stateful_gpu_256_current032.json
+echo "exit $?"

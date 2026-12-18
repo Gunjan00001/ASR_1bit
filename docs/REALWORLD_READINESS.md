@@ -22,7 +22,7 @@ robustness yet.
 | area | gate | measured | status |
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
-| accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49%; word-LSTM neural LM dev-256 2.31% vs greedy 2.46% (trigram 2.29%); full test-clean neural run in progress | pass (opt-in) |
+| accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49% (recommended); word-LSTM neural LM dev-256 2.31% vs greedy 2.46%, full test-clean 2.577% vs greedy 2.585% (does not beat trigram) | pass (opt-in, trigram recommended) |
 | accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min; optional `word_lstm_lm_460h.pt` LM asset via `--lm`); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 250 tests locally; CI green (pytest + ruff) | **pass** |
@@ -80,7 +80,7 @@ robustness yet.
 | load 1/4/8/16 streams (A100, batched) | 0 errors; ≥8 real-time streams; finalize p95 0.19/0.39/0.62/1.57 s | `results/load_test_batched_n*.json`, `docs/LOAD_TEST.md` |
 | accurate partials dev-256 | partial WER 7.80% (vs 10.94%), final 2.46%, RTF 0.149 | `results/stateful_gpu_256_partial_full.json` |
 | neural VAD noise check | 10 dB noise: energy 0 EOU/1 segment, Silero 4 EOU/4 segments | `results/long_form_noise10_{energy,silero}.json` |
-| neural LM rescoring dev-256 | 2.307% vs greedy 2.461% (trigram 2.288%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json` |
+| neural LM rescoring | dev-256 2.307% vs greedy 2.461%; full test-clean 2.577% vs greedy 2.585% (trigram 2.492%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`, `results/lm_rescore_ffn2bit_testclean_neural_lstm.json` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |
 
@@ -107,10 +107,10 @@ robustness yet.
    `/api/health` + `/api/transcribe` check.
 5. **Punctuation/casing:** output is normalized lowercase English (by design).
 6. **LM rescoring** is opt-in (trigram 2.49% full test-clean, ~1.9 s/utt;
-   neural word-LSTM dev-256 2.307% vs trigram 2.288%, still slightly behind
-   on dev; full test-clean neural evaluation was launched). The 460 h 4-gram
-   did not transfer. A stronger neural LM (or trigram+LSTM interpolation) is
-   the remaining lever.
+   neural word-LSTM dev-256 2.307%, full test-clean 2.577% — only −0.008 pp vs
+   greedy and behind the trigram). The 460 h 4-gram also did not transfer.
+   The trigram stays the recommended rescoring config; a stronger neural LM or
+   n-gram+LSTM interpolation is the remaining lever.
 7. **P3 chunkwise-causal fine-tune** was not launched (research; ~6 h GPU and
    new attention recipe). The measured serving-side alternative is
    `partial_mode=full`: partial WER 10.94% → 7.80% on dev-256 with final

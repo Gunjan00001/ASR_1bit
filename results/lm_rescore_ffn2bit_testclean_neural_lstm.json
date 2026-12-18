@@ -1,0 +1,38 @@
+{
+  "phase": "lm rescoring of CTC n-best (N5)",
+  "timestamp_utc": "2026-12-18T10:49:05.834368+00:00",
+  "model": "ffn2bit",
+  "split": "test",
+  "n": 2620,
+  "seed": 42,
+  "beam_width": 50,
+  "nbest": 25,
+  "lm": "artifacts/lm/word_lstm_lm_460h.pt",
+  "greedy": {
+    "wer": 0.025848295800365184,
+    "cer": 0.007299296050337027
+  },
+  "beam_top1": {
+    "wer": 0.02567711503347535,
+    "cer": 0.007274383777127686
+  },
+  "oracle_nbest": {
+    "wer": 0.01310483870967742
+  },
+  "grid": [
+    {
+      "alpha": 0.05,
+      "beta": 0.0,
+      "wer": 0.02577221545952526,
+      "cer": 0.007306413842682553
+    }
+  ],
+  "best": {
+    "alpha": 0.05,
+    "beta": 0.0,
+    "wer": 0.02577221545952526,
+    "cer": 0.007306413842682553
+  },
+  "tuning": "alphas/betas tuned on this split (dev only unless split=test)",
+  "seconds": 4216.7
+}

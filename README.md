@@ -55,8 +55,9 @@ Serving additions (all opt-in except the neural VAD default and batching):
   per-item rotary offsets are preserved. See [`docs/LOAD_TEST.md`](docs/LOAD_TEST.md).
 - **Neural LM rescoring** (opt-in): a word-level LSTM trained on train.100 +
   train.360 (release asset `word_lstm_lm_460h.pt`) is available via
-  `scripts/lm_rescore.py --neural-lm` / `ONEBIT_RESCORE_NEURAL_LM`; dev-256
-  2.307% vs greedy 2.461% (trigram 2.288%), see
+  `scripts/lm_rescore.py --neural-lm` / `ONEBIT_RESCORE_NEURAL_LM`; full
+  test-clean 2.577% vs greedy 2.585% — behind the trigram's 2.492%, so the
+  trigram remains the recommended rescoring config; see
   [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md).
 - **Noise-robust profile**: `ffn2bit_robust` full test-clean **2.73%** WER /
   0.78% CER, equals its offline WER (+0.15 pp vs `ffn2bit`). Strict noise gates

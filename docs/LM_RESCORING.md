@@ -119,3 +119,24 @@ on an A100 (`scripts/train_word_lm.py`).
   score degrades monotonically as alpha grows, so the LSTM is under-confident
   relative to the acoustic beam scores (word-level ppl ≈ 94).
 - Artifact: `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`.
+
+### Full test-clean confirmation (job 20467, 2,620 utterances)
+
+Frozen dev weights (alpha=0.05, beta=0.0), beam 50 / n-best 25:
+
+| method | full test-clean WER | CER |
+|---|---:|---:|
+| greedy | 2.585% | 0.730% |
+| beam top-1 | 2.568% | 0.727% |
+| **word-LSTM (460 h, 20k vocab)** | **2.577%** | 0.731% |
+| word trigram (100 h, alpha=0.15, beta=0.5) | **2.492%** | **0.721%** |
+| n-best oracle | 1.310% | — |
+
+The single word-level LSTM gives only a −0.008 pp improvement over greedy on
+the full split (CER +0.001 pp) and does **not** beat the trigram (−0.093 pp).
+It is kept as a working, reproducible option (`--neural-lm`, release asset
+`word_lstm_lm_460h.pt`, serving env `ONEBIT_RESCORE_NEURAL_LM`), but the
+**trigram remains the recommended opt-in rescoring configuration**; the LSTM
+is an honest negative/neutral follow-up to the 4-gram experiment. The oracle
+still shows headroom for a stronger LM or an n-gram/LSTM interpolation.
+Artifact: `results/lm_rescore_ffn2bit_testclean_neural_lstm.json`.

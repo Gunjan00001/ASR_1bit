@@ -85,7 +85,7 @@ compose`. Weight blobs are never baked into the image.
 | `ONEBIT_CACHE_PACKED_WEIGHTS` | **1** (on) | expand packed weights once: RTF ~0.07, +1.3 GB GPU; `0` disables |
 | `ONEBIT_RESCORE_LM` | unset | path to `artifacts/lm/librispeech_train100_trigram.json`: +0.09 pp on the final, ~1.9 s/utt |
 | `ONEBIT_RESCORE_ALPHA` / `ONEBIT_RESCORE_BETA` | 0.15 / 0.5 | rescoring weights tuned on dev |
-| `ONEBIT_RESCORE_NEURAL_LM` | unset | optional path to a word-LSTM checkpoint (`scripts/fetch_models.py --lm` downloads the v2.0.0 asset); used instead of the n-gram when set |
+| `ONEBIT_RESCORE_NEURAL_LM` | unset | optional word-LSTM checkpoint (`scripts/fetch_models.py --lm`); full test-clean 2.577% vs greedy 2.585%, behind the trigram — prefer `ONEBIT_RESCORE_LM` |
 | `ONEBIT_VAD` | `auto` | end-of-utterance/pause detector: `auto` (Silero neural JIT/ONNX if installed, else energy), `silero`, `energy` |
 | `ONEBIT_VAD_THRESHOLD` | 0.5 | Silero speech probability threshold |
 | `ONEBIT_PARTIAL_MODE` | `incremental` | `full` refreshes partials from the whole received prefix (more accurate partials, slower for long audio) |

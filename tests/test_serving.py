@@ -289,3 +289,81 @@ def test_pyav_used_when_torchcodec_missing(tmp_path, monkeypatch):
     prepared = prepare_audio_file(path)
     assert prepared["sample_rate"] == 16000
     assert abs(prepared["duration_s"] - 1.0) < 0.05
+
+
+def _encode_media(source_wav: Path, dest: Path, fmt: str, codec: str) -> None:
+    """Transcode a WAV fixture to another container/codec with PyAV."""
+    import av
+
+    with av.open(str(source_wav)) as source, av.open(
+        str(dest), mode="w", format=fmt
+    ) as out:
+        stream = out.add_stream(codec, rate=48000)
+        stream.layout = "stereo"
+        for frame in source.decode(audio=0):
+            for packet in stream.encode(frame):
+                out.mux(packet)
+        for packet in stream.encode():
+            out.mux(packet)
+
+
+def test_prepare_common_upload_formats(tmp_path):
+    """Soundfile fast paths plus PyAV fallbacks decode phone/browser formats."""
+    import pytest
+
+    pytest.importorskip("av")
+
+    source = tmp_path / "source.wav"
+    # 48 kHz stereo fixture matching real phone/browser recordings.
+    t = np.arange(24000, dtype=np.float32) / 48000
+    stereo = np.stack([0.2 * np.sin(2 * np.pi * 440 * t)] * 2, axis=1)
+    sf.write(source, stereo, 48000, subtype="PCM_16")
+
+    cases = [
+        ("m4a", "ipod", "aac", True),
+        ("mp4", "mp4", "alac", True),
+        ("3gp", "3gp", "aac", True),
+        ("webm", "webm", "libopus", True),
+        ("mp3", "mp3", "libmp3lame", False),
+        ("flac", "flac", "flac", False),
+        ("ogg", "ogg", "libopus", False),
+        ("opus", "opus", "libopus", False),
+    ]
+    tested = 0
+    for suffix, fmt, codec, compressed in cases:
+        dest = tmp_path / f"sample.{suffix}"
+        try:
+            _encode_media(source, dest, fmt, codec)
+        except Exception as exc:  # noqa: BLE001 - codec may be absent in local wheel
+            if compressed:
+                pytest.skip(f"PyAV cannot encode {suffix}/{codec}: {exc}")
+            continue
+        for upload in (dest, dest.read_bytes()):
+            prepared = prepare_audio_file(upload)
+            assert prepared["sample_rate"] == 16000
+            assert prepared["original_sample_rate"] == 48000
+            assert prepared["channels"] == 2
+            assert abs(prepared["duration_s"] - 0.5) < 0.08
+            assert np.isfinite(prepared["audio"]).all()
+            assert 0.05 < prepared["rms"] < 0.3
+        tested += 1
+    assert tested >= 4
+
+
+def test_pyav_direct_packed_stereo_and_unsigned(tmp_path):
+    import pytest
+
+    pytest.importorskip("av")
+    import onebit_asr.serving.audio as audio_mod
+
+    t = np.arange(2400, dtype=np.float32) / 48000
+    stereo = np.stack([0.2 * np.sin(2 * np.pi * 440 * t)] * 2, axis=1)
+    for subtype, expected_peak in (("PCM_16", 0.2), ("PCM_U8", 0.2)):
+        path = tmp_path / f"{subtype}.wav"
+        sf.write(path, stereo, 48000, subtype=subtype)
+        for source in (str(path), path):
+            audio, sr = audio_mod._decode_pyav(source)
+            assert sr == 48000
+            assert audio.shape == (2400, 2)
+            assert abs(float(np.abs(audio).max()) - expected_peak) < 0.02
+            assert abs(float(audio.mean())) < 0.01

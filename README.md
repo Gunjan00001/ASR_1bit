@@ -12,7 +12,8 @@ files are also mirrored as GitHub release `v2.1.0` assets, so either path works.
 git lfs install
 git clone https://github.com/Gunjan00001/ASR_1bit.git
 cd ASR_1bit
-./start.sh                 # creates .venv, fetches any missing weights, starts server
+./start.sh                 # macOS/Linux: creates .venv, fetches missing weights, starts server
+# Windows PowerShell:  .\start.ps1      (or: python start.py)
 ```
 
 Then open **http://127.0.0.1:7860/app** for the simple transcription page
@@ -22,7 +23,7 @@ Then open **http://127.0.0.1:7860/app** for the simple transcription page
 Useful variants:
 
 ```bash
-./start.sh --port 8080 --device cpu        # CPU or custom port
+./start.sh --port 8080 --device cpu        # CPU or custom port (Windows: python start.py --port 8080 --device cpu)
 git clone --depth 1 https://github.com/Gunjan00001/ASR_1bit.git
 cd ASR_1bit && scripts/install_local.sh    # default: all profiles via release assets
 scripts/install_local.sh --minimal         # only ffn2bit, strategy_a, ffn2bit_robust_v3

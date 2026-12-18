@@ -123,7 +123,7 @@ silently substitutes a different model.
 
 - `GET /api/models`
 - `GET /api/health`, `GET /api/status`
-- `POST /api/transcribe` (WAV/FLAC/OGG/Opus/MP3/M4A/M4B/MP4/AAC/3GP/WebM/WMA;
+- `POST /api/transcribe` (WAV/FLAC/OGG/Opus/MP3/M4A/M4B/MP4/AAC/3GP/3GA/AMR/WebM/WMA/AIFF;
   M4A/AAC decodes via the PyAV `av` fallback installed with `serve`)
 - `POST /api/metrics`
 - `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1`

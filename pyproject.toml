@@ -29,6 +29,7 @@ serve = [
   "datasets>=3.0",
   "soundfile>=0.12",
   "av>=12",
+  "accelerate>=0.20",
   "fastapi>=0.115",
   "uvicorn>=0.30",
   "websockets>=12,<16",

@@ -61,7 +61,8 @@ fi
 cat <<'EOF'
 Install complete.
 
-  start:  ./start.sh                    # or: .venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
+  start:  ./start.sh                    # Windows: python start.py  (or .\start.ps1)
+          # or: .venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
   open:   http://127.0.0.1:7860/app     # simple end-user transcription page
   check:  curl -s http://127.0.0.1:7860/api/health
   docs:   deploy/local_service.md       # profiles, env vars, containers, systemd

@@ -35,8 +35,9 @@ Runtime details (every request, decode fallback, error with traceback) are writt
     `hi i am testing this model who thar transmation comes out fine`
   - `logs/app.log` recorded the request, the soundfile->torchcodec fallback
     warning, and the successful transcript.
-- **Deployment note:** M4A/AAC decoding needs `torchcodec` plus FFmpeg shared
-  DLLs in the venv (`scripts/setup_windows_ffmpeg.ps1` on Windows).
+- **Deployment note (superseded by the 04:49 entry below):** M4A/AAC decoding
+  needed `torchcodec` plus FFmpeg shared DLLs in the venv
+  (`scripts/setup_windows_ffmpeg.ps1` on Windows).
 
 
 ## 2026-12-19 04:49 — fresh-install M4A still failed (missing torchcodec/system FFmpeg)
@@ -57,7 +58,7 @@ Runtime details (every request, decode fallback, error with traceback) are writt
   - Added `av>=12` to the `serve`/`demo` extras, `requirements-demo.txt`, and
     `requirements.txt`.
   - Expanded accepted suffixes and both upload pickers to WAV, FLAC, OGG/Opus,
-    MP3, M4A/M4B/MP4/AAC, 3GP, WebM, WMA.
+    MP3, M4A/M4B/MP4/AAC, 3GP/3GA/AMR, WebM, WMA, AIFF.
   - Every decoder failure is logged; a bad file now returns 400 with the
     soundfile/torchcodec/pyav reason and is recorded in `logs/app.log`.
 - **Verification (2026-12-19 04:49, this machine, CPU):**

@@ -67,7 +67,7 @@
     <div id="transcript" class="transcript"><span class="placeholder">Press “Start recording” and speak, or upload an audio file.</span></div>
     <div class="row">
       <button id="record" class="primary" type="button">● Start recording</button>
-      <label class="file-btn">Upload audio<input id="file" type="file" accept=".wav,.flac,.ogg,.oga,.opus,.mp3,.m4a,.m4b,.mp4,.aac,.3gp,.webm,.wma,audio/*"></label>
+      <label class="file-btn">Upload audio<input id="file" type="file" accept=".wav,.flac,.ogg,.oga,.opus,.mp3,.m4a,.m4b,.mp4,.aac,.3gp,.3ga,.amr,.webm,.wma,.aif,.aiff,audio/*"></label>
       <button id="copy" type="button">Copy</button>
       <button id="download" type="button">Download .txt</button>
       <button id="clear" type="button">Clear</button>
@@ -156,8 +156,11 @@
       const r = await keyed("/api/models");
       if (r.status === 401) { setStatus("Server requires an API key — open Options and enter it.", "error"); return; }
       const data = await r.json();
-      const labels = { ffn2bit: "2-bit FFN — clean audio (most accurate)", ffn2bit_robust: "2-bit FFN — noisy audio",
-        strategy_a: "Strategy A — smallest", fp32: "FP32 reference" };
+      const labels = { ffn2bit: "2-bit FFN — clean audio (most accurate)", ffn2bit_robust: "2-bit FFN — noisy audio (v1)",
+        ffn2bit_robust_v2: "2-bit FFN — noisy audio (v2, large-data)",
+        ffn2bit_robust_v3: "2-bit FFN — noisy audio (v3, recommended)",
+        strategy_a: "Strategy A — smallest", strategy_a_robust: "Strategy A — noisy audio (sub-1 GB)",
+        fp32: "FP32 reference" };
       const previous = els.model.value;
       els.model.innerHTML = "";
       for (const m of data.models || []) {

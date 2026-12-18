@@ -60,7 +60,7 @@ Both must answer before a browser session; `/api/models` lists `ffn2bit`,
 
 `scripts/run_streaming_app.py` writes application and Uvicorn logs to
 `logs/app.log`. File uploads accept WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC,
-3GP, WebM, and WMA. M4A/AAC decodes on a fresh install via the bundled-FFmpeg
+3GP/3GA/AMR, WebM, WMA, and AIFF. M4A/AAC decodes on a fresh install via the bundled-FFmpeg
 PyAV (`av`) fallback; torchcodec + FFmpeg DLLs and
 `scripts/setup_windows_ffmpeg.ps1` are optional extras for datasets/torchcodec
 streaming. Transcription requests,

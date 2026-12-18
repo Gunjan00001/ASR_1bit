@@ -19,10 +19,12 @@ Weights are stored in **Git LFS** at `deploy/models/<id>/model_packed.safetensor
 (and `artifacts/lm/word_lstm_lm_460h.pt`), so a clone made with Git LFS already
 has every profile. If the clone omitted LFS objects, `install_local.sh` (or
 `python scripts/fetch_models.py --all`) downloads them from the `v2.1.0` release
-and verifies every SHA-256. After the first install, use `./start.sh` to start
-the server; it creates `.venv`/fetches missing weights if needed.
+and verifies every SHA-256. After the first install, use `./start.sh` (macOS/Linux) or
+`python start.py` / `.\start.ps1` (Windows) to start the server; the
+cross-platform launcher creates `.venv` and fetches missing weights if needed.
 
-`install_local.sh` requires Python >= 3.11 (3.12/3.13 tested), then
+`install_local.sh` requires Python >= 3.11 (3.12/3.13 tested; PyAV ships
+abi3 Windows wheels that also work on Python 3.14), then
 `.venv/bin/python scripts/fetch_models.py` downloads the two packed weight
 assets from the GitHub release (`v2.1.0`) and verifies the SHA-256 from
 `deploy/models/<id>/SHA256SUMS`.
@@ -46,7 +48,7 @@ Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
 - Runtime logs (requests, decode fallback warnings, transcripts, errors with
   tracebacks, and Uvicorn output) are written to `logs/app.log`. Documented
   incidents are in [`../ERRORS.md`](../ERRORS.md).
-- File uploads: WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC, 3GP, WebM, WMA.
+- File uploads: WAV, FLAC, OGG/Opus, MP3, M4A/M4B/MP4/AAC, 3GP/3GA/AMR, WebM, WMA, AIFF.
   M4A/AAC uses the PyAV (`av`) fallback installed with the `serve` extra
   (bundled FFmpeg); torchcodec/system FFmpeg are optional extras.
 

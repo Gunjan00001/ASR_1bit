@@ -17,7 +17,8 @@ MAX_DURATION_S = 120.0
 MIN_DURATION_S = 0.20
 SUPPORTED_SUFFIXES = {
     ".wav", ".flac", ".ogg", ".oga", ".opus", ".mp3",
-    ".m4a", ".m4b", ".mp4", ".aac", ".3gp", ".webm", ".wma",
+    ".m4a", ".m4b", ".mp4", ".aac", ".3gp", ".3ga", ".amr",
+    ".webm", ".wma", ".aif", ".aiff",
 }
 
 logger = logging.getLogger(__name__)
@@ -50,7 +51,7 @@ def _decode_pyav(source: str | Path | bytes) -> tuple[np.ndarray, int]:
 
     handle = (
         av.open(str(source))
-        if isinstance(source, Path)
+        if isinstance(source, (str, Path))
         else av.open(io.BytesIO(source))
     )
     try:
@@ -60,10 +61,26 @@ def _decode_pyav(source: str | Path | bytes) -> tuple[np.ndarray, int]:
         sample_rate = int(stream.codec_context.sample_rate or 0)
         parts: list[np.ndarray] = []
         for frame in handle.decode(stream):
+            channels = int(frame.layout.nb_channels or 1)
             arr = frame.to_ndarray()
-            if arr.ndim == 1:
-                arr = arr[None, :]
-            if arr.dtype.kind in "iu":
+            if frame.format.is_planar:
+                # Planar frames decode as [channels, samples].
+                if arr.ndim == 1:
+                    arr = arr[None, :]
+                if arr.shape[0] != channels and arr.shape[-1] == channels:
+                    arr = arr.T
+            else:
+                # Packed/interleaved frames decode as [1, samples * channels].
+                flat = arr.reshape(-1)
+                if channels > 1:
+                    arr = flat.reshape(-1, channels).T
+                else:
+                    arr = flat.reshape(1, -1)
+            if arr.dtype.kind == "u":
+                info = np.iinfo(arr.dtype)
+                midpoint = (float(info.max) + 1.0) / 2.0
+                arr = (arr.astype(np.float32) - midpoint) / midpoint
+            elif arr.dtype.kind == "i":
                 info = np.iinfo(arr.dtype)
                 scale = float(max(abs(info.min), info.max))
                 arr = arr.astype(np.float32) / scale
@@ -98,7 +115,7 @@ def _decode(path_or_bytes: str | Path | bytes) -> tuple[np.ndarray, int]:
         if suffix not in SUPPORTED_SUFFIXES:
             raise AudioValidationError(
                 f"Unsupported extension {suffix or '(none)'}. "
-                "Use WAV, FLAC, OGG/Opus, MP3, M4A/MP4/AAC, WebM, 3GP, or WMA."
+                "Use WAV, FLAC, OGG/Opus, MP3, M4A/MP4/AAC, WebM, 3GP, WMA, or AIFF."
             )
         source: str | Path | bytes = path
     else:

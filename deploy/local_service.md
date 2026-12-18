@@ -160,20 +160,23 @@ on `/ws/stream` and `/api/transcribe`):
 |---|---:|---|---|
 | `ffn2bit` (default) | **2.46%** (full test-clean 2.58%) | white10 11.3%, white5 30.4%, babble10 18.3%, babble5 52.0%, reverb03 5.79%, reverb06 22.0% | clean or near-field speech |
 | `ffn2bit_robust` (v1) | 2.63% (full test-clean 2.73%) | white10 7.9%, white5 17.9%, babble10 7.6%, babble5 28.3%, reverb03 5.75%, reverb06 15.3% | noisy audio, small fine-tune |
-| **`ffn2bit_robust_v2`** (large-data, recommended for noise) | **2.36%** dev (2.44% fast; full test-clean streaming **2.43%** / 0.68% CER) | white10 **5.58%**, white5 **10.0%**, babble10 **7.98%**, babble5 **21.7%**, babble0 **65.9%**, reverb03 **4.31%**, reverb06 **9.65%**, telephone 2.50% | noisy/reverberant audio; also slightly better clean than canonical |
+| **`ffn2bit_robust_v2`** (20k train.360) | **2.364%** (full test-clean streaming **2.43%** / 0.68% CER) | white10 5.58%, white5 10.0%, babble10 7.98%, babble5 21.7%, babble0 65.9%, reverb03 4.31%, reverb06 9.65%, telephone 2.50% | noisy/reverberant audio |
+| **`ffn2bit_robust_v3`** (40k continuation, **recommended for noise**) | **2.345%** (full test-clean streaming **2.423%** / 0.67% CER) | white10 **5.40%**, white5 **9.92%**, babble10 **7.92%**, babble5 **21.22%**, babble0 **65.53%**, reverb03 **4.13%**, reverb06 **9.52%**, telephone **2.441%** (+0.10 pp) | noisy/reverberant audio; best accuracy across all conditions |
 | `strategy_a` (sub-1 GB) | 2.73% (full test-clean 2.74%) | white10 14.7%, white5 35.1%, babble10 32.6%, reverb06 31.8%, telephone 4.23% | smallest clean profile |
 | `strategy_a_robust` (sub-1 GB) | 2.94% (full test-clean fast **2.80%** / 0.78% CER) | white10 **7.63%**, white5 **16.0%**, babble10 **11.19%**, babble5 **34.0%**, reverb03 **5.59%**, reverb06 **13.2%**, telephone **3.31%** | noisy audio with the sub-1 GB profile |
 
 Robust v2 was fine-tuned on 20k train.360 utterances for 4,000 steps (best
-state step 3,000) with matched raw K=8 train babble, white noise, synthetic
-reverb and telephone augmentation; it roughly halves white/reverb error vs v1
-and improves clean over canonical `ffn2bit`. Strict noise gates still fail
-(clean and telephone pass; see `docs/ROBUSTNESS.md`). Strategy A robust applies
+state step 3,000); v3 continues it for 4,000 more steps on 40k train.360
+utterances (best step 2,000), same raw K=8 babble + white/reverb/telephone
+augmentation. V3 dominates v2 on every streaming dev condition slightly and
+improves full test-clean to 2.42%; strict noise gates still fail (clean and
+telephone pass; see `docs/ROBUSTNESS.md`). Strategy A robust applies
 the same recipe to the 115-layer 2-bit A model (clean +0.21 pp dev / +0.06 pp
 full test-clean; telephone gate passes) while preserving canonical A.
 
-Fetch profiles with `python scripts/fetch_models.py --models ffn2bit,ffn2bit_robust_v2`
-(or `strategy_a_robust`); assets in `v2.0.0`:
+Fetch profiles with `python scripts/fetch_models.py --models ffn2bit,ffn2bit_robust_v3`
+(or `ffn2bit_robust_v2`, `strategy_a_robust`); assets in `v2.0.0`:
+`ffn2bit_robust_v3_model_packed.safetensors` (SHA-256 `137f82a3…0af6a`),
 `ffn2bit_robust_v2_model_packed.safetensors` (SHA-256 `d7d4ff73…d52d15b`),
 `strategy_a_robust_model_packed.safetensors` (SHA-256 `fc78be14…39def94`),
 `ffn2bit_robust_model_packed.safetensors` (SHA-256 `1704ae40…a6d43a8`).

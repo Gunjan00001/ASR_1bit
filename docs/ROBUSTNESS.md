@@ -404,3 +404,48 @@ Artifacts: `results/fast_robustness_dev_robust_{v2,v2b,v3,v4,big}.json`,
 `results/fast_testclean_strategy_a_robust.json`,
 `results/ffn2bit_robust_big_packed_verify.json`,
 `results/strategy_a_robust_packed_verify.json`.
+
+
+### v3 continuation and final profile choice (2026-12-19)
+
+Three continuations from `ffn2bit_robust_v2` (`big`) finished:
+
+| continuation (from big) | data / steps | dev clean (QAT) | dev-256 fast clean / white10 / white5 / babble10 / babble5 / reverb03 / reverb06 / telephone |
+|---|---|---:|---|
+| `big_low` (0–10 dB augmentation) | 20k / 4000 | 2.345% | 2.36 / 5.32 / 10.23 / 8.29 / 21.13 / 4.34 / 10.21 / 2.56 |
+| `big_gate` (0/5/10 dB SNR grids) | 20k / 4000 | 2.288%* | 2.40 / 5.46 / 10.32 / 8.44 / 21.34 / 4.44 / 9.88 / 2.54 |
+| **`big2` → `ffn2bit_robust_v3`** | **40k / 4000 (best step 2000)** | **2.345%** | **2.40 / 5.34 / 9.98 / 8.30 / 21.57 / 4.31 / 9.59 / 2.50** |
+
+*`big_gate` dev single-utterance 2.288% but fast dev clean 2.40 and slightly
+worse noise ratios; `big_low` and `big2` are near-ties in screening, so no
+further profile was made from them.
+
+**Authoritative streaming dev-256 for `ffn2bit_robust_v3` (job 20618):**
+
+| condition | final WER | CER | ratio vs clean | gate | pass |
+|---|---:|---:|---:|---|---|
+| clean | **2.345%** | 0.616% | 1.00x | <=2.60% | **yes** |
+| white10 | 5.402% | 1.991% | 2.30x | <=1.5x | no |
+| white5 | 9.919% | 4.332% | 4.23x | <=2.0x | no |
+| babble10 | 7.920% | 3.796% | 3.38x | <=1.5x | no |
+| babble5 | 21.223% | 11.171% | 9.05x | <=2.0x | no |
+| babble0 | 65.532% | 39.922% | 27.9x | — | — |
+| reverb03 | 4.133% | 1.487% | 1.76x | <=1.5x | no |
+| reverb06 | 9.516% | 4.091% | 4.06x | — | — |
+| telephone8k | 2.441% | 0.695% | +0.096 pp | <=+0.5 pp | **yes** |
+
+V3 beats v2 on every absolute streaming dev condition (clean 2.345 vs 2.364,
+white10 5.402 vs 5.575, white5 9.919 vs 9.996, babble10 7.920 vs 7.978,
+babble5 21.223 vs 21.684, babble0 65.532 vs 65.917, reverb03 4.133 vs 4.306,
+reverb06 9.516 vs 9.650, telephone 2.441 vs 2.499); ratios improve except
+babble10 (3.38 vs 3.37). Full test-clean streaming two-pass (job 20619):
+**2.423% WER / 0.670% CER**, final == offline 2.423%, partial 11.36%, RTF
+0.040, finalize 0.086 s. **Strict noise gates are still not met.** V3 is packed
+(1,131,269,460 B, SHA-256 `137f82a3…0af6a`), verified (argmax agreement 1.000,
+2/2 decoded) and published as `ffn2bit_robust_v3_model_packed.safetensors`;
+v1/v2 and canonical assets remain unchanged. Artifacts:
+`results/robustness_dev_robust_v3.json`,
+`results/stateful_gpu_testclean_robust_v3.json`,
+`results/fast_robustness_dev_big_{low,gate}_final.json`,
+`results/fast_robustness_dev_big2_final.json`,
+`results/ffn2bit_robust_v3_packed_verify.json`.

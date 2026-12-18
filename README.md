@@ -62,11 +62,14 @@ Serving additions (all opt-in except the neural VAD default and batching):
   test-clean 2.577% vs greedy 2.585% — behind the trigram's 2.492%, so the
   trigram remains the recommended rescoring config; see
   [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md).
-- **Noise-robust profiles**: `ffn2bit_robust` (v1) and the large-data
-  **`ffn2bit_robust_v2`**: dev clean 2.36% / full test-clean streaming **2.43%** / 0.68%
-  CER, white10 5.58%, white5 10.0%, babble10 7.98%, babble5 21.7%, reverb03
-  4.31%, reverb06 9.65%, telephone 2.50% — roughly halves white/reverb error vs
-  v1 and beats canonical clean accuracy, but strict noise gates still fail.
+- **Noise-robust profiles**: `ffn2bit_robust` (v1), `ffn2bit_robust_v2` (20k
+  train.360), and the 40k continuation **`ffn2bit_robust_v3`** (recommended for
+  noise): streaming dev clean **2.345%** / full test-clean streaming **2.423%** /
+  0.670% CER (final==offline), white10 5.402%, white5 9.919%, babble10 7.920%,
+  babble5 21.223%, babble0 65.53%, reverb03 4.133%, reverb06 9.516%, telephone
+  2.441% (+0.10 pp). It roughly halves white/reverb error vs v1 and beats
+  canonical clean accuracy, but strict noise gates still fail (white10 2.30x,
+  babble10 3.38x, white5 4.23x, babble5 9.05x, reverb03 1.76x clean).
   `strategy_a_robust` (sub-1 GB) adds a robust A profile (full test-clean fast
   2.80%, telephone 3.31%, telephone gate passes). See
   [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).

@@ -1,0 +1,33 @@
+{
+  "id": "ffn2bit_robust_v3",
+  "display_name": "2-bit FFN (noise-robust v3, 40k train.360)",
+  "kind": "packed",
+  "checkpoint_sha256": "864c6063fca8109c74785637b24173bccc0e8e05e070931ed53c9fbc75002517",
+  "artifact_bytes": 1131269460,
+  "historical_artifact_bytes": null,
+  "artifact_sha256": "137f82a3b4738da7194c633fa06548182068254dc798e5a9be4c66ca2820af6a",
+  "full_test_wer": 0.024231588557516736,
+  "dev_wer": 0.023452518262206845,
+  "dev_wer_note": "Authoritative streaming dev-256 (job 20618): clean 2.345, white10 5.402, white5 9.919, babble10 7.920, babble5 21.223, babble0 65.532, reverb03 4.133, reverb06 9.516, telephone 2.441 (percent; +0.096 pp telephone). Full test-clean streaming two-pass 2,620 utts: 2.423% / 0.670% CER == offline 2.423%; partial 11.36%, RTF 0.040, finalize 0.086s.",
+  "quantization": {
+    "bits": 2,
+    "scale": "per_tensor_mean_abs",
+    "attention_quantized": 0,
+    "attention_fp32": 96,
+    "ffn_quantized": 79,
+    "ffn_fp32": 17,
+    "bitlinear_layers": 79
+  },
+  "description": "2-bit FFN robust continuation from ffn2bit_robust_v2: 40k train.360 utterances (seed 321), 4000 steps lr 1.5e-6 cosine, raw K=8 babble + white + reverb + telephone augmentation. Best state step 2000; improves all fast-screened conditions over robust_v2 slightly (clean 2.40 vs 2.44, white5 9.98 vs 10.00, babble5 21.57 vs 21.86, reverb06 9.59 vs 9.96, telephone 2.50 vs 2.58).",
+  "limitations": [
+    "Packed inference expands weights to FP32; not accelerated.",
+    "Greedy CTC, no language model.",
+    "Strict noise gates still fail: white10 2.30x, babble10 3.38x, white5 4.23x, babble5 9.05x, reverb03 1.76x clean; clean (2.345%) and telephone (+0.096 pp) pass."
+  ],
+  "checkpoint": "checkpoints/qat_ffn_2bit_robust_big2",
+  "artifact_v2": "checkpoints/ffn2bit_robust_v3_packed/model_packed.safetensors",
+  "artifact_historical": null,
+  "deploy_artifact": "deploy/models/ffn2bit_robust_v3/model_packed.safetensors",
+  "local_fallback_artifact": "checkpoints/ffn2bit_robust_v3_packed/model_packed.safetensors",
+  "runtime": "FP32 expansion before F.linear"
+}

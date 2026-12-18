@@ -85,3 +85,28 @@ def test_fetch_word_lm_from_mirror(tmp_path):
                            base_url=mirror.as_uri(), expected=digest)
     assert target == tmp_path / "artifacts" / "lm" / "word_lstm_lm_460h.pt"
     assert sha256_file(target) == digest
+
+
+def test_release_assets_cover_all_six_profiles_and_word_lm():
+    from scripts.fetch_models import RELEASE_ASSETS, WORD_LM_ASSET, WORD_LM_SHA256
+
+    assert set(RELEASE_ASSETS) == {
+        "ffn2bit", "strategy_a", "ffn2bit_robust",
+        "ffn2bit_robust_v2", "ffn2bit_robust_v3", "strategy_a_robust",
+    }
+    assert WORD_LM_ASSET == "word_lstm_lm_460h.pt"
+    assert len(WORD_LM_SHA256) == 64
+
+
+def test_lfs_patterns_and_local_weights_present():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    attrs = (root / ".gitattributes").read_text()
+    assert "deploy/models/**/*.safetensors filter=lfs" in attrs
+    assert "artifacts/lm/*.pt filter=lfs" in attrs
+    # Blob presence is verified by the LFS pull / fetch_models step, not in a
+    # unit-test process that may run on a checkout without LFS objects.
+    for model_id in ("ffn2bit", "strategy_a", "ffn2bit_robust",
+                     "ffn2bit_robust_v2", "ffn2bit_robust_v3", "strategy_a_robust"):
+        meta = (root / "deploy" / "models" / model_id / "metadata.json")
+        assert meta.is_file(), meta

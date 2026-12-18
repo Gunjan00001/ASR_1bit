@@ -10,10 +10,17 @@ final transcript).
 ```bash
 git clone https://github.com/Gunjan00001/ASR_1bit.git /opt/onebit-asr
 cd /opt/onebit-asr
-scripts/install_local.sh            # venv, deps ([serve]), fetch+verify weights
-# or, without the download now:
-scripts/install_local.sh --no-models
+scripts/install_local.sh            # venv, deps ([serve]), fetch+verify all weights
+scripts/install_local.sh --minimal  # only ffn2bit + strategy_a + ffn2bit_robust_v3
+scripts/install_local.sh --no-models  # skip weight download for now
 ```
+
+Weights are stored in **Git LFS** at `deploy/models/<id>/model_packed.safetensors`
+(and `artifacts/lm/word_lstm_lm_460h.pt`), so a clone made with Git LFS already
+has every profile. If the clone omitted LFS objects, `install_local.sh` (or
+`python scripts/fetch_models.py --all`) downloads them from the `v2.0.0` release
+and verifies every SHA-256. After the first install, use `./start.sh` to start
+the server; it creates `.venv`/fetches missing weights if needed.
 
 `install_local.sh` requires Python >= 3.11 (3.12/3.13 tested), then
 `.venv/bin/python scripts/fetch_models.py` downloads the two packed weight

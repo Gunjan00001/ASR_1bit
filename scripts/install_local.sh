@@ -13,12 +13,20 @@ cd "$ROOT"
 
 PYTHON="${PYTHON:-python3}"
 FETCH_ARG=()
+SKIP_MODELS=0
+if [ "$#" -eq 0 ]; then
+  FETCH_ARG=(--all)
+fi
 for arg in "$@"; do
   case "$arg" in
-    --no-models) FETCH_ARG=(--skip) ;;
+    --no-models) SKIP_MODELS=1 ;;
+    --minimal) FETCH_ARG=(--models ffn2bit,strategy_a,ffn2bit_robust_v3) ;;
     *) FETCH_ARG+=("$arg") ;;
   esac
 done
+if [ "$SKIP_MODELS" -eq 1 ]; then
+  FETCH_ARG=(--skip)
+fi
 
 if ! command -v "$PYTHON" >/dev/null 2>&1; then
   echo "error: $PYTHON not found (set PYTHON=...)" >&2
@@ -53,7 +61,8 @@ fi
 cat <<'EOF'
 Install complete.
 
-  start:  .venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
+  start:  ./start.sh                    # or: .venv/bin/python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
+  open:   http://127.0.0.1:7860/app     # simple end-user transcription page
   check:  curl -s http://127.0.0.1:7860/api/health
-  docs:   deploy/local_service.md
+  docs:   deploy/local_service.md       # profiles, env vars, containers, systemd
 EOF

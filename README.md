@@ -1,5 +1,53 @@
 # One-Bit Wav2Vec2-Conformer ASR
 
+## Quick start (one command)
+
+Requires Python ≥3.11 and [Git LFS](https://git-lfs.com/) if you want the weights
+delivered by Git. All six deployable weight packs (~6.5 GB) and the optional
+word-LSTM rescoring checkpoint (~76 MB) are stored in Git LFS under
+`deploy/models/*/model_packed.safetensors` and `artifacts/lm/*.pt`; the same
+files are also mirrored as GitHub release `v2.0.0` assets, so either path works.
+
+```bash
+git lfs install
+git clone https://github.com/Gunjan00001/ASR_1bit.git
+cd ASR_1bit
+./start.sh                 # creates .venv, fetches any missing weights, starts server
+```
+
+Then open **http://127.0.0.1:7860/app** for the simple transcription page
+(record / upload / live partials / final transcript / copy / download) or
+`http://127.0.0.1:7860/` for the research demo. Stop with Ctrl-C.
+
+Useful variants:
+
+```bash
+./start.sh --port 8080 --device cpu        # CPU or custom port
+git clone --depth 1 https://github.com/Gunjan00001/ASR_1bit.git
+cd ASR_1bit && scripts/install_local.sh    # default: all profiles via release assets
+scripts/install_local.sh --minimal         # only ffn2bit, strategy_a, ffn2bit_robust_v3
+scripts/install_local.sh --no-models       # skip fetching weights
+.venv/bin/python scripts/fetch_models.py --all   # verify/fetch all weights + word LM
+```
+
+Model IDs on `/ws/stream` and `/api/transcribe`:
+
+| model_id | use |
+|---|---|
+| `ffn2bit` | clean-speech canonical default (full test-clean 2.58%) |
+| `ffn2bit_robust_v3` | **recommended noise/reverb profile** (dev clean 2.345%; 2.423% full test-clean streaming == offline) |
+| `ffn2bit_robust_v2` | previous large-data robust profile (2.43% full test-clean) |
+| `ffn2bit_robust` | original 1.5k-step robust fine-tune (v1) |
+| `strategy_a` | sub-1 GB canonical compression profile (2.74%) |
+| `strategy_a_robust` | sub-1 GB noise-robust profile (2.80% full test-clean fast) |
+| `fp32` | optional external FP32 reference (2.37 GB, Hugging Face download) |
+
+The `/app` page picks up every profile automatically. All weights are verified
+by SHA-256 against each package's `SHA256SUMS`; clone with Git LFS gets them
+via `git-lfs`, or `scripts/fetch_models.py` downloads missing files from the
+`v2.0.0` release. See `docs/ROBUSTNESS.md` for the full robustness matrix and
+known gate failures (strict 5 dB/10 dB noise gates are **not** all met).
+
 ## Final research status (2026-11-01)
 
 The project is frozen at three selected points:

@@ -2,8 +2,10 @@
 
 Each directory contains the model configuration, tokenizer/processor files,
 packed-artifact manifest, metadata, and SHA-256 checksums. The large
-`model_packed.safetensors` files are intended for Git LFS (see the repository
-`.gitattributes`).
+`model_packed.safetensors` files are stored in Git LFS (`.gitattributes`):
+six weight packs total ~6.5 GB plus `artifacts/lm/word_lstm_lm_460h.pt` (~76 MB).
+The same weights are mirrored as GitHub release `v2.0.0` assets, and
+`scripts/fetch_models.py --all` downloads any missing file with SHA-256 verification.
 
 | Model | Full test WER | Historical artifact | Standalone v2 artifact |
 |---|---:|---:|---:|

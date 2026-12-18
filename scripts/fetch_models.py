@@ -10,9 +10,15 @@ recorded in the repository before making the file visible.
 Usage::
 
     python scripts/fetch_models.py                  # ffn2bit + strategy_a
-    python scripts/fetch_models.py --models strategy_a
+    python scripts/fetch_models.py --all            # all six profiles + word LM
+    python scripts/fetch_models.py --models ffn2bit_robust_v3
     python scripts/fetch_models.py --release v2.0.0
     python scripts/fetch_models.py --dest /opt/onebit/models
+
+The same six packed weights and the optional word-LSTM checkpoint are also
+committed to Git LFS (``deploy/models/*/model_packed.safetensors`` and
+``artifacts/lm/word_lstm_lm_460h.pt``); this script is the fallback for clones
+made without Git LFS and verifies every SHA-256 before use.
 """
 
 from __future__ import annotations
@@ -138,6 +144,8 @@ def asset_url(repo: str, release: str, asset: str, base_url: str | None = None) 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--models", default="ffn2bit,strategy_a")
+    parser.add_argument("--all", action="store_true",
+                        help="Fetch every release profile plus the optional word-LSTM checkpoint.")
     parser.add_argument("--repo", default=DEFAULT_REPO)
     parser.add_argument("--release", default=DEFAULT_RELEASE)
     parser.add_argument("--dest", default=str(ROOT / "deploy" / "models"))
@@ -150,6 +158,9 @@ def main() -> int:
                         help="Destination directory for --lm (default: artifacts/lm).")
     args = parser.parse_args()
 
+    if args.all:
+        args.models = ",".join(RELEASE_ASSETS)
+        args.lm = True
     dest_root = Path(args.dest).expanduser()
     status = 0
     if args.lm:

@@ -32,6 +32,8 @@ checkpoints/*
 *.pt
 *.pth
 *.onnx
+# Optional neural-LM rescoring checkpoint is tracked via Git LFS.
+!artifacts/lm/*.pt
 
 # Temporary / local scratch
 *.tmp

@@ -191,8 +191,8 @@
         <article class="card file-card">
           <div class="eyebrow">OPTIONAL FILE CHECK</div>
           <h2>Test a recording</h2>
-          <p class="muted">Upload WAV, FLAC, OGG, or MP3. M4A needs an ffmpeg backend. This is offline, not the live path.</p>
-          <input id="fileInput" type="file" accept=".wav,.flac,.ogg,.oga,.mp3,audio/*">
+          <p class="muted">Upload WAV, FLAC, OGG, MP3, or M4A (M4A/AAC uses the torchcodec + FFmpeg fallback). This is offline, not the live path.</p>
+          <input id="fileInput" type="file" accept=".wav,.flac,.ogg,.oga,.mp3,.m4a,audio/*">
           <button class="secondary small" id="fileButton" type="button">Transcribe file</button>
           <div id="fileResult" class="file-result" hidden></div>
         </article>

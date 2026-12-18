@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import subprocess
 import time
@@ -34,6 +35,7 @@ from onebit_asr.serving.streaming import StreamingSession
 
 ROOT = Path(__file__).resolve().parents[3]
 FRONTEND = ROOT / "frontend"
+logger = logging.getLogger(__name__)
 
 
 def _package_version() -> str:
@@ -130,8 +132,12 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         model_id: str = Form("ffn2bit"),
         reference: str = Form(""),
     ):
+        payload = await audio.read()
+        logger.info(
+            "Transcribe request: file=%r content_type=%r bytes=%d model_id=%s",
+            audio.filename, audio.content_type, len(payload), model_id,
+        )
         try:
-            payload = await audio.read()
             prepared = await asyncio.to_thread(prepare_audio_file, payload)
             result = await asyncio.to_thread(
                 app.state.manager.transcribe_array,
@@ -147,10 +153,23 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             result["metrics"] = compute_reference_metrics(
                 reference, result["transcript"]
             )
+            logger.info(
+                "Transcribe ok: file=%r model_id=%s duration=%.2fs transcript=%r",
+                audio.filename, model_id, prepared["duration_s"],
+                result.get("transcript"),
+            )
             return JSONResponse(result)
         except ServingError as exc:
+            logger.warning(
+                "Transcribe failed: file=%r model_id=%s error=%s",
+                audio.filename, model_id, exc,
+            )
             return JSONResponse({"error": str(exc)}, status_code=400)
         except Exception as exc:  # noqa: BLE001
+            logger.exception(
+                "Transcribe failed: file=%r model_id=%s bytes=%d",
+                audio.filename, model_id, len(payload),
+            )
             return JSONResponse({"error": f"Transcription failed: {exc}"},
                                 status_code=400)
 
@@ -372,6 +391,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             return
         except (ServingError, StreamingProtocolError) as exc:
             hardening.STREAM_ERRORS.labels(kind=type(exc).__name__).inc()
+            logger.warning("WebSocket error: model_id=%s error=%s", model_id, exc)
             try:
                 await websocket.send_json({"type": "error", "message": str(exc)})
                 await websocket.close()
@@ -379,6 +399,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                 return
         except Exception as exc:  # noqa: BLE001
             hardening.STREAM_ERRORS.labels(kind=type(exc).__name__).inc()
+            logger.exception("WebSocket session failed: model_id=%s", model_id)
             try:
                 await websocket.send_json({
                     "type": "error",

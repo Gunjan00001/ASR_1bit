@@ -44,6 +44,20 @@ def test_prepare_resamples_and_mono(tmp_path):
     assert abs(prepared["duration_s"] - 1.0) < 0.02
 
 
+def test_decode_falls_back_to_torchcodec(tmp_path, monkeypatch):
+    path = tmp_path / "tone.wav"
+    _write_audio(path)
+
+    def fail_soundfile(*args, **kwargs):
+        raise RuntimeError("Format not recognised.")
+
+    import onebit_asr.serving.audio as audio_mod
+    monkeypatch.setattr(audio_mod.sf, "read", fail_soundfile)
+    prepared = prepare_audio_file(path)
+    assert prepared["sample_rate"] == 16000
+    assert abs(prepared["duration_s"] - 1.0) < 0.01
+
+
 def test_invalid_audio_rejected(tmp_path):
     empty = tmp_path / "empty.wav"
     empty.write_bytes(b"")

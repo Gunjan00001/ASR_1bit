@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import logging
 from pathlib import Path
 
 import numpy as np
@@ -14,39 +15,68 @@ SAMPLE_RATE = 16_000
 MAX_FILE_BYTES = 30 * 1024 * 1024
 MAX_DURATION_S = 120.0
 MIN_DURATION_S = 0.20
-SUPPORTED_SUFFIXES = {".wav", ".flac", ".ogg", ".oga", ".mp3"}
+SUPPORTED_SUFFIXES = {".wav", ".flac", ".ogg", ".oga", ".mp3", ".m4a"}
+
+logger = logging.getLogger(__name__)
 
 
 class AudioValidationError(ValueError):
     """Raised for unsupported, corrupt, oversized, or invalid audio."""
 
 
+def _decode_torchcodec(source: str | Path | bytes) -> tuple[np.ndarray, int]:
+    """Decode containers libsndfile cannot read (e.g. M4A/AAC) via FFmpeg."""
+    from torchcodec.decoders import AudioDecoder
+
+    decoder = AudioDecoder(source)
+    samples = decoder.get_all_samples()
+    data = samples.data.detach().cpu().numpy()
+    if data.ndim == 1:
+        data = data[:, None]
+    audio = np.ascontiguousarray(np.asarray(data.T, dtype=np.float32))
+    return audio, int(samples.sample_rate)
+
+
 def _decode(path_or_bytes: str | Path | bytes) -> tuple[np.ndarray, int]:
-    try:
-        if isinstance(path_or_bytes, (str, Path)):
-            path = Path(path_or_bytes)
+    if isinstance(path_or_bytes, (str, Path)):
+        path = Path(path_or_bytes)
+        try:
             if path.stat().st_size > MAX_FILE_BYTES:
                 raise AudioValidationError(
                     f"Audio file exceeds {MAX_FILE_BYTES / 1e6:.0f} MB."
                 )
-            suffix = path.suffix.lower()
-            if suffix not in SUPPORTED_SUFFIXES:
-                raise AudioValidationError(
-                    f"Unsupported extension {suffix or '(none)'}. "
-                    "Use WAV, FLAC, OGG, or MP3. M4A requires an ffmpeg backend."
-                )
-            audio, sr = sf.read(path, dtype="float32", always_2d=True)
+        except OSError as exc:
+            raise AudioValidationError(f"Could not read audio file: {exc}") from exc
+        suffix = path.suffix.lower()
+        if suffix not in SUPPORTED_SUFFIXES:
+            raise AudioValidationError(
+                f"Unsupported extension {suffix or '(none)'}. "
+                "Use WAV, FLAC, OGG, MP3, or M4A (M4A/AAC requires FFmpeg)."
+            )
+        source: str | Path | bytes = path
+    else:
+        if len(path_or_bytes) > MAX_FILE_BYTES:
+            raise AudioValidationError(
+                f"Audio upload exceeds {MAX_FILE_BYTES / 1e6:.0f} MB."
+            )
+        source = path_or_bytes
+    try:
+        if isinstance(source, Path):
+            audio, sr = sf.read(source, dtype="float32", always_2d=True)
         else:
-            if len(path_or_bytes) > MAX_FILE_BYTES:
-                raise AudioValidationError(
-                    f"Audio upload exceeds {MAX_FILE_BYTES / 1e6:.0f} MB."
-                )
-            audio, sr = sf.read(io.BytesIO(path_or_bytes), dtype="float32",
+            audio, sr = sf.read(io.BytesIO(source), dtype="float32",
                                 always_2d=True)
-    except AudioValidationError:
-        raise
-    except Exception as exc:  # noqa: BLE001 - surface codec details to the UI
-        raise AudioValidationError(f"Could not decode audio: {exc}") from exc
+    except Exception as sf_exc:  # noqa: BLE001 - try FFmpeg fallback
+        try:
+            audio, sr = _decode_torchcodec(source)
+        except Exception as tc_exc:  # noqa: BLE001 - surface codec details to the UI
+            logger.exception("Audio decode failed with soundfile and torchcodec")
+            raise AudioValidationError(
+                f"Could not decode audio: {sf_exc} (fallback decoder: {tc_exc})"
+            ) from tc_exc
+        logger.warning(
+            "Decoded with torchcodec fallback after soundfile error: %s", sf_exc
+        )
     if audio.size == 0:
         raise AudioValidationError("The audio file is empty.")
     return np.asarray(audio, dtype=np.float32), int(sr)

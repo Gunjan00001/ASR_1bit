@@ -56,6 +56,15 @@ curl -s http://127.0.0.1:7860/api/models
 Both must answer before a browser session; `/api/models` lists `ffn2bit`,
 `strategy_a` and `fp32` (weights resolved from LFS or the local v2 fallback).
 
+### Runtime logs and errors
+
+`scripts/run_streaming_app.py` writes application and Uvicorn logs to
+`logs/app.log`. File uploads accept WAV, FLAC, OGG/oga, MP3, and M4A (M4A/AAC
+uses the torchcodec + FFmpeg fallback; install FFmpeg shared DLLs, e.g.
+`scripts/setup_windows_ffmpeg.ps1` on Windows). Transcription requests,
+decode fallback warnings, transcripts, and failures with tracebacks are logged
+there. Documented incidents live in [`../ERRORS.md`](../ERRORS.md).
+
 ## Installing on a local machine (GPU or CPU)
 
 See [`local_service.md`](local_service.md) for the full guide. Short version:

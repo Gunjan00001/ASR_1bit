@@ -43,6 +43,11 @@ Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
   live partials, two-pass final, copy/download) or `http://127.0.0.1:7860` for
   the research demo; or use the WebSocket
   `/ws/stream?model_id=ffn2bit&current_s=0.5&chunk_ms=320`.
+- Runtime logs (requests, decode fallback warnings, transcripts, errors with
+  tracebacks, and Uvicorn output) are written to `logs/app.log`. Documented
+  incidents are in [`../ERRORS.md`](../ERRORS.md).
+- File uploads: WAV, FLAC, OGG/oga, MP3, and M4A. M4A/AAC needs `torchcodec`
+  plus FFmpeg shared DLLs in the venv for the fallback decoder.
 
 Checks:
 
@@ -127,7 +132,12 @@ under **Options**.
 
 - **`model_packed.safetensors` missing** → run `scripts/fetch_models.py`; the
   manager falls back to `checkpoints/` when present locally.
-- **`torchcodec` ImportError on audio load** → `ONEBIT_AUDIO_DECODER=soundfile`.
+- **`torchcodec` ImportError on audio load** → `ONEBIT_AUDIO_DECODER=soundfile`
+  for dataset loading; for serving uploads install the FFmpeg shared DLLs
+  (`scripts/setup_windows_ffmpeg.ps1` on Windows) so M4A/AAC can decode.
+- **M4A/AAC upload fails to decode** → install `torchcodec` and FFmpeg shared
+  DLLs, then check `logs/app.log` for the soundfile and torchcodec errors;
+  otherwise convert to WAV/FLAC/OGG/MP3.
 - **CUDA not available inside a container** → install/configure the NVIDIA
   container toolkit and pass the GPU device; use `--device cpu` otherwise.
 - **`/api/models` shows fp32 unavailable** → fp32 reference weights are 2.37 GB

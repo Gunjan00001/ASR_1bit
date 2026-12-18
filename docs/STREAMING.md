@@ -123,8 +123,8 @@ silently substitutes a different model.
 
 - `GET /api/models`
 - `GET /api/health`, `GET /api/status`
-- `POST /api/transcribe` (optional file check; WAV/FLAC/OGG/MP3; M4A requires
-  ffmpeg)
+- `POST /api/transcribe` (optional file check; WAV/FLAC/OGG/MP3; M4A/AAC is
+  decoded via the torchcodec + FFmpeg fallback when installed)
 - `POST /api/metrics`
 - `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1`
 
@@ -182,6 +182,15 @@ and is selectable with `streaming_version=chunked`. It re-runs the encoder on
 each overlapping window and performs a full-utterance refinement on stop. It is
 not the default and is not described as stateful.
 
+## Logging and errors
+
+`scripts/run_streaming_app.py` writes all application and Uvicorn logs to
+`logs/app.log` (console output is kept as well). Every `/api/transcribe`
+request records filename, content type, size, model, decode fallbacks,
+transcript, and failures with full tracebacks. WebSocket failures are logged
+with tracebacks too. Documented incidents are kept in
+[`ERRORS.md`](../ERRORS.md).
+
 ## Troubleshooting
 
 - **Microphone permission denied:** allow microphone access; `https` or
@@ -191,7 +200,11 @@ not the default and is not described as stateful.
   the backend will not substitute another model.
 - **Very slow live updates:** CPU fallback; packed weights expand to FP32. CUDA
   helps but measured RTF is still 1.02–1.23 on an A100, so it is not real-time.
-- **M4A file rejected:** no ffmpeg backend; convert to WAV/FLAC/OGG/MP3.
+- **M4A file rejected:** the soundfile path cannot read M4A/AAC; ensure
+  `torchcodec` and FFmpeg shared DLLs are installed
+  (`scripts/setup_windows_ffmpeg.ps1` on Windows) so the fallback decoder can
+  handle it, otherwise convert to WAV/FLAC/OGG/MP3. Check `logs/app.log` for
+  the underlying decoder error.
 - **Final text differs from provisional:** expected; the incremental decoder
   commits only delimited words and flushes the final word at stop.
 - **LFS download fails:** the selected pair is ~2.12 GB, above GitHub's free 1 GB

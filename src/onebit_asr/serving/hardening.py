@@ -54,7 +54,7 @@ STREAM_ERRORS = Counter(
     "onebit_stream_errors_total", "Streaming errors", ["kind"]
 )
 
-OPEN_PATHS = {"/", "/api/health", "/api/version", "/metrics"}
+OPEN_PATHS = {"/", "/app", "/api/health", "/api/version", "/metrics"}
 
 
 def api_key() -> str:

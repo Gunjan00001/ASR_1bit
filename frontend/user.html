@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One-Bit ASR — Transcribe</title>
+<style>
+  :root {
+    --bg: #0f1115; --panel: #171a21; --panel-2: #1e232d; --text: #e8ecf4;
+    --muted: #8b95a7; --accent: #4f8cff; --accent-2: #22c55e; --danger: #f87171;
+    --border: #2a3040; --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { max-width: 920px; margin: 0 auto; padding: 22px 20px 8px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .brand { font-size: 20px; font-weight: 700; letter-spacing: .2px; }
+  .brand span { color: var(--muted); font-weight: 500; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  label { color: var(--muted); font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+  select, input[type=password] { background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; font-size: 14px; min-width: 150px; }
+  main { max-width: 920px; margin: 0 auto; padding: 8px 20px 40px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-top: 14px; }
+  .transcript { min-height: 150px; max-height: 48vh; overflow: auto; font-size: 20px; line-height: 1.55;
+    white-space: pre-wrap; word-break: break-word; }
+  .transcript .placeholder { color: var(--muted); font-size: 16px; }
+  .transcript .partial { color: var(--muted); }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; align-items: center; }
+  button, .file-btn { border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
+    border-radius: 10px; padding: 10px 14px; font-size: 14px; cursor: pointer; }
+  button:hover, .file-btn:hover { border-color: var(--accent); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.recording { background: var(--danger); border-color: var(--danger); color: #fff; }
+  button:disabled { opacity: .45; cursor: default; }
+  .file-btn input { display: none; }
+  .status { margin-top: 12px; font-size: 13px; color: var(--muted); min-height: 20px; }
+  .status.live { color: var(--accent-2); }
+  .status.busy { color: var(--accent); }
+  .status.error { color: var(--danger); }
+  .meta { margin-top: 4px; font-size: 12px; color: var(--muted); }
+  details summary { cursor: pointer; color: var(--muted); }
+  details .opts { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 14px; align-items: flex-end; }
+  .check { flex-direction: row; align-items: center; gap: 8px; color: var(--text); font-size: 13px; }
+  footer { margin-top: 18px; color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 12px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">One-Bit ASR <span>· transcribe</span></div>
+  <div class="controls">
+    <label>Audio profile
+      <select id="model" aria-label="Model"><option value="ffn2bit">2-bit FFN (clean audio)</option></select>
+    </label>
+    <label>Device
+      <select id="device" aria-label="Device">
+        <option value="auto">Auto</option><option value="cuda">GPU</option><option value="cpu">CPU</option>
+      </select>
+    </label>
+  </div>
+</header>
+<main>
+  <section class="card" aria-live="polite">
+    <div id="transcript" class="transcript"><span class="placeholder">Press “Start recording” and speak, or upload an audio file.</span></div>
+    <div class="row">
+      <button id="record" class="primary" type="button">● Start recording</button>
+      <label class="file-btn">Upload audio<input id="file" type="file" accept="audio/*"></label>
+      <button id="copy" type="button">Copy</button>
+      <button id="download" type="button">Download .txt</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div id="status" class="status">Connecting…</div>
+    <div id="meta" class="meta"></div>
+  </section>
+
+  <details class="card">
+    <summary>Options</summary>
+    <div class="opts">
+      <label>Current segment
+        <select id="current">
+          <option value="0.5" selected>0.5 s — better live text</option>
+          <option value="1.0">1.0 s — fewer updates</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="autoSegment"> Finalize automatically on pauses (long recordings)</label>
+      <label>API key (only if the server requires one)
+        <input id="apiKey" type="password" autocomplete="off" placeholder="optional">
+      </label>
+    </div>
+  </details>
+
+  <footer>
+    <span>Final text is refined offline (two-pass); live text is provisional.</span>
+    <span><a href="/">Research demo</a> · <a href="/api/health">health</a> · <span id="version"></span></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const els = { model: $("model"), device: $("device"), transcript: $("transcript"), record: $("record"),
+    file: $("file"), copy: $("copy"), download: $("download"), clear: $("clear"), status: $("status"),
+    meta: $("meta"), current: $("current"), autoSegment: $("autoSegment"), apiKey: $("apiKey"), version: $("version") };
+  let ws = null, media = null, ctx = null, worklet = null, source = null, sink = null;
+  let recording = false, finalizing = false, socketReady = false, seq = 0;
+  let segments = [], committed = "", partial = "", finalText = "";
+  let apiKey = sessionStorage.getItem("onebit_api_key") || "";
+
+  const keyed = (url, init = {}) => {
+    const headers = Object.assign({}, init.headers || {});
+    if (apiKey) headers["X-API-Key"] = apiKey;
+    return fetch(url, Object.assign({}, init, { headers }));
+  };
+  const setStatus = (text, cls = "") => { els.status.textContent = text; els.status.className = "status " + cls; };
+  const setMeta = (text) => { els.meta.textContent = text || ""; };
+  const fullText = () => (segments.join(" ") + (finalText ? " " + finalText : "")).trim();
+
+  function render() {
+    const parts = [];
+    if (segments.length) parts.push(segments.join(" "));
+    if (finalText) parts.push(finalText);
+    else if (committed || partial) { parts.push(committed); }
+    const done = parts.join(" ").trim();
+    els.transcript.innerHTML = "";
+    if (done) els.transcript.append(document.createTextNode(done + (partial ? " " : "")));
+    if (partial) { const s = document.createElement("span"); s.className = "partial"; s.textContent = partial; els.transcript.append(s); }
+    if (!done && !partial) {
+      const p = document.createElement("span"); p.className = "placeholder";
+      p.textContent = "Press “Start recording” and speak, or upload an audio file.";
+      els.transcript.append(p);
+    }
+  }
+
+  function updateButtons() {
+    els.record.textContent = recording ? "■ Stop" : "● Start recording";
+    els.record.classList.toggle("recording", recording);
+    els.record.disabled = finalizing;
+    els.model.disabled = recording; els.device.disabled = recording;
+  }
+
+  async function loadModels() {
+    try {
+      const r = await keyed("/api/models");
+      if (r.status === 401) { setStatus("Server requires an API key — open Options and enter it.", "error"); return; }
+      const data = await r.json();
+      const labels = { ffn2bit: "2-bit FFN — clean audio (most accurate)", ffn2bit_robust: "2-bit FFN — noisy audio",
+        strategy_a: "Strategy A — smallest", fp32: "FP32 reference" };
+      const previous = els.model.value;
+      els.model.innerHTML = "";
+      for (const m of data.models || []) {
+        const o = document.createElement("option");
+        o.value = m.id; o.textContent = labels[m.id] || m.display_name || m.id;
+        if (m.artifact_available === false) { o.disabled = true; o.textContent += " (weights not installed)"; }
+        els.model.append(o);
+      }
+      if (previous && [...els.model.options].some((o) => o.value === previous && !o.disabled)) els.model.value = previous;
+      if (els.model.value === "" && data.models?.length) els.model.selectedIndex = 0;
+      setStatus("Ready. Choose an audio profile, then record or upload.", "");
+    } catch (e) { setStatus("Cannot reach the backend: " + e.message, "error"); }
+  }
+
+  async function loadVersion() {
+    try { const v = await (await fetch("/api/version")).json(); els.version.textContent = `v${v.version} (${v.git_sha || "?"})`; } catch (_) {}
+  }
+
+  function handle(message) {
+    switch (message.type) {
+      case "status": setStatus(message.status === "loading_model" ? "Loading model on the server…" : message.status, "busy"); break;
+      case "ready":
+        socketReady = true; recording = true; finalizing = false; updateButtons(); render();
+        setStatus(`Listening (${message.load?.device || "device"}) — speak, then press Stop.`, "live"); break;
+      case "partial":
+        if (finalizing) break;
+        committed = message.final_text || ""; partial = message.partial_text || ""; render();
+        setMeta(`update ${Number(message.latency_s || 0).toFixed(2)} s · audio ${Number(message.audio_duration_s || 0).toFixed(1)} s · update #${message.chunk || 0}`);
+        break;
+      case "final":
+        if (message.auto_segment) {
+          segments.push(message.final_text || message.text || ""); committed = ""; partial = ""; render();
+          setMeta(`segment final · ${Number(message.finalization_latency_s || 0).toFixed(2)} s`);
+        } else {
+          finalText = message.final_text || message.text || ""; committed = ""; partial = ""; render();
+          const t = Number(message.finalization_latency_s || 0), rtf = Number(message.rtf || 0);
+          setMeta(`final · two-pass refine ${t.toFixed(2)} s · RTF ${rtf.toFixed(2)}`);
+          finishSession(); setStatus("Done. Press Start recording to transcribe again.", "");
+        }
+        break;
+      case "segment_reset": partial = ""; committed = ""; render(); break;
+      case "eou": setStatus("Pause detected — finalizing segment…", "busy"); break;
+      case "error": setStatus(message.message || "Server error", "error"); finalizing = false; updateButtons(); break;
+      default: break;
+    }
+  }
+
+  function stopTracks() {
+    try { if (source) source.disconnect(); if (worklet) worklet.disconnect(); if (sink) sink.disconnect(); } catch (_) {}
+    if (media) media.getTracks().forEach((t) => t.stop());
+    if (ctx && ctx.state !== "closed") ctx.close().catch(() => {});
+    source = worklet = sink = ctx = media = null;
+  }
+
+  function finishSession() {
+    recording = false; finalizing = false; socketReady = false; stopTracks();
+    if (ws) { try { ws.close(); } catch (_) {} ws = null; }
+    updateButtons();
+  }
+
+  function stopRecording(sendStop = true) {
+    if (!recording) return;
+    recording = false; updateButtons();
+    if (sendStop && ws && ws.readyState === WebSocket.OPEN) {
+      finalizing = true; setStatus("Finishing — refining the final transcript…", "busy"); updateButtons();
+      ws.send(JSON.stringify({ type: "stop" }));
+    } else finishSession();
+  }
+
+  function connectSocket() {
+    const protocol = location.protocol === "https:" ? "wss" : "ws";
+    const params = new URLSearchParams({ model_id: els.model.value, device: els.device.value, chunk_ms: "320",
+      current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: "16000",
+      streaming_version: "stateful", seq_header: "1" });
+    if (els.autoSegment.checked) params.set("auto_segment", "1");
+    if (apiKey) params.set("api_key", apiKey);
+    ws = new WebSocket(`${protocol}://${location.host}/ws/stream?${params}`);
+    ws.binaryType = "arraybuffer";
+    ws.onopen = () => { setStatus("Loading model on the server…", "busy"); ws.send(JSON.stringify({ type: "start" })); };
+    ws.onmessage = (event) => { try { handle(JSON.parse(event.data)); } catch (e) { setStatus("Bad server event: " + e.message, "error"); } };
+    ws.onerror = () => setStatus("Connection error — is the backend running?", "error");
+    ws.onclose = () => { if (recording || finalizing) { setStatus("Connection closed by the server.", "error"); finishSession(); } };
+  }
+
+  async function startRecording() {
+    if (recording || finalizing) return;
+    segments = []; finalText = ""; committed = ""; partial = ""; render(); setMeta("");
+    if (!navigator.mediaDevices?.getUserMedia) { setStatus("Microphone access needs http://localhost or https.", "error"); return; }
+    setStatus("Requesting microphone…", "busy");
+    try {
+      media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      const AC = window.AudioContext || window.webkitAudioContext;
+      ctx = new AC({ sampleRate: 16000 });
+      if (!ctx.audioWorklet) throw new Error("This browser lacks AudioWorklet; use a recent Chrome, Edge or Firefox.");
+      await ctx.audioWorklet.addModule("/static/audio-worklet.js");
+      source = ctx.createMediaStreamSource(media);
+      worklet = new AudioWorkletNode(ctx, "mic-capture", { processorOptions: { chunkMs: 320 } });
+      sink = ctx.createGain(); sink.gain.value = 0; worklet.connect(sink); sink.connect(ctx.destination);
+      seq = 0;
+      worklet.port.onmessage = (event) => {
+        if (!recording || !socketReady || !ws || ws.readyState !== WebSocket.OPEN) return;
+        const header = new DataView(new ArrayBuffer(4)); header.setUint32(0, seq++, true);
+        const packet = new Uint8Array(4 + event.data.pcm.byteLength);
+        packet.set(new Uint8Array(header.buffer), 0); packet.set(new Uint8Array(event.data.pcm), 4);
+        ws.send(packet.buffer);
+      };
+      connectSocket();
+    } catch (e) { setStatus("Microphone error: " + e.message, "error"); finishSession(); }
+  }
+
+  async function uploadFile(file) {
+    if (recording || finalizing) { setStatus("Stop the recording first.", "error"); return; }
+    segments = []; finalText = ""; partial = ""; committed = ""; render(); setMeta("");
+    const form = new FormData(); form.append("audio", file); form.append("model_id", els.model.value);
+    setStatus(`Transcribing ${file.name}…`, "busy");
+    try {
+      const r = await keyed("/api/transcribe", { method: "POST", body: form });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
+      finalText = data.transcript || ""; render();
+      const ms = data.latency_s != null ? ` · ${Number(data.latency_s).toFixed(2)} s` : "";
+      setMeta(`${file.name}${ms}`); setStatus("Done.", "");
+    } catch (e) { setStatus("Upload failed: " + e.message, "error"); }
+    els.file.value = "";
+  }
+
+  els.record.addEventListener("click", () => (recording ? stopRecording(true) : startRecording()));
+  els.file.addEventListener("change", () => { const f = els.file.files?.[0]; if (f) uploadFile(f); });
+  els.copy.addEventListener("click", async () => { const t = fullText(); if (!t) return; try { await navigator.clipboard.writeText(t); setStatus("Copied.", ""); } catch (_) { setStatus("Copy failed (clipboard blocked).", "error"); } });
+  els.download.addEventListener("click", () => { const t = fullText() || finalText || partial; if (!t) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([t + "\n"], { type: "text/plain" })); a.download = "transcript.txt"; a.click(); URL.revokeObjectURL(a.href); });
+  els.clear.addEventListener("click", () => { segments = []; finalText = ""; committed = ""; partial = ""; render(); setMeta(""); setStatus("Cleared.", ""); });
+  els.apiKey.value = apiKey;
+  els.apiKey.addEventListener("change", () => { apiKey = els.apiKey.value.trim(); sessionStorage.setItem("onebit_api_key", apiKey); loadModels(); });
+
+  render(); updateButtons(); loadModels(); loadVersion();
+})();
+</script>
+</body>
+</html>

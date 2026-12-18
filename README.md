@@ -34,7 +34,11 @@ pip install -r requirements-demo.txt
 python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
 ```
 
-Open `http://127.0.0.1:7860`, select a selected model, click **Start recording**,
+Open `http://127.0.0.1:7860` for the research demo, or **`http://127.0.0.1:7860/app`** for the
+minimal end-user page (audio profile picker, record/upload, live partials, final
+transcript, copy/download, optional API key and pause auto-segmentation).
+
+In the research demo, select a selected model, click **Start recording**,
 allow microphone access, and speak. Finalized words are dark; provisional words
 are amber. The app streams microphone PCM through an AudioWorklet and WebSocket
 to the actual packed model, using a persistent incremental CTC decoder and a

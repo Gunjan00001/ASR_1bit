@@ -81,6 +81,11 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
     def index():
         return FileResponse(FRONTEND / "index.html")
 
+    @app.get("/app")
+    def user_app():
+        """Simple end-user transcription page (record / upload / copy)."""
+        return FileResponse(FRONTEND / "user.html")
+
     @app.get("/api/health")
     def health():
         return {"ok": True, "status": app.state.manager.status()}

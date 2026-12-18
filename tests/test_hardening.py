@@ -65,3 +65,14 @@ def test_ws_rejects_bad_key(monkeypatch):
                 ws.receive_json()
         except Exception as exc:  # noqa: BLE001 - WebSocketDisconnect or closed
             assert "4401" in str(exc) or exc.__class__.__name__ == "WebSocketDisconnect"
+
+
+def test_user_app_page_served_and_open(monkeypatch):
+    monkeypatch.setenv("ONEBIT_API_KEY", "secret")
+    app = create_app(_FakeManager())
+    with TestClient(app) as client:
+        page = client.get("/app")
+        assert page.status_code == 200
+        assert "One-Bit ASR" in page.text
+        assert "/static/audio-worklet.js" in page.text
+        assert "ws/stream" in page.text

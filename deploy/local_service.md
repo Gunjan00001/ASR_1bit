@@ -32,7 +32,9 @@ Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
 - `--device auto` uses CUDA when available, else CPU.
 - `ONEBIT_AUDIO_DECODER=soundfile` is recommended (avoids the optional
   torchcodec/FFmpeg dependency for audio decoding).
-- Open `http://127.0.0.1:7860` in a browser, or use the WebSocket
+- Open `http://127.0.0.1:7860/app` for the simple end-user page (record/upload,
+  live partials, two-pass final, copy/download) or `http://127.0.0.1:7860` for
+  the research demo; or use the WebSocket
   `/ws/stream?model_id=ffn2bit&current_s=0.5&chunk_ms=320`.
 
 Checks:

@@ -83,3 +83,39 @@ for the larger-LM follow-up.
 Artifacts: `results/lm_rescore_ffn2bit_dev256_4gram460h_ext.json`,
 `results/lm_rescore_ffn2bit_test256_4gram460h.json`,
 `results/lm_rescore_ffn2bit_testclean_4gram460h.json`.
+
+
+## Neural LM follow-up: word-level LSTM (train.100+train.360)
+
+The 1.13% n-best oracle is the headroom; to test a stronger LM than the
+trigram, a small word-level LSTM was trained on the **text** of LibriSpeech
+train.100 + train.360 (132,553 utterances, 4,585,595 words, 20,000-word vocab,
+`<unk>` = 3, BOS/EOS). Architecture: 256-d embedding, 2-layer 512-d LSTM,
+dropout 0.2; 12,000 steps, batch 128, window 48 tokens, AdamW + cosine, 442 s
+on an A100 (`scripts/train_word_lm.py`).
+
+- Checkpoint: `artifacts/lm/word_lstm_lm_460h.pt` (76.7 MB, release asset
+  `word_lstm_lm_460h.pt` on `v2.0.0`, SHA-256
+  `30056121067206bede62a1491c15720d47587320f01297ae245fe74331b50120`; not
+  committed to git — download it or reproduce with `scripts/train_word_lm.py`
+  in ~7 min):
+
+  ```bash
+  curl -L -o artifacts/lm/word_lstm_lm_460h.pt \
+    https://github.com/Gunjan00001/ASR_1bit/releases/download/v2.0.0/word_lstm_lm_460h.pt
+  sha256sum artifacts/lm/word_lstm_lm_460h.pt
+  ```
+- Scoring: `onebit_asr.decoding.neural_lm.NeuralWordLM.score_batch` returns
+  the summed log-probability of each candidate word sequence (batched, no
+  BOS/EOS terms). `scripts/lm_rescore.py --neural-lm PATH` and the streaming
+  session (`rescore_neural_lm_path=` / `ONEBIT_RESCORE_NEURAL_LM`) use it in
+  the same `acoustic + alpha * LM + beta * len(words)` formula.
+- Dev-256 tuning (never uses test): best grid point **alpha=0.05, beta=0.0**,
+  **2.307% WER / 0.659% CER** vs greedy 2.461% / 0.677%, beam top-1 2.422%,
+  oracle 1.134%. The trigram's dev result was 2.288% (alpha=0.15, beta=0.5).
+  So the single LSTM is essentially tied with, but does not beat, the trigram
+  on dev, and it improves over greedy by −0.154 pp.
+- The grid boundaries triggered: alpha=0.05 was the smallest grid value; the
+  score degrades monotonically as alpha grows, so the LSTM is under-confident
+  relative to the acoustic beam scores (word-level ppl ≈ 94).
+- Artifact: `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`.

@@ -6,9 +6,9 @@
   "artifact_bytes": 1131269460,
   "historical_artifact_bytes": 1131062436,
   "artifact_sha256": "1704ae403b3c30433e37f79ccdebcc00866d0012b25b3c65f297f7a6fa6d43a8",
-  "full_test_wer": null,
+  "full_test_wer": 0.027255782105903834,
   "dev_wer": 0.026143790849673203,
-  "dev_wer_note": "QAT dev-256 scheduled eval at step 1500 (clean); robustness matrix in results/robustness_dev_robust.json",
+  "dev_wer_note": "QAT dev-256 scheduled eval at step 1500 (clean 2.61%); robustness matrix in results/robustness_dev_robust.json; full test-clean 2.73%",
   "quantization": {
     "bits": 2,
     "scale": "per_tensor_mean_abs",
@@ -22,7 +22,7 @@
   "limitations": [
     "Packed inference expands weights to FP32; not accelerated.",
     "Greedy CTC, no language model.",
-    "Noise-robust fine-tune; full test-clean not yet measured."
+    "Noise-robust fine-tune; clean WER +0.15 pp vs ffn2bit (2.73% vs 2.58% full test-clean); strict noise gates not all met."
   ],
   "checkpoint": "checkpoints/qat_ffn_2bit_robust",
   "artifact_v2": "checkpoints/qat_ffn_2bit_robust_packed/model_packed.safetensors",

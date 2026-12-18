@@ -25,6 +25,7 @@ from pathlib import Path
 import jiwer
 import numpy as np
 
+from onebit_asr.data.augment import mix_at_snr
 from onebit_asr.data.dataset import load_dev_subset, load_test_subset
 from onebit_asr.data.text import normalize_text
 from onebit_asr.serving.manager import ModelManager
@@ -49,6 +50,10 @@ def main() -> int:
     parser.add_argument("--chunk-ms", type=int, default=320)
     parser.add_argument("--current-s", type=float, default=0.5)
     parser.add_argument("--eou-silence-s", type=float, default=0.8)
+    parser.add_argument("--vad", default="energy", choices=["energy", "silero", "auto"],
+                        help="End-of-utterance VAD backend (default energy for parity).")
+    parser.add_argument("--noise-snr-db", type=float, default=None,
+                        help="Optional additive white noise at this SNR over the whole recording.")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--out", default="results/long_form_dev.json")
     args = parser.parse_args()
@@ -71,20 +76,26 @@ def main() -> int:
         parts.append(gap)
         refs.append(normalize_text(sample["text"]))
     recording = np.concatenate(parts)
+    if args.noise_snr_db is not None:
+        rng = np.random.default_rng(args.seed)
+        noise = rng.normal(0.0, 1.0, len(recording)).astype(np.float32)
+        recording = mix_at_snr(recording, noise, float(args.noise_snr_db)).astype(np.float32)
     reference = " ".join(refs)
 
     session = StatefulStreamingSession(
         manager, args.model, tokenizer,
         current_s=args.current_s, left_s=0.8, right_s=0.32,
-        eou_silence_s=args.eou_silence_s, expect_sequence=False,
+        eou_silence_s=args.eou_silence_s, vad=args.vad, expect_sequence=False,
     )
     segments: list[str] = []
+    eou_events: list[dict] = []
     rss_before = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
     for start in range(0, len(recording), chunk):
         piece = recording[start:start + chunk].astype("<f4").tobytes()
         events = session.append_pcm(piece)
         for event in events:
             if event.get("type") == "eou":
+                eou_events.append(event)
                 final = session.finalize("")
                 segments.append(normalize_text(final["text"]))
                 session.reset()
@@ -104,7 +115,7 @@ def main() -> int:
         single = StatefulStreamingSession(
             manager, args.model, tokenizer,
             current_s=args.current_s, left_s=0.8, right_s=0.32,
-            eou_silence_s=args.eou_silence_s, expect_sequence=False,
+            eou_silence_s=args.eou_silence_s, vad=args.vad, expect_sequence=False,
         )
         for start in range(0, len(audio), chunk):
             single.append_pcm(audio[start:start + chunk].astype("<f4").tobytes())
@@ -122,7 +133,10 @@ def main() -> int:
         "config": {
             "gap_s": args.gap_s, "chunk_ms": args.chunk_ms,
             "current_s": args.current_s, "eou_silence_s": args.eou_silence_s,
+            "vad_requested": args.vad, "vad": session.vad_name,
+            "noise_snr_db": args.noise_snr_db, "seed": args.seed,
         },
+        "eou_events": len(eou_events),
         "segments": len(segments),
         "long_form_wer": long_wer, "long_form_cer": long_cer,
         "per_utterance_wer": per_utt_wer,

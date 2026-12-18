@@ -46,6 +46,8 @@ def main() -> int:
     parser.add_argument("--right-s", type=float, default=0.32)
     parser.add_argument("--chunk-ms", type=int, default=320)
     parser.add_argument("--version", choices=["stateful", "persistent"], default="stateful")
+    parser.add_argument("--vad", default="energy", choices=["energy", "silero", "auto"])
+    parser.add_argument("--partial-mode", default="incremental", choices=["incremental", "full"])
     parser.add_argument("--device", default="auto")
     parser.add_argument("--cache-weights", action="store_true")
     parser.add_argument("--output", default="results/stateful_eval_cpu.json")
@@ -72,6 +74,8 @@ def main() -> int:
             "left_s": args.left_s,
             "right_s": args.right_s,
             "streaming_version": args.version,
+            "vad": args.vad if args.version == "stateful" else None,
+            "partial_mode": args.partial_mode if args.version == "stateful" else None,
         },
         "models": {},
     }
@@ -83,6 +87,10 @@ def main() -> int:
                 PersistentFeatureStreamingSession
                 if args.version == "persistent" else StatefulStreamingSession
             )
+            extra = (
+                {"vad": args.vad, "partial_mode": args.partial_mode}
+                if args.version == "stateful" else {}
+            )
             session = session_cls(
                 manager, model_id, manager.tokenizer(),
                 chunk_ms=args.chunk_ms,
@@ -90,6 +98,7 @@ def main() -> int:
                 left_s=args.left_s,
                 right_s=args.right_s,
                 capture_logits=True,
+                **extra,
             )
             events = []
             audio = np.asarray(sample["audio"], dtype=np.float32)

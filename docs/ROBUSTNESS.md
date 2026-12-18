@@ -1,8 +1,8 @@
 # P2 robustness evaluation (streaming ASR under realistic audio)
 
-Status: harness implemented (`scripts/robustness_eval.py`), CPU unit tests and
-a 1-utterance CPU smoke pass. **Measured 256-utterance results are pending GPU
-runs**; the table below is intentionally empty.
+Status: harness implemented (`scripts/robustness_eval.py`), CPU unit tests,
+and measured 256-utterance GPU results for both `ffn2bit` (below) and
+`ffn2bit_robust` (see the fine-tune and full test-clean sections).
 
 ## What is measured
 
@@ -308,7 +308,8 @@ drop-in replacement for the accuracy winner.
   (full test-clean final 2.58%, equals offline).
 - `ffn2bit_robust`: choose when audio is noisy or reverberant (white/babble/
   reverb gains 22-58% relative) and a +0.17 pp clean cost is acceptable. It
-  has **not** been run on full test-clean; dev-256 only.
+  was subsequently measured on full test-clean (2.73% WER, equals offline;
+  see the section below).
 - Next levers if more noise robustness is needed: stronger/longer
   augmentation, lower clean weight, or a noise-conditioned selection between
   the two checkpoints; a neural VAD for segmentation.

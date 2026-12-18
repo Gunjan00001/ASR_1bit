@@ -15,6 +15,7 @@ from transformers import Wav2Vec2ConformerForCTC, Wav2Vec2Processor
 
 from onebit_asr.data.text import normalize_text
 from onebit_asr.serving.audio import SAMPLE_RATE, resample_mono
+from onebit_asr.serving.batching import MicroBatcher
 from onebit_asr.serving.packed_runtime import load_packed_model
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -30,9 +31,26 @@ class ModelManager:
 
     def __init__(self, deploy_root: str | Path | None = None,
                  device: str = "auto",
-                 cache_packed_weights: bool | None = None) -> None:
+                 cache_packed_weights: bool | None = None,
+                 max_batch_size: int | None = None,
+                 batch_wait_ms: float | None = None) -> None:
         import os
 
+        if max_batch_size is None:
+            raw_batch = os.environ.get("ONEBIT_MAX_BATCH_SIZE", "8")
+            try:
+                max_batch_size = int(raw_batch)
+            except ValueError:
+                max_batch_size = 8
+        if batch_wait_ms is None:
+            raw_wait = os.environ.get("ONEBIT_BATCH_WAIT_MS", "2.0")
+            try:
+                batch_wait_ms = float(raw_wait)
+            except ValueError:
+                batch_wait_ms = 2.0
+        self.max_batch_size = max(1, int(max_batch_size))
+        self.batch_wait_ms = max(0.0, float(batch_wait_ms))
+        self._batcher: MicroBatcher | None = None
         if cache_packed_weights is None:
             raw = os.environ.get("ONEBIT_CACHE_PACKED_WEIGHTS")
             # Default on: the cache expands each packed layer once (measured RTF
@@ -52,6 +70,25 @@ class ModelManager:
         self._load_time_s = 0.0
         self.device = self._resolve_device(device)
         self._metadata = self._read_metadata()
+
+    def _get_batcher(self) -> MicroBatcher:
+        with self._lock:
+            if self._batcher is None:
+                self._batcher = MicroBatcher(
+                    self._forward_batch,
+                    max_batch_size=self.max_batch_size,
+                    wait_ms=self.batch_wait_ms,
+                )
+            return self._batcher
+
+    def batch_stats(self) -> dict:
+        batcher = self._batcher
+        return {
+            "enabled": self.max_batch_size > 1,
+            "max_batch_size": self.max_batch_size,
+            "wait_ms": self.batch_wait_ms,
+            "worker_alive": bool(batcher and batcher.stats()["alive"]),
+        }
 
     @staticmethod
     def _resolve_device(device: str) -> torch.device:
@@ -270,20 +307,47 @@ class ModelManager:
         finally:
             embed.forward = original
 
-    def logits_array(self, audio, model_id: str,
-                     sample_rate: int = SAMPLE_RATE,
-                     position_offset: int = 0) -> dict:
-        """Run the encoder and return frame logits without decoding.
+    @contextlib.contextmanager
+    def _batched_rotary_offset(self, offsets: list[int]):
+        """Per-batch rotary positions: cos/sin shaped [T, B, 1, head_dim]."""
+        if self._model is None:
+            yield
+            return
+        encoder = getattr(self._model, "wav2vec2_conformer", None)
+        encoder = getattr(encoder, "encoder", None) if encoder is not None else None
+        embed = getattr(encoder, "embed_positions", None) if encoder is not None else None
+        if embed is None or not hasattr(embed, "inv_freq"):
+            yield
+            return
+        if not any(int(o) for o in offsets):
+            yield
+            return
+        original = embed.forward
+        inv_freq = embed.inv_freq
 
-        This is the primitive used by the stateful bounded-context session. It
-        keeps the loaded model and processor across calls.
-        """
+        def shifted_batched(hidden_states):
+            seq_len = hidden_states.shape[1]
+            device = hidden_states.device
+            dtype = inv_freq.dtype
+            off = torch.tensor(offsets, device=device, dtype=dtype)
+            stamps = torch.arange(seq_len, device=device, dtype=dtype).unsqueeze(1) + off.unsqueeze(0)
+            freqs = torch.einsum("tb,j->tbj", stamps, inv_freq.to(device))
+            embeddings = torch.cat((freqs, freqs), dim=-1)
+            cos_embeddings = embeddings.cos()[:, :, None, :]
+            sin_embeddings = embeddings.sin()[:, :, None, :]
+            return torch.stack([cos_embeddings, sin_embeddings]).type_as(hidden_states)
+
+        embed.forward = shifted_batched
+        try:
+            yield
+        finally:
+            embed.forward = original
+
+    def _forward_single(self, audio: np.ndarray, model_id: str,
+                        position_offset: int) -> dict:
         with self._lock:
             if self._loaded_id != model_id or self._model is None:
                 self.load(model_id)
-            if sample_rate != SAMPLE_RATE:
-                audio = resample_mono(audio, sample_rate)
-            audio = np.asarray(audio, dtype="float32")
             inputs = self._processor(
                 audio, sampling_rate=SAMPLE_RATE, return_tensors="pt", padding=True
             )
@@ -305,9 +369,76 @@ class ModelManager:
                 "model_id": model_id,
                 "logits": logits[0].detach().float().cpu().numpy(),
                 "latency_s": elapsed,
+                "share_s": elapsed,
+                "batch_size": 1,
                 "audio_duration_s": len(audio) / SAMPLE_RATE,
                 "device": str(self.device),
             }
+
+    def _forward_batch(self, key, payloads: list[dict]) -> list[dict]:
+        model_id, _length = key
+        with self._lock:
+            if self._loaded_id != model_id or self._model is None:
+                self.load(model_id)
+            audios = [p["audio"] for p in payloads]
+            offsets = [int(p.get("position_offset", 0)) for p in payloads]
+            inputs = self._processor(
+                audios, sampling_rate=SAMPLE_RATE, return_tensors="pt", padding=True
+            )
+            if self.device.type == "cuda":
+                torch.cuda.synchronize()
+            t0 = time.perf_counter()
+            try:
+                with torch.no_grad(), self._batched_rotary_offset(offsets):
+                    logits = self._model(inputs.input_values.to(self.device)).logits
+                if self.device.type == "cuda":
+                    torch.cuda.synchronize()
+            except torch.cuda.OutOfMemoryError as exc:
+                self.unload()
+                raise ServingError(
+                    "GPU memory exhausted during streaming inference. Try CPU."
+                ) from exc
+            elapsed = time.perf_counter() - t0
+            logits_np = logits.detach().float().cpu().numpy()
+            count = len(payloads)
+            shared = elapsed / count
+            return [
+                {
+                    "model_id": model_id,
+                    "logits": logits_np[i],
+                    "latency_s": elapsed,
+                    "share_s": shared,
+                    "batch_size": count,
+                    "audio_duration_s": len(audios[i]) / SAMPLE_RATE,
+                    "device": str(self.device),
+                }
+                for i in range(count)
+            ]
+
+    def logits_array(self, audio, model_id: str,
+                     sample_rate: int = SAMPLE_RATE,
+                     position_offset: int = 0) -> dict:
+        """Run the encoder and return frame logits without decoding.
+
+        This is the primitive used by the stateful bounded-context session. It
+        keeps the loaded model and processor across calls. With
+        ``max_batch_size > 1`` concurrent calls are grouped by (model id, audio
+        length) and encoded in one forward pass; ``share_s`` is the elapsed
+        time divided by the batch size (used for per-session RTF).
+        """
+        if sample_rate != SAMPLE_RATE:
+            audio = resample_mono(audio, sample_rate)
+        audio = np.asarray(audio, dtype="float32")
+        offset = int(position_offset or 0)
+        if self.max_batch_size <= 1:
+            return self._forward_single(audio, model_id, offset)
+        with self._lock:
+            if self._loaded_id != model_id or self._model is None:
+                self.load(model_id)
+        return self._get_batcher().submit(
+            (model_id, len(audio)),
+            {"audio": audio, "position_offset": offset},
+        )
 
     def feature_encoder(self):
         """Return the loaded model's raw feature encoder (eval mode)."""
@@ -428,4 +559,5 @@ class ModelManager:
                 "device": str(self.device),
                 "cuda_available": torch.cuda.is_available(),
                 "models": self.available_models(),
+                "batching": self.batch_stats(),
             }

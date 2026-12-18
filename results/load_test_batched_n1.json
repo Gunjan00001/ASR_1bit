@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "timestamp_utc": "2026-12-18T09:53:26.493509+00:00",
+  "config": {
+    "tag": "n1",
+    "url": "ws://127.0.0.1:7860/ws/stream?model_id=ffn2bit&device=cuda&chunk_ms=320&current_s=0.5&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1",
+    "base_url": "ws://127.0.0.1:7860",
+    "model": "ffn2bit",
+    "device_query": "cuda",
+    "n_streams": 1,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "left_s": 0.8,
+    "right_s": 0.32,
+    "streaming_version": "stateful",
+    "seq_header": true,
+    "audio_seconds": 5.0,
+    "audio_source": "librispeech_dev_clean",
+    "wav": null,
+    "realtime": true,
+    "duration_s": 180.0,
+    "timeouts": {
+      "connect_s": 15.0,
+      "ready_s": 180.0,
+      "message_s": 60.0,
+      "session_s": 180.0
+    },
+    "backend": "auto",
+    "out": "results/load_test_batched_n1.json",
+    "sample_rate": 16000
+  },
+  "audio": {
+    "source": "librispeech_dev_clean",
+    "utterance_id": "1988-24833-0026",
+    "utterance_ids": [
+      "1988-24833-0026"
+    ],
+    "sources": [
+      "librispeech_dev_clean"
+    ],
+    "audio_seconds": 5.0,
+    "sample_rate": 16000,
+    "n_samples": 80000
+  },
+  "n_streams": 1,
+  "sessions": [
+    {
+      "stream_index": 0,
+      "utterance_id": "1988-24833-0026",
+      "source": "librispeech_dev_clean",
+      "status": "ok",
+      "error": null,
+      "device": "cuda",
+      "ready_latency_s": 9.886639,
+      "connect_s": 0.022853,
+      "server_load_time_s": 9.74687,
+      "ready_cached": false,
+      "first_partial_wall_s": 1.110227,
+      "first_partial_audio_timeline_s": 1.287426,
+      "first_partial_audio_position_s": 0.5,
+      "update_intervals_s": [
+        0.279016,
+        0.26624,
+        0.628061,
+        0.342486,
+        0.616379,
+        0.326029,
+        0.657721,
+        0.637018
+      ],
+      "partial_updates": 9,
+      "finalization_latency_s": 0.190717,
+      "rtf": 0.178932,
+      "e2e_rtf": 0.998653,
+      "server_finalization_latency_s": 0.128769,
+      "final_text_len": 67,
+      "final_text": "ive decided to enlist in the army ive decided to enlist in the army",
+      "reference": "I'VE DECIDED TO ENLIST IN THE ARMY",
+      "chunks_sent": 16,
+      "events_seen": 16,
+      "status_events": [
+        "loading_model"
+      ],
+      "ready_model_id": "ffn2bit",
+      "ready_config": {
+        "chunk_ms": 320,
+        "current_s": 0.5,
+        "left_s": 0.8,
+        "right_s": 0.32,
+        "sample_rate": 16000,
+        "mode": "stateful-bounded-context",
+        "rescore_lm": null,
+        "rescore_neural_lm": null,
+        "auto_segment": false,
+        "vad": "silero",
+        "vad_requested": "auto",
+        "vad_fallback": null,
+        "partial_mode": "incremental"
+      }
+    }
+  ],
+  "aggregates": {
+    "first_partial_wall_s": {
+      "count": 1,
+      "p50": 1.110227,
+      "p95": 1.110227,
+      "max": 1.110227
+    },
+    "first_partial_audio_timeline_s": {
+      "count": 1,
+      "p50": 1.287426,
+      "p95": 1.287426,
+      "max": 1.287426
+    },
+    "update_interval_s": {
+      "count": 8,
+      "p50": 0.47943250000000004,
+      "p95": 0.65047495,
+      "max": 0.657721
+    },
+    "finalization_latency_s": {
+      "count": 1,
+      "p50": 0.190717,
+      "p95": 0.190717,
+      "max": 0.190717
+    },
+    "rtf": {
+      "count": 1,
+      "p50": 0.178932,
+      "p95": 0.178932,
+      "max": 0.178932
+    },
+    "e2e_rtf": {
+      "count": 1,
+      "p50": 0.998653,
+      "p95": 0.998653,
+      "max": 0.998653
+    },
+    "ready_latency_s": {
+      "count": 1,
+      "p50": 9.886639,
+      "p95": 9.886639,
+      "max": 9.886639
+    }
+  },
+  "error_counts": {
+    "total": 1,
+    "failed": 0,
+    "by_status": {
+      "ok": 1
+    }
+  },
+  "wall_time_s": 14.880464954301715,
+  "provenance": {
+    "platform": "Linux-4.18.0-477.27.1.el8_8.x86_64-x86_64-with-glibc2.28",
+    "system": "Linux",
+    "release": "4.18.0-477.27.1.el8_8.x86_64",
+    "machine": "x86_64",
+    "python": "3.13.12",
+    "git_head": "0019a0c6fc8be2e8d5bb56aaa017016f151376db",
+    "git_dirty": true,
+    "device": "cuda",
+    "ready_devices": [
+      "cuda"
+    ]
+  }
+}

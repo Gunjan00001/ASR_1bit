@@ -6,32 +6,38 @@
 
 The service is **deployable on a local machine (GPU or CPU) for clean English
 speech**, with zero-config install, verified weight distribution, CI, auth,
-metrics, bounded streams and real-time CPU/GPU serving. Noise and reverb
-robustness remain the open weakness: the clean-trained model degrades sharply
-in noise, and a noise/reverb-augmented fine-tune (`ffn2bit_robust`) recovers
-22-58% relative under noise but still misses the strict pre-set gates and costs
-+0.17 pp on clean. Ship `ffn2bit` for clean audio, `ffn2bit_robust` for noisy
-audio; do not claim general far-field/noisy robustness yet.
+metrics, bounded streams and real-time CPU/GPU serving. A user-facing page is
+at `/app`; the serving path now includes neural VAD (Silero, automatic
+fallback to energy), request micro-batching for concurrent sessions, an opt-in
+accurate-partials mode and opt-in neural-LM rescoring. Noise/reverb robustness
+remains the open weakness: the clean-trained model degrades sharply in noise,
+and a noise/reverb-augmented fine-tune (`ffn2bit_robust`, full test-clean
+2.73%) recovers 22-58% relative under noise but still misses the strict pre-set
+gates and costs +0.15 pp on clean. Ship `ffn2bit` for clean audio,
+`ffn2bit_robust` for noisy audio; do not claim general far-field/noisy
+robustness yet.
 
 ## Gate scorecard
 
 | area | gate | measured | status |
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
-| accuracy (final pass) | opt-in LM rescoring | full test-clean 2.58% -> 2.49% | pass (opt-in) |
+| accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49%; word-LSTM neural LM dev-256 2.31% vs greedy 2.46% (trigram 2.29%); full test-clean neural run in progress | pass (opt-in) |
 | accuracy (robust profile) | full test-clean final = offline | `ffn2bit_robust` 2.73% / CER 0.78%, equals offline (+0.15 pp vs clean model) | measured |
-| distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min); local install script; `/api/version` | **pass** |
-| CI | tests + lint on push | 232 tests locally; CI green (pytest + ruff) | **pass** |
-| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **container build not verifiable on this login node** (no docker; rootless podman lacks a subuid range: `lchown /etc/gshadow: invalid argument`) |
-| latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | n=1 session RTF 0.27 (load-test), finalize 0.34 s | pass |
-| capacity | >=4 concurrent real-time streams per A100 | n=4: wall 5.8 s for 5 s audio, finalize p95 0.96 s, 0 errors | **pass** |
-| capacity | n=8/n=16 graceful | 0 errors; finalize p95 3.8 s / 10.6 s; not real-time overall at n>=8 | partial |
+| distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified (5 min; optional `word_lstm_lm_460h.pt` LM asset via `--lm`); local install script; `/api/version` | **pass** |
+| CI | tests + lint on push | 248 tests locally; CI green (pytest + ruff) | **pass** |
+| packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | pass for install/systemd; **image builds cleanly with rootless podman** (overlay + `ignore_chown_errors=true` on `/tmp`, 2.82 GB, all 16 steps); **container run on this login node blocked** by user namespace (`runc create` stalls; `/etc/subuid` maps only `cmsupport`, not this user) — smoke on a host with docker/subuid still recommended |
+| latency (GPU) | cached RTF <= 0.1, finalize <= 0.35 s | batched n=1: RTF 0.179, finalize 0.19 s; eval cached RTF 0.069 | **pass** |
+| capacity | >=4 concurrent real-time streams per A100 | n=4 batched: wall 5.4 s for 5 s audio, finalize p95 0.39 s, 0 errors | **pass** |
+| capacity | n=8/n=16 graceful | **batched**: n=8 wall 5.9 s, e2e RTF 1.06, finalize p95 0.62 s; n=16 0 errors, wall 7.0 s, finalize p95 1.57 s (was 3.8/10.6 s serialized) | **pass (improved)** |
 | CPU/edge | real-time on 8 threads | RTF 0.43, first partial 0.33 s, finalize 0.50 s (Xeon Gold 6338) | **pass** |
-| long-form | split without unbounded memory, WER +<=0.5 pp | 131 s -> 20 auto-segments, WER 3.51% vs 3.19% (+0.32 pp), RSS flat | **pass** |
+| long-form | split without unbounded memory, WER +<=0.5 pp | 131 s -> 20 auto-segments, WER 3.51% vs 3.19% (+0.32 pp), RSS flat; Silero VAD recovers 4/4 segments at 10 dB noise where energy fires 0 (1 segment) | **pass** |
+| partials | opt-in accurate partials | `partial_mode=full` dev-256: partial WER 10.94% -> **7.80%**, final unchanged 2.46%, RTF 0.149 | measured |
+| VAD | neural VAD available/default | Silero VAD v6 (`vad=auto`), energy fallback; clean control identical; noise gaps detected | **pass** |
 | robustness (clean model) | 10 dB <=1.5x clean, 5 dB <=2x clean, reverb03 <=1.5x | white10 4.6x, babble10 7.4x, babble5 21x, reverb03 2.35x | **fail** |
 | robustness (fine-tuned) | same gates + clean <=2.60% | white10 3.0x, babble10 2.9x, reverb03 2.18x, clean 2.63% | **fail (much better, not all gates)** |
 | security/ops | opt-in auth, limits, metrics, timeouts | `ONEBIT_API_KEY`, `ONEBIT_MAX_STREAMS`, idle timeout, frame limit, `/metrics`, `auto_segment` | **pass** |
-| test suite | all green | **232 passed** | **pass** |
+| test suite | all green | **248 passed** | **pass** |
 
 ## What was added in the hardening pass
 
@@ -51,6 +57,15 @@ audio; do not claim general far-field/noisy robustness yet.
   `docs/LONG_FORM.md`.
 - **P6 hardening:** `src/onebit_asr/serving/hardening.py` (API key, Prometheus
   `/metrics`, stream cap, idle timeout, max frame size), tests, docs.
+- **User frontend:** `frontend/user.html` served at `/app` (record/upload,
+  live partials + two-pass final, copy/download, audio profile/device picker,
+  VAD and accurate-partials options, optional API key).
+- **Final hardening pass (2026-12-18):** neural VAD (`src/onebit_asr/serving/vad.py`,
+  Silero optional dependency, `vad=auto` default), request micro-batching
+  (`batching.py`, per-item rotary offsets, `ONEBIT_MAX_BATCH_SIZE=8`), accurate
+  partials (`partial_mode=full`), word-LSTM neural LM rescoring
+  (`neural_lm.py`, `train_word_lm.py`, `lm_rescore.py --neural-lm`), optional
+  LM release asset.
 - **Baseline preserved:** `ffn2bit` / `strategy_a` / fp32 metadata, checksums,
   and the canonical 2.58%/2.74% full test-clean results are unchanged.
 
@@ -62,29 +77,45 @@ audio; do not claim general far-field/noisy robustness yet.
 | partials @0.5 s | 10.94% / 8.48% | `results/stateful_gpu_256_current050.json` |
 | clean model robustness (9 conditions) | fails noise gates | `results/robustness_dev.json`, `docs/ROBUSTNESS.md` |
 | robust profile (9 conditions) | noise −22…−58% relative, clean +0.17 pp (full test-clean 2.73%), strict gates still fail | `results/robustness_dev_robust.json`, `results/stateful_gpu_testclean_robust.json` |
-| load 1/4/8/16 streams (A100) | 0 errors; ~4 real-time streams; finalize p95 0.34/0.96/3.78/10.6 s | `results/load_test_n*.json`, `docs/LOAD_TEST.md` |
+| load 1/4/8/16 streams (A100, batched) | 0 errors; ≥8 real-time streams; finalize p95 0.19/0.39/0.62/1.57 s | `results/load_test_batched_n*.json`, `docs/LOAD_TEST.md` |
+| accurate partials dev-256 | partial WER 7.80% (vs 10.94%), final 2.46%, RTF 0.149 | `results/stateful_gpu_256_partial_full.json` |
+| neural VAD noise check | 10 dB noise: energy 0 EOU/1 segment, Silero 4 EOU/4 segments | `results/long_form_noise10_{energy,silero}.json` |
+| neural LM rescoring dev-256 | 2.307% vs greedy 2.461% (trigram 2.288%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |
 | long-form 131 s | 20 segments, WER 3.51% vs 3.19% | `results/long_form_dev.json`, `docs/LONG_FORM.md` |
 
 ## Known gaps / not done
 
-1. **Robustness gates** are not met even after one fine-tune; the robust profile
-   is a trade-off (clean +0.17 pp) and has **not** been run on full test-clean.
-   Strategy A has no robust variant. Telephone 8 kHz is bounded for FFN but
-   +1.5 pp for A.
-2. **No batching / parallel inference:** `logits_array` serializes forward passes
-   behind a lock; real-time capacity is ~4 streams per A100. n=8/16 complete
-   without errors but finalization latency grows (3.8 s / 10.6 s p95).
-3. **VAD:** segmentation uses the energy EOU hint; a neural VAD (e.g. Silero)
-   is the next improvement, especially in noise.
-4. **Container build** was not executed on this node (no docker; podman present,
-   no NVIDIA container toolkit). The Dockerfile/compose/systemd files are
-   provided and CI validates install/test; a fresh container smoke is recommended
-   on the target.
+1. **Robustness gates** are still not met even after one fine-tune; the robust
+   profile is a trade-off (clean +0.15 pp full test-clean) and has now been
+   evaluated on full test-clean (2.73%). Strategy A has no robust variant.
+   Telephone 8 kHz is mild for FFN (+0.42 pp) but +1.5 pp for Strategy A.
+   Meeting 10 dB ≤1.5× clean / 5 dB ≤2× clean needs more than one 1,500-step
+   fine-tune (next levers: stronger/longer augmentation, noise-conditioned
+   selection or distillation).
+2. **Batching** now covers concurrent sessions grouped by exact `(model_id,
+   audio length)`; there is no priority/eviction scheduler, no FP16/quantized
+   kernel, and sessions with different window lengths do not share a batch.
+   Capacity is measured on an A100; re-measure on the target CPU/GPU.
+3. **VAD** defaults to Silero when installed (energy fallback). Segmentation
+   works in noise now; recognition WER in noise is still bounded by the
+   acoustic model, and the fine-grained EOU threshold was not tuned per domain.
+4. **Container run** could not be smoke-tested on this login node: the image
+   builds (verified with rootless podman + overlay on `/tmp`), but `runc
+   create` stalls because this user has no `/etc/subuid` mapping. Run
+   `podman run ...` on a host with docker or configured subuid and repeat the
+   `/api/health` + `/api/transcribe` check.
 5. **Punctuation/casing:** output is normalized lowercase English (by design).
-6. **LM rescoring** is opt-in (2.49% full test-clean, ~1.9 s/utt); the 460 h
-   4-gram did not transfer. A neural LM is the untested next lever.
-7. **Language/domain:** English LibriSpeech read speech; no low-resource
+6. **LM rescoring** is opt-in (trigram 2.49% full test-clean, ~1.9 s/utt;
+   neural word-LSTM dev-256 2.307% vs trigram 2.288%, still slightly behind
+   on dev; full test-clean neural evaluation was launched). The 460 h 4-gram
+   did not transfer. A stronger neural LM (or trigram+LSTM interpolation) is
+   the remaining lever.
+7. **P3 chunkwise-causal fine-tune** was not launched (research; ~6 h GPU and
+   new attention recipe). The measured serving-side alternative is
+   `partial_mode=full`: partial WER 10.94% → 7.80% on dev-256 with final
+   unchanged, at 2.2× encoder cost. Live partials are still provisional.
+8. **Language/domain:** English LibriSpeech read speech; no low-resource
    languages, accents, custom vocabulary or speaker diarization.
 
 ## How to deploy

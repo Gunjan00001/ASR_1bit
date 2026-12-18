@@ -86,6 +86,14 @@
         </select>
       </label>
       <label class="check"><input type="checkbox" id="autoSegment"> Finalize automatically on pauses (long recordings)</label>
+      <label>Pause detection
+        <select id="vad">
+          <option value="auto" selected>Auto (neural when installed)</option>
+          <option value="silero">Silero neural VAD</option>
+          <option value="energy">Energy (fastest)</option>
+        </select>
+      </label>
+      <label class="check"><input type="checkbox" id="accuratePartials"> Accurate partials (slower, full-prefix refresh)</label>
       <label>API key (only if the server requires one)
         <input id="apiKey" type="password" autocomplete="off" placeholder="optional">
       </label>
@@ -104,7 +112,8 @@
   const $ = (id) => document.getElementById(id);
   const els = { model: $("model"), device: $("device"), transcript: $("transcript"), record: $("record"),
     file: $("file"), copy: $("copy"), download: $("download"), clear: $("clear"), status: $("status"),
-    meta: $("meta"), current: $("current"), autoSegment: $("autoSegment"), apiKey: $("apiKey"), version: $("version") };
+    meta: $("meta"), current: $("current"), autoSegment: $("autoSegment"), vad: $("vad"),
+    accuratePartials: $("accuratePartials"), apiKey: $("apiKey"), version: $("version") };
   let ws = null, media = null, ctx = null, worklet = null, source = null, sink = null;
   let recording = false, finalizing = false, socketReady = false, seq = 0;
   let segments = [], committed = "", partial = "", finalText = "";
@@ -224,6 +233,8 @@
       current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: "16000",
       streaming_version: "stateful", seq_header: "1" });
     if (els.autoSegment.checked) params.set("auto_segment", "1");
+    if (els.vad.value) params.set("vad", els.vad.value);
+    if (els.accuratePartials.checked) params.set("partial_mode", "full");
     if (apiKey) params.set("api_key", apiKey);
     ws = new WebSocket(`${protocol}://${location.host}/ws/stream?${params}`);
     ws.binaryType = "arraybuffer";

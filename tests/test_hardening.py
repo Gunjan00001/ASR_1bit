@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from fastapi.testclient import TestClient
 
 from onebit_asr.serving import hardening
@@ -76,3 +78,11 @@ def test_user_app_page_served_and_open(monkeypatch):
         assert "One-Bit ASR" in page.text
         assert "/static/audio-worklet.js" in page.text
         assert "ws/stream" in page.text
+
+
+def test_user_app_exposes_partial_mode_and_vad():
+    html = (Path(__file__).resolve().parents[1] / "frontend" / "user.html").read_text()
+    assert 'id="partial_mode"' not in html  # sent via WebSocket query
+    assert 'partial_mode' in html and '"full"' in html
+    assert 'id="vad"' in html and 'value="silero"' in html
+    assert 'id="accuratePartials"' in html

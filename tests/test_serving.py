@@ -190,12 +190,14 @@ def test_stateful_websocket_sequence_and_final():
     with TestClient(app) as client:
         with client.websocket_connect(
             "/ws/stream?model_id=fake&streaming_version=stateful&seq_header=1"
-            "&current_s=0.2&left_s=0&right_s=0"
+            "&current_s=0.2&left_s=0&right_s=0&vad=energy&partial_mode=full"
         ) as ws:
             assert ws.receive_json()["type"] == "status"
             ready = ws.receive_json()
             assert ready["type"] == "ready"
             assert ready["config"]["mode"] == "stateful-bounded-context"
+            assert ready["config"]["vad"] == "energy"
+            assert ready["config"]["partial_mode"] == "full"
             pcm = np.zeros(int(16000 * 0.2), dtype="<f4").tobytes()
             ws.send_bytes((0).to_bytes(4, "little") + pcm)
             seen = False

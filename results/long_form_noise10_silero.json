@@ -1,0 +1,29 @@
+{
+  "phase": "long-form streaming with EOU auto-segmentation (P5)",
+  "timestamp_utc": "2026-12-18T09:41:45.714324+00:00",
+  "platform": "Linux-4.18.0-477.10.1.el8_8.x86_64-x86_64-with-glibc2.28",
+  "model": "ffn2bit",
+  "split": "dev",
+  "n_utterances": 4,
+  "recording_s": 15.22,
+  "config": {
+    "gap_s": 1.0,
+    "chunk_ms": 320,
+    "current_s": 0.5,
+    "eou_silence_s": 0.8,
+    "vad_requested": "silero",
+    "vad": "silero",
+    "noise_snr_db": 10.0,
+    "seed": 42
+  },
+  "eou_events": 4,
+  "segments": 4,
+  "long_form_wer": 0.14285714285714285,
+  "long_form_cer": 0.0738255033557047,
+  "per_utterance_wer": 0.03571428571428571,
+  "wer_delta_vs_per_utt": 0.10714285714285714,
+  "hypothesis": "ive devided to a most in the army i tolled the bell again the keen wind bresthed itself even inside the high collar of her jacket seventeen thirty four",
+  "reference": "ive decided to enlist in the army i tolled the bell again the keen wind thrust itself even inside the high collar of her jacket seventeen thirty four",
+  "rss_before_kb": 4296928,
+  "rss_after_kb": 4593648
+}

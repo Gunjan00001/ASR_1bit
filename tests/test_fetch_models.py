@@ -11,6 +11,7 @@ from scripts.fetch_models import (
     asset_url,
     download,
     expected_sha256,
+    fetch_word_lm,
     is_valid,
     sha256_file,
 )
@@ -72,3 +73,15 @@ def test_asset_url_default_and_override():
     assert asset_url("o/r", "v2.0.0", "a.safetensors", base_url="https://mirror/x/") == (
         "https://mirror/x/a.safetensors"
     )
+
+
+def test_fetch_word_lm_from_mirror(tmp_path):
+    payload = b"lm" * 100
+    digest = hashlib.sha256(payload).hexdigest()
+    mirror = tmp_path / "mirror"
+    mirror.mkdir()
+    (mirror / "word_lstm_lm_460h.pt").write_bytes(payload)
+    target = fetch_word_lm("unused/repo", "v2.0.0", tmp_path / "artifacts" / "lm",
+                           base_url=mirror.as_uri(), expected=digest)
+    assert target == tmp_path / "artifacts" / "lm" / "word_lstm_lm_460h.pt"
+    assert sha256_file(target) == digest

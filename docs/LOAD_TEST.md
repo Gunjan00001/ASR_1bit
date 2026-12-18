@@ -261,3 +261,47 @@ CPU smoke on the heavily loaded login node, not representative. A smaller
 core budget, the uncached path, or a lower-end edge CPU will be slower; measure
 on the target before committing to an SLA. `results/stateful_cpu_2.json`,
 `logs/cpu_timing.log`, `cluster/cpu_timing.pbs`.
+
+## 8. Batched inference (job 20472)
+
+`ModelManager` now runs a micro-batch worker (`src/onebit_asr/serving/batching.py`,
+`ONEBIT_MAX_BATCH_SIZE` default 8, `ONEBIT_BATCH_WAIT_MS` default 2 ms). Requests
+from concurrent streaming sessions are grouped by `(model_id, audio length)`
+and encoded in one forward pass; per-item absolute rotary offsets are applied
+with a batched rotary embedding (`[T, B, 1, head_dim]`), so batched logits match
+single-item logits (tiny-model equivalence test: max abs diff < 1e-4). Results
+are mapped back to each request; `share_s = elapsed / batch_size` is used for
+per-session RTF while the reported encoder latency is the batch wall time. Set
+`ONEBIT_MAX_BATCH_SIZE=1` to restore the old serialized path.
+
+Same load test (`ffn2bit`, A100-SXM4-80GB, cached weights, 5 s utterance,
+realtime pacing, `ONEBIT_MAX_STREAMS=16` so n=16 is admitted), compared with
+the original serialized run:
+
+| N | path | Wall (s) | First partial p95 (s) | Update interval p95 (s) | Finalize p50 / p95 (s) | Server RTF p50 | E2E RTF p50 | Errors |
+|---:|---|---:|---:|---:|---|---:|---:|---:|
+| 1 | serialized | 19.4 | 1.30 | 0.65 | 0.34 / 0.34 | 0.272 | 1.03 | 0 |
+| 1 | **batched** | 14.9 | 1.11 | 0.65 | 0.19 / 0.19 | 0.179 | 1.00 | 0 |
+| 4 | serialized | 5.8 | 0.95 | 0.91 | 0.96 / 0.96 | 0.166 | 1.15 | 0 |
+| 4 | **batched** | 5.4 | 0.68 | 0.69 | 0.33 / 0.39 | 0.065 | 1.03 | 0 |
+| 8 | serialized | 8.7 | 1.36 | 1.53 | 3.32 / 3.78 | 0.166 | 1.63 | 0 |
+| 8 | **batched** | **5.9** | 0.89 | 0.74 | 0.52 / 0.62 | 0.068 | 1.06 | 0 |
+| 16 | serialized | 15.6 | 2.04 | 2.40 | 9.25 / 10.60 | 0.170 | 2.81 | 0 |
+| 16 | **batched** | **7.0** | 1.43 | 0.86 | **1.21 / 1.57** | **0.045** | **1.20** | **0** |
+
+Reading:
+
+- Zero errors/timeouts at all sizes including 16 streams with the cap raised.
+- Batching lifts the single-A100 operating point: n=8 is now ~real time
+  (wall 5.9 s for 5 s audio, e2e RTF 1.06 vs 1.63) and n=16 completes in
+  7.0 s instead of 15.6 s (e2e RTF 1.20 vs 2.81; finalize p95 1.57 s vs
+  10.60 s). Useful real-time capacity is now **≥8 concurrent streams**
+  (n=4 has headroom: RTF 0.065, finalize 0.39 s).
+- The n=1 difference (RTF 0.18 vs 0.27) also reflects GPU co-tenancy on the
+  shared node (the batched run picked a less-loaded GPU and had 1 CPU vs 4
+  for the client); the n≥8 scaling is the batching effect (group sizes up to 8).
+- Cost: a 2 ms collection window adds negligible latency; queue depth is
+  bounded by `ONEBIT_MAX_STREAMS`.
+
+Artifacts: `results/load_test_batched_n{1,4,8,16}.json`,
+`logs/load_test_batched.log`, `cluster/load_test_gpu_batched.pbs`.

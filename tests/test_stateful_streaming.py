@@ -205,3 +205,76 @@ def test_finalize_rescore_picks_lm_best_candidate(monkeypatch):
     assert final["final_text"] == "a"
     assert final["refined_text"] == "a"
     assert final["final_text_source"] == "offline_refined"
+
+
+def test_stateful_full_partial_mode_encodes_prefix_and_keeps_final():
+    class RecordingManager(FakeManager):
+        def __init__(self):
+            super().__init__()
+            self.window_samples = []
+
+        def logits_array(self, audio, model_id, sample_rate=16000, position_offset=0):
+            self.window_samples.append((len(audio), position_offset))
+            return super().logits_array(audio, model_id, sample_rate, position_offset)
+
+    inc_mgr = RecordingManager()
+    full_mgr = RecordingManager()
+    inc = StatefulStreamingSession(
+        inc_mgr, "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0,
+        partial_mode="incremental",
+    )
+    full = StatefulStreamingSession(
+        full_mgr, "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0,
+        partial_mode="full",
+    )
+    n_samples = int(16000 * 0.6)
+    payload = np.zeros(n_samples, dtype="<f4").tobytes()
+    inc.append_pcm(payload, sequence=0)
+    full_events = full.append_pcm(payload, sequence=0)
+    assert any(e["type"] == "partial" for e in full_events)
+    # Full mode encodes the whole prefix for every segment.
+    assert len(full_mgr.window_samples) >= 2
+    sizes = [samples for samples, _ in full_mgr.window_samples]
+    assert sizes == sorted(sizes) and sizes[-1] == n_samples
+    assert all(offset == 0 for _, offset in full_mgr.window_samples)
+    assert inc_mgr.window_samples[1][0] < n_samples
+    assert inc_mgr.window_samples[1][1] > 0
+    final = full.finalize("a")
+    assert final["type"] == "final" and final["partial_mode"] == "full"
+    assert full.partial_mode == "full"
+    with pytest.raises(ValueError):
+        StatefulStreamingSession(FakeManager(), "fake", Tok(), partial_mode="nope")
+
+
+class FakeBatchRescoreLM:
+    def score_batch(self, sequences):
+        return [-50.0 if len(words) > 1 else 0.0 for words in sequences]
+
+
+def test_finalize_rescore_supports_neural_lm_checkpoint(monkeypatch, tmp_path):
+    import onebit_asr.serving.stateful_streaming as mod
+
+    from types import SimpleNamespace
+
+    monkeypatch.setattr(
+        mod, "NeuralWordLM",
+        SimpleNamespace(load=lambda path, device="cpu": FakeBatchRescoreLM()),
+    )
+    monkeypatch.setattr(
+        mod, "prefix_beam_search",
+        lambda logits, beam_width=50, nbest=25: [(-0.1, [1, 4, 1]), (-0.2, [1])],
+    )
+    manager = FakeManagerWithModel()
+    manager.model = FakeRescoreModel()
+    manager.processor = FakeRescoreProcessor()
+    manager.tokenizer = lambda: FakeRescoreTokenizer()
+    ckpt = tmp_path / "lm.pt"
+    ckpt.write_bytes(b"placeholder")
+    session = StatefulStreamingSession(
+        manager, "fake", Tok(), current_s=0.2, left_s=0.0, right_s=0.0,
+        rescore_neural_lm_path=str(ckpt),
+    )
+    session.append_pcm(pcm(), sequence=0)
+    final = session.finalize("ref")
+    assert final["final_text"] == "a"
+    assert final["final_text_source"] == "offline_refined"

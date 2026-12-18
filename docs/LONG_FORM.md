@@ -42,16 +42,50 @@ shorter pauses inside a few utterances; those boundaries are where the extra
 errors come from. RSS does not grow across the 131 s stream because the session
 is reset after every segment.
 
+## Neural VAD (Silero) for EOU / auto-segmentation
+
+`src/onebit_asr/serving/vad.py` adds a Silero VAD v6 backend (small neural JIT
+model shipped in the `silero-vad` package; CPU/GPU, 32 ms frames) alongside the
+original energy cue:
+
+- `vad=auto` (server default, `ONEBIT_VAD`) uses Silero when installed and
+  falls back to energy otherwise; `vad=silero` / `vad=energy` pin the backend.
+- The `eou` event now carries `vad` and `vad_probability`; the protocol and the
+  final transcript are unchanged. The `/app` Options panel exposes the choice.
+- A 320 ms chunk is scored over its ten 512-sample frames; speech is flagged
+  when the maximum frame probability reaches 0.5 (`ONEBIT_VAD_THRESHOLD`).
+
+Noise check (`scripts/long_form_eval.py --noise-snr-db 10 --n 4 --device cpu`,
+15.22 s recording: 4 dev utterances + 1 s gaps, white noise at 10 dB):
+
+| VAD | EOU events | segments | long-form WER |
+|---|---:|---:|---:|
+| energy | 0 | 1 | 10.71% |
+| **Silero** | 4 | **4** | 14.29% |
+
+In noise the energy threshold (`speech_rms=0.008`) treats the noise floor as
+speech, so it never fires and the whole recording becomes one segment (losing
+the bounded-memory and per-segment benefits). Silero detects the 1 s gaps
+through the noise and recovers all four segments. The 4-utterance WER
+difference is noise on this tiny sample (per-utterance WER 3.57% for both);
+the point is segmentation behaviour. On clean long-form the original energy
+measurement above (20 segments, +0.32 pp) is unchanged.
+
+On clean audio both backends agree on the 4-utterance control (4 utterances +
+1 s gaps): energy 4 EOU / 4 segments / 3.57% WER; Silero 4 EOU / 4 segments /
+3.57% WER (`results/long_form_clean4_{energy,silero}.json`).
+
+Artifacts: `results/long_form_noise10_energy.json`,
+`results/long_form_noise10_silero.json`,
+`results/long_form_clean4_energy.json`, `results/long_form_clean4_silero.json`.
+
 ## Limits and next steps
 
-- Energy-based EOU (`speech_rms=0.008`, `eou_silence_s=0.8`) is simple; a
-  neural VAD (e.g. Silero) would be more robust in noise and could replace the
-  cue without changing the protocol.
-- The long-form numbers are clean speech only. In noise the segmenter will
-  fire differently; run `scripts/long_form_eval.py` with noisy audio when the
-  robustness fine-tune lands.
-- Default remains one final at `stop` (`auto_segment=0`), which is what the
-  browser demo uses.
+- Default remains one final at `stop` (`auto_segment=0`) for the research demo;
+  the end-user `/app` exposes auto-segmentation and the VAD choice.
+- The robust profile's noise WER remains higher than clean; segmentation works
+  in noise now, but recognition accuracy in noise is bounded by the model
+  (see `ROBUSTNESS.md`).
 
 Artifacts: `results/long_form_dev.json`, `scripts/long_form_eval.py`,
 `cluster/long_form_dev.pbs`, `logs/long_form_dev.log`.

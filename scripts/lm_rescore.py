@@ -25,6 +25,7 @@ import torch
 from onebit_asr.data.dataset import load_dev_subset, load_test_subset
 from onebit_asr.data.text import normalize_text
 from onebit_asr.decoding.decode import greedy_decode, prefix_beam_search
+from onebit_asr.decoding.neural_lm import NeuralWordLM
 from onebit_asr.decoding.word_lm import load_lm
 from onebit_asr.serving.manager import ModelManager
 
@@ -51,13 +52,20 @@ def main() -> int:
     parser.add_argument("--beam-width", type=int, default=25)
     parser.add_argument("--nbest", type=int, default=10)
     parser.add_argument("--lm", default="artifacts/lm/librispeech_train100_bigram.json")
+    parser.add_argument("--neural-lm", default="",
+                        help="path to a WordLSTMLM checkpoint; overrides --lm")
     parser.add_argument("--alphas", default="0.05,0.1,0.15,0.2,0.3,0.4,0.5")
     parser.add_argument("--betas", default="-1.0,-0.5,0.0,0.5,1.0,1.5")
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--out", default="results/lm_rescore_dev256.json")
     args = parser.parse_args()
 
-    lm = load_lm(args.lm)
+    if args.neural_lm:
+        lm = NeuralWordLM.load(
+            args.neural_lm, device=args.device if torch.cuda.is_available() else "cpu"
+        )
+    else:
+        lm = load_lm(args.lm)
     alphas = [float(x) for x in args.alphas.split(",") if x.strip()]
     betas = [float(x) for x in args.betas.split(",") if x.strip()]
 
@@ -84,15 +92,22 @@ def main() -> int:
             logits, beam_width=args.beam_width, nbest=args.nbest
         )
         candidates = []
+        texts = []
         for acoustic, ids in nbest:
             text = decode_ids(tokenizer, ids)
-            words = text.split()
+            texts.append(text)
             candidates.append({
                 "acoustic": float(acoustic),
                 "text": text,
-                "lm": float(lm.logprob(words)),
-                "words": len(words),
+                "lm": 0.0,
+                "words": len(text.split()),
             })
+        if args.neural_lm:
+            scores = lm.score_batch([text.split() for text in texts])
+        else:
+            scores = [float(lm.logprob(text.split())) for text in texts]
+        for candidate, score in zip(candidates, scores):
+            candidate["lm"] = float(score)
         greedy_refs.append(ref); greedy_hyps.append(greedy_text)
         beam1_refs.append(ref); beam1_hyps.append(candidates[0]["text"])
         oracle_refs.append(ref)
@@ -131,7 +146,7 @@ def main() -> int:
         "seed": args.seed,
         "beam_width": args.beam_width,
         "nbest": args.nbest,
-        "lm": args.lm,
+        "lm": args.neural_lm or args.lm,
         "greedy": {"wer": greedy_wer, "cer": greedy_cer},
         "beam_top1": {"wer": beam1_wer, "cer": beam1_cer},
         "oracle_nbest": {"wer": oracle_wer},

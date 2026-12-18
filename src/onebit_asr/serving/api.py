@@ -108,7 +108,11 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             "two_pass_finalize": True,
             "current_s_default": 0.5,
             "cache_weights_default": True,
+            "vad_default": os.environ.get("ONEBIT_VAD", "auto"),
+            "partial_mode_default": os.environ.get("ONEBIT_PARTIAL_MODE", "incremental"),
+            "max_batch_size": int(os.environ.get("ONEBIT_MAX_BATCH_SIZE", "8")),
             "rescore_lm": os.environ.get("ONEBIT_RESCORE_LM") or None,
+            "rescore_neural_lm": os.environ.get("ONEBIT_RESCORE_NEURAL_LM") or None,
             "models": [m.get("id") for m in app.state.manager.available_models()],
         }
 
@@ -179,12 +183,19 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         # Opt-in LM rescoring of the offline final pass. Off by default; set
         # ONEBIT_RESCORE_LM (or pass rescore_lm=) to enable.
         rescore_lm = query.get("rescore_lm", "") or os.environ.get("ONEBIT_RESCORE_LM", "")
+        rescore_neural_lm = (
+            query.get("rescore_neural_lm", "")
+            or os.environ.get("ONEBIT_RESCORE_NEURAL_LM", "")
+        )
         rescore_alpha = float(query.get("rescore_alpha", os.environ.get("ONEBIT_RESCORE_ALPHA", "0.15")))
         rescore_beta = float(query.get("rescore_beta", os.environ.get("ONEBIT_RESCORE_BETA", "0.5")))
         sample_rate = int(query.get("sample_rate", "16000"))
         streaming_version = query.get("streaming_version", "stateful")
         seq_header = query.get("seq_header", "1") == "1"
         auto_segment = query.get("auto_segment", "0") == "1"
+        vad = query.get("vad", "") or os.environ.get("ONEBIT_VAD", "auto")
+        partial_mode = query.get("partial_mode", "") or os.environ.get("ONEBIT_PARTIAL_MODE", "incremental")
+        vad_threshold = float(query.get("vad_threshold", os.environ.get("ONEBIT_VAD_THRESHOLD", "0.5")))
         reference = ""
         try:
             await websocket.send_json({
@@ -205,8 +216,12 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     current_s=current_s,
                     left_s=left_s,
                     right_s=right_s,
+                    vad=vad,
+                    vad_threshold=vad_threshold,
+                    partial_mode=partial_mode,
                     expect_sequence=seq_header,
                     rescore_lm_path=rescore_lm or None,
+                    rescore_neural_lm_path=rescore_neural_lm or None,
                     rescore_alpha=rescore_alpha,
                     rescore_beta=rescore_beta,
                 )
@@ -223,7 +238,12 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                     "left_s": left_s, "right_s": right_s,
                     "sample_rate": sample_rate, "mode": mode,
                     "rescore_lm": rescore_lm or None,
+                    "rescore_neural_lm": rescore_neural_lm or None,
                     "auto_segment": auto_segment,
+                    "vad": session.vad_name,
+                    "vad_requested": session.vad_requested,
+                    "vad_fallback": session.vad_fallback,
+                    "partial_mode": session.partial_mode,
                 }
             else:
                 session = StreamingSession(

@@ -36,7 +36,30 @@ python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
 
 Open `http://127.0.0.1:7860` for the research demo, or **`http://127.0.0.1:7860/app`** for the
 minimal end-user page (audio profile picker, record/upload, live partials, final
-transcript, copy/download, optional API key and pause auto-segmentation).
+transcript, copy/download, optional API key, pause auto-segmentation, VAD
+choice and an "Accurate partials" toggle).
+
+Serving additions (all opt-in except the neural VAD default and batching):
+
+- **Neural VAD** (`vad=auto`, `ONEBIT_VAD`): Silero VAD v6 when `silero-vad`
+  is installed, energy fallback otherwise. In 10 dB white noise the energy cue
+  never fires (1 segment for a 4-utterance recording); Silero recovers all 4
+  segments. Clean control identical.
+- **Accurate partials** (`partial_mode=full`, `/app` checkbox): re-encodes the
+  received prefix at each update. On 256 dev utterances partial WER drops
+  10.94% → **7.80%** (final unchanged 2.46%) at RTF 0.149 vs 0.069; opt-in
+  because work grows with utterance length.
+- **Request micro-batching** (`ONEBIT_MAX_BATCH_SIZE`, default 8): concurrent
+  sessions with the same model and input length share one encoder forward;
+  per-item rotary offsets are preserved. See [`docs/LOAD_TEST.md`](docs/LOAD_TEST.md).
+- **Neural LM rescoring** (opt-in): a word-level LSTM trained on train.100 +
+  train.360 (release asset `word_lstm_lm_460h.pt`) is available via
+  `scripts/lm_rescore.py --neural-lm` / `ONEBIT_RESCORE_NEURAL_LM`; dev-256
+  2.307% vs greedy 2.461% (trigram 2.288%), see
+  [`docs/LM_RESCORING.md`](docs/LM_RESCORING.md).
+- **Noise-robust profile**: `ffn2bit_robust` full test-clean **2.73%** WER /
+  0.78% CER, equals its offline WER (+0.15 pp vs `ffn2bit`). Strict noise gates
+  still not all met; see [`docs/ROBUSTNESS.md`](docs/ROBUSTNESS.md).
 
 In the research demo, select a selected model, click **Start recording**,
 allow microphone access, and speak. Finalized words are dark; provisional words

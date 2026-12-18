@@ -1,0 +1,36 @@
+#!/bin/bash
+#PBS -N train_word_lm
+#PBS -q gpu
+#PBS -l select=1:ncpus=4:ngpus=1:mem=64gb
+#PBS -l walltime=02:30:00
+#PBS -j oe
+# Train the word-level LSTM LM on LibriSpeech train.100 + train.360 (text only)
+# and tune alpha/beta on dev-256. Test split is never used for tuning.
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
+mkdir -p logs results artifacts/lm
+LOG="logs/train_word_lm.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+nvidia-smi --query-gpu=index,name,memory.used --format=csv,noheader
+mkdir -p artifacts/lm
+.venv/bin/python scripts/train_word_lm.py \
+  --splits clean:train.100,clean:train.360 \
+  --vocab-size 20000 --emb 256 --hidden 512 --layers 2 --dropout 0.2 \
+  --seq-len 48 --batch-size 128 --steps 12000 --lr 2e-3 --seed 42 \
+  --device cuda --out artifacts/lm/word_lstm_lm_460h.pt || { echo "train exit $?"; exit 1; }
+echo "=== training done at $(date -Is), dev rescore grid ==="
+.venv/bin/python scripts/lm_rescore.py \
+  --model ffn2bit --split dev --n 256 --seed 42 \
+  --beam-width 50 --nbest 25 \
+  --neural-lm artifacts/lm/word_lstm_lm_460h.pt \
+  --alphas 0.05,0.1,0.15,0.2,0.3,0.4,0.5,0.7,1.0 \
+  --betas=-1.0,-0.5,0.0,0.5,1.0,1.5,2.0 \
+  --device cuda --out results/lm_rescore_ffn2bit_dev256_neural_lstm.json
+echo "dev exit $?"
+echo "=== finished at $(date -Is) ==="

@@ -16,6 +16,7 @@ import torch
 
 from onebit_asr.data.text import normalize_text
 from onebit_asr.decoding.decode import prefix_beam_search
+from onebit_asr.decoding.neural_lm import NeuralWordLM
 from onebit_asr.decoding.word_lm import load_lm
 from onebit_asr.serving.audio import (
     SAMPLE_RATE,
@@ -24,6 +25,7 @@ from onebit_asr.serving.audio import (
 )
 from onebit_asr.serving.incremental_ctc import IncrementalCTCDecoder
 from onebit_asr.serving.metrics import compute_reference_metrics
+from onebit_asr.serving.vad import build_vad
 from onebit_asr.streaming import greedy_full_utterance
 
 
@@ -54,9 +56,13 @@ class StatefulStreamingSession:
         right_s: float = 0.32,
         eou_silence_s: float = 0.8,
         speech_rms: float = 0.008,
+        vad: str = "energy",
+        vad_threshold: float = 0.5,
+        partial_mode: str = "incremental",
         expect_sequence: bool = True,
         capture_logits: bool = False,
         rescore_lm_path: str | None = None,
+        rescore_neural_lm_path: str | None = None,
         rescore_alpha: float = 0.15,
         rescore_beta: float = 0.5,
         rescore_beam_width: int = 50,
@@ -98,9 +104,21 @@ class StatefulStreamingSession:
         self.eou_sent = False
         self.eou_silence_s = float(eou_silence_s)
         self.speech_rms = float(speech_rms)
+        self.vad_requested = vad
+        self.vad_threshold = float(vad_threshold)
+        self.vad, self.vad_name, self.vad_fallback = build_vad(
+            vad, speech_rms=self.speech_rms, threshold=self.vad_threshold,
+            sample_rate=self.sample_rate,
+        )
+        self.partial_mode = (partial_mode or "incremental").strip().lower()
+        if self.partial_mode not in {"incremental", "full"}:
+            raise ValueError(
+                f"Unknown partial_mode {partial_mode!r}; use incremental or full."
+            )
         self.expect_sequence = bool(expect_sequence)
         self.capture_logits = bool(capture_logits)
         self.rescore_lm_path = rescore_lm_path
+        self.rescore_neural_lm_path = rescore_neural_lm_path
         self.rescore_alpha = float(rescore_alpha)
         self.rescore_beta = float(rescore_beta)
         self.rescore_beam_width = int(rescore_beam_width)
@@ -132,8 +150,7 @@ class StatefulStreamingSession:
         self.full_audio_chunks.append(chunk)
         self._on_audio_appended(chunk)
         self.chunks_received += 1
-        rms = chunk_rms(chunk)
-        if rms >= self.speech_rms:
+        if self.vad.is_speech(chunk):
             self.speech_seen = True
             self.silence_s = 0.0
         else:
@@ -149,7 +166,9 @@ class StatefulStreamingSession:
                 "type": "eou",
                 "silence_s": self.silence_s,
                 "text": self.decoder.snapshot()["text"],
-                "note": "Energy-based end-of-utterance hint.",
+                "vad": self.vad_name,
+                "vad_probability": float(getattr(self.vad, "last_probability", 0.0)),
+                "note": f"{self.vad_name.capitalize()}-based end-of-utterance hint.",
             })
         return events
 
@@ -167,24 +186,49 @@ class StatefulStreamingSession:
         return self.buffer_start_sample + len(self.audio)
 
     def _decode_segment(self, seg_start: int, seg_end: int, window_end: int) -> dict | None:
-        window_start = max(0, seg_start - self.left_samples)
-        if window_end <= window_start:
-            return None
-        window = self.audio[
-            window_start - self.buffer_start_sample:
-            window_end - self.buffer_start_sample
-        ]
-        if len(window) < 320:
-            return None
-        frame_offset = self.manager.feature_frame_index(window_start)
-        result = self._window_logits(window, window_start, window_end, frame_offset)
-        self.processing_s += result["latency_s"]
-        self.encoder_calls += 1
-        self.encoder_audio_s += len(window) / SAMPLE_RATE
-        self.decoded_audio_s += (seg_end - seg_start) / SAMPLE_RATE
-        offset = (0 if seg_start == window_start
-                  else self.manager.feature_frame_index(seg_start - window_start))
-        end = self.manager.feature_frame_index(seg_end - window_start)
+        if self.partial_mode == "full":
+            # Accurate-partials mode: encode the whole audio prefix received so
+            # far (through the same right-context boundary) instead of just the
+            # bounded left window. Transformers normalize per input, so this
+            # also matches offline feature statistics progressively. Compute
+            # grows with utterance length (quadratic overall); finalize is
+            # unaffected.
+            window_start = 0
+            if window_end <= window_start or not self.full_audio_chunks:
+                return None
+            full_audio = (self.full_audio_chunks[0] if len(self.full_audio_chunks) == 1
+                          else np.concatenate(self.full_audio_chunks))
+            window_end = min(int(window_end), len(full_audio))
+            window = full_audio[:window_end]
+            if len(window) < 320:
+                return None
+            frame_offset = 0
+            result = self._window_logits(window, window_start, window_end, frame_offset)
+            self.processing_s += result.get("share_s", result["latency_s"])
+            self.encoder_calls += 1
+            self.encoder_audio_s += len(window) / SAMPLE_RATE
+            self.decoded_audio_s += (seg_end - seg_start) / SAMPLE_RATE
+            offset = self.manager.feature_frame_index(seg_start)
+            end = self.manager.feature_frame_index(seg_end)
+        else:
+            window_start = max(0, seg_start - self.left_samples)
+            if window_end <= window_start:
+                return None
+            window = self.audio[
+                window_start - self.buffer_start_sample:
+                window_end - self.buffer_start_sample
+            ]
+            if len(window) < 320:
+                return None
+            frame_offset = self.manager.feature_frame_index(window_start)
+            result = self._window_logits(window, window_start, window_end, frame_offset)
+            self.processing_s += result.get("share_s", result["latency_s"])
+            self.encoder_calls += 1
+            self.encoder_audio_s += len(window) / SAMPLE_RATE
+            self.decoded_audio_s += (seg_end - seg_start) / SAMPLE_RATE
+            offset = (0 if seg_start == window_start
+                      else self.manager.feature_frame_index(seg_start - window_start))
+            end = self.manager.feature_frame_index(seg_end - window_start)
         offset = max(0, min(offset, result["logits"].shape[0]))
         end = max(offset, min(end, result["logits"].shape[0]))
         current_logits = result["logits"][offset:end]
@@ -276,7 +320,7 @@ class StatefulStreamingSession:
         if model is None or processor is None or not self.full_audio_chunks:
             return None
         audio = np.concatenate(self.full_audio_chunks)
-        if self.rescore_lm_path:
+        if self.rescore_lm_path or self.rescore_neural_lm_path:
             rescored = self._rescore_offline_text(model, processor, audio)
             if rescored:
                 return rescored
@@ -293,7 +337,17 @@ class StatefulStreamingSession:
         """Offline beam + word-LM rescoring of the full utterance (opt-in)."""
         try:
             if self._rescore_lm is None:
-                self._rescore_lm = load_lm(self.rescore_lm_path)
+                if self.rescore_neural_lm_path or (
+                    self.rescore_lm_path
+                    and str(self.rescore_lm_path).lower().endswith((".pt", ".pth"))
+                ):
+                    path = self.rescore_neural_lm_path or self.rescore_lm_path
+                    device = str(getattr(self.manager, "device", "cpu") or "cpu")
+                    if device.startswith("cuda") and not torch.cuda.is_available():
+                        device = "cpu"
+                    self._rescore_lm = NeuralWordLM.load(path, device=device)
+                else:
+                    self._rescore_lm = load_lm(self.rescore_lm_path)
             tokenizer = self.manager.tokenizer()
             model.eval()
             inputs = processor(
@@ -307,15 +361,27 @@ class StatefulStreamingSession:
                 beam_width=self.rescore_beam_width,
                 nbest=self.rescore_nbest,
             )
-            best_text, best_score = "", float("-inf")
+            texts: list[str] = []
+            word_lists: list[list[str]] = []
+            acoustics: list[float] = []
             for acoustic, ids in nbest:
                 text = normalize_text(
                     tokenizer.decode(ids, skip_special_tokens=True, group_tokens=False)
                 )
-                words = text.split()
+                texts.append(text)
+                word_lists.append(text.split())
+                acoustics.append(float(acoustic))
+            if hasattr(self._rescore_lm, "score_batch"):
+                lm_scores = self._rescore_lm.score_batch(word_lists)
+            else:
+                lm_scores = [self._rescore_lm.logprob(words) for words in word_lists]
+            best_text, best_score = "", float("-inf")
+            for acoustic, text, words, lm_score in zip(
+                acoustics, texts, word_lists, lm_scores
+            ):
                 score = (
-                    float(acoustic)
-                    + self.rescore_alpha * self._rescore_lm.logprob(words)
+                    acoustic
+                    + self.rescore_alpha * float(lm_score)
                     + self.rescore_beta * len(words)
                 )
                 if score > best_score:
@@ -369,6 +435,8 @@ class StatefulStreamingSession:
             "chunks_received": self.chunks_received,
             "sequence_errors": self.sequence_errors,
             "current_s": self.current_s,
+            "partial_mode": self.partial_mode,
+            "vad": self.vad_name,
             "left_context_s": self.left_s,
             "right_context_s": self.right_s,
             "chunk_ms": self.chunk_ms,
@@ -418,9 +486,13 @@ class StatefulStreamingSession:
             right_s=self.right_s,
             eou_silence_s=self.eou_silence_s,
             speech_rms=self.speech_rms,
+            vad=self.vad_requested,
+            vad_threshold=self.vad_threshold,
+            partial_mode=self.partial_mode,
             expect_sequence=self.expect_sequence,
             capture_logits=self.capture_logits,
             rescore_lm_path=self.rescore_lm_path,
+            rescore_neural_lm_path=self.rescore_neural_lm_path,
             rescore_alpha=self.rescore_alpha,
             rescore_beta=self.rescore_beta,
             rescore_beam_width=self.rescore_beam_width,

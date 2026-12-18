@@ -37,6 +37,9 @@ RELEASE_ASSETS = {
 }
 # fp32 is > 2 GiB and therefore not a GitHub release asset.
 UNAVAILABLE = {"fp32": "fp32 reference weights are not a release asset (2.37 GB > 2 GiB); use a local checkpoint."}
+# Optional neural LM checkpoint for opt-in n-best rescoring.
+WORD_LM_ASSET = "word_lstm_lm_460h.pt"
+WORD_LM_SHA256 = "30056121067206bede62a1491c15720d47587320f01297ae245fe74331b50120"
 
 
 def expected_sha256(model_dir: Path, filename: str = ASSET_FILE) -> str:
@@ -107,6 +110,22 @@ def download(url: str, dest: Path, expected: str, attempts: int = 6) -> None:
     )
 
 
+def fetch_word_lm(repo: str, release: str, lm_dir: str | Path,
+                  base_url: str | None = None, force: bool = False,
+                  expected: str = WORD_LM_SHA256) -> Path:
+    """Download and verify the optional word-LSTM rescoring checkpoint."""
+    target = Path(lm_dir).expanduser() / WORD_LM_ASSET
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if not force and is_valid(target, expected):
+        print(f"[ok] word_lm: already present and verified ({target})")
+        return target
+    url = asset_url(repo, release, WORD_LM_ASSET, base_url)
+    print(f"[get] word_lm: {url}")
+    download(url, target, expected)
+    print(f"[ok] word_lm: verified {target} ({target.stat().st_size} bytes)")
+    return target
+
+
 def asset_url(repo: str, release: str, asset: str, base_url: str | None = None) -> str:
     if base_url:
         return f"{base_url.rstrip('/')}/{asset}"
@@ -122,10 +141,21 @@ def main() -> int:
     parser.add_argument("--base-url", default=None,
                         help="Override the release download base URL (mirror / file://).")
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--lm", action="store_true",
+                        help="Also fetch the optional word-LSTM rescoring checkpoint.")
+    parser.add_argument("--lm-dir", default=str(ROOT / "artifacts" / "lm"),
+                        help="Destination directory for --lm (default: artifacts/lm).")
     args = parser.parse_args()
 
     dest_root = Path(args.dest).expanduser()
     status = 0
+    if args.lm:
+        try:
+            fetch_word_lm(args.repo, args.release, args.lm_dir, base_url=args.base_url,
+                          force=args.force)
+        except Exception as exc:  # noqa: BLE001 - report and continue
+            print(f"[error] word_lm: {exc}")
+            status = 1
     for model_id in [m.strip() for m in args.models.split(",") if m.strip()]:
         if model_id in UNAVAILABLE:
             print(f"[skip] {model_id}: {UNAVAILABLE[model_id]}")

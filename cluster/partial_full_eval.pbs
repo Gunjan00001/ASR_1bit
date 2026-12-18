@@ -1,0 +1,22 @@
+#!/bin/bash
+#PBS -N partial_full_eval
+#PBS -q gpu
+#PBS -l select=1:ncpus=1:ngpus=1:mem=24gb
+#PBS -l walltime=02:00:00
+#PBS -j oe
+# Accurate-partials mode: full received prefix per segment (partial_mode=full).
+set -uo pipefail
+REPO="/home/jiit_992401210050/Desktop/ASR WaveTransformer/ASR_1bit"
+cd "$REPO" || exit 1
+source cluster/pick_gpu.sh
+export ONEBIT_AUDIO_DECODER=soundfile PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+export HF_HUB_DISABLE_PROGRESS_BARS=1 HF_DATASETS_DISABLE_PROGRESS_BARS=1
+export OMP_NUM_THREADS=2 MKL_NUM_THREADS=2
+mkdir -p logs results
+LOG="logs/partial_full_eval.log"
+exec > >(tee -a "$LOG") 2>&1
+echo "=== job $PBS_JOBID on $(hostname) at $(date -Is) ==="
+.venv/bin/python scripts/eval_stateful.py --models ffn2bit --n 256 --seed 42 \
+  --version stateful --current-s 0.5 --partial-mode full --cache-weights \
+  --device cuda --output results/stateful_gpu_256_partial_full.json
+echo "exit $?"

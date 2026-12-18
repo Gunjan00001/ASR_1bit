@@ -19,9 +19,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HF_DATASETS_DISABLE_PROGRESS_BARS=1 \
     TOKENIZERS_PARALLELISM=false
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends libsndfile1 git curl \
-    && rm -rf /var/lib/apt/lists/*
+# No apt packages needed: the soundfile wheel bundles libsndfile, healthcheck
+# uses Python urllib, and weight fetch uses urllib. This also keeps the image
+# buildable in rootless user namespaces without subordinate UID ranges.
 
 ARG PIP_EXTRA_INDEX_URL=
 ENV PIP_EXTRA_INDEX_URL=${PIP_EXTRA_INDEX_URL}

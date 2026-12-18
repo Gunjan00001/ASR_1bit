@@ -53,3 +53,34 @@ cached serving path stays far below real time. Adopted: default `current_s`
 0.32 s is **worse than 0.5 s** on partials (11.96% vs 10.94%) — segments shorter
 than ~0.5 s lose too much context. Keep `current_s=0.5`. Artifact:
 `results/stateful_gpu_256_current032.json`.
+
+
+## Accurate-partials mode (`partial_mode=full`, job 20469, n=256, ffn2bit)
+
+The serving session now has an opt-in `partial_mode=full` (WebSocket query /
+`ONEBIT_PARTIAL_MODE=full`, or the "Accurate partials" checkbox on `/app`).
+Instead of re-encoding only the bounded left window (0.8 s), each partial
+encodes the **whole audio prefix received so far** through the same
+right-context boundary (0.32 s) and feeds the current segment's logits to the
+same incremental CTC decoder. Only already-received audio is used; the final
+transcript is still the unchanged two-pass offline refinement.
+
+| 256 dev utts (ffn2bit) | final WER | partial WER | stable-prefix WER | partial CER | RTF (cached) | finalize | encoder recompute |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| bounded `incremental` (default) | 2.46% | 10.94% | 13.30% | 4.63% | 0.069 | 0.14 s | 3.00x |
+| **`full` prefix refresh** | **2.46%** | **7.80%** | **10.28%** | **3.46%** | 0.149 | 0.25 s | 8.61x |
+
+- Final WER/CER are identical (same offline final pass).
+- Partial WER drops **−3.14 pp** (relative −29%); substitutions fall from 447
+  to 305 and deletions from 88 to 79. Remaining partial errors are still
+  dominated by bidirectional future-context effects and the trailing audio
+  not yet emitted at the last boundary.
+- Cost: ~2.2x the encoder work (RTF 0.149 vs 0.069) because each update
+  re-encodes the prefix; work grows with utterance length (quadratic over a
+  whole stream), so it is opt-in and should be combined with `auto_segment=1`
+  for long-form use. The default stays `incremental`.
+- P3 status: no chunkwise-causal fine-tune was launched (research; ~6 h GPU
+  and a new attention recipe). `partial_mode=full` is the measured serving-side
+  alternative that improves live partial quality without changing the model or
+  the final output. Artifact:
+  `results/stateful_gpu_256_partial_full.json`.

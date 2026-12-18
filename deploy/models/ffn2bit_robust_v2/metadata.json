@@ -6,9 +6,9 @@
   "artifact_bytes": 1131269460,
   "historical_artifact_bytes": null,
   "artifact_sha256": "d7d4ff732c77f3b8b69339d42d90a04355ac33395a2d47a5c1c49a463d52d15b",
-  "full_test_wer": 0.024516889835666463,
+  "full_test_wer": 0.02428864881314668,
   "dev_wer": 0.02364475201845444,
-  "dev_wer_note": "QAT dev-256 single-utterance eval 2.36%; fast robustness dev-256: clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58 (percent). Full test-clean 2.45% / 0.68% CER (fast batched offline; final streaming==offline).",
+  "dev_wer_note": "QAT dev-256 single-utterance eval 2.36%; fast robustness dev-256: clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58 (percent). Full test-clean streaming two-pass 2.43% / 0.68% CER (equals offline 2.43%; fast batched 2.45%); partial 11.50%, RTF 0.080.",
   "quantization": {
     "bits": 2,
     "scale": "per_tensor_mean_abs",

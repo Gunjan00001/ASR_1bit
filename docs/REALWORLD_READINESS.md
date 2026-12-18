@@ -15,7 +15,7 @@ and a noise/reverb-augmented fine-tune (`ffn2bit_robust`, full test-clean
 2.73%) recovers 22-58% relative under noise but still misses the strict pre-set
 gates and costs +0.15 pp on clean. Ship `ffn2bit` for clean audio, or the large-data robust profile
 `ffn2bit_robust_v2` (20k train.360 utterances, raw K=8 babble; full test-clean
-2.45%, white10 5.50%, white5 10.00%, babble10 8.55%, babble5 21.86%, reverb03
+2.43%, white10 5.50%, white5 10.00%, babble10 8.55%, babble5 21.86%, reverb03
 4.36%, reverb06 9.96%, telephone 2.58%) but do not claim the strict noise gates
 or general far-field/noisy robustness are met.
 
@@ -25,7 +25,7 @@ or general far-field/noisy robustness are met.
 |---|---|---|---|
 | accuracy (clean) | full test-clean final = offline | 2.58% FFN / 2.74% A, `final==offline` on all 2,620 | **pass** |
 | accuracy (final pass) | opt-in LM rescoring | trigram full test-clean 2.58% -> 2.49% (recommended); word-LSTM neural LM dev-256 2.31% vs greedy 2.46%, full test-clean 2.577% vs greedy 2.585% (does not beat trigram) | pass (opt-in, trigram recommended) |
-| accuracy (robust profile) | full test-clean final = offline | v1 `ffn2bit_robust` 2.73% / 0.78% CER; **`ffn2bit_robust_v2` 2.45% / 0.68% CER** (fast batched offline; streaming full-split in progress); robust Strategy A full test-clean 2.80% / 0.78% | measured |
+| accuracy (robust profile) | full test-clean final = offline | v1 `ffn2bit_robust` 2.73% / 0.78% CER; **`ffn2bit_robust_v2` 2.43% / 0.68% CER** (streaming two-pass on all 2,620; final==offline 2.43%); robust Strategy A full test-clean 2.80% / 0.78% | measured |
 | distribution | fresh checkout -> weights -> run | release `v2.0.0` assets fetched + SHA verified; added `ffn2bit_robust_v2_model_packed.safetensors`, `strategy_a_robust_model_packed.safetensors`, optional `word_lstm_lm_460h.pt` (`--lm`); local install script; `/api/version` | **pass** |
 | CI | tests + lint on push | 263 tests locally; CI green (pytest + ruff) | **pass** |
 | packaging | local install, container, systemd | `install_local.sh`, `Dockerfile`, `compose.yaml`, `onebit-asr.service` | **pass**: image builds with rootless podman (2.82 GB, all 16 steps); full container smoke passed on this login node with static **crun 1.32** and models on local disk (`/` xfs): `/api/health` 200, `/app` 200, `/api/version`, `/api/models`, and `POST /api/transcribe` 200 with mounted `ffn2bit` packed weights. Default `runc` stalls on kernel 4.18 and beegfs bind mounts hang under crun; use crun + local-disk weights on this login node, normal docker/podman elsewhere |
@@ -86,7 +86,7 @@ or general far-field/noisy robustness are met.
 | neural VAD noise check | 10 dB noise: energy 0 EOU/1 segment, Silero 4 EOU/4 segments | `results/long_form_noise10_{energy,silero}.json` |
 | container smoke | static crun 1.32, local-disk models, CPU: health/app/version/models 200, transcribe 200 (ffn2bit packed) | `logs` container run log (this pass) |
 | neural LM rescoring | dev-256 2.307% vs greedy 2.461%; full test-clean 2.577% vs greedy 2.585% (trigram 2.492%) | `results/lm_rescore_ffn2bit_dev256_neural_lstm.json`, `results/lm_rescore_ffn2bit_testclean_neural_lstm.json` |
-| robust v2 large-data (dev-256 fast) | clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58; full test-clean 2.45% / 0.68% CER | `results/fast_robustness_dev_robust_big.json`, `results/fast_testclean_robust_big.json`, `docs/ROBUSTNESS.md` |
+| robust v2 large-data (dev-256 fast) | clean 2.44, white10 5.50, white5 10.00, babble10 8.55, babble5 21.86, babble0 66.36, reverb03 4.36, reverb06 9.96, telephone 2.58; full test-clean 2.43% / 0.68% CER | `results/fast_robustness_dev_robust_big.json`, `results/fast_testclean_robust_big.json`, `docs/ROBUSTNESS.md` |
 | robust Strategy A (dev-256 fast) | clean 2.94, white10 7.55, white5 16.01, babble10 11.34, babble5 34.60, reverb03 5.65, telephone 3.36; full test-clean 2.80% | `results/fast_robustness_dev_strategy_a_robust.json`, `results/fast_testclean_strategy_a_robust.json` |
 | P3 block-causal fine-tune attempt | dev clean 4.13% chunkwise / 2.63% bidirectional (canonical 2.46); partial 7.54% vs 7.80% full-mode canonical; not promoted | `results/qat_ffn_2bit_causal.json`, `results/partial_qat_causal_full_dev256.json`, `docs/STREAMING_CONTEXT_SWEEP.md` |
 | CPU session | RTF 0.43, finalize 0.50 s on 8 threads | `results/stateful_cpu_2.json` |

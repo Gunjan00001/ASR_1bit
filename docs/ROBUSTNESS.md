@@ -355,8 +355,8 @@ against the authoritative streaming harness on `ffn2bit_robust` to within
 Reading:
 
 - **Clean gate passes** for `ffn2bit_robust_v2`: 2.44% dev fast / 2.36% dev
-  single-utterance QAT eval; full test-clean **2.45% WER / 0.68% CER** (fast
-  batched offline; streaming sign-off in the full-split artifact), i.e. also
+  single-utterance QAT eval; **streaming two-pass 2,620-utterance test-clean 2.43% WER / 0.68% CER**
+  (final == offline 2.43%; fast batched 2.45%; partial 11.50%, RTF 0.080), i.e. also
   better than canonical `ffn2bit` (2.58%) on clean.
 - **Noise/reverb are roughly 2x better than v1** under white noise and reverb
   (white5 17.9 → 10.0%, reverb06 15.3 → 9.96%, white10 7.9 → 5.5%) and babble

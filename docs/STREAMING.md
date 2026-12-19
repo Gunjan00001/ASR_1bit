@@ -126,10 +126,10 @@ silently substitutes a different model.
 - `POST /api/transcribe` (WAV/FLAC/OGG/Opus/MP3/M4A/M4B/MP4/AAC/3GP/3GA/AMR/WebM/WMA/AIFF;
   M4A/AAC decodes via the PyAV `av` fallback installed with `serve`)
 - `POST /api/metrics`
-- `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1`
+- `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.4&right_s=0.16&streaming_version=stateful&seq_header=1`
 - HTTP streaming fallback (for HTTP-only tunnels/reverse proxies; same stateful
   two-pass pipeline and API-key middleware):
-  - `POST /api/stream/start?model_id=...&chunk_ms=320&current_s=0.5&...` →
+  - `POST /api/stream/start?model_id=...&chunk_ms=320&current_s=1.0&left_s=0.4&right_s=0.16&...` →
     `{"type": "ready", "session_id": ..., "config": ...}`
   - `POST /api/stream/chunk?session_id=...&seq=N` with raw little-endian
     float32 PCM body → `{"events": [...], "audio_duration_s": ...}`

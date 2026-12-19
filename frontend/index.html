@@ -36,6 +36,14 @@
           <option value="cuda">CUDA</option>
         </select>
       </label>
+      <label class="field">
+        <span>Microphone</span>
+        <select id="micSelect" aria-label="Microphone"><option value="">System default microphone</option></select>
+      </label>
+      <label class="field">
+        <span>API key</span>
+        <input id="apiKeyInput" type="password" autocomplete="off" placeholder="optional">
+      </label>
       <div class="status-cluster">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">Connecting to backend…</span>
@@ -172,17 +180,17 @@
           <dl class="model-facts">
             <div><dt>Audio chunk</dt><dd id="cfgChunk">320 ms</dd></div>
             <div><dt>Current segment</dt><dd id="cfgWindow">1.0 s</dd></div>
-            <div><dt>Left context</dt><dd id="cfgOverlap">0.8 s</dd></div>
-            <div><dt>Right context</dt><dd id="cfgRight">0.32 s</dd></div>
+            <div><dt>Left context</dt><dd id="cfgOverlap">0.4 s</dd></div>
+            <div><dt>Right context</dt><dd id="cfgRight">0.16 s</dd></div>
             <div><dt>EOU silence</dt><dd>0.8 s</dd></div>
           </dl>
           <details class="advanced">
             <summary>Streaming settings</summary>
             <div class="settings-grid">
               <label class="field"><span>Chunk (ms)</span><input id="chunkInput" type="number" min="160" max="1000" step="80" value="320"></label>
-              <label class="field"><span>Current segment (s)</span><input id="windowInput" type="number" min="0.32" max="4" step="0.16" value="0.5"></label>
-              <label class="field"><span>Left context (s)</span><input id="overlapInput" type="number" min="0" max="3" step="0.16" value="0.8"></label>
-              <label class="field"><span>Right context (s)</span><input id="rightInput" type="number" min="0" max="2" step="0.16" value="0.32"></label>
+              <label class="field"><span>Current segment (s)</span><input id="windowInput" type="number" min="0.32" max="4" step="0.16" value="1.0"></label>
+              <label class="field"><span>Left context (s)</span><input id="overlapInput" type="number" min="0" max="3" step="0.16" value="0.4"></label>
+              <label class="field"><span>Right context (s)</span><input id="rightInput" type="number" min="0" max="2" step="0.16" value="0.16"></label>
             </div>
             <label class="check"><input id="autoStopCheck" type="checkbox" checked> Stop automatically after end-of-utterance silence hint</label>
           </details>

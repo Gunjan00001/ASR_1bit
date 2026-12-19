@@ -227,7 +227,10 @@
         }
         break;
       case "segment_reset": partial = ""; committed = ""; render(); break;
-      case "eou": setStatus("Pause detected — finalizing segment…", "busy"); break;
+      case "eou":
+        if (els.autoSegment.checked) setStatus("Pause detected — finalizing segment…", "busy");
+        else setStatus("Pause detected — still listening…", "live");
+        break;
       case "error": setStatus(message.message || "Server error", "error"); finalizing = false; updateButtons(); break;
       default: break;
     }
@@ -263,7 +266,7 @@
     const protocol = location.protocol === "https:" ? "wss" : "ws";
     const sampleRate = ctx && ctx.sampleRate ? Math.round(ctx.sampleRate) : 16000;
     const params = new URLSearchParams({ model_id: els.model.value, device: els.device.value, chunk_ms: "320",
-      current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: String(sampleRate),
+      current_s: els.current.value, left_s: "0.4", right_s: "0.16", sample_rate: String(sampleRate),
       streaming_version: "stateful", seq_header: "1" });
     if (els.autoSegment.checked) params.set("auto_segment", "1");
     if (els.vad.value) params.set("vad", els.vad.value);

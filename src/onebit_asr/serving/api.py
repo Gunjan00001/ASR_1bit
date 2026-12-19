@@ -59,6 +59,28 @@ def _purge_http_sessions(app) -> None:
         _sync_active_streams(app)
 
 
+DEFAULT_LIVE_CURRENT_S = 1.0
+DEFAULT_LIVE_LEFT_S = 0.4
+DEFAULT_LIVE_RIGHT_S = 0.16
+DEFAULT_MODEL_CANDIDATES = ("ffn2bit_robust_v3", "ffn2bit")
+
+
+def _default_model_id(manager) -> str:
+    """Prefer the noise/live-recommended robust profile when installed."""
+    try:
+        models = manager.available_models()
+    except Exception:  # noqa: BLE001 - defensive for lightweight test managers
+        return "ffn2bit"
+    usable = [
+        m.get("id") for m in models
+        if m.get("id") and m.get("artifact_available", True) is not False
+    ]
+    for candidate in DEFAULT_MODEL_CANDIDATES:
+        if candidate in usable:
+            return candidate
+    return usable[0] if usable else "ffn2bit"
+
+
 def _package_version() -> str:
     try:
         from importlib.metadata import version
@@ -130,7 +152,10 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             "version": _package_version(),
             "git_sha": _git_sha(),
             "two_pass_finalize": True,
-            "current_s_default": 0.5,
+            "default_model": _default_model_id(app.state.manager),
+            "current_s_default": DEFAULT_LIVE_CURRENT_S,
+            "left_s_default": DEFAULT_LIVE_LEFT_S,
+            "right_s_default": DEFAULT_LIVE_RIGHT_S,
             "cache_weights_default": True,
             "vad_default": os.environ.get("ONEBIT_VAD", "auto"),
             "partial_mode_default": os.environ.get("ONEBIT_PARTIAL_MODE", "incremental"),
@@ -151,9 +176,10 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
     @app.post("/api/transcribe")
     async def transcribe_file(
         audio: UploadFile = File(...),
-        model_id: str = Form("ffn2bit"),
+        model_id: str = Form(""),
         reference: str = Form(""),
     ):
+        model_id = model_id or _default_model_id(app.state.manager)
         payload = await audio.read()
         logger.info(
             "Transcribe request: file=%r content_type=%r bytes=%d model_id=%s",
@@ -213,13 +239,13 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                 {"error": "server busy: too many concurrent streaming sessions"},
                 status_code=429,
             )
-        model_id = params.get("model_id", "ffn2bit")
+        model_id = params.get("model_id") or _default_model_id(app.state.manager)
         device = params.get("device", "auto")
         sample_rate = int(params.get("sample_rate", "16000"))
         chunk_ms = int(params.get("chunk_ms", "320"))
-        current_s = float(params.get("current_s", "0.5"))
-        left_s = float(params.get("left_s", "0.8"))
-        right_s = float(params.get("right_s", "0.32"))
+        current_s = float(params.get("current_s", str(DEFAULT_LIVE_CURRENT_S)))
+        left_s = float(params.get("left_s", str(DEFAULT_LIVE_LEFT_S)))
+        right_s = float(params.get("right_s", str(DEFAULT_LIVE_RIGHT_S)))
         vad = params.get("vad", "") or os.environ.get("ONEBIT_VAD", "auto")
         vad_threshold = float(
             params.get("vad_threshold", os.environ.get("ONEBIT_VAD_THRESHOLD", "0.5"))
@@ -407,14 +433,14 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         _sync_active_streams(app)
         hardening.STREAMS_TOTAL.inc()
         _ws_started = time.perf_counter()
-        model_id = query.get("model_id", "ffn2bit")
+        model_id = query.get("model_id") or _default_model_id(app.state.manager)
         device = query.get("device", "auto")
         chunk_ms = int(query.get("chunk_ms", "320"))
         window_s = float(query.get("window_s", "2.0"))
         overlap_s = float(query.get("overlap_s", "0.5"))
-        current_s = float(query.get("current_s", "0.5"))
-        left_s = float(query.get("left_s", "0.8"))
-        right_s = float(query.get("right_s", "0.32"))
+        current_s = float(query.get("current_s", str(DEFAULT_LIVE_CURRENT_S)))
+        left_s = float(query.get("left_s", str(DEFAULT_LIVE_LEFT_S)))
+        right_s = float(query.get("right_s", str(DEFAULT_LIVE_RIGHT_S)))
         # Opt-in LM rescoring of the offline final pass. Off by default; set
         # ONEBIT_RESCORE_LM (or pass rescore_lm=) to enable.
         rescore_lm = query.get("rescore_lm", "") or os.environ.get("ONEBIT_RESCORE_LM", "")

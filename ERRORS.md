@@ -224,3 +224,42 @@ Runtime details (every request, decode fallback, error with traceback) are writt
     worklet downmixed stereo -> mono.
   - Live final transcript: `ive decided to enlist in the army` (exact).
   - 281 tests pass.
+
+
+## 2026-12-19 18:28 — live capture/settings applied universally (local + tunnel)
+
+- **User test after raw-capture fix:** 22.4 s live session with
+  `ffn2bit_robust_v3` produced
+  `open the link and wat for ready under options mycrophone pik the correct mike if needed press start recording wat for listening c pw speak then`
+  — a close transcript of the read-aloud instructions (mostly pronunciation/
+  spelling variants, e.g. `wait`->`wat`, `pick`->`pik`, `CPU`->`c pw`), far
+  better than earlier gibberish; an earlier robust_v2 session gave
+  `hello hallo im testing the modal hope thoult put is right`.
+- **Request:** apply the same live-capture and live-streaming fixes universally
+  when users run the model locally, not only on the HTTP tunnel page.
+- **Changes:**
+  - **Research demo `/` (`frontend/index.html`, `frontend/app.js`):** raw
+    microphone constraints (`echoCancellation/noiseSuppression/autoGainControl:
+    false`), AudioContext created/resumed synchronously in the click gesture,
+    microphone selector with persistence, active microphone shown while
+    listening, `source.connect(worklet)` verified, `ffn2bit_robust_v3` default
+    when installed, and live defaults `current_s=1.0`, `left_s=0.4`,
+    `right_s=0.16`.
+  - **`/app` WebSocket local mode:** uses the same lighter live context
+    `left_s=0.4/right_s=0.16` as HTTP tunnel mode (raw capture, channel downmix
+    and microphone selector were already shared by both transports).
+  - **Backend API:** `/api/transcribe`, `/ws/stream` and `/api/stream/start` now
+    default to `ffn2bit_robust_v3` when installed (fallback `ffn2bit`) and to
+    live defaults `current_s=1.0`, `left_s=0.4`, `right_s=0.16`;
+    `/api/version` reports `default_model`, `left_s_default`, `right_s_default`.
+  - Shared `audio-worklet.js` channel downmix now serves local WebSocket and
+    remote HTTP alike; docs updated for the new universal defaults.
+  - **Research demo API key / EOU UX:** `/` now accepts `?api_key=` (stored in
+    sessionStorage, stripped from the URL), adds an optional API-key field,
+    sends the key on `/api/models`, `/api/metrics`, `/api/transcribe` and the
+    WebSocket, and no longer reports "finalizing" on a pause when auto-stop is
+    off (also fixed in `/app`). Verified `/` and `/app` local WebSocket live
+    flows with raw stereo capture and `ffn2bit_robust_v3`.
+- **Verification:** 285 tests pass locally (new tests cover API default-model
+  resolution, default live stream config, raw capture/mic selector/connect
+  wiring in both frontends, research-demo API-key support and shared downmix).

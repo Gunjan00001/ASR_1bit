@@ -127,3 +127,40 @@ def test_user_app_raw_microphone_capture_and_device_selector():
     # Downmix all input channels instead of only channel 0.
     assert "for (let c = 0; c < channels; c += 1)" in worklet
     assert "sample /= channels" in worklet
+
+
+def test_live_capture_and_defaults_are_universal_local_and_remote():
+    app_js = (ROOT / "frontend/app.js").read_text()
+    index_html = (ROOT / "frontend/index.html").read_text()
+    user_html = (ROOT / "frontend/user.html").read_text()
+    worklet = (ROOT / "frontend/audio-worklet.js").read_text()
+    # Both /app transports use the lighter CPU-friendly live context.
+    assert user_html.count('left_s: "0.4", right_s: "0.16"') >= 2
+    # Research demo (/): raw capture, microphone selector, robust default.
+    assert 'id="micSelect"' in index_html
+    assert 'id="windowInput"' in index_html and 'value="1.0"' in index_html
+    assert 'id="overlapInput"' in index_html and 'value="0.4"' in index_html
+    assert 'id="rightInput"' in index_html and 'value="0.16"' in index_html
+    assert "echoCancellation: false" in app_js
+    assert "noiseSuppression: false" in app_js
+    assert "autoGainControl: false" in app_js
+    assert "state.source.connect(state.worklet)" in app_js
+    assert "refreshMicDevices" in app_js
+    assert 'm.id === "ffn2bit_robust_v3"' in app_js
+    assert "state.micDeviceId" in app_js
+    # shared worklet downmixes all channels for both local and remote modes.
+    assert "sample /= channels" in worklet
+
+
+def test_research_demo_supports_api_key_and_accurate_live_defaults():
+    index_html = (ROOT / "frontend/index.html").read_text()
+    app_js = (ROOT / "frontend/app.js").read_text()
+    user_html = (ROOT / "frontend/user.html").read_text()
+    assert 'id="apiKeyInput"' in index_html
+    assert 'const keyedFetch' in app_js
+    assert 'keyedFetch("/api/models")' in app_js
+    assert 'keyedFetch("/api/transcribe"' in app_js
+    assert 'params.set("api_key", apiKey)' in app_js
+    assert 'initialParams.get("api_key")' in app_js
+    assert 'Pause detected — still listening' in app_js
+    assert 'Pause detected — still listening' in user_html

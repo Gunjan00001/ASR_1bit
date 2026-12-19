@@ -23,7 +23,7 @@ The live demo is **two-pass streaming**:
   left/current/right context.
 - **The final transcript** is refined by one offline full-utterance decode at
   finalize (`finalize()`), so its WER equals the model's offline WER.
-- Defaults: `current_s=0.5` s, `left_s=0.8` s, `right_s=0.32` s, `chunk_ms=320`.
+- Live defaults: `current_s=1.0` s, `left_s=0.4` s, `right_s=0.16` s, `chunk_ms=320`, default model `ffn2bit_robust_v3` (falls back to `ffn2bit` if robust v3 is not installed).
 - The packed-weight cache is **on by default** (`ONEBIT_CACHE_PACKED_WEIGHTS=0`
   disables it): identical WER, serving RTF ~0.07 vs ~1.02 uncached, ~1.3 GB
   extra device memory.

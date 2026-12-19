@@ -23,11 +23,31 @@ const state = {
   finalizing: false,
   finalWaitTimer: null,
   sequence: 0,
+  micDeviceId: localStorage.getItem("onebit_mic_device_research") || "",
+  activeMicLabel: "",
+};
+
+const initialParams = new URLSearchParams(location.search);
+const paramApiKey = initialParams.get("api_key");
+let apiKey = (paramApiKey || sessionStorage.getItem("onebit_api_key") || "").trim();
+if (paramApiKey) {
+  sessionStorage.setItem("onebit_api_key", apiKey);
+  initialParams.delete("api_key");
+  const cleanQuery = initialParams.toString();
+  history.replaceState(null, "", location.pathname + (cleanQuery ? "?" + cleanQuery : "") + location.hash);
+}
+
+const keyedFetch = (url, init = {}) => {
+  const headers = Object.assign({}, init.headers || {});
+  if (apiKey) headers["X-API-Key"] = apiKey;
+  return fetch(url, Object.assign({}, init, { headers }));
 };
 
 const els = {
   modelSelect: $("modelSelect"),
   deviceSelect: $("deviceSelect"),
+  micSelect: $("micSelect"),
+  apiKeyInput: $("apiKeyInput"),
   recordButton: $("recordButton"),
   recordLabel: $("recordLabel"),
   stopButton: $("stopButton"),
@@ -137,7 +157,11 @@ function updateModelInfo() {
 
 async function loadModels() {
   try {
-    const response = await fetch("/api/models");
+    const response = await keyedFetch("/api/models");
+    if (response.status === 401) {
+      setError("Server requires an API key — enter it in the API key field.");
+      return;
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
     state.models = payload.models || [];
@@ -152,7 +176,14 @@ async function loadModels() {
       })
     );
     if (state.models.length) {
-      state.model = state.models.find((m) => m.id === "ffn2bit") || state.models[0];
+      // Prefer the live/noise-recommended robust v3 profile when installed,
+      // then canonical ffn2bit, then the first usable profile.
+      const usable = state.models.filter((m) => m.artifact_available !== false);
+      state.model =
+        usable.find((m) => m.id === "ffn2bit_robust_v3") ||
+        usable.find((m) => m.id === "ffn2bit") ||
+        usable[0] ||
+        state.models[0];
       els.modelSelect.value = state.model.id;
       updateModelInfo();
     }
@@ -290,7 +321,7 @@ async function fetchReferenceMetrics() {
     return;
   }
   try {
-    const response = await fetch("/api/metrics", {
+    const response = await keyedFetch("/api/metrics", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ reference, hypothesis }),
@@ -337,9 +368,11 @@ function handleEvent(message) {
       }
       break;
     case "eou":
-      setStatus("End-of-utterance silence detected.", "busy");
       if (els.autoStopCheck.checked && state.recording) {
+        setStatus("End-of-utterance detected — finalizing…", "busy");
         stopRecording();
+      } else {
+        setStatus("Pause detected — still listening.", "live");
       }
       break;
     case "final":
@@ -378,6 +411,31 @@ function handleEvent(message) {
   }
 }
 
+async function refreshMicDevices() {
+  if (!els.micSelect || !navigator.mediaDevices?.enumerateDevices) return;
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const inputs = devices.filter((device) => device.kind === "audioinput");
+    const selected = state.micDeviceId || els.micSelect.value || "";
+    els.micSelect.innerHTML = "";
+    const defaultOption = document.createElement("option");
+    defaultOption.value = ""; defaultOption.textContent = "System default microphone";
+    els.micSelect.append(defaultOption);
+    inputs.forEach((device, index) => {
+      const option = document.createElement("option");
+      option.value = device.deviceId;
+      option.textContent = device.label || `Microphone ${index + 1}`;
+      els.micSelect.append(option);
+    });
+    if (selected && inputs.some((device) => device.deviceId === selected)) {
+      els.micSelect.value = selected;
+    } else {
+      els.micSelect.value = "";
+      state.micDeviceId = "";
+    }
+  } catch (_) { /* labels unavailable before permission */ }
+}
+
 async function startRecording() {
   if (state.recording) return;
   resetTranscript();
@@ -391,11 +449,37 @@ async function startRecording() {
   setRecordingUI(false);
   setStatus("Requesting microphone…", "busy");
   try {
-    state.mediaStream = await navigator.mediaDevices.getUserMedia({
-      audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true },
-    });
+    // Create/resume the AudioContext synchronously inside the click gesture so
+    // Chrome does not leave it suspended after the microphone prompt.
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    state.audioContext = new AudioCtx({ sampleRate: 16000 });
+    state.audioContext = new AudioCtx({ sampleRate: 16000, latencyHint: "interactive" });
+    let resumePromise = null;
+    if (state.audioContext.state === "suspended") {
+      resumePromise = state.audioContext.resume().catch(() => {});
+    }
+    // Raw microphone audio (no browser AEC/NS/AGC distortion); the model
+    // normalizes levels itself. Capture all channels via audio-worklet.js.
+    const rawAudio = {
+      channelCount: { ideal: 1 },
+      echoCancellation: false,
+      noiseSuppression: false,
+      autoGainControl: false,
+    };
+    try {
+      state.mediaStream = await navigator.mediaDevices.getUserMedia({
+        audio: state.micDeviceId
+          ? Object.assign({}, rawAudio, { deviceId: { exact: state.micDeviceId } })
+          : rawAudio,
+      });
+    } catch (err) {
+      if (!state.micDeviceId || !["OverconstrainedError", "NotFoundError"].includes(err.name)) throw err;
+      state.micDeviceId = "";
+      localStorage.removeItem("onebit_mic_device_research");
+      state.mediaStream = await navigator.mediaDevices.getUserMedia({ audio: rawAudio });
+    }
+    const micTrack = state.mediaStream.getAudioTracks()[0];
+    state.activeMicLabel = micTrack && micTrack.label ? micTrack.label : "";
+    void refreshMicDevices();
     if (!state.audioContext.audioWorklet) {
       throw new Error("This browser does not support AudioWorklet. Use a current Chromium/Firefox browser.");
     }
@@ -408,6 +492,11 @@ async function startRecording() {
     state.silentGain.gain.value = 0;
     state.worklet.connect(state.silentGain);
     state.silentGain.connect(state.audioContext.destination);
+    if (resumePromise) await resumePromise;
+    if (state.audioContext.state === "suspended") await state.audioContext.resume();
+    if (state.audioContext.state !== "running") {
+      throw new Error(`Audio capture did not start (state: ${state.audioContext.state}).`);
+    }
     state.starting = false;
     state.worklet.port.onmessage = (event) => {
       const { pcm, rms } = event.data;
@@ -448,6 +537,7 @@ function connectSocket() {
     streaming_version: "stateful",
     seq_header: "1",
   });
+  if (apiKey) params.set("api_key", apiKey);
   state.ws = new WebSocket(`${protocol}://${location.host}/ws/stream?${params}`);
   state.ws.binaryType = "arraybuffer";
   state.ws.onopen = () => {
@@ -480,10 +570,11 @@ function connectSocket() {
 function connectMicrophone() {
   if (!state.source || !state.worklet) return;
   state.source.connect(state.worklet);
-  state.audioContext.resume();
+  if (state.audioContext.state === "suspended") state.audioContext.resume().catch(() => {});
   setRecordingUI(true);
   startTimer();
-  setStatus("Listening · speak naturally", "live");
+  const mic = state.activeMicLabel ? ` · ${state.activeMicLabel.slice(0, 42)}` : "";
+  setStatus(`Listening${mic} · speak naturally`, "live");
   els.levelText.textContent = "LISTENING";
 }
 
@@ -624,7 +715,7 @@ async function transcribeFile() {
     form.append("audio", file);
     form.append("model_id", selectedModel().id);
     form.append("reference", els.referenceInput.value);
-    const response = await fetch("/api/transcribe", { method: "POST", body: form });
+    const response = await keyedFetch("/api/transcribe", { method: "POST", body: form });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || `HTTP ${response.status}`);
     els.fileResult.replaceChildren();
@@ -676,14 +767,37 @@ function init() {
   const savedTheme = localStorage.getItem("onebit-theme");
   if (savedTheme) document.documentElement.dataset.theme = savedTheme;
   loadModels();
+  void refreshMicDevices();
   updateSettingsLabels();
   drawLevel();
+  if (els.apiKeyInput) {
+    els.apiKeyInput.value = apiKey;
+    els.apiKeyInput.addEventListener("change", () => {
+      apiKey = els.apiKeyInput.value.trim();
+      if (apiKey) sessionStorage.setItem("onebit_api_key", apiKey);
+      else sessionStorage.removeItem("onebit_api_key");
+      loadModels();
+    });
+  }
   els.modelSelect.addEventListener("change", () => {
     state.model = selectedModel();
     updateModelInfo();
     setStatus(`Selected ${state.model.display_name}.`, "live");
   });
   els.recordButton.addEventListener("click", startRecording);
+  if (els.micSelect) {
+    els.micSelect.addEventListener("change", () => {
+      if (state.recording || state.starting) {
+        setError("Stop the recording before changing microphone.");
+        els.micSelect.value = state.micDeviceId;
+        return;
+      }
+      state.micDeviceId = els.micSelect.value || "";
+      if (state.micDeviceId) localStorage.setItem("onebit_mic_device_research", state.micDeviceId);
+      else localStorage.removeItem("onebit_mic_device_research");
+      setStatus("Microphone selected. Press Start recording to test it.", "");
+    });
+  }
   els.stopButton.addEventListener("click", stopRecording);
   els.resetButton.addEventListener("click", resetAll);
   els.copyButton.addEventListener("click", copyTranscript);

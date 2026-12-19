@@ -5,7 +5,7 @@ import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
-from onebit_asr.serving.api import create_app
+from onebit_asr.serving.api import _default_model_id, create_app
 from onebit_asr.serving.audio import (
     AudioValidationError,
     prepare_audio_file,
@@ -238,7 +238,10 @@ def test_version_endpoint():
         payload = response.json()
         assert payload["name"] == "onebit-asr"
         assert payload["two_pass_finalize"] is True
-        assert payload["current_s_default"] == 0.5
+        assert payload["current_s_default"] == 1.0
+        assert payload["left_s_default"] == 0.4
+        assert payload["right_s_default"] == 0.16
+        assert payload["default_model"] == "fake"
         assert payload["cache_weights_default"] is True
         assert "models" in payload
 
@@ -437,3 +440,36 @@ def test_http_streaming_respects_api_key_and_empty_chunk():
                 headers={"X-API-Key": monkeypatch_key},
             )
             assert stopped.status_code == 200
+
+
+def test_default_model_prefers_robust_v3_when_installed():
+    class _Models:
+        def __init__(self, rows):
+            self.rows = rows
+
+        def available_models(self):
+            return self.rows
+
+    rows = [
+        {"id": "ffn2bit", "artifact_available": True},
+        {"id": "ffn2bit_robust_v3", "artifact_available": True},
+    ]
+    assert _default_model_id(_Models(rows)) == "ffn2bit_robust_v3"
+    rows[1]["artifact_available"] = False
+    assert _default_model_id(_Models(rows)) == "ffn2bit"
+    assert _default_model_id(_Models([{"id": "custom", "artifact_available": True}])) == "custom"
+    assert _default_model_id(_Models([{"id": "custom", "artifact_available": False}])) == "ffn2bit"
+
+
+def test_http_stream_defaults_use_live_robust_config():
+    app = create_app(FakeStatefulManager())
+    with TestClient(app) as client:
+        started = client.post("/api/stream/start")
+        assert started.status_code == 200
+        ready = started.json()
+        assert ready["config"]["mode"] == "stateful-bounded-context"
+        assert ready["config"]["current_s"] == 1.0
+        assert ready["config"]["left_s"] == 0.4
+        assert ready["config"]["right_s"] == 0.16
+        sid = ready["session_id"]
+        assert client.post(f"/api/stream/stop?session_id={sid}").status_code == 200

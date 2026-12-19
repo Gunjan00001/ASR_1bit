@@ -35,15 +35,19 @@ Model IDs on `/ws/stream` and `/api/transcribe`:
 
 | model_id | use |
 |---|---|
-| `ffn2bit` | clean-speech canonical default (full test-clean 2.58%) |
-| `ffn2bit_robust_v3` | **recommended noise/reverb profile** (dev clean 2.345%; 2.423% full test-clean streaming == offline) |
+| `ffn2bit` | clean-speech canonical profile (full test-clean 2.58%) |
+| `ffn2bit_robust_v3` | **default for `/app`, `/` and the live API when installed** — recommended noise/reverb profile (dev clean 2.345%; 2.423% full test-clean streaming == offline) |
 | `ffn2bit_robust_v2` | previous large-data robust profile (2.43% full test-clean) |
 | `ffn2bit_robust` | original 1.5k-step robust fine-tune (v1) |
 | `strategy_a` | sub-1 GB canonical compression profile (2.74%) |
 | `strategy_a_robust` | sub-1 GB noise-robust profile (2.80% full test-clean fast) |
 | `fp32` | optional external FP32 reference (2.37 GB, Hugging Face download) |
 
-The `/app` page picks up every profile automatically. All weights are verified
+The `/app` page picks up every profile automatically and defaults to
+`ffn2bit_robust_v3`. Live capture is shared by `/app` and the `/` research
+demo: raw microphone audio (browser AEC/NS/AGC disabled), all input channels
+downmixed, a persisted microphone chooser, and CPU-friendly live defaults
+(`current_s=1.0`, `left_s=0.4`, `right_s=0.16`). All weights are verified
 by SHA-256 against each package's `SHA256SUMS`; clone with Git LFS gets them
 via `git-lfs`, or `scripts/fetch_models.py` downloads missing files from the
 `v2.1.0` release. See `docs/ROBUSTNESS.md` for the full robustness matrix and

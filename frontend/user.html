@@ -93,6 +93,9 @@
           <option value="energy">Energy (fastest)</option>
         </select>
       </label>
+      <label>Microphone
+        <select id="micDevice" aria-label="Microphone"><option value="">System default microphone</option></select>
+      </label>
       <label class="check"><input type="checkbox" id="accuratePartials"> Accurate partials (slower, full-prefix refresh)</label>
       <label>API key (only if the server requires one)
         <input id="apiKey" type="password" autocomplete="off" placeholder="optional">
@@ -113,10 +116,13 @@
   const els = { model: $("model"), device: $("device"), transcript: $("transcript"), record: $("record"),
     file: $("file"), copy: $("copy"), download: $("download"), clear: $("clear"), status: $("status"),
     meta: $("meta"), current: $("current"), autoSegment: $("autoSegment"), vad: $("vad"),
-    accuratePartials: $("accuratePartials"), apiKey: $("apiKey"), version: $("version") };
+    accuratePartials: $("accuratePartials"), apiKey: $("apiKey"), version: $("version"),
+    micDevice: $("micDevice") };
   let ws = null, media = null, ctx = null, worklet = null, source = null, sink = null;
   let recording = false, finalizing = false, socketReady = false, seq = 0;
   let audioChunks = 0, audioWatchdog = null;
+  let micDeviceId = localStorage.getItem("onebit_mic_device") || "";
+  let activeMicLabel = "";
   let segments = [], committed = "", partial = "", finalText = "";
   let httpSessionId = null, httpQueue = [], httpSending = false, httpSeq = 0, httpClosed = false, httpStopping = false;
   const initialParams = new URLSearchParams(location.search);
@@ -167,9 +173,9 @@
       const r = await keyed("/api/models");
       if (r.status === 401) { setStatus("Server requires an API key — open Options and enter it.", "error"); return; }
       const data = await r.json();
-      const labels = { ffn2bit: "2-bit FFN — clean audio (most accurate)", ffn2bit_robust: "2-bit FFN — noisy audio (v1)",
+      const labels = { ffn2bit: "2-bit FFN — clean LibriSpeech only", ffn2bit_robust: "2-bit FFN — noisy audio (v1)",
         ffn2bit_robust_v2: "2-bit FFN — noisy audio (v2, large-data)",
-        ffn2bit_robust_v3: "2-bit FFN — noisy audio (v3, recommended)",
+        ffn2bit_robust_v3: "2-bit FFN — robust v3 (recommended for live mic)",
         strategy_a: "Strategy A — smallest", strategy_a_robust: "Strategy A — noisy audio (sub-1 GB)",
         fp32: "FP32 reference" };
       const previous = els.model.value;
@@ -195,7 +201,8 @@
       case "status": setStatus(message.status === "loading_model" ? "Loading model on the server…" : message.status, "busy"); break;
       case "ready":
         socketReady = true; recording = true; finalizing = false; updateButtons(); render();
-        setStatus(`Listening (${message.load?.device || "device"}) — speak, then press Stop.`, "live");
+        const micLabel = activeMicLabel ? ` · ${activeMicLabel.slice(0, 46)}` : "";
+        setStatus(`Listening (${message.load?.device || "device"}${micLabel}) — speak, then press Stop.`, "live");
         clearTimeout(audioWatchdog);
         audioWatchdog = setTimeout(() => {
           if (recording && socketReady && audioChunks === 0) {
@@ -354,6 +361,31 @@
     }
   }
 
+  async function refreshMicDevices() {
+    if (!navigator.mediaDevices?.enumerateDevices) return;
+    try {
+      const devices = await navigator.mediaDevices.enumerateDevices();
+      const inputs = devices.filter((device) => device.kind === "audioinput");
+      const select = els.micDevice;
+      const selected = micDeviceId || select.value || "";
+      select.innerHTML = "";
+      const defaultOption = document.createElement("option");
+      defaultOption.value = ""; defaultOption.textContent = "System default microphone";
+      select.append(defaultOption);
+      inputs.forEach((device, index) => {
+        const option = document.createElement("option");
+        option.value = device.deviceId;
+        option.textContent = device.label || `Microphone ${index + 1}`;
+        select.append(option);
+      });
+      if (selected && inputs.some((device) => device.deviceId === selected)) {
+        select.value = selected;
+      } else {
+        select.value = ""; micDeviceId = "";
+      }
+    } catch (_) { /* device labels unavailable before permission */ }
+  }
+
   async function startRecording() {
     if (recording || finalizing) return;
     segments = []; finalText = ""; committed = ""; partial = ""; render(); setMeta("");
@@ -368,7 +400,28 @@
       ctx = new AC({ sampleRate: 16000, latencyHint: "interactive" });
       let resumePromise = null;
       if (ctx.state === "suspended") resumePromise = ctx.resume().catch(() => {});
-      media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      // Raw microphone audio (no browser AEC/NS/AGC distortion). The model
+      // normalizes levels itself and is trained on natural noise; WebRTC
+      // voice processing can mangle speech on some Windows microphones.
+      const rawAudio = {
+        channelCount: { ideal: 1 },
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+      };
+      try {
+        media = await navigator.mediaDevices.getUserMedia({
+          audio: micDeviceId ? Object.assign({}, rawAudio, { deviceId: { exact: micDeviceId } }) : rawAudio,
+        });
+      } catch (err) {
+        if (!micDeviceId || !["OverconstrainedError", "NotFoundError"].includes(err.name)) throw err;
+        micDeviceId = "";
+        localStorage.removeItem("onebit_mic_device");
+        media = await navigator.mediaDevices.getUserMedia({ audio: rawAudio });
+      }
+      const micTrack = media.getAudioTracks()[0];
+      activeMicLabel = micTrack && micTrack.label ? micTrack.label : "";
+      void refreshMicDevices();
       if (!ctx.audioWorklet) throw new Error("This browser lacks AudioWorklet; use a recent Chrome, Edge or Firefox.");
       await ctx.audioWorklet.addModule("/static/audio-worklet.js");
       source = ctx.createMediaStreamSource(media);
@@ -427,9 +480,20 @@
   els.clear.addEventListener("click", () => { segments = []; finalText = ""; committed = ""; partial = ""; render(); setMeta(""); setStatus("Cleared.", ""); });
   els.apiKey.value = apiKey;
   els.apiKey.addEventListener("change", () => { apiKey = els.apiKey.value.trim(); sessionStorage.setItem("onebit_api_key", apiKey); loadModels(); });
+  els.micDevice.addEventListener("change", () => {
+    if (recording || finalizing) {
+      setStatus("Stop the recording before changing microphone.", "error");
+      els.micDevice.value = micDeviceId;
+      return;
+    }
+    micDeviceId = els.micDevice.value || "";
+    if (micDeviceId) localStorage.setItem("onebit_mic_device", micDeviceId);
+    else localStorage.removeItem("onebit_mic_device");
+    setStatus("Microphone selected. Press Start recording to test it.", "");
+  });
   if (useHttpStream) $("transportNote").textContent = " · recording uses HTTP streaming fallback (for tunnels/proxies without WebSocket).";
 
-  render(); updateButtons(); loadModels(); loadVersion();
+  render(); updateButtons(); refreshMicDevices(); loadModels(); loadVersion();
 })();
 </script>
 </body>

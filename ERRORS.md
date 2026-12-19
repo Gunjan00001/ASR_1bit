@@ -184,3 +184,43 @@ Runtime details (every request, decode fallback, error with traceback) are writt
     enlist in the army` appeared during speech; Stop at 10 s finalized at 23 s
     with `ive decided to enlist in the army ive decided to enlist in the army`.
   - 280 tests pass.
+
+
+## 2026-12-19 18:01 — live microphone transcription much worse than uploaded files
+
+- **Symptom:** Live sessions (19.8 s robust_v3: `'hello hello im testing the bebsihte oat o ta ini oked'`,
+  19.2 s ffn2bit: `'bli fumilia brething tl hi am i audybun i am destinc toepsaint'`)
+  were far less accurate than the same speaker's uploaded M4A recordings.
+- **Investigation:** Server received contiguous audio (`chunks_received`
+  sequence 0..N, no drops/sequence errors; `duration=19.84s`). The full
+  offline-refined final uses the exact same model/decoder path as upload.
+  Headless Chrome tests with real speech as a 48 kHz stereo fake microphone
+  produced exact transcripts (`ive decided to enlist in the army`), proving
+  the WebAudio capture, resampling, HTTP fallback and offline final path are
+  sound for clean audio.
+- **Likely causes on real microphones:**
+  1. `getUserMedia` requested `echoCancellation/noiseSuppression/autoGainControl:
+     true`; on some Windows/Chrome audio devices WebRTC voice processing can
+     aggressively suppress/gate or distort near-end speech compared with the
+     raw audio captured by a voice recorder.
+  2. Only channel 0 of the input was captured; stereo/array microphones can
+     carry speech on another channel or with phase differences.
+  3. Users had no way to see/choose which input device Chrome selected (wrong
+     default device is a common Windows issue).
+- **Fix:**
+  - Capture **raw microphone audio** (`echoCancellation: false`,
+    `noiseSuppression: false`, `autoGainControl: false`, channelCount ideal 1);
+    the model's feature extractor already normalizes levels (`do_normalize:
+    true`).
+  - Downmix **all** input channels in `audio-worklet.js` instead of taking only
+    channel 0.
+  - Added a **Microphone** selector in Options (persists in localStorage, falls
+    back to system default if the chosen device disappears) and show the active
+    microphone name in the `Listening (...)` status.
+  - The UI already defaults to `ffn2bit_robust_v3`; keep that recommendation.
+- **Verification (headless Chrome, 48 kHz stereo fake mic, raw constraints):**
+  - Track settings confirmed `echoCancellation=false`,
+    `noiseSuppression=false`, `autoGainControl=false`, `channelCount=2`;
+    worklet downmixed stereo -> mono.
+  - Live final transcript: `ive decided to enlist in the army` (exact).
+  - 281 tests pass.

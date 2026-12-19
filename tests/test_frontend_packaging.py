@@ -113,3 +113,17 @@ def test_user_app_live_streaming_defaults_and_bounded_batches():
     assert "const maxParts = httpStopping ? 10 : 6;" in html
     assert 'sample_rate: String(sampleRate)' in html
     assert 'left_s: "0.4", right_s: "0.16"' in html
+
+
+def test_user_app_raw_microphone_capture_and_device_selector():
+    html = (ROOT / "frontend/user.html").read_text()
+    worklet = (ROOT / "frontend/audio-worklet.js").read_text()
+    # Browser voice processing can distort live speech; capture raw audio.
+    assert "echoCancellation: false" in html
+    assert "noiseSuppression: false" in html
+    assert "autoGainControl: false" in html
+    assert 'id="micDevice"' in html
+    assert "refreshMicDevices" in html
+    # Downmix all input channels instead of only channel 0.
+    assert "for (let c = 0; c < channels; c += 1)" in worklet
+    assert "sample /= channels" in worklet

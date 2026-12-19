@@ -10,10 +10,15 @@ class MicCaptureProcessor extends AudioWorkletProcessor {
 
   process(inputs) {
     const input = inputs[0];
-    if (!input || !input[0]) return true;
-    const channel = input[0];
-    for (let i = 0; i < channel.length; i += 1) {
-      const sample = channel[i];
+    if (!input || !input.length || !input[0]) return true;
+    const frames = input[0].length;
+    const channels = input.length;
+    for (let i = 0; i < frames; i += 1) {
+      // Downmix all active channels; some Windows stereo/array microphones
+      // put speech on a non-first channel or differ in phase.
+      let sample = 0;
+      for (let c = 0; c < channels; c += 1) sample += input[c][i];
+      sample /= channels;
       this.buffer[this.offset++] = sample;
       this.sumSquares += sample * sample;
       if (this.offset >= this.chunkSize) {

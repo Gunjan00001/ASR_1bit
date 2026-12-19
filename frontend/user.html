@@ -367,7 +367,10 @@
       await ctx.audioWorklet.addModule("/static/audio-worklet.js");
       source = ctx.createMediaStreamSource(media);
       worklet = new AudioWorkletNode(ctx, "mic-capture", { processorOptions: { chunkMs: 320 } });
-      sink = ctx.createGain(); sink.gain.value = 0; worklet.connect(sink); sink.connect(ctx.destination);
+      sink = ctx.createGain(); sink.gain.value = 0;
+      source.connect(worklet);
+      worklet.connect(sink);
+      sink.connect(ctx.destination);
       if (resumePromise) await resumePromise;
       if (ctx.state === "suspended") await ctx.resume();
       if (ctx.state !== "running") {

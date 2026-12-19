@@ -93,3 +93,11 @@ def test_user_app_http_streaming_and_audio_context_resume():
     assert create_at < await_mic_at
     assert 'if (ctx.state === "suspended") resumePromise = ctx.resume()' in html
     assert "Microphone is not producing audio" in html
+
+
+def test_user_app_connects_microphone_source_to_audio_worklet():
+    html = (ROOT / "frontend/user.html").read_text()
+    # Without source.connect(worklet) the AudioWorklet never receives audio
+    # and live sessions send zero chunks.
+    assert "source.connect(worklet);" in html
+    assert html.index("source.connect(worklet);") < html.index("worklet.connect(sink);")

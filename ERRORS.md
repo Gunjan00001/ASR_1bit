@@ -117,3 +117,30 @@ Runtime details (every request, decode fallback, error with traceback) are writt
   M4A/AAC upload bytes, packed/unsigned PyAV frames, common upload formats
   (M4A/MP4/ALAC/3GP/WebM/Opus/MP3/FLAC/OGG), launcher helpers, and FP32
   availability gating.
+
+
+## 2026-12-19 17:21 — live recording started but produced 0 chunks / no live transcript
+
+- **Symptom:** On another PC via `/app?transport=http`, pressing **Start recording**
+  showed "Listening" but partials never appeared; after **Stop** the transcript
+  was empty. Uploading recorded M4A files worked. Server logs showed
+  `POST /api/stream/start` 200 followed by `POST /api/stream/stop` with
+  `duration=0.00s` and **no** `/api/stream/chunk` requests at all.
+- **Root cause:**
+  - `frontend/user.html` created `MediaStreamAudioSourceNode` (`source`) and
+    `AudioWorkletNode` (`worklet`) but never called `source.connect(worklet)`;
+    the worklet never received microphone audio, so its `process()` returned
+    early and never posted PCM chunks (affected both WebSocket and HTTP modes).
+  - `AudioContext` was also created after `await getUserMedia()`, which Chrome
+    can leave suspended after the permission prompt; it is now created/resumed
+    synchronously in the click gesture and checked for `running` state.
+  - Added a 3.5 s watchdog warning if the worklet produces no chunks.
+- **Fix:** connect `source -> worklet -> gain(0) -> destination`; resume
+  `AudioContext` in the gesture; show a clear microphone warning if no audio
+  arrives. Regression tests assert the connection, call order, HTTP fallback,
+  and resume logic.
+- **Verification (headless Chrome 159, fake microphone speech, `?transport=http`,
+  2026-12-19 17:33):** chunk POSTs `seq=0..7` arrived; partial transcript
+  appeared during recording (`ive decided to enlist` at audio 3.2 s); final
+  two-pass transcript `ive decided to enlist in the army ...` (speech repeated
+  by the looped fake-mic fixture). 278 tests pass.

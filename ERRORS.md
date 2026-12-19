@@ -143,4 +143,4 @@ Runtime details (every request, decode fallback, error with traceback) are writt
   2026-12-19 17:33):** chunk POSTs `seq=0..7` arrived; partial transcript
   appeared during recording (`ive decided to enlist` at audio 3.2 s); final
   two-pass transcript `ive decided to enlist in the army ...` (speech repeated
-  by the looped fake-mic fixture). 278 tests pass.
+  by the looped fake-mic fixture). 279 tests pass.

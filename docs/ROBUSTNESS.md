@@ -304,7 +304,7 @@ clean, babble10 2.9× clean, reverb03 2.18× clean, and clean is 0.03 pp over
 drop-in replacement for the accuracy winner.
 
 **Recommendation (documented, not forced):**
-- `ffn2bit` (default): accuracy winner for clean/near-field English
+- `ffn2bit` (clean-profile canonical; live UI/API default is `ffn2bit_robust_v3` when installed): accuracy winner for clean/near-field English
   (full test-clean final 2.58%, equals offline).
 - `ffn2bit_robust`: choose when audio is noisy or reverberant (white/babble/
   reverb gains 22-58% relative) and a +0.17 pp clean cost is acceptable. It

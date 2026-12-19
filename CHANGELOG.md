@@ -8,6 +8,38 @@ an exact, reproducible repository state.
 
 ---
 
+## Unreleased — v2.1.0 real-world live hardening + Graphify refresh (2026-12-19)
+
+- **Real-world audio/upload:** PyAV bundled-FFmpeg fallback for M4A/AAC and
+  phone/browser recordings (stereo packed/planar + unsigned PCM handling),
+  broader upload formats, request/fallback logging to `logs/app.log`, and
+  `ERRORS.md` incident log.
+- **Packaging/startup:** cross-platform `start.py` / `start.ps1` / `start.sh`
+  launcher (repairs missing `serve` deps, respects `--minimal` weight installs),
+  clean-clone and clean-install verification; release `v2.1.0` assets and Git
+  LFS weights.
+- **Live streaming fixes:** HTTP streaming fallback (`/api/stream/start|chunk|stop`)
+  for HTTP-only tunnels with bounded per-request batches; raw microphone
+  capture (browser AEC/NS/AGC disabled), all-channel downmix, persisted
+  microphone selector, synchronous AudioContext resume, actual sample rate
+  propagation, and no-audio watchdog.
+- **Universal local defaults:** both `/app` (WebSocket + HTTP fallback) and the
+  `/` research demo default to `ffn2bit_robust_v3` when installed (fallback
+  `ffn2bit`) with live config `current_s=1.0`, `left_s=0.4`, `right_s=0.16`;
+  backend `/api/transcribe`, `/ws/stream`, `/api/stream/start` and
+  `/api/version` use/report the same defaults. Research demo `/` supports
+  API-key auth (`?api_key=` + input) across fetch and WebSocket.
+- **Tests/CI:** 285 tests pass locally; CI green on `d2ea970`; working results
+  and canonical model checksums/WER unchanged.
+- **Graphify refresh:** regenerated with `graphify . --code-only` then
+  `graphify cluster-only .` (no LLM key in this environment, so code-only local
+  AST extraction): **2,875 nodes · 5,970 edges · 164 communities** (136 shown,
+  28 thin omitted), 93% EXTRACTED / 7% INFERRED, 426 inferred edges (avg
+  confidence 0.87), built from commit `d2ea9706`. Outputs:
+  `graphify-out/GRAPH_REPORT.md`, `graph.html`, `graph.json`, `manifest.json`.
+
+---
+
 ## v2.0.0 — streaming release: two-pass finalize, deployable service (2026-12-17)
 
 - **Streaming final WER equals offline WER** via two-pass finalize: 6.17%/4.36%

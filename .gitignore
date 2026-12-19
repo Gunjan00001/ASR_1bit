@@ -41,6 +41,7 @@ checkpoints/*
 # Graphify extraction cache and interpreter stamp (generated reports stay tracked)
 /graphify-out/cache/
 /graphify-out/.graphify_python
+/graphify-out/.graphify_*
 
 # Kaggle execution (generated locally by scripts/kaggle_*.ps1)
 /kaggle/build/

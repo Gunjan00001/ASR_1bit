@@ -118,6 +118,10 @@ silently substitutes a different model.
   normalization (`lowercase`, punctuation stripped, whitespace collapsed).
 - Optional local feedback preview; no feedback is transmitted or persisted.
 - Audio and transcripts are held in memory only for the active session.
+- Both `/` and `/app` request raw microphone audio (AEC/NS/AGC disabled),
+  downmix all input channels in the AudioWorklet, expose a persisted microphone
+  selector, default to `ffn2bit_robust_v3` when installed, and accept an
+  optional API key (`?api_key=` or UI field).
 
 ## API
 

@@ -44,8 +44,8 @@ Tested stack: Python 3.13, torch 2.11+cu126, transformers 4.57.6, fastapi
 - Open `http://127.0.0.1:7860/app` for the simple end-user page (record/upload,
   live partials, two-pass final, copy/download) or `http://127.0.0.1:7860` for
   the research demo; or use the WebSocket
-  `/ws/stream?model_id=ffn2bit&current_s=0.5&chunk_ms=320`. If a reverse
-  proxy/tunnel does not forward WebSocket upgrades, open `/app?transport=http`
+  `/ws/stream?model_id=ffn2bit_robust_v3&current_s=1.0&left_s=0.4&right_s=0.16&chunk_ms=320`.
+  If a reverse proxy/tunnel does not forward WebSocket upgrades, open `/app?transport=http`
   (HTTP `/api/stream/start|chunk|stop` fallback, same two-pass final).
 - Runtime logs (requests, decode fallback warnings, transcripts, errors with
   tracebacks, and Uvicorn output) are written to `logs/app.log`. Documented

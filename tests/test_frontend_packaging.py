@@ -78,3 +78,18 @@ def test_fp32_marked_unavailable_without_local_weights(tmp_path):
     (package / "model.safetensors").write_bytes(b"weights")
     manager = ModelManager(deploy_root=tmp_path, device="cpu")
     assert manager.public_metadata("fp32")["artifact_available"] is True
+
+
+def test_user_app_http_streaming_and_audio_context_resume():
+    html = (ROOT / "frontend/user.html").read_text()
+    # HTTP fallback for tunnels/proxies without WebSocket upgrade support.
+    assert 'get("transport") === "http"' in html
+    assert "connectHttpStream" in html
+    assert "/api/stream/chunk" in html
+    # AudioContext must be created/resumed before awaiting microphone access,
+    # otherwise Chrome may keep it suspended and the AudioWorklet never runs.
+    create_at = html.index("new AC({ sampleRate: 16000")
+    await_mic_at = html.index("await navigator.mediaDevices.getUserMedia")
+    assert create_at < await_mic_at
+    assert 'if (ctx.state === "suspended") resumePromise = ctx.resume()' in html
+    assert "Microphone is not producing audio" in html

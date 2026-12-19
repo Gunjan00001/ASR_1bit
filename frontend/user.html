@@ -116,6 +116,7 @@
     accuratePartials: $("accuratePartials"), apiKey: $("apiKey"), version: $("version") };
   let ws = null, media = null, ctx = null, worklet = null, source = null, sink = null;
   let recording = false, finalizing = false, socketReady = false, seq = 0;
+  let audioChunks = 0, audioWatchdog = null;
   let segments = [], committed = "", partial = "", finalText = "";
   let httpSessionId = null, httpQueue = [], httpSending = false, httpSeq = 0, httpClosed = false;
   const initialParams = new URLSearchParams(location.search);
@@ -194,7 +195,14 @@
       case "status": setStatus(message.status === "loading_model" ? "Loading model on the server…" : message.status, "busy"); break;
       case "ready":
         socketReady = true; recording = true; finalizing = false; updateButtons(); render();
-        setStatus(`Listening (${message.load?.device || "device"}) — speak, then press Stop.`, "live"); break;
+        setStatus(`Listening (${message.load?.device || "device"}) — speak, then press Stop.`, "live");
+        clearTimeout(audioWatchdog);
+        audioWatchdog = setTimeout(() => {
+          if (recording && socketReady && audioChunks === 0) {
+            setStatus("Microphone is not producing audio — check the browser's site microphone permission and selected input device.", "error");
+          }
+        }, 3500);
+        break;
       case "partial":
         if (finalizing) break;
         committed = message.final_text || ""; partial = message.partial_text || ""; render();
@@ -226,7 +234,9 @@
   }
 
   function finishSession() {
-    recording = false; finalizing = false; socketReady = false; stopTracks();
+    recording = false; finalizing = false; socketReady = false;
+    clearTimeout(audioWatchdog); audioWatchdog = null;
+    stopTracks();
     if (ws) { try { ws.close(); } catch (_) {} ws = null; }
     httpClosed = true; httpSessionId = null; httpQueue = []; httpSending = false;
     updateButtons();
@@ -344,17 +354,29 @@
     if (!navigator.mediaDevices?.getUserMedia) { setStatus("Microphone access needs http://localhost or https.", "error"); return; }
     setStatus("Requesting microphone…", "busy");
     try {
-      media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
+      // Create and unlock the AudioContext synchronously inside this click
+      // gesture. If it is created after awaiting getUserMedia() (permission
+      // prompt), Chrome can leave it suspended and the AudioWorklet never
+      // fires -- the session starts but sends zero audio chunks.
       const AC = window.AudioContext || window.webkitAudioContext;
-      ctx = new AC({ sampleRate: 16000 });
+      ctx = new AC({ sampleRate: 16000, latencyHint: "interactive" });
+      let resumePromise = null;
+      if (ctx.state === "suspended") resumePromise = ctx.resume().catch(() => {});
+      media = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
       if (!ctx.audioWorklet) throw new Error("This browser lacks AudioWorklet; use a recent Chrome, Edge or Firefox.");
       await ctx.audioWorklet.addModule("/static/audio-worklet.js");
       source = ctx.createMediaStreamSource(media);
       worklet = new AudioWorkletNode(ctx, "mic-capture", { processorOptions: { chunkMs: 320 } });
       sink = ctx.createGain(); sink.gain.value = 0; worklet.connect(sink); sink.connect(ctx.destination);
-      seq = 0;
+      if (resumePromise) await resumePromise;
+      if (ctx.state === "suspended") await ctx.resume();
+      if (ctx.state !== "running") {
+        throw new Error(`Audio capture did not start (state: ${ctx.state}). Check site sound/microphone permissions and press Start again.`);
+      }
+      seq = 0; audioChunks = 0;
       worklet.port.onmessage = (event) => {
         if (!recording || !socketReady) return;
+        audioChunks += 1;
         if (useHttpStream) {
           enqueueHttpChunk(new Uint8Array(event.data.pcm));
           return;

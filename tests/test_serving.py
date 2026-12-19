@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import numpy as np
+import pytest
 import soundfile as sf
 from fastapi.testclient import TestClient
 
@@ -367,3 +368,72 @@ def test_pyav_direct_packed_stereo_and_unsigned(tmp_path):
             assert audio.shape == (2400, 2)
             assert abs(float(np.abs(audio).max()) - expected_peak) < 0.02
             assert abs(float(audio.mean())) < 0.01
+
+
+def test_http_streaming_fallback_start_chunk_stop():
+    """HTTP-only tunnel/proxy fallback mirrors the stateful WebSocket flow."""
+    app = create_app(FakeStatefulManager())
+    with TestClient(app) as client:
+        started = client.post(
+            "/api/stream/start?model_id=fake&streaming_version=stateful"
+            "&chunk_ms=200&current_s=0.2&left_s=0&right_s=0"
+            "&vad=energy&partial_mode=full"
+        )
+        assert started.status_code == 200
+        ready = started.json()
+        assert ready["type"] == "ready"
+        assert ready["config"]["mode"] == "stateful-bounded-context"
+        assert ready["config"]["transport"] == "http"
+        sid = ready["session_id"]
+
+        pcm = np.zeros(int(16000 * 0.2), dtype="<f4").tobytes()
+        first = client.post(f"/api/stream/chunk?session_id={sid}&seq=0", content=pcm)
+        assert first.status_code == 200
+        events = first.json()["events"]
+        assert any(event["type"] == "partial" for event in events)
+
+        # Wrong sequence is rejected with a clear error.
+        bad_seq = client.post(f"/api/stream/chunk?session_id={sid}&seq=9", content=pcm)
+        assert bad_seq.status_code == 400
+        assert "Expected audio chunk" in bad_seq.json()["error"]
+
+        stopped = client.post(f"/api/stream/stop?session_id={sid}", json={"reference": "a"})
+        assert stopped.status_code == 200
+        final = stopped.json()
+        assert final["type"] == "final"
+        assert final["final_text"] == "a"
+        assert final["metrics"]["wer"] == 0.0
+        assert final["sequence_errors"] == 1
+
+        # Session is removed after stop and old sessions return a clear 404.
+        gone = client.post(f"/api/stream/chunk?session_id={sid}&seq=1", content=pcm)
+        assert gone.status_code == 404
+        assert "Unknown or expired" in gone.json()["error"]
+
+
+def test_http_streaming_respects_api_key_and_empty_chunk():
+    monkeypatch_key = "test-secret-key"
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setenv("ONEBIT_API_KEY", monkeypatch_key)
+        app = create_app(FakeStatefulManager())
+        with TestClient(app) as client:
+            params = "model_id=fake&chunk_ms=200&current_s=0.2&left_s=0&right_s=0&vad=energy"
+            assert client.post(f"/api/stream/start?{params}").status_code == 401
+            started = client.post(
+                f"/api/stream/start?{params}", headers={"X-API-Key": monkeypatch_key}
+            )
+            assert started.status_code == 200
+            sid = started.json()["session_id"]
+            assert client.post(
+                f"/api/stream/chunk?session_id={sid}&seq=0", content=b""
+            ).status_code == 401
+            empty = client.post(
+                f"/api/stream/chunk?session_id={sid}&seq=0", content=b"",
+                headers={"X-API-Key": monkeypatch_key},
+            )
+            assert empty.status_code == 400
+            stopped = client.post(
+                f"/api/stream/stop?session_id={sid}",
+                headers={"X-API-Key": monkeypatch_key},
+            )
+            assert stopped.status_code == 200

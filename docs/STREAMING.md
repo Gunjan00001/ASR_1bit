@@ -127,6 +127,17 @@ silently substitutes a different model.
   M4A/AAC decodes via the PyAV `av` fallback installed with `serve`)
 - `POST /api/metrics`
 - `WS /ws/stream?model_id=...&device=...&chunk_ms=320&current_s=1.0&left_s=0.8&right_s=0.32&streaming_version=stateful&seq_header=1`
+- HTTP streaming fallback (for HTTP-only tunnels/reverse proxies; same stateful
+  two-pass pipeline and API-key middleware):
+  - `POST /api/stream/start?model_id=...&chunk_ms=320&current_s=0.5&...` →
+    `{"type": "ready", "session_id": ..., "config": ...}`
+  - `POST /api/stream/chunk?session_id=...&seq=N` with raw little-endian
+    float32 PCM body → `{"events": [...], "audio_duration_s": ...}`
+    (optional `segment_final` when pause auto-segmentation fires)
+  - `POST /api/stream/stop?session_id=...` with JSON `{"reference": "..."}` →
+    final two-pass event (identical offline-refined transcript)
+  - Browser `/app?transport=http` selects this transport automatically; the
+    WebSocket path remains the default.
 
 Binary frames are `uint32 little-endian sequence` + float32 PCM. Missing,
 duplicate, or out-of-order chunks are rejected with an explicit error. Final

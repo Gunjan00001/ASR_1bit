@@ -6,6 +6,7 @@ import asyncio
 import json
 import logging
 import os
+import secrets
 import subprocess
 import time
 from pathlib import Path
@@ -38,6 +39,26 @@ FRONTEND = ROOT / "frontend"
 logger = logging.getLogger(__name__)
 
 
+def _sync_active_streams(app) -> None:
+    hardening.ACTIVE_STREAMS.set(
+        app.state.active_streams + len(app.state.http_sessions)
+    )
+
+
+def _purge_http_sessions(app) -> None:
+    ttl = hardening.ws_idle_timeout() or 3600.0
+    now = time.time()
+    stale = [
+        sid for sid, entry in app.state.http_sessions.items()
+        if now - entry["updated"] > ttl
+    ]
+    for sid in stale:
+        app.state.http_sessions.pop(sid, None)
+        logger.info("HTTP stream expired: session=%s", sid)
+    if stale:
+        _sync_active_streams(app)
+
+
 def _package_version() -> str:
     try:
         from importlib.metadata import version
@@ -61,6 +82,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
     app = FastAPI(title="One-Bit ASR Streaming Demo", version="1.0.0")
     app.state.manager = manager or ModelManager()
     app.state.active_streams = 0
+    app.state.http_sessions = {}
     app.mount("/static", StaticFiles(directory=FRONTEND), name="static")
 
     @app.middleware("http")
@@ -173,6 +195,199 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             return JSONResponse({"error": f"Transcription failed: {exc}"},
                                 status_code=400)
 
+    @app.post("/api/stream/start")
+    async def stream_start(request: Request):
+        """Start a stateful streaming session over plain HTTP (tunnel fallback).
+
+        Mirrors the stateful WebSocket setup so clients behind HTTP-only
+        reverse proxies/tunnels can send PCM chunks via POST and receive the
+        same partial/final events as JSON.
+        """
+        params = request.query_params
+        _purge_http_sessions(app)
+        if (
+            app.state.active_streams + len(app.state.http_sessions)
+            >= hardening.max_streams()
+        ):
+            return JSONResponse(
+                {"error": "server busy: too many concurrent streaming sessions"},
+                status_code=429,
+            )
+        model_id = params.get("model_id", "ffn2bit")
+        device = params.get("device", "auto")
+        sample_rate = int(params.get("sample_rate", "16000"))
+        chunk_ms = int(params.get("chunk_ms", "320"))
+        current_s = float(params.get("current_s", "0.5"))
+        left_s = float(params.get("left_s", "0.8"))
+        right_s = float(params.get("right_s", "0.32"))
+        vad = params.get("vad", "") or os.environ.get("ONEBIT_VAD", "auto")
+        vad_threshold = float(
+            params.get("vad_threshold", os.environ.get("ONEBIT_VAD_THRESHOLD", "0.5"))
+        )
+        partial_mode = (
+            params.get("partial_mode", "")
+            or os.environ.get("ONEBIT_PARTIAL_MODE", "incremental")
+        )
+        auto_segment = params.get("auto_segment", "0") == "1"
+        expect_sequence = params.get("seq_header", "1") == "1"
+        rescore_lm = params.get("rescore_lm", "") or os.environ.get("ONEBIT_RESCORE_LM", "")
+        rescore_neural_lm = (
+            params.get("rescore_neural_lm", "")
+            or os.environ.get("ONEBIT_RESCORE_NEURAL_LM", "")
+        )
+        rescore_alpha = float(params.get("rescore_alpha", os.environ.get("ONEBIT_RESCORE_ALPHA", "0.15")))
+        rescore_beta = float(params.get("rescore_beta", os.environ.get("ONEBIT_RESCORE_BETA", "0.5")))
+        try:
+            app.state.manager.set_device(device)
+            load_info = await asyncio.to_thread(app.state.manager.load, model_id)
+            model_meta = app.state.manager.public_metadata(model_id)
+            session = await asyncio.to_thread(
+                StatefulStreamingSession,
+                app.state.manager,
+                model_id,
+                app.state.manager.tokenizer(),
+                sample_rate=sample_rate,
+                chunk_ms=chunk_ms,
+                current_s=current_s,
+                left_s=left_s,
+                right_s=right_s,
+                vad=vad,
+                vad_threshold=vad_threshold,
+                partial_mode=partial_mode,
+                expect_sequence=expect_sequence,
+                rescore_lm_path=rescore_lm or None,
+                rescore_neural_lm_path=rescore_neural_lm or None,
+                rescore_alpha=rescore_alpha,
+                rescore_beta=rescore_beta,
+            )
+        except (ServingError, StreamingProtocolError, ValueError) as exc:
+            logger.warning("HTTP stream start failed: model_id=%s error=%s", model_id, exc)
+            return JSONResponse({"error": str(exc)}, status_code=400)
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("HTTP stream start failed: model_id=%s", model_id)
+            return JSONResponse({"error": f"Could not start streaming: {exc}"}, status_code=400)
+        sid = secrets.token_hex(12)
+        now = time.time()
+        app.state.http_sessions[sid] = {
+            "session": session,
+            "created": now,
+            "updated": now,
+            "model_id": model_id,
+            "auto_segment": auto_segment,
+            "reference": "",
+        }
+        hardening.STREAMS_TOTAL.inc()
+        _sync_active_streams(app)
+        logger.info(
+            "HTTP stream start: session=%s model_id=%s device=%s chunk_ms=%s",
+            sid, model_id, device, chunk_ms,
+        )
+        config = {
+            "chunk_ms": chunk_ms, "current_s": current_s,
+            "left_s": left_s, "right_s": right_s,
+            "sample_rate": sample_rate, "mode": session.mode_name,
+            "rescore_lm": rescore_lm or None,
+            "rescore_neural_lm": rescore_neural_lm or None,
+            "auto_segment": auto_segment,
+            "vad": session.vad_name,
+            "vad_requested": session.vad_requested,
+            "vad_fallback": session.vad_fallback,
+            "partial_mode": session.partial_mode,
+            "transport": "http",
+        }
+        return JSONResponse({
+            "type": "ready",
+            "session_id": sid,
+            "model": model_meta,
+            "load": load_info,
+            "config": config,
+            "note": (
+                "HTTP streaming fallback (same two-pass stateful pipeline as "
+                "/ws/stream for HTTP-only tunnels/proxies)."
+            ),
+        })
+
+    @app.post("/api/stream/chunk")
+    async def stream_chunk(request: Request):
+        params = request.query_params
+        sid = params.get("session_id", "")
+        _purge_http_sessions(app)
+        entry = app.state.http_sessions.get(sid)
+        if entry is None:
+            return JSONResponse(
+                {"error": "Unknown or expired stream session."}, status_code=404
+            )
+        try:
+            seq_raw = params.get("seq")
+            seq = int(seq_raw) if seq_raw is not None else None
+            payload = await request.body()
+            if not payload:
+                return JSONResponse({"error": "Empty audio chunk."}, status_code=400)
+            if len(payload) > hardening.max_ws_bytes():
+                return JSONResponse(
+                    {"error": "Audio chunk too large."}, status_code=413
+                )
+            events = await asyncio.to_thread(
+                entry["session"].append_pcm, payload, seq
+            )
+            entry["updated"] = time.time()
+            response = {
+                "events": events,
+                "audio_duration_s": entry["session"].audio_duration_s,
+            }
+            if entry["auto_segment"] and any(
+                event.get("type") == "eou" for event in events
+            ):
+                final = await asyncio.to_thread(
+                    entry["session"].finalize, entry["reference"]
+                )
+                final["auto_segment"] = True
+                await asyncio.to_thread(entry["session"].reset)
+                entry["updated"] = time.time()
+                response["segment_final"] = final
+            return JSONResponse(response)
+        except (ServingError, StreamingProtocolError, ValueError) as exc:
+            logger.warning("HTTP stream chunk failed: session=%s error=%s", sid, exc)
+            return JSONResponse({"error": str(exc)}, status_code=400)
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("HTTP stream chunk failed: session=%s", sid)
+            return JSONResponse({"error": f"Streaming failed: {exc}"}, status_code=400)
+
+    @app.post("/api/stream/stop")
+    async def stream_stop(request: Request):
+        params = request.query_params
+        sid = params.get("session_id", "")
+        entry = app.state.http_sessions.pop(sid, None)
+        if entry is None:
+            return JSONResponse(
+                {"error": "Unknown or expired stream session."}, status_code=404
+            )
+        _sync_active_streams(app)
+        reference = ""
+        try:
+            body = await request.json()
+            if isinstance(body, dict):
+                reference = str(body.get("reference", ""))
+        except Exception:  # noqa: BLE001 - optional JSON body
+            pass
+        try:
+            _t = time.perf_counter()
+            final = await asyncio.to_thread(entry["session"].finalize, reference)
+            hardening.FINALIZE_SECONDS.observe(time.perf_counter() - _t)
+            hardening.STREAM_DURATION.observe(time.perf_counter() - entry["created"])
+            logger.info(
+                "HTTP stream ok: session=%s model_id=%s duration=%.2fs transcript=%r",
+                sid, entry["model_id"], final.get("audio_duration_s", 0.0),
+                final.get("transcript") or final.get("final_text"),
+            )
+            return JSONResponse(final)
+        except (ServingError, StreamingProtocolError, ValueError) as exc:
+            logger.warning("HTTP stream stop failed: session=%s error=%s", sid, exc)
+            return JSONResponse({"error": str(exc)}, status_code=400)
+        except Exception as exc:  # noqa: BLE001
+            logger.exception("HTTP stream stop failed: session=%s", sid)
+            return JSONResponse({"error": f"Finalize failed: {exc}"}, status_code=400)
+
     @app.websocket("/ws/stream")
     async def stream(websocket: WebSocket):
         await websocket.accept()
@@ -181,7 +396,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
         if not hardening.authorized("/ws/stream", supplied):
             await websocket.close(code=4401)
             return
-        if app.state.active_streams >= hardening.max_streams():
+        if app.state.active_streams + len(app.state.http_sessions) >= hardening.max_streams():
             await websocket.send_json({
                 "type": "error",
                 "message": "server busy: too many concurrent streaming sessions",
@@ -189,7 +404,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
             await websocket.close(code=4429)
             return
         app.state.active_streams += 1
-        hardening.ACTIVE_STREAMS.set(app.state.active_streams)
+        _sync_active_streams(app)
         hardening.STREAMS_TOTAL.inc()
         _ws_started = time.perf_counter()
         model_id = query.get("model_id", "ffn2bit")
@@ -410,7 +625,7 @@ def create_app(manager: ModelManager | None = None) -> FastAPI:
                 return
         finally:
             app.state.active_streams = max(0, app.state.active_streams - 1)
-            hardening.ACTIVE_STREAMS.set(app.state.active_streams)
+            _sync_active_streams(app)
             hardening.STREAM_DURATION.observe(time.perf_counter() - _ws_started)
 
     return app

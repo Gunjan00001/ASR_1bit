@@ -86,7 +86,9 @@ python scripts/run_streaming_app.py --host 127.0.0.1 --port 7860 --device auto
 Open `http://127.0.0.1:7860` for the research demo, or **`http://127.0.0.1:7860/app`** for the
 minimal end-user page (audio profile picker, record/upload, live partials, final
 transcript, copy/download, optional API key, pause auto-segmentation, VAD
-choice and an "Accurate partials" toggle).
+choice and an "Accurate partials" toggle). Behind HTTP-only tunnels/proxies
+that cannot upgrade WebSockets, open **`/app?transport=http`** to use the
+equivalent HTTP streaming fallback (`/api/stream/start|chunk|stop`).
 
 Serving additions (all opt-in except the neural VAD default and batching):
 

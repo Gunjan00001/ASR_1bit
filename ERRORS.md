@@ -144,3 +144,43 @@ Runtime details (every request, decode fallback, error with traceback) are writt
   appeared during recording (`ive decided to enlist` at audio 3.2 s); final
   two-pass transcript `ive decided to enlist in the army ...` (speech repeated
   by the looped fake-mic fixture). 279 tests pass.
+
+
+## 2026-12-19 17:38 — live recording gave bad partial text / stop stuck (looked like 100% WER)
+
+- **Symptom:** Upload worked, live recording over the HTTP tunnel showed delayed,
+  noisy partial text (sometimes no useful words) and after pressing Stop the
+  page stayed on "Finishing — draining audio..." until the tab was closed.
+- **Evidence:** Server log for the 43.5 s live session showed only 6 chunk POSTs
+  (`chunks_received=6`, `partial_updates=87`, `finalization_latency_s=36.3`).
+  Response gaps grew 1.9 s -> 4.9 s -> 11.4 s -> 23.9 s -> 48.5 s. The final
+  offline text (once manually finalized) was partially coherent, while the
+  incremental partial text was noisy. A fake-mic clean-speech test gave exact
+  final text, confirming the capture path itself was valid.
+- **Root causes:**
+  1. The HTTP fallback merged *all* queued audio chunks into one request. On
+     CPU + tunnel latency the next batch grew with the previous batch time
+     (exponential backlog), so partials lagged badly and the Stop drain never
+     finished.
+  2. `/app` defaulted to the clean-only `ffn2bit` profile and `current_s=0.5`
+     with a 0.8 s left / 0.32 s right context. On a noisy live microphone/CPU
+     this was both slow (overlapping encoder windows) and much less robust
+     than `ffn2bit_robust_v3`.
+  3. The frontend hardcoded `sample_rate=16000` instead of sending the actual
+     `AudioContext.sampleRate`.
+- **Fix:**
+  - HTTP fallback sends at most 6 queued chunks per request (10 while
+    draining on Stop) instead of the entire backlog.
+  - `/app` defaults to `ffn2bit_robust_v3` (recommended noise/reverb profile,
+    also best full test-clean); default segment length 1.0 s.
+  - HTTP tunnel mode uses lighter partial context (`left_s=0.4`,
+    `right_s=0.16`) so incremental encoding keeps pace on CPU; the final is
+    still the full offline two-pass transcript.
+  - Start/chunk URLs send the real `AudioContext.sampleRate`.
+- **Verification (headless Chrome, fake microphone speech):**
+  - Local live: partials updated ~1/s (`to enlist in the arm` -> full
+    sentence); Stop finalized in ~5 s; final exact repeated sentence.
+  - Public tunnel live (`/app?transport=http`): partial `oa ive decided to
+    enlist in the army` appeared during speech; Stop at 10 s finalized at 23 s
+    with `ive decided to enlist in the army ive decided to enlist in the army`.
+  - 280 tests pass.

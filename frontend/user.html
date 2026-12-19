@@ -53,7 +53,7 @@
   <div class="brand">One-Bit ASR <span>· transcribe</span></div>
   <div class="controls">
     <label>Audio profile
-      <select id="model" aria-label="Model"><option value="ffn2bit">2-bit FFN (clean audio)</option></select>
+      <select id="model" aria-label="Model"><option value="ffn2bit_robust_v3">2-bit FFN robust v3 (recommended)</option></select>
     </label>
     <label>Device
       <select id="device" aria-label="Device">
@@ -81,8 +81,8 @@
     <div class="opts">
       <label>Current segment
         <select id="current">
-          <option value="0.5" selected>0.5 s — better live text</option>
-          <option value="1.0">1.0 s — fewer updates</option>
+          <option value="1.0" selected>1.0 s — default (faster on CPU/tunnels)</option>
+          <option value="0.5">0.5 s — lower latency (slower on CPU)</option>
         </select>
       </label>
       <label class="check"><input type="checkbox" id="autoSegment"> Finalize automatically on pauses (long recordings)</label>
@@ -118,7 +118,7 @@
   let recording = false, finalizing = false, socketReady = false, seq = 0;
   let audioChunks = 0, audioWatchdog = null;
   let segments = [], committed = "", partial = "", finalText = "";
-  let httpSessionId = null, httpQueue = [], httpSending = false, httpSeq = 0, httpClosed = false;
+  let httpSessionId = null, httpQueue = [], httpSending = false, httpSeq = 0, httpClosed = false, httpStopping = false;
   const initialParams = new URLSearchParams(location.search);
   const useHttpStream = initialParams.get("transport") === "http";
   const paramApiKey = initialParams.get("api_key");
@@ -238,7 +238,7 @@
     clearTimeout(audioWatchdog); audioWatchdog = null;
     stopTracks();
     if (ws) { try { ws.close(); } catch (_) {} ws = null; }
-    httpClosed = true; httpSessionId = null; httpQueue = []; httpSending = false;
+    httpClosed = true; httpSessionId = null; httpQueue = []; httpSending = false; httpStopping = false;
     updateButtons();
   }
 
@@ -254,8 +254,9 @@
 
   function connectSocket() {
     const protocol = location.protocol === "https:" ? "wss" : "ws";
+    const sampleRate = ctx && ctx.sampleRate ? Math.round(ctx.sampleRate) : 16000;
     const params = new URLSearchParams({ model_id: els.model.value, device: els.device.value, chunk_ms: "320",
-      current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: "16000",
+      current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: String(sampleRate),
       streaming_version: "stateful", seq_header: "1" });
     if (els.autoSegment.checked) params.set("auto_segment", "1");
     if (els.vad.value) params.set("vad", els.vad.value);
@@ -270,8 +271,9 @@
   }
 
   async function connectHttpStream() {
+    const sampleRate = ctx && ctx.sampleRate ? Math.round(ctx.sampleRate) : 16000;
     const params = new URLSearchParams({ model_id: els.model.value, device: els.device.value, chunk_ms: "320",
-      current_s: els.current.value, left_s: "0.8", right_s: "0.32", sample_rate: "16000",
+      current_s: els.current.value, left_s: "0.4", right_s: "0.16", sample_rate: String(sampleRate),
       streaming_version: "stateful", seq_header: "1" });
     if (els.autoSegment.checked) params.set("auto_segment", "1");
     if (els.vad.value) params.set("vad", els.vad.value);
@@ -281,7 +283,7 @@
       const r = await keyed(`/api/stream/start?${params}`, { method: "POST" });
       const data = await r.json();
       if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
-      httpSessionId = data.session_id; httpSeq = 0; httpQueue = []; httpSending = false; httpClosed = false;
+      httpSessionId = data.session_id; httpSeq = 0; httpQueue = []; httpSending = false; httpClosed = false; httpStopping = false;
       handle(data);
     } catch (e) {
       setStatus("Cannot start streaming: " + e.message, "error");
@@ -300,7 +302,10 @@
     httpSending = true;
     try {
       while (httpQueue.length && !httpClosed) {
-        const parts = httpQueue; httpQueue = [];
+        // Fixed cap per request: never merge the entire backlog into one
+        // ever-growing POST (that snowballs CPU + tunnel latency).
+        const maxParts = httpStopping ? 10 : 6;
+        const parts = httpQueue.splice(0, maxParts);
         let total = 0; for (const part of parts) total += part.length;
         const body = new Uint8Array(total);
         let offset = 0;
@@ -326,6 +331,7 @@
   }
 
   async function stopHttpStream() {
+    httpStopping = true;
     finalizing = true;
     setStatus("Finishing — draining audio and refining the final transcript…", "busy");
     updateButtons();

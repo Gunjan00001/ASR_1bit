@@ -101,3 +101,15 @@ def test_user_app_connects_microphone_source_to_audio_worklet():
     # and live sessions send zero chunks.
     assert "source.connect(worklet);" in html
     assert html.index("source.connect(worklet);") < html.index("worklet.connect(sink);")
+
+
+def test_user_app_live_streaming_defaults_and_bounded_batches():
+    html = (ROOT / "frontend/user.html").read_text()
+    # Recommended noise-robust profile is the default on /app.
+    assert '<option value="ffn2bit_robust_v3">' in html
+    # HTTP tunnel fallback caps each POST to a fixed number of worklet chunks
+    # and uses the real context sample rate.
+    assert "httpQueue.splice(0, maxParts)" in html
+    assert "const maxParts = httpStopping ? 10 : 6;" in html
+    assert 'sample_rate: String(sampleRate)' in html
+    assert 'left_s: "0.4", right_s: "0.16"' in html
